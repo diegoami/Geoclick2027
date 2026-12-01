@@ -89,9 +89,9 @@ const banner = {
 };
 const notes =
 	(stage ? banner[stage] : '') +
+	`**Play in the browser:** [GitHub Pages](https://diegoami.github.io/Geoclick2027/)\n\n` +
 	`${playerPart}\n\n---\n\n` +
 	`Built from commit \`${tagged}\` (tag \`${tag}\`).\n\n` +
-	`**Play in the browser:** [GitHub Pages](https://diegoami.github.io/Geoclick2027/)\n\n` +
 	`Windows: run the \`-setup.exe\` (SmartScreen warns about an unknown publisher: *More info → Run anyway*). ` +
 	`Android: open the \`.apk\` on your phone and allow installing unknown apps. ` +
 	`HTML5: extract the \`-html5.zip\` browser package and serve over HTTP with byte-range support. ` +
