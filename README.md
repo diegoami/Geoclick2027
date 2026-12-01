@@ -20,9 +20,8 @@ is kept in your browser.
 in this source repository. How they're built and published:
 [docs/RELEASES.md](docs/RELEASES.md).
 
-**How it works, screen by screen:** the [user manual](docs/USER_MANUAL.md)
-explains every screen and button with screenshots, for readers who won't
-run it.
+**How it works, screen by screen:** choose the illustrated player manual in
+[English](docs/USER_MANUAL.md), [Deutsch](docs/USER_MANUAL.de.md), or [Italiano](docs/USER_MANUAL.it.md).
 
 ## Download
 
