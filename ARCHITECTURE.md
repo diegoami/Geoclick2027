@@ -625,10 +625,7 @@ Other candidates considered, not pursued further once Netlify worked:
   reconsidering later if the optional sync backend from Iteration 8+
   materializes (Replit could host a Node API + Postgres alongside the
   static frontend without switching platforms).
-- **itch.io** — different category: not a CI/CD host, but the place
-  people actually go looking for indie/portfolio browser games. Worth
-  doing *in addition to* Netlify once there's a polished build to show
-  off, not instead of it.
+- **Public play link** — direct players to [GitHub Pages](https://diegoami.github.io/Geoclick2027/).
 
 **Status**: deployed and verified — all three demo maps (as of Iteration 3.5;
 221 maps across 81 countries are in the working tree (Natural Earth labels Czech Republic and Czechia are joined), click-to-highlight,

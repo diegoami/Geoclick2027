@@ -1,5 +1,9 @@
 # Geoclick
 
+**[Play Geoclick in your browser](https://diegoami.github.io/Geoclick2027/)**
+
+No install or account is required. Guest progress is saved in this browser.
+
 A geography-learning game: pick a map, take a guided tour, then quiz
 yourself by dragging each name onto the place it belongs. The better you
 know a map, the fewer names it offers you at a time — so a map you have
@@ -9,12 +13,6 @@ English, German and Italian. Portfolio project — see
 
 Created by Diego Amicabile.
 
-**itch.io:** <https://diegoami.itch.io/geoclick>.
-
-**Play it:** [GitHub Pages](https://diegoami.github.io/Geoclick2027/) ·
-[Netlify](https://geoclick.netlify.app/). No install or account needed; progress
-is kept in your browser.
-
 **Windows or Android app:** installers are on the public
 [releases page](https://github.com/diegoami/Geoclick2027/releases/latest)
 in this source repository. How they're built and published:
@@ -23,6 +21,10 @@ in this source repository. How they're built and published:
 **How it works, screen by screen:** the [user manual](docs/USER_MANUAL.md)
 explains every screen and button with screenshots, for readers who won't
 run it.
+
+## Reuse and permissions
+
+The rights holders reserve all rights to their original code and content. For permission requests and map-data attributions, see the [reuse notice](LICENSE).
 
 ## Download
 

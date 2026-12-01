@@ -318,8 +318,7 @@ There is no CI (FEATURE_PLAN.md, decision 2).
 
    Extract the browser ZIP and serve it over HTTP with byte-range support.
    Test from a nested directory: open a map, start a quiz, reload it, and open
-   each translated manual. Recommended browser frame: 1280 × 800. The owner
-   uploads the ZIP and promotional assets to itch.io; do not navigate there.
+   each translated manual. Recommended browser frame: 1280 × 800. The public play link points to GitHub Pages.
 
    **The Android signing key changed on 2026-09-19.** Everything from
    v0.3.0 to the first v0.7.0 upload was signed with a key whose SHA-256
@@ -365,7 +364,7 @@ There is no CI (FEATURE_PLAN.md, decision 2).
    Only `--confirm` creates the GitHub Release. The tag must already exist
    on the public source repository at the packaged commit (`--verify-tag`).
    Installation instructions live in the root `README.md`.
-   Release notes also link to <https://diegoami.itch.io/geoclick>.
+   Release notes link players to <https://diegoami.github.io/Geoclick2027/>.
 4. **Say what shipped** in the release's `CHANGELOG.md` entry: which
    installers, and any shell that was not rebuilt.
 
