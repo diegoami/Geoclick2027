@@ -130,6 +130,14 @@ test('HTML rewrite affects only local entry/assets and leaves external URLs alon
 	);
 });
 
+test('the portable game has a title before hydration and preserves existing page titles', () => {
+	const shell = '<head></head>';
+	const titled = '<head><title>Manual</title></head>';
+	assert.match(portableHtml(shell), /<title>Geoclick — Geography Map Quiz<\/title>/);
+	assert.equal(portableHtml(titled), titled);
+	assert.equal(portableHtml(shell, 'manual/de.html'), shell);
+});
+
 test('manual screenshot URLs stay inside the physical game folder', () => {
 	assert.equal(
 		portableHtml('<img src="/manual/img/windows-app.jpg">'),

@@ -9,6 +9,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 export function portableHtml(text, documentPath = 'index.html') {
+	// The hash router serves an empty SPA shell before JavaScript sets the route title.
+	if (documentPath === 'index.html' && !/<title[\s>]/i.test(text))
+		text = text.replace('</head>', '<title>Geoclick — Geography Map Quiz</title></head>');
 	return text
 		.replace(/(["'])\/_app\//g, '$1./_app/')
 		.replace(/(src=["'])\/(manual\/(?:img|images)\/)/g, (_, attribute, directory) => {
@@ -95,7 +98,7 @@ export function planHtml5Files(root, build, stage, provenance) {
 	if (existsSync(path.join(root, 'LICENSE'))) add('LICENSE.txt', path.join(root, 'LICENSE'));
 	generated(
 		'README-upload.txt',
-		`Geoclick ${provenance.version}\n\nUpload this ZIP as an HTML5 browser game with index.html as entry.\nRecommended frame: 1280 x 800; fullscreen stays player-controlled.\nFor local testing, extract and serve this directory over HTTP with byte-range support.\nOpening index.html directly as a file is not supported.\n\nSource: https://github.com/diegoami/Geoclick2027\nListing: https://diegoami.itch.io/geoclick\n\n${provenance.draft ? 'DRAFT: development export; not a published release.\n' : ''}`
+		`Geoclick ${provenance.version}\n\nUpload this ZIP as an HTML5 browser game with index.html as entry.\nRecommended frame: 1280 x 800; fullscreen stays player-controlled.\nFor local testing, extract and serve this directory over HTTP with byte-range support.\nOpening index.html directly as a file is not supported.\n\nSource: https://github.com/diegoami/Geoclick2027\nPlay: https://diegoami.github.io/Geoclick2027/\n\n${provenance.draft ? 'DRAFT: development export; not a published release.\n' : ''}`
 	);
 	for (const entry of entries) {
 		const data = readFileSync(entry.source);

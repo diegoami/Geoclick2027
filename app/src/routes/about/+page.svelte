@@ -7,7 +7,7 @@
 	import PageBar from '$lib/PageBar.svelte';
 	import { resolve } from '$lib/appPaths';
 	import {
-		ITCH_URL,
+		PLAY_URL,
 		RELEASES_REPO_URL,
 		RELEASES_URL,
 		SOURCE_URL,
@@ -39,7 +39,7 @@
 	<p class="manual"><a href={resolve('/manual')}>{t('about.manual')}</a></p>
 	<p class="author">{t('about.author')}</p>
 	<p class="repos">
-		<a href={ITCH_URL} target="_blank" rel="external noopener">itch.io</a>
+		<a href={PLAY_URL} target="_blank" rel="external noopener">GitHub Pages</a>
 		·
 		<a href={SOURCE_URL} target="_blank" rel="external noopener">{t('about.sourceLink')}</a>
 		·

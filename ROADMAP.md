@@ -716,8 +716,7 @@ ARCHITECTURE.md's "Hosting / deployment" section for the reasoning.
 - [x] Get one of Netlify / Vercel / GitHub Pages actually serving the app,
       tested in its own branch (see "Testing alternatives" below) —
       **Netlify won**, live and verified (see "Netlify — chosen" below)
-- [ ] (Optional, later) list a build on itch.io once it's polished enough
-      to show
+- [x] Use GitHub Pages for public play and outreach (#344).
 
 ### Cloudflare Pages (abandoned)
 

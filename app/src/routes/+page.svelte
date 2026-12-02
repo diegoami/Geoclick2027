@@ -122,7 +122,7 @@
 	});
 </script>
 
-<svelte:head><title>Geoclick</title></svelte:head>
+<svelte:head><title>Geoclick — Geography Map Quiz</title></svelte:head>
 
 <StartBar {showMap} switchDisabled={tutorialRuns} onView={setHomeView} {isApp} {myMapsCount} />
 

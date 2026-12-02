@@ -89,7 +89,7 @@ Du kannst im Browser oder mit der Windows- beziehungsweise Android-App spielen. 
 
 ## 2. Geoclick bekommen
 
-Die offiziellen Downloads stehen auf der [Versionsseite von Geoclick2027](https://github.com/diegoami/Geoclick2027/releases). Die itch.io-Seite ist [diegoami.itch.io/geoclick](https://diegoami.itch.io/geoclick). Welche Dateien dort angeboten werden, hängt von der veröffentlichten Version ab.
+Die offiziellen Downloads stehen auf der [Versionsseite von Geoclick2027](https://github.com/diegoami/Geoclick2027/releases). Im Browser spielen auf [GitHub Pages](https://diegoami.github.io/Geoclick2027/). Welche Dateien dort angeboten werden, hängt von der veröffentlichten Version ab.
 
 Unter Windows startest du das Installationsprogramm. Unter Android installierst du die APK-Datei; das System kann dafür eine Freigabe für die verwendete Installationsquelle verlangen. Die Apps bringen die Karten mit und können ohne Internetverbindung gespielt werden. Im Browser werden die benötigten Dateien vom Anbieter der Webseite geladen. Ein Update über die bestehende App bewahrt ihre Daten, wenn App-Identität und Signatur gleich bleiben.
 

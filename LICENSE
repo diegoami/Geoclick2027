@@ -1,0 +1,39 @@
+Geoclick reuse and permissions
+
+All rights reserved in original Geoclick code, game text, artwork and
+documentation by their respective copyright holders. For uses that require
+permission, contact Diego Amicabile by opening a permission request at
+https://github.com/diegoami/Geoclick2027/issues/new. Identify the files or
+assets, the intended use and how you plan to distribute them. You can play
+the published game and share its public link:
+https://diegoami.github.io/Geoclick2027/
+
+Third-party material
+
+Third-party data and software retain their own licenses. For a particular
+map, consult its map.json attribution, the build recipe in MAPS.md and the
+source records in data/scripts/v1BoundarySources.ts and
+data/scripts/v1CurrentBoundarySources.ts. Credits and terms vary by map.
+When redistributing data, preserve required attribution and notices and
+check the applicable license for modification and share-alike requirements.
+
+Examples used by Geoclick include:
+
+- Natural Earth map data (public domain):
+  https://www.naturalearthdata.com/about/terms-of-use/
+- Wikidata structured place data (CC0):
+  https://www.wikidata.org/wiki/Wikidata:Copyright
+- GeoNames coordinate corrections (credit GeoNames, CC BY 4.0):
+  https://www.geonames.org/export/
+- OpenStreetMap-derived boundaries (credit OpenStreetMap contributors;
+  Open Database License): https://www.openstreetmap.org/copyright
+- Boundaries credited to NAMRIA, PSA and OCHA Philippines via geoBoundaries
+  (CC BY 3.0 IGO): https://creativecommons.org/licenses/by/3.0/igo/
+- German boundary sources include GeoBasis-DE / BKG and HVBG/ZKFG Hessen.
+  See MAPS.md for the source-specific credits and modification notice:
+  https://www.govdata.de/dl-de/by-2-0
+  https://www.govdata.de/dl-de/zero-2-0
+
+For software dependencies and third-party fonts, consult the license and
+notice files for the exact package or font you use. This notice covers
+only the rights the respective Geoclick copyright holders control.

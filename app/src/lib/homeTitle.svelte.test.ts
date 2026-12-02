@@ -39,5 +39,5 @@ it('restores the home title after leaving a map component (#250)', async () => {
 	await expect.poll(() => document.title).toBe('Singapore — Regions · Quiz · Geoclick');
 	map.unmount();
 	await render(Home);
-	await expect.poll(() => document.title).toBe('Geoclick');
+	await expect.poll(() => document.title).toBe('Geoclick — Geography Map Quiz');
 });

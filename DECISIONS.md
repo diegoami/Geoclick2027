@@ -1850,7 +1850,7 @@ answers:
   requires an existing pushed tag, matching packaged commit, and `--confirm`.
   The owner selected **1.0.0** for this public distribution and 22-country
   expansion, superseding the earlier reservation for domain/app-store work.
-  itch.io page: <https://diegoami.itch.io/geoclick>.
+  The public play link now points to [GitHub Pages](https://diegoami.github.io/Geoclick2027/).
 - **Installers are built manually**, on the local machine with a
   checklist and script. No CI for now.
 - **Claude drafts 2-3 logo candidates**, and the product owner picks one.

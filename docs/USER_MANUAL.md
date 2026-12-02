@@ -149,7 +149,7 @@ and capitals of a continent are.
 
 ## 2. Getting Geoclick
 
-- **In a web browser:** open https://geoclick.netlify.app/. Nothing to
+- **In a web browser:** open https://diegoami.github.io/Geoclick2027/. Nothing to
   install; it works in any recent browser, on a computer or a phone.
 - **Windows and Android apps:** download them from the public releases page,
   https://github.com/diegoami/Geoclick2027/releases/latest. The web
