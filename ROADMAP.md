@@ -25,7 +25,7 @@ Check items off as they land; update "Status" as iterations complete.
 
 ### Next release
 
-The owner-approved **v1.3.1 forum-launch readiness** scope comes first: correct the public/player documentation, add the direct first challenge (#345), finish outreach metadata checks (#346), teach tap-to-place alongside dragging in the tutorial, and verify the complete fresh-profile tutorial on desktop and phone-sized screens. Run the first-time-player pilot (#347) before release preparation; only launch-blocking findings join this patch. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign are explicitly deferred. The Supabase branch remains paused. Milestone #339 records v1.3.0's review and tagged installer evidence; historical candidate packages are not release artifacts.
+The owner-approved [v1.3.1 forum-launch readiness plan #351](https://github.com/diegoami/Geoclick2027/issues/351) comes first: correct the public/player documentation, add the direct first challenge (#345), finish outreach metadata checks (#346), teach tap-to-place alongside dragging in the tutorial, and verify the complete fresh-profile tutorial on desktop and phone-sized screens. Run the first-time-player pilot (#347) before release preparation; only launch-blocking findings join this patch. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign are explicitly deferred. The Supabase branch remains paused. Milestone #339 records v1.3.0's review and tagged installer evidence; historical candidate packages are not release artifacts.
 
 ### Earlier iteration record
 
