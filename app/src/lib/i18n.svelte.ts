@@ -605,9 +605,9 @@ const en: Dictionary = {
 		'Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows every name at once — open it.',
 	'tutorial.step5': 'Ready for a quiz? Open the **Quiz**.',
 	'tutorial.step6':
-		'Drag a name from the tray onto its region. Try **Sicilia**: the big island off the toe of the boot.',
+		'Click or tap a name in the tray, then its region; you can also drag it there. Try **Sicilia**: the big island off the toe of the boot.',
 	'tutorial.step7':
-		'Now get one wrong on purpose: drag **any** name onto a region it does not belong to — **Sardegna** onto the mainland, say. The region you hit flashes red, and the name is shown where it really belongs.',
+		'Now get one wrong on purpose: place **any** name on a region it does not belong to — **Sardegna** on the mainland, say. The region you choose flashes red, and the name is shown where it really belongs.',
 	'tutorial.step8': 'Not sure where a region is? Look it up in the **overview**.',
 	'tutorial.step9': 'Found Sardegna? Go back to the **Quiz**.',
 	'tutorial.step10':
@@ -923,9 +923,9 @@ const de: Dictionary = {
 		'Namen, die du im Quiz richtig platzierst, erscheinen hier von selbst — so deutlich, wie du sie kennst. Neu auf einer Karte? Die **Übersicht** zeigt alle Namen auf einmal. Öffne sie.',
 	'tutorial.step5': 'Bereit für ein Quiz? Öffne das **Quiz**.',
 	'tutorial.step6':
-		'Ziehe einen Namen aus der Ablage auf seine Region. Versuch es mit **Sicilia**, der großen Insel vor der Stiefelspitze.',
+		'Klicke oder tippe einen Namen in der Ablage und dann seine Region an; du kannst ihn auch dorthin ziehen. Versuch es mit **Sicilia**, der großen Insel vor der Stiefelspitze.',
 	'tutorial.step7':
-		'Jetzt ein Fehler mit Absicht: Zieh **irgendeinen** Namen auf eine Region, zu der er nicht gehört — zum Beispiel **Sardegna** aufs Festland. Die getroffene Region blinkt rot, und der Name wird dort gezeigt, wo er wirklich hingehört.',
+		'Jetzt ein Fehler mit Absicht: Platziere **irgendeinen** Namen auf einer Region, zu der er nicht gehört — zum Beispiel **Sardegna** auf dem Festland. Die getroffene Region blinkt rot, und der Name wird dort gezeigt, wo er wirklich hingehört.',
 	'tutorial.step8': 'Nicht sicher, wo eine Region liegt? Schau in der **Übersicht** nach.',
 	'tutorial.step9': 'Sardegna gefunden? Dann zurück zum **Quiz**.',
 	'tutorial.step10':
@@ -1243,9 +1243,9 @@ const it: Dictionary = {
 		'I nomi che indovini nel quiz compaiono qui da soli, con la forza con cui li sai. Mappa nuova? La **Panoramica** mostra tutti i nomi insieme: aprila.',
 	'tutorial.step5': 'Vuoi fare un quiz? Apri il **Quiz**.',
 	'tutorial.step6':
-		"Trascina un nome dal vassoio sulla sua regione. Prova con **Sicilia**, l'isola grande davanti alla punta dello stivale.",
+		"Tocca o clicca un nome nel vassoio e poi la sua regione; puoi anche trascinarvelo. Prova con **Sicilia**, l'isola grande davanti alla punta dello stivale.",
 	'tutorial.step7':
-		'Ora sbaglia apposta: trascina **un nome qualsiasi** su una regione a cui non appartiene — per esempio **Sardegna** sulla penisola. La regione che hai toccato lampeggia in rosso e il nome viene mostrato dove si trova davvero.',
+		'Ora sbaglia apposta: colloca **un nome qualsiasi** su una regione a cui non appartiene — per esempio **Sardegna** sulla penisola. La regione scelta lampeggia in rosso e il nome viene mostrato dove si trova davvero.',
 	'tutorial.step8': "Non sai dov'è una regione? Controlla nella **panoramica**.",
 	'tutorial.step9': 'Trovata la Sardegna? Torna al **Quiz**.',
 	'tutorial.step10':

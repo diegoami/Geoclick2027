@@ -882,8 +882,8 @@ stays in view), and the dimming is only there to draw the eye.
 | 6 | the Known map | "**Terrain** adds geographic detail behind the map, including rivers, mountain ranges and the sea overlay. The land and sea remain distinct when Terrain is off. Press **Terrain** to hide or show this extra detail." | you press **Terrain**, either direction |
 | 7 | the Known map, then overview | "Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows every name at once — open it." | you open the Overview |
 | 8 | overview | "Ready for a quiz? Open the **Quiz**." | you open the Quiz |
-| 9 | quiz | "Drag a name from the tray onto its region. Try **Sicilia**: the big island off the toe of the boot." | you place any name correctly |
-| 10 | quiz | "Now get one wrong on purpose: drag **any** name onto a region it does not belong to — **Sardegna** onto the mainland, say. The region you hit flashes red, and the name is shown where it really belongs." | you make a wrong drop |
+| 9 | quiz | "Click or tap a name in the tray, then its region; you can also drag it there. Try **Sicilia**: the big island off the toe of the boot." | you place any name correctly |
+| 10 | quiz | "Now get one wrong on purpose: place **any** name on a region it does not belong to — **Sardegna** on the mainland, say. The region you choose flashes red, and the name is shown where it really belongs." | you make a wrong answer |
 | 11 | quiz | "Not sure where a region is? Look it up in the **overview**." | you open the Overview |
 | 12 | overview | "Found Sardegna? Go back to the **Quiz**." | you open the Quiz |
 | 13 | quiz | "The regions you placed are still marked. Place a name right three times and it counts as known; a mistake takes it back one step — **Known** shows how far you have got." | you press **Next** |
