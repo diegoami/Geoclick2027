@@ -142,7 +142,10 @@ and capitals of a continent are.
   the place: see [Facts and name origins](#12-facts-and-name-origins).
 - **Three languages:** English, German and Italian, for the buttons and for
   the facts.
-- **No account, no sign-up.** Everything is kept on the device you play on.
+- **Play with or without an account.** Guest progress stays in that browser or
+  app. Separately configured browser and Windows builds offer experimental
+  Google sign-in and synchronization; the public Pages game and Android are
+  guest-only (see [Experimental accounts](#experimental-browser-and-windows-accounts)).
 - **Three ways to play:** in a web browser, as a Windows app, or as an Android
   app. All three are the same game.
 - **A built-in tutorial** walks a new player through it in about three minutes.
@@ -209,8 +212,8 @@ and a screen reader reads it:
   manual, and in the web version the link to download the apps;
 - **Exit**: closes the app, in the Windows and Android apps only.
 
-**The version badge**, in small grey type at the top left, shows the version
-number and a short build code, for example `v0.19.0 · d858a67`. It is useful
+**The version badge**, in small grey type at the top right, shows the version
+number and a short build code, for example `v1.3.0 · 956ae35`. It is useful
 when reporting a problem.
 
 ### Choosing a map on the world map
@@ -238,8 +241,10 @@ Once you have played, the world map shows how far you have got:
 - Countries without maps of their own remain uncolored, with a neutral land fill.
 - A country you know completely gets a **gold outline**. Its regions and towns
   maps count; detailed maps don't.
-- Progress is shown by the counts beside maps/countries and the total legend,
-  for example "1 240 / 9 800 names known", separately from the fill colours.
+- A progress bar beside each map/country and the numeric total legend show how
+  far you have got, for example "1 240 / 9 800 names known", separately from
+  the fill colours. Screen readers also receive each row's exact known/total
+  count.
 
 ### What to play next
 
@@ -286,8 +291,9 @@ tutorial:
 - **Start the tutorial** (orange) starts it.
 - **No thanks** hides the box.
 
-Either way the box never comes back on that device. Nothing ever starts by
-itself.
+Either way the box does not normally come back in that browser or app profile
+when storage is available. If storage is blocked, the choice lasts only for the
+session. Nothing ever starts by itself.
 
 ### Detailed maps
 
@@ -443,9 +449,10 @@ Choose **Overview** to study the names or **Quiz** to start playing.
 When you have earned anything on the map, the legend also has a **Reset
 progress** button. It asks first, in a dialog: "Reset your progress on Italy —
 Regions?". **Cancel** leaves everything as it was; **Reset** sends every name
-of this map back to unknown. It also clears the names you tapped and a round
-you left half played. Your other maps, your favourites and the map's last
-score stay as they are.
+of this map back to unknown. It also clears the names you tapped, a round you
+left half played, the map's best time, and its remembered mix-ups and slipped
+names. Your other maps, your favourites and the map's last score stay as they
+are.
 
 ![Reset progress asks for confirmation before erasing the map’s earned levels](manual/reset-progress.jpg)
 
@@ -480,8 +487,9 @@ Tapping a place also opens its fact card (see [Facts](#12-facts-and-name-origins
 
 ## 8. Quiz: drag the names onto the map
 
-The quiz is the game. The map is shown in colour without names, and the names to
-place are in a **tray** along the bottom of the screen, in a fixed, roughly alphabetical order.
+The quiz is the game. The map is shown in colour without names, and a randomly
+dealt hand of names is in a **tray** along the bottom of the screen. Names left
+in the tray keep their positions when new names are dealt into the gaps.
 Here the quiz on Denmark's five regions, at the start:
 
 ![The quiz at the start: five names in the tray](manual/quiz-start.jpg)
@@ -531,7 +539,7 @@ picked up doesn't count as an answer.
 ### Right
 
 The region turns green, its name stays written on it, and the name leaves the
-tray. The counter goes up:
+tray:
 
 ![Two regions placed](manual/quiz-progress.jpg)
 
@@ -553,8 +561,9 @@ a later round brings it back (see [What counts as known](#9-what-counts-as-known
 ### Names you mix up
 
 When you drop a name on the wrong place, Geoclick remembers the pair: the name,
-and the place you put it on. In later rounds, a name you mixed up comes into the
-tray together with the name it was mixed up with, so you have to tell the two
+and the place you put it on. If the partner is still pending, it is preferred at
+the next refill, even during the same round; while the mix-up remains recorded,
+the pair is also offered together in later rounds so you have to tell the two
 apart. A pair is forgotten once you know both names.
 
 ### Fewer names as you improve
@@ -921,7 +930,7 @@ button labels. All three manuals are included in the installed apps.
 
 What changes and what doesn't:
 
-- **Translated:** every button, heading and message, the tutorial, the kind of
+- **Translated:** buttons, headings, the tutorial, the kind of
   map ("Regions" / "Regionen" / "Regioni", "Towns" / "Städte" / "Città"), the
   facts and name origins of the places that have them, the terrain names (Alps / Alpen / Alpi),
   and the names of countries on the start screen and on the continents' maps, and of
@@ -1005,9 +1014,14 @@ language; use its contents links to jump to a topic.
 
 ## 19. Your data and privacy
 
-- **No account.** There's nothing to sign up for or log in to.
-- **Nothing leaves the device.** Your progress isn't sent anywhere; there is no
-  Geoclick server holding it.
+- **An account is optional.** The public GitHub Pages game, the published
+  downloads and Android are guest-only. Separately configured browser and
+  Windows builds offer experimental Google sign-in.
+- **Guest progress stays local.** It is not sent to a Geoclick server.
+- **Experimental account sync uses Firebase.** Account answers are saved locally
+  first and then synchronized through the configured Firebase project. The
+  current transport stops beyond 10,000 history events; pending local progress
+  remains on the device.
 - **Kept on the device, per browser or app.** Geoclick remembers, on the device
   where you play:
   - how well you know each place, each map's last result and best time, and
@@ -1017,12 +1031,13 @@ language; use its contents links to jump to a topic.
     asks (Place names or Name places);
   - whether you've seen or dismissed the tutorial offer.
 - **Consequences:**
-  - playing on a phone and on a laptop gives two separate progress records; they
-    don't sync;
-  - two different browsers on the same computer also keep separate records, and
-    so do the app and a browser;
-  - clearing the browser's data for the site erases Geoclick's progress in that
-    browser, and uninstalling the Android app erases it on the phone.
+  - without signing in, playing on a phone and on a laptop gives two separate
+    progress records; two browsers, different sites and installed apps also
+    keep separate guest records;
+  - in a configured browser or Windows build, signing into the same account can
+    synchronize that account's progress between devices;
+  - clearing the browser's data for the site erases Geoclick's local progress in
+    that browser, and uninstalling the Android app erases it on the phone.
 
 ## 20. The maps
 
@@ -1104,13 +1119,17 @@ detailed map, open a map of the same country and tick **Settings → Show detail
 **A button of mine has a red X. What does it do?** It is a detailed map you
 opened earlier. The X puts it back behind the tick.
 
-**Can I play on two devices?** Yes, but each device keeps its own progress.
+**Can I play on two devices?** Yes. Guest progress remains separate. In a
+separately configured browser or Windows build, signing into the same Google
+account enables experimental synchronization; public Pages and Android remain
+guest-only.
 
-**How do I see the tutorial offer again?** Press **Tutorial** at any time; the
-one-time offer box itself doesn't come back.
+**How do I see the tutorial offer again?** Press **Tutorial** at any time. The
+offer box itself normally stays dismissed when storage is available, but can
+return in a later session if that choice could not be stored.
 
-**Which version do I have?** Look at the grey badge at the top left of any screen,
-or at the About page, for example `v0.19.0 · d858a67`.
+**Which version do I have?** Look at the grey badge at the top right of any screen,
+or at the About page, for example `v1.3.0 · 956ae35`.
 
 **Windows says the installer is from an unknown publisher.** It isn't
 code-signed; choose *More info*, then *Run anyway*.
@@ -1128,7 +1147,7 @@ https://github.com/diegoami/Geoclick2027.
 | A dot is difficult to hit | Zoom in, then tap the name and its town marker separately. The nearest marker within the tap area is used. |
 | The map is blank or fails to load in the browser | Check your connection and reload. The installed Windows and Android apps include their maps for offline play. |
 | The game warns that progress could not be saved | Keep the page open and check that this browser allows site storage. Avoid clearing site data: that removes saved progress. |
-| A new browser or installed app shows no progress | Progress belongs to the browser or app where you earned it. Return to that browser or app; there is no cross-device sync. |
+| A new browser or installed app shows no progress | Guest progress belongs to the browser or app where you earned it. Return there, or use the same account in separately configured browser/Windows builds; public Pages and Android do not sync accounts. |
 
 If a problem persists, note the **version and build code** from the badge or
 About, the map name, the mode, and the steps that caused it. Include your
@@ -1176,4 +1195,4 @@ browser or app, device, and a screenshot when reporting it through the
 | **Map bar** | The row of buttons at the top of every map screen. |
 | **Type row** | The row under the map bar listing the country's other maps. |
 | **Fact card** | The card with a place's name origin and facts. |
-| **Version badge** | The small grey version number at the top left. |
+| **Version badge** | The small grey version number at the top right. |
