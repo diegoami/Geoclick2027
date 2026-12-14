@@ -5,6 +5,25 @@ day-to-day build log and [`DECISIONS.md`](DECISIONS.md) for the reasoning
 behind product/design choices — this file is the release-facing summary,
 one entry per tagged version on `main`.
 
+## v1.3.1 — 2026-12-13 — Clearer first play for public launch
+
+**A documentation and first-time-play patch for sharing the guest-only browser game on forums.**
+
+For players:
+
+- **Start with one answer:** the public introduction links directly to “Can you place Tuscany?”, shows an existing gameplay image, and explains both tap-to-place and dragging. Fresh desktop and touch-phone browser profiles placed an answer through that link, saved guest progress and retained tutorial access (#345, #352).
+- **Find help and report problems:** English, German and Italian manual links sit beside the public play link, with the tutorial route, support details and a clear warning that Pages guest progress belongs to one browser/site and clearing site data erases it.
+- **Read instructions that match the game:** all three manuals correct account/privacy, version-badge, progress-bar, quiz-dealing, mix-up, reset and Android Back descriptions; German and Italian gain the first-five-minutes quickstart (#352).
+- **Learn either answer gesture:** the EN/DE/IT tutorial now teaches tapping or clicking a name and then its region, with dragging as an alternative. No tutorial logic changed (#353).
+- **Share a recognizable browser link:** production HTML on both public hosts has descriptive search/Open Graph metadata, the preview image loads, and repository topics are set (#346, #350).
+
+Release scope and verification:
+
+- The owner accepted the desktop/phone-sized tutorial walkthrough. All four local gates passed on the documentation and tutorial branches; focused manual/tutorial checks also passed.
+- The first full-suite run on #353 had one unrelated AccountDialog click timeout; its five tests passed in isolation and the full gates passed on retry. No unrelated code changed.
+- The first-time-player pilot #347 is deliberately deferred until after this release by the owner and remains open. Firebase completion, new maps, gameplay balancing, native features and cosmetic redesign are not part of this patch.
+- Milestone review, tagged installer/device evidence and published-artifact hashes are recorded separately before publication; this entry does not claim them before they happen.
+
 ## v1.3.0 — 2026-11-07 — Experimental accounts and quieter maps
 
 **Quieter maps, a top-right version badge, and experimental account groundwork.**
