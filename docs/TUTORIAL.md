@@ -56,11 +56,11 @@ action has already happened also offer Next.
 | 6 | the Known map | `terrain-toggle` (the Terrain button) | the player presses Terrain, either direction | Terrain's geographic detail; land and sea stay distinct when it is off |
 | 7 | the Known map, then overview | `nav-overview`, then `map` | the route becomes `/map/italy-regions/overview` | names you earn appear on their own; Overview shows every name at once |
 | 8 | overview | `nav-quiz` | the route becomes `/map/italy-regions/quiz` | where the quiz is |
-| 9 | quiz | `slip-sicilia` (a name slip in the tray) | a correct drop, of any slip | drag a name onto its region |
-| 10 | quiz | `slip-sardegna` | a wrong drop, of any slip | what a mistake looks like |
+| 9 | quiz | `slip-sicilia` (a name slip in the tray) | a correct answer, of any slip | tap a name and then its region, or drag it there |
+| 10 | quiz | `slip-sardegna` | a wrong answer, of any slip | what a mistake looks like |
 | 11 | quiz | `nav-overview` | the route becomes `/map/italy-regions/overview` | checking a region you're unsure of |
 | 12 | overview | `nav-quiz` | the route becomes `/map/italy-regions/quiz` | going back to the quiz |
-| 13 | quiz | `quiz-progress` (the "1 / 20 placed" line) | Next | solved regions stay solved; spaced repetition |
+| 13 | quiz | `quiz-progress` (the whole map container) | Next | solved regions stay solved; level-based progress |
 | 14 | quiz | `nav-tour` | the route becomes `/map/italy-regions/tour` | Tour mode |
 | Outro | tour | nothing (centred card) | Finish, or Replay | the star, and how to replay the tutorial |
 
@@ -69,8 +69,8 @@ a map · 2 zoom and pan (added 2026-09-13) · 3 the map you build, which in
 v0.9.0 (FT-39/FT-40) took the place the overview used to hold here, since a
 map now opens on Known · 4 the overview, which moved after it and became
 something the player navigates to rather than arrives on · 5 switch to Quiz
-· 6 drag a name slip onto its region · 7 make a deliberate mistake · 8 check
-a region in the overview · 9 return to the quiz · 10 spaced repetition ·
+· 6 place a name slip on its region by tapping or dragging · 7 make a deliberate mistake · 8 check
+a region in the overview · 9 return to the quiz · 10 level-based progress ·
 11 Tour.
 
 ---
@@ -199,14 +199,14 @@ Touch:
 
 ### 9. Place a name — quiz
 
-> Drag a name from the tray onto its region. Try **Sicilia**: the big
-> island off the toe of the boot.
+> Click or tap a name in the tray, then its region; you can also drag it
+> there. Try **Sicilia**: the big island off the toe of the boot.
 
-- **Highlight:** the Sicilia slip. The tray scrolls it into view: slips are
-  in alphabetical order, so at phone width Sicilia is below the first row.
-  The region isn't highlighted; the copy already gives it away.
-- **Moves on:** a correct drop of **any** slip. A player who places
-  something else first has still learnt the step.
+- **Highlight:** the Sicilia slip. The tutorial deals it into the first hand,
+  and the tray scrolls it into view at phone width. The region isn't
+  highlighted; the copy already gives it away.
+- **Moves on:** a correct answer with **any** slip, by tapping or dragging. A
+  player who places something else first has still learnt the step.
 - **Card position:** at the top, below the map bar, so it never covers the
   tray or Sicily (see [Layout](#layout)).
 - **Sicily has to be visible:** the quiz used to fit the map to the whole
@@ -216,17 +216,17 @@ Touch:
 
 ### 10. Make a mistake — quiz
 
-> Now get one wrong on purpose: drop **Sardegna** anywhere on the
-> mainland. The region you hit flashes red, and Sardegna is shown where it
-> really is.
+> Now get one wrong on purpose: place **any** name on a region it does not
+> belong to — **Sardegna** on the mainland, say. The region you choose
+> flashes red, and the name is shown where it really belongs.
 
 - **Highlight:** the Sardegna slip.
-- **Moves on:** a wrong drop of any slip (one the quiz scores as wrong).
+- **Moves on:** a wrong answer with any slip (one the quiz scores as wrong).
   A drop on the sea or back on the tray isn't scored, so the step keeps
-  waiting, and so does a drop that turns out correct: it waits for a real
+  waiting, and so does an answer that turns out correct: it waits for a real
   mistake.
 - **Since v0.6.0 (FT-20):** one mistake ends that name's turn. The name is
-  placed where it belongs, in the "shown" colour, and counts as not known.
+  placed where it belongs, in the "shown" colour, and its level falls by one.
 - **Why Sardegna on the mainland:** it's far from anything else, so the
   24px drop tolerance can't turn the drop into a correct one by accident.
 
@@ -252,20 +252,19 @@ Touch:
 ### 13. What counts as known — quiz
 
 > The regions you placed are still marked. Place a name right three times
-> in a row and it counts as known — **Progress** shows how far you have
-> got.
+> and it counts as known; a mistake takes it back one step — **Known**
+> shows how far you have got.
 
-- **Highlight:** the progress line under the map name ("2 / 20 placed").
+- **Highlight:** the whole map container (`quiz-progress`). There is no
+  running "N / M placed" line.
 - **Moves on:** Next.
 - **Rewritten at FT-26 (v0.6.0):** it used to explain spaced repetition
   ("each comes back for review later"). The scheduler still runs, but
   nothing in the interface talks about review dates any more, so the step
-  explains the thing the player can actually see: the clean streak behind
-  the progress map (DECISIONS.md, "The scheduler keeps running, out of
-  sight").
-- **Accuracy check of the copy:** three clean placements in a row is
-  exactly KNOWN_CLEAN_STREAK (packages/srs); one mistake sends that name
-  back to zero (FT-20), and the progress map draws the three strengths.
+  explains the level-based progress the player can actually see.
+- **Accuracy check of the copy:** each first-try correct answer raises the
+  name one level, a mistake lowers it one level, and level three is known
+  (packages/srs). The progress map draws the three strengths.
 - **Shortened at FT-12:** the first draft (approved at FT-09) also said
   "what you solve stays solved" and "the map list shows how many are due
   on each map". At 360px it ran to 7 lines in German (5 in English, 6 in
@@ -358,10 +357,12 @@ Exit tutorial, End tutorial and Finish all:
 
 ### Android back button
 
-FT-14's behaviour is unchanged: back goes up a level. Inside the tutorial
-that's just a route change, handled like any other: in step 8 it's the
-expected move, elsewhere it pauses. On the map list, back closes the app
-as usual, and the tutorial is gone with it.
+Back goes up a level: from Quiz, Overview or Tour to Known, and from Known
+to the start screen. Inside the tutorial that's a route change, handled like
+any other: it advances only when it produces the requested route, and
+otherwise pauses. On the start screen it first returns from a deeper
+geographic view to the world; when nothing remains to close, it can leave
+the app, ending the in-memory tutorial.
 
 ### Reloading
 
@@ -446,14 +447,14 @@ this at FT-09's review, 2026-09-14.
 | `zoom-control` | MapLibre's `+`/`−` group | third-party DOM: `createMap` sets the attribute after `addControl` |
 | `nav-overview`, `nav-explore`, `nav-quiz`, `nav-tour` | MapNav's tabs | |
 | `slip-<targetId>` | each quiz slip | e.g. `slip-sicilia`, `slip-sardegna` |
-| `quiz-progress` | the "N / M placed" line | |
+| `quiz-progress` | the whole map container | no running placed/named counter is rendered |
 
 Two steps need a hook from a view, and both hooks do nothing when no
 tutorial is running:
 
-- QuizView calls one on every **scored** drop, with `{ correct }` (steps 6
-  and 7);
-- MapView (the progress map) calls one when a region click shows its name (step 4).
+- QuizView calls one on every **scored** answer, by tap or drop, with `{ correct }` (steps 9
+  and 10);
+- MapView (the progress map) calls one when a region click shows its name (step 5).
 
 ---
 
@@ -507,11 +508,11 @@ mark that up in the strings.
 | `tutorial.step4` | Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows every name at once — open it. | Namen, die du im Quiz richtig platzierst, erscheinen hier von selbst — so deutlich, wie du sie kennst. Neu auf einer Karte? Die **Übersicht** zeigt alle Namen auf einmal. Öffne sie. | I nomi che indovini nel quiz compaiono qui da soli, con la forza con cui li sai. Mappa nuova? La **Panoramica** mostra tutti i nomi insieme: aprila. |
 | `tutorial.step4.touch` | Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows every name at once — open it. | Namen, die du im Quiz richtig platzierst, erscheinen hier von selbst — so deutlich, wie du sie kennst. Neu auf einer Karte? Die **Übersicht** zeigt alle Namen auf einmal. Öffne sie. | I nomi che indovini nel quiz compaiono qui da soli, con la forza con cui li sai. Mappa nuova? La **Panoramica** mostra tutti i nomi insieme: aprila. |
 | `tutorial.step5` | Ready for a quiz? Open the **Quiz**. | Bereit für ein Quiz? Öffne das **Quiz**. | Vuoi fare un quiz? Apri il **Quiz**. |
-| `tutorial.step6` | Drag a name from the tray onto its region. Try **Sicilia**: the big island off the toe of the boot. | Ziehe einen Namen aus der Ablage auf seine Region. Versuch es mit **Sicilia**, der großen Insel vor der Stiefelspitze. | Trascina un nome dal vassoio sulla sua regione. Prova con **Sicilia**, l'isola grande davanti alla punta dello stivale. |
-| `tutorial.step7` | Now get one wrong on purpose: drag **any** name onto a region it does not belong to — **Sardegna** onto the mainland, say. The region you hit flashes red, and the name is shown where it really belongs. | Jetzt ein Fehler mit Absicht: Zieh **irgendeinen** Namen auf eine Region, zu der er nicht gehört — zum Beispiel **Sardegna** aufs Festland. Die getroffene Region blinkt rot, und der Name wird dort gezeigt, wo er wirklich hingehört. | Ora sbaglia apposta: trascina **un nome qualsiasi** su una regione a cui non appartiene — per esempio **Sardegna** sulla penisola. La regione che hai toccato lampeggia in rosso e il nome viene mostrato dove si trova davvero. |
+| `tutorial.step6` | Click or tap a name in the tray, then its region; you can also drag it there. Try **Sicilia**: the big island off the toe of the boot. | Klicke oder tippe einen Namen in der Ablage und dann seine Region an; du kannst ihn auch dorthin ziehen. Versuch es mit **Sicilia**, der großen Insel vor der Stiefelspitze. | Tocca o clicca un nome nel vassoio e poi la sua regione; puoi anche trascinarvelo. Prova con **Sicilia**, l'isola grande davanti alla punta dello stivale. |
+| `tutorial.step7` | Now get one wrong on purpose: place **any** name on a region it does not belong to — **Sardegna** on the mainland, say. The region you choose flashes red, and the name is shown where it really belongs. | Jetzt ein Fehler mit Absicht: Platziere **irgendeinen** Namen auf einer Region, zu der er nicht gehört — zum Beispiel **Sardegna** auf dem Festland. Die getroffene Region blinkt rot, und der Name wird dort gezeigt, wo er wirklich hingehört. | Ora sbaglia apposta: colloca **un nome qualsiasi** su una regione a cui non appartiene — per esempio **Sardegna** sulla penisola. La regione scelta lampeggia in rosso e il nome viene mostrato dove si trova davvero. |
 | `tutorial.step8` | Not sure where a region is? Look it up in the **overview**. | Nicht sicher, wo eine Region liegt? Schau in der **Übersicht** nach. | Non sai dov'è una regione? Controlla nella **panoramica**. |
 | `tutorial.step9` | Found Sardegna? Go back to the **Quiz**. | Sardegna gefunden? Dann zurück zum **Quiz**. | Trovata la Sardegna? Torna al **Quiz**. |
-| `tutorial.step10` | The regions you placed are still marked. Place a name right three times in a row and it counts as known — **Known** shows how far you have got. | Deine platzierten Regionen sind noch markiert. Dreimal hintereinander richtig, und ein Name gilt als gewusst — **Gewusst** zeigt, wie weit du bist. | Le regioni che hai posizionato restano segnate. Tre volte di fila giuste e un nome conta come imparato — **Conoscenza** mostra a che punto sei. |
+| `tutorial.step10` | The regions you placed are still marked. Place a name right three times and it counts as known; a mistake takes it back one step — **Known** shows how far you have got. | Deine platzierten Regionen sind noch markiert. Dreimal richtig, und ein Name gilt als gewusst; ein Fehler setzt ihn eine Stufe zurück — **Gewusst** zeigt, wie weit du bist. | Le regioni che hai posizionato restano segnate. Tre volte giusto e un nome conta come imparato; un errore lo fa scendere di un gradino — **Conoscenza** mostra a che punto sei. |
 | `tutorial.step11` | Last one: the **Tour** flies you to each region in turn and shows its name. Open it. | Zum Schluss die **Tour**: Sie fliegt dich nacheinander zu jeder Region und zeigt ihren Namen. Öffne sie. | Per finire, il **Tour**: ti porta da una regione all'altra e ne mostra il nome. Aprilo. |
 
 Notes on the copy:
