@@ -4,6 +4,30 @@ Geoclick ist ein Geografiespiel von Diego Amicabile. Dieses Handbuch beschreibt 
 
 Die gemeinsam mit dem englischen Handbuch verwendeten Bilder zeigen englische Beschriftungen und beispielhafte Lernstände. Die Schaltflächennamen in diesem Text entsprechen der deutschen Oberfläche. Die Abbildungen der Windows- und Android-App stammen aus früheren Versionen; die beschriebenen Funktionen entsprechen dem aktuellen Spiel.
 
+## Deine ersten fünf Minuten
+
+1. Öffne Geoclick und wechsle zur Liste. Suche nach **Dänemark** und wähle seine
+   Karte **Regionen**: fünf Regionen sind ein überschaubarer erster Durchgang.
+2. Die Karte öffnet sich in **Gewusst**. Ohne Quizantworten gibt es dort noch
+   keine verdienten Namen. Öffne **Übersicht**, um die fünf Namen zu lernen,
+   und zoome kleine Beschriftungen heran.
+3. Öffne **Quiz** und lasse **Namen platzieren** ausgewählt. Klicke oder tippe
+   einen Namen in der Ablage und dann seine Region an; du kannst den Namen auch
+   dorthin ziehen.
+4. Eine richtige Antwort bleibt grün. Bei einem Fehler zeigt braun die richtige
+   Lage; lies sie und mache mit dem nächsten Namen weiter. Jeder Name wird
+   einmal pro Runde abgefragt.
+5. Beende alle fünf Namen, um **Fertig!** und dein Ergebnis zu sehen. Schließe
+   die Anzeige mit **×**, wähle dann **Nochmal spielen**, oder öffne
+   **Gewusst**, um deinen Fortschritt anzusehen.
+6. Komme für weitere Runden zurück. Drei richtige Antworten in verschiedenen
+   Runden machen einen neuen Namen zu **Gewusst**, wenn kein Fehler dazwischen
+   liegt. Die **Tour** stellt dir die Orte jederzeit einzeln vor.
+
+Du möchtest eine geführte Einführung? Drücke auf der Startseite **?** und dann
+**Los geht's**. Das Tutorial verwendet Italien und hält seine Übung von deinem
+echten Lernstand getrennt.
+
 ## Inhalt
 
 - [Darstellung und Textgröße](#darstellung-und-textgröße)
@@ -107,9 +131,9 @@ Du kannst zwischen Weltkarte und Liste wählen. Auf der Weltkarte öffnest du zu
 
 ![Die Listenansicht](manual/home-list.jpg)
 
-Drücke auf den gewünschten Kartentyp, um ihn zu öffnen. Die Prozentzahl oder Anzahl bei einer Karte zeigt, wie viele ihrer Orte du kennst. Sie ist keine Bewertung der letzten Runde. Die Darstellung und deine Einstellungen werden gespeichert. Das Angebot für das Tutorial erscheint einmal; der Tutorial-Knopf bleibt auch danach erreichbar.
+Drücke auf den gewünschten Kartentyp, um ihn zu öffnen. Ein Fortschrittsbalken bei jeder Karte zeigt, wie viele ihrer Orte du kennst; die genaue Zahl ist für Bildschirmleser verfügbar. Der Balken ist keine Bewertung der letzten Runde. Die Darstellung und deine Einstellungen werden gespeichert. Das Angebot für das Tutorial erscheint normalerweise nur einmal, wenn die Auswahl gespeichert werden kann; der Tutorial-Knopf bleibt auch danach erreichbar.
 
-Auf der Weltkarte behalten Länder mit eigenen spielbaren Karten die Farbe ihres Kontinents, unabhängig vom Lernstand. Länder ohne eigene Karten bleiben neutral und ungefärbt. Üben lässt die Farbe nicht verblassen. Ein vollständig gewusstes Land bekommt einen **goldenen Rand**; Regionen- und Städtekarten zählen, Detailkarten nicht. Zähler bei den Karten und die Gesamtzahl der gewussten Namen zeigen den Fortschritt getrennt von den Flächenfarben.
+Auf der Weltkarte behalten Länder mit eigenen spielbaren Karten die Farbe ihres Kontinents, unabhängig vom Lernstand. Länder ohne eigene Karten bleiben neutral und ungefärbt. Üben lässt die Farbe nicht verblassen. Ein vollständig gewusstes Land bekommt einen **goldenen Rand**; Regionen- und Städtekarten zählen, Detailkarten nicht. Fortschrittsbalken bei den Karten und die numerische Gesamtzahl der gewussten Namen zeigen den Fortschritt getrennt von den Flächenfarben.
 
 Eine Zeile über Karte oder Liste schlägt vor, was du als Nächstes spielen kannst, zum Beispiel „Weiter mit Italy — Regionen — 14 / 20 gewusst“, „Italy — Regionen nochmal spielen — letztes Mal 3 eine Stufe verloren“ oder „Als Nächstes: Italy — Städte — Italy — Regionen kannst du ganz“. Ein Druck darauf öffnet das Quiz dieser Karte. Gibt es nichts vorzuschlagen, oder läuft das Tutorial, fehlt die Zeile.
 
@@ -144,7 +168,7 @@ Wenn Informationen verfügbar sind, öffnet die Auswahl auch eine Ortskarte mit 
 
 Eine nie gespielte Karte bleibt ohne Hinweisfenster frei. Wähle **Übersicht** zum Lernen oder **Quiz** zum Spielen.
 
-Sobald du auf der Karte etwas erreicht hast, steht in der Legende auch **Fortschritt zurücksetzen**. Ein Dialog fragt nach: „Deinen Fortschritt auf Italy — Regionen zurücksetzen?“. **Abbrechen** ändert nichts; **Ja, zurücksetzen** macht alle Namen dieser Karte wieder unbekannt und löscht auch die gewählten Namen und eine halb gespielte Runde. Deine anderen Karten, deine Favoriten und dein letztes Ergebnis bleiben. Das ist etwas anderes als **Zurücksetzen** in der Legende, das nur die gewählten Namen entfernt.
+Sobald du auf der Karte etwas erreicht hast, steht in der Legende auch **Fortschritt zurücksetzen**. Ein Dialog fragt nach: „Deinen Fortschritt auf Italy — Regionen zurücksetzen?“. **Abbrechen** ändert nichts; **Ja, zurücksetzen** macht alle Namen dieser Karte wieder unbekannt und löscht auch die gewählten Namen, eine halb gespielte Runde, die Bestzeit sowie gespeicherte Verwechslungen und Stufenverluste. Deine anderen Karten, deine Favoriten und dein letztes Ergebnis bleiben. Das ist etwas anderes als **Zurücksetzen** in der Legende, das nur die gewählten Namen entfernt.
 
 ## 7. Übersicht
 
@@ -166,7 +190,7 @@ Statt zu ziehen kannst du einen Namen in der Ablage antippen oder anklicken: Er 
 - Ein falscher Abwurf beendet den Zug dieses Namens; in derselben Runde gibt es keinen zweiten Versuch. Der getroffene Ort blinkt rot, und der Name wird an der richtigen Stelle gezeigt, goldbraun statt grün. Die Ortsinformation bleibt bis zum nächsten Abwurf stehen.
 - Ein Abwurf aufs Meer, außerhalb der Karte oder zurück in die Ablage zählt nicht als Antwort. Der Name bleibt verfügbar.
 - Kleine Ziele lassen sich durch Hineinzoomen leichter treffen. Ein kleiner Toleranzbereich erleichtert den richtigen Treffer.
-- Verwechslungen merkt sich das Spiel: Ein Name, den du auf einen anderen Ort gelegt hast, kommt in späteren Runden zusammen mit dessen Namen in die Ablage, damit du beide unterscheiden lernst. Das Paar wird vergessen, sobald du beide Namen weißt.
+- Verwechslungen merkt sich das Spiel: Ist der andere Name noch offen, wird er beim nächsten Auffüllen bevorzugt angeboten, auch in derselben Runde. Solange die Verwechslung gespeichert ist, kommen beide Namen auch in späteren Runden zusammen in die Ablage, damit du sie unterscheiden lernst. Das Paar wird vergessen, sobald du beide Namen weißt.
 
 ![Eine falsche Antwort zeigt anschließend die richtige Lage](manual/quiz-wrong.jpg)
 
@@ -268,7 +292,7 @@ Das Sprachmenü bietet English, Deutsch und Italiano. Die Wahl betrifft Oberflä
 
 Tippen wählt Länder und Orte aus. Mit einem Finger verschiebst du die Karte, mit zwei Fingern zoomst du. Beginne einen Quiz-Zug direkt auf einem Namen in der Ablage; Ziehen auf der freien Karte bewegt stattdessen die Karte. Beim Ziehen schwebt der Name über dem Finger, und die orange umrandete Nadel darunter markiert den Punkt, der zählt. Du kannst einen Namen auch antippen und dann seinen Ort antippen. Die Höhe der Ablage lässt sich anpassen. Zoome kleine Ziele bei Bedarf heran. Ein Tipp auf einen Namen in der Übersicht vergrößert ihn; ein weiterer Tipp oder ein Tipp daneben verkleinert ihn.
 
-Androids Zurück-Taste führt innerhalb einer Karte zur Startseite. Auf der Startseite steigt sie zunächst aus einer tieferen geografischen Ansicht zur Welt auf; wenn nichts mehr geschlossen werden muss, kann sie die App verlassen. Native Apps haben zusätzlich einen Beenden-Knopf. In der Android-App gibt das Telefon bei einer richtigen Antwort einen leichten Tipp, bei einer falschen ein doppeltes Brummen, außer wenn es auf reduzierte Bewegung eingestellt ist. Ein Wechsel der Geräteausrichtung erfordert keinen Neustart der Quizrunde.
+Androids Zurück-Taste führt von Quiz, Übersicht oder Tour zuerst zu **Gewusst** und von dort zur Startseite. Auf der Startseite steigt sie zunächst aus einer tieferen geografischen Ansicht zur Welt auf; wenn nichts mehr geschlossen werden muss, kann sie die App verlassen. Native Apps haben zusätzlich einen Beenden-Knopf. In der Android-App gibt das Telefon bei einer richtigen Antwort einen leichten Tipp, bei einer falschen ein doppeltes Brummen, außer wenn es auf reduzierte Bewegung eingestellt ist. Ein Wechsel der Geräteausrichtung erfordert keinen Neustart der Quizrunde.
 
 ## 18. Windows und Android
 
@@ -278,7 +302,7 @@ Unter Windows startet das Fenster normalerweise mit 1280 × 800 und kann verklei
 
 ## 19. Daten und Privatsphäre
 
-Es gibt kein Benutzerkonto und keine Synchronisierung des Lernstands zwischen Geräten. Lokal gespeichert werden die Stufen jedes Ortes, Kartenergebnisse und Bestzeiten, Verwechslungen, Favoriten, zuletzt verwendete Karten, Sprach-, Gelände- und Toneinstellung, die gewählte Quizart sowie der Zustand des Tutorial-Angebots. Unterschiedliche Browser und native Apps haben getrennte Speicher.
+Ein Konto ist optional. Das öffentliche Spiel auf GitHub Pages, die veröffentlichten Downloads und Android bleiben ohne Konto; ihr Gastfortschritt wird nur lokal gespeichert. Separat konfigurierte Browser- und Windows-Versionen bieten eine experimentelle Google-Anmeldung und synchronisieren Kontofortschritt über Firebase. Dabei werden Antworten zuerst lokal gespeichert; oberhalb von 10.000 Verlaufsereignissen stoppt die Synchronisierung und ausstehender Fortschritt bleibt lokal erhalten. Gespeichert werden die Stufen jedes Ortes, Kartenergebnisse und Bestzeiten, Verwechslungen, Favoriten, zuletzt verwendete Karten, Sprach-, Gelände- und Toneinstellung, die gewählte Quizart sowie der Zustand des Tutorial-Angebots. Unterschiedliche Browser, Webseiten und native Apps haben getrennte Gastspeicher.
 
 Das Löschen der Webseitendaten löscht den Lernstand dieses Browsers. Eine Deinstallation samt App-Daten entfernt ihn aus der App. Normales Spielen und falsche Antworten löschen nicht das gesamte Archiv. Die Browserfassung lädt benötigte Spieldateien von der Webseite; externe Links benötigen die entsprechende Netzwerkverbindung. Quellen und Lizenzen stehen in den Karteninformationen.
 
@@ -302,7 +326,7 @@ Zu den Quellen gehören Natural Earth, Wikidata und offen nutzbare Verwaltungsre
 
 **Wo finde ich eine Detailkarte?** Öffne eine Karte des Landes und aktiviere Detaillierte Karten anzeigen. Das rote X entfernt nur den zusätzlichen Zugang einer bereits geöffneten Karte.
 
-**Kann ich auf mehreren Geräten spielen?** Ja. Jedes hat seinen eigenen Lernstand; ein automatischer Abgleich findet nicht statt.
+**Kann ich auf mehreren Geräten spielen?** Ja. Gastfortschritt bleibt getrennt. In separat konfigurierten Browser- und Windows-Versionen kann dieselbe Google-Anmeldung den Kontofortschritt experimentell abgleichen; GitHub Pages und Android bleiben ohne Konto.
 
 **Welche Version habe ich?** Lies das Versionsfeld oder die Informationsseite. [Quellcode und veröffentlichte Versionen](https://github.com/diegoami/Geoclick2027) gehören zum offiziellen Repository.
 

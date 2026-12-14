@@ -4,6 +4,29 @@ Geoclick è un gioco di geografia di Diego Amicabile. Questo manuale descrive **
 
 Le immagini condivise con il manuale inglese mostrano l’interfaccia in inglese e progressi di esempio. I nomi dei pulsanti nel testo seguono invece l’interfaccia italiana. Le immagini delle finestre Windows e Android provengono da versioni precedenti; le funzioni descritte sono quelle attuali.
 
+## I primi cinque minuti
+
+1. Apri Geoclick e passa all’elenco. Cerca **Danimarca** e scegli la sua mappa
+   **Regioni**: cinque regioni sono una prima prova facile da gestire.
+2. La mappa si apre in **Conoscenza**. Senza risposte al quiz non ci sono ancora
+   nomi guadagnati. Apri **Panoramica** per studiare i cinque nomi e ingrandisci
+   le etichette piccole.
+3. Apri **Quiz** e lascia selezionato **Posiziona i nomi**. Tocca o clicca un
+   nome nel vassoio e poi la sua regione; puoi anche trascinarvi il nome.
+4. Una risposta corretta resta verde. Un errore mostra in marrone la posizione
+   giusta; leggila e continua con il nome successivo. Ogni nome viene chiesto
+   una volta per prova.
+5. Completa tutti e cinque i nomi per vedere **Fatto!** e il punteggio. Chiudi
+   il pannello con **×**, poi scegli **Gioca ancora**, oppure apri
+   **Conoscenza** per vedere che cosa hai guadagnato.
+6. Torna per altre prove. Tre risposte corrette in prove diverse portano un
+   nuovo nome al livello **Sai**, se non ci sono errori nel frattempo. Usa il
+   **Tour** quando vuoi che il gioco ti presenti i luoghi uno alla volta.
+
+Preferisci un’introduzione guidata? Premi **?** nella schermata iniziale e poi
+**Inizia**. Il tutorial usa l’Italia e mantiene l’esercitazione separata dai
+tuoi progressi reali.
+
 ## Indice
 
 - [Aspetto e dimensione del testo](#aspetto-e-dimensione-del-testo)
@@ -106,9 +129,9 @@ Puoi scegliere una vista geografica oppure un elenco. Nella vista geografica sce
 
 ![Il catalogo in elenco](manual/home-list.jpg)
 
-Premi il tipo di mappa che vuoi aprire. La percentuale o il conteggio accanto a una mappa indica quanti luoghi conosci; non rappresenta un voto dell’ultima partita. La scelta fra mappa ed elenco e le preferenze vengono ricordate. L’offerta del tutorial appare una volta, ma il comando Tutorial rimane disponibile.
+Premi il tipo di mappa che vuoi aprire. Una barra di avanzamento accanto a ogni mappa indica quanti luoghi conosci; il conteggio esatto è disponibile alle tecnologie assistive. La barra non rappresenta un voto dell’ultima partita. La scelta fra mappa ed elenco e le preferenze vengono ricordate. L’offerta del tutorial normalmente appare una sola volta quando la scelta può essere salvata, ma il comando Tutorial rimane disponibile.
 
-Sulla mappa del mondo i paesi con mappe proprie mantengono il colore del continente, qualunque sia il progresso. I paesi senza mappe proprie restano neutri, senza colore. Esercitarsi non fa sbiadire il colore. Un paese conosciuto del tutto riceve un **bordo dorato**; contano regioni e città, non le mappe dettagliate. I contatori accanto alle mappe e il totale dei nomi conosciuti mostrano il progresso separatamente dai colori delle aree.
+Sulla mappa del mondo i paesi con mappe proprie mantengono il colore del continente, qualunque sia il progresso. I paesi senza mappe proprie restano neutri, senza colore. Esercitarsi non fa sbiadire il colore. Un paese conosciuto del tutto riceve un **bordo dorato**; contano regioni e città, non le mappe dettagliate. Le barre accanto alle mappe e il totale numerico dei nomi conosciuti mostrano il progresso separatamente dai colori delle aree.
 
 Una riga sopra la mappa o l’elenco suggerisce che cosa giocare: per esempio «Continua Italy — Regioni — sai 14 / 20», «Rigioca Italy — Regioni — l’ultima volta 3 sono scesi di un gradino» oppure «Prossima: Italy — Città — conosci tutta Italy — Regioni». Premendola si apre il quiz di quella mappa. La riga manca quando non c’è nulla da suggerire e durante il tutorial.
 
@@ -143,7 +166,7 @@ Scegliere un luogo apre anche la sua scheda, quando ci sono informazioni disponi
 
 Una mappa mai giocata resta libera, senza avvisi sui progressi vuoti. Scegli **Panoramica** per studiare o **Quiz** per giocare.
 
-Quando hai guadagnato qualcosa sulla mappa, la legenda contiene anche **Azzera i progressi**. Una finestra chiede conferma: «Azzerare i tuoi progressi su Italy — Regioni?». **Annulla** lascia tutto com’è; **Sì, azzera** riporta ogni nome di questa mappa a sconosciuto e cancella anche i nomi scelti e una prova lasciata a metà. Le altre mappe, i preferiti e l’ultimo punteggio restano. Il pulsante **Azzera** della legenda, invece, toglie soltanto i nomi scelti.
+Quando hai guadagnato qualcosa sulla mappa, la legenda contiene anche **Azzera i progressi**. Una finestra chiede conferma: «Azzerare i tuoi progressi su Italy — Regioni?». **Annulla** lascia tutto com’è; **Sì, azzera** riporta ogni nome di questa mappa a sconosciuto e cancella anche i nomi scelti, una prova lasciata a metà, il record di tempo e le confusioni e perdite di gradino ricordate. Le altre mappe, i preferiti e l’ultimo punteggio restano. Il pulsante **Azzera** della legenda, invece, toglie soltanto i nomi scelti.
 
 ## 7. Panoramica
 
@@ -165,7 +188,7 @@ Invece di trascinare puoi toccare o cliccare un nome nel vassoio: si solleva, vi
 - Una risposta errata conclude il turno di quel nome: non ci sono secondi tentativi nella stessa prova. Il luogo raggiunto lampeggia in rosso e il nome viene collocato nella posizione corretta, in marrone dorato anziché nel verde delle risposte giuste. La scheda rimane aperta fino al trascinamento successivo.
 - Rilasciare sul mare, fuori dalla mappa o nel vassoio non conta come risposta: il nome torna disponibile.
 - Per luoghi molto piccoli conviene ingrandire la mappa. Una piccola tolleranza aiuta a raggiungere il bersaglio corretto.
-- Il gioco ricorda le confusioni: un nome che hai messo sul posto di un altro arriva, nelle prove successive, nel vassoio insieme al nome con cui l’hai confuso, così impari a distinguerli. La coppia viene dimenticata quando conosci entrambi i nomi.
+- Il gioco ricorda le confusioni: se l’altro nome è ancora da collocare, viene preferito al riempimento successivo, anche nella stessa prova. Finché la confusione resta registrata, i due nomi arrivano insieme nel vassoio anche nelle prove successive, così impari a distinguerli. La coppia viene dimenticata quando conosci entrambi i nomi.
 
 ![Una risposta errata mostra la posizione corretta](manual/quiz-wrong.jpg)
 
@@ -255,7 +278,7 @@ Il Tutorial usa Italia — Regioni come esercitazione separata dai progressi rea
 | 13 | Leggi la spiegazione dei gradini e prosegui |
 | 14 | Apri Tour |
 
-Le azioni riuscite fanno avanzare il percorso; una spiegazione senza azione usa il comando per proseguire. Il pulsante indietro torna alla tappa precedente. **Termina il tutorial** o Esc interrompe l’esercitazione; la schermata torna al gioco normale senza trasferire i risultati di prova. All’ultima scheda **Fine** termina il tutorial e **Ricomincia** lo ripete. Se navighi altrove durante l’esercitazione, il tutorial offre il modo di riprendere il percorso. Sui dispositivi tattili le istruzioni parlano di tocchi e gesti anziché del mouse.
+Le azioni riuscite fanno avanzare il percorso; una spiegazione senza azione usa il comando per proseguire. Il pulsante indietro torna alla tappa precedente. **Esci dal tutorial** o Esc interrompe l’esercitazione; la schermata torna al gioco normale senza trasferire i risultati di prova. Nella barra mostrata mentre il tutorial è in pausa, **Termina il tutorial** svolge la stessa funzione. All’ultima scheda **Fine** termina il tutorial e **Ricomincia** lo ripete. Se navighi altrove durante l’esercitazione, il tutorial offre il modo di riprendere il percorso. Sui dispositivi tattili le istruzioni parlano di tocchi e gesti anziché del mouse.
 
 ## 16. Lingue
 
@@ -267,7 +290,7 @@ Dal menu della lingua scegli English, Deutsch o Italiano. La scelta cambia pulsa
 
 Tocca per scegliere un paese o un luogo; trascina con un dito per spostare la mappa; usa due dita per ingrandire o ridurre. Nel Quiz inizia il trascinamento sul nome del vassoio: trascinare una zona libera sposta invece la mappa. Mentre trascini, il nome resta sopra il dito e lo spillo cerchiato d’arancione sotto di esso segna il punto che conta. Puoi anche toccare un nome e poi il suo posto. Puoi regolare l’altezza del vassoio e ingrandire i bersagli piccoli. Toccare un’etichetta in Panoramica la ingrandisce; toccare altrove la riduce.
 
-Il pulsante Indietro di Android torna alla schermata iniziale quando sei dentro una mappa. Dalla schermata iniziale, se è aperta una vista geografica più profonda, risale prima verso il mondo; quando non c’è più un livello da chiudere può uscire dall’applicazione. Il comando Esci è disponibile nelle applicazioni native. Nell’applicazione Android il telefono dà un leggero tocco a una risposta giusta e una doppia vibrazione a una sbagliata, a meno che sia impostato per ridurre il movimento. Ruotare il dispositivo non richiede ricominciare la prova.
+Il pulsante Indietro di Android porta da Quiz, Panoramica o Tour prima a **Conoscenza** e da lì alla schermata iniziale. Dalla schermata iniziale, se è aperta una vista geografica più profonda, risale prima verso il mondo; quando non c’è più un livello da chiudere può uscire dall’applicazione. Il comando Esci è disponibile nelle applicazioni native. Nell’applicazione Android il telefono dà un leggero tocco a una risposta giusta e una doppia vibrazione a una sbagliata, a meno che sia impostato per ridurre il movimento. Ruotare il dispositivo non richiede ricominciare la prova.
 
 ## 18. Le applicazioni Windows e Android
 
@@ -277,7 +300,7 @@ La finestra Windows parte normalmente a 1280 × 800 e può essere ridimensionata
 
 ## 19. Dati e riservatezza
 
-Non serve un account e non esiste una sincronizzazione dei progressi fra dispositivi. Il gioco conserva localmente il gradino di ogni luogo, risultati e record di tempo, confusioni, preferiti, mappe recenti, impostazioni di lingua, rilievo e suono, il modo del quiz scelto e lo stato dell’offerta del tutorial. Browser diversi e applicazioni native conservano archivi separati.
+L’account è facoltativo. Il gioco pubblico su GitHub Pages, i download pubblicati e Android restano senza account; i progressi ospite sono conservati soltanto in locale. Versioni browser e Windows configurate separatamente offrono accesso Google sperimentale e sincronizzano i progressi dell’account tramite Firebase. Le risposte vengono salvate prima in locale; oltre 10.000 eventi nella cronologia la sincronizzazione si arresta e i progressi in attesa restano nel dispositivo. Il gioco conserva il gradino di ogni luogo, risultati e record di tempo, confusioni, preferiti, mappe recenti, impostazioni di lingua, rilievo e suono, il modo del quiz scelto e lo stato dell’offerta del tutorial. Browser, siti e applicazioni native diversi conservano archivi ospite separati.
 
 Cancellare i dati del sito elimina i progressi di quel browser; disinstallare l’applicazione con i suoi dati li elimina dall’applicazione. Il normale gioco e gli errori non cancellano l’archivio. Nel browser vengono richiesti al sito i file necessari per visualizzare il gioco; aprire un collegamento esterno richiede la relativa connessione. I crediti della mappa elencano fornitori e licenze dei dati.
 
@@ -301,7 +324,7 @@ Le fonti includono Natural Earth, Wikidata e registri o confini aperti con le ri
 
 **Come trovo una mappa dettagliata?** Apri una mappa del paese e seleziona Mostra le mappe dettagliate. La X rossa nasconde soltanto la scorciatoia di una mappa già aperta.
 
-**Posso giocare su due dispositivi?** Sì, con progressi separati. Non vengono sincronizzati automaticamente.
+**Posso giocare su due dispositivi?** Sì. I progressi ospite restano separati. Nelle versioni browser e Windows configurate separatamente, lo stesso account Google può sincronizzare sperimentalmente i progressi; GitHub Pages e Android restano senza account.
 
 **Come identifico la mia versione?** Leggi il badge in alto o la pagina Informazioni. Il [codice sorgente](https://github.com/diegoami/Geoclick2027) e le versioni pubblicate sono nel repository ufficiale.
 

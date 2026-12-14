@@ -4,8 +4,15 @@
 
 No install or account is required. Guest progress is saved in this browser.
 
+**Try it: [Can you place Tuscany?](https://diegoami.github.io/Geoclick2027/#/map/italy-regions/quiz)**
+Click or tap a name and then its region, or drag the name there. New here?
+Press **?** and then **Start** for the three-minute tutorial; **About → User
+manual** opens the illustrated player guide.
+
+![A player drags Midtjylland onto its region in Denmark](docs/manual/quiz-dragging.jpg)
+
 A geography-learning game: pick a map, take a guided tour, then quiz
-yourself by dragging each name onto the place it belongs. The better you
+yourself by placing each name where it belongs. The better you
 know a map, the fewer names it offers you at a time — so a map you have
 learned keeps being worth playing. 221 maps across 81 countries (and the six continents), in
 English, German and Italian. Portfolio project — see
@@ -18,9 +25,15 @@ Created by Diego Amicabile.
 in this source repository. How they're built and published:
 [docs/RELEASES.md](docs/RELEASES.md).
 
-**How it works, screen by screen:** the [user manual](docs/USER_MANUAL.md)
-explains every screen and button with screenshots, for readers who won't
-run it.
+**Player manual:** choose [English](docs/USER_MANUAL.md),
+[Deutsch](docs/USER_MANUAL.de.md) or [Italiano](docs/USER_MANUAL.it.md).
+
+**Support and feedback:** report problems on the
+[Issues page](https://github.com/diegoami/Geoclick2027/issues), including the
+version/build, map, mode, browser/device and reproduction steps when possible.
+The public Pages game is guest-only: progress belongs to that browser and site.
+Another browser has a separate copy, and clearing site data erases it. External
+font services can be used, so offline browser play is not promised.
 
 ## Reuse and permissions
 
