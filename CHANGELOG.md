@@ -16,6 +16,7 @@ For players:
 - **Read instructions that match the game:** all three manuals correct account/privacy, version-badge, progress-bar, quiz-dealing, mix-up, reset and Android Back descriptions; German and Italian gain the first-five-minutes quickstart (#352).
 - **Learn either answer gesture:** the EN/DE/IT tutorial now teaches tapping or clicking a name and then its region, with dragging as an alternative. No tutorial logic changed (#353).
 - **Share a recognizable browser link:** production HTML on both public hosts has descriptive search/Open Graph metadata, the preview image loads, and repository topics are set (#346, #350).
+- **Reuse map data with the right terms:** the notice no longer labels every OpenStreetMap-derived boundary ODbL; it names Ghana's CC BY-SA 2.0 terms and adds Slovenia's CC BY 4.0 and Singapore's Open Data Licence 1.0 examples (#356).
 
 Release scope and verification:
 

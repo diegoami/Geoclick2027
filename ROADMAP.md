@@ -1,6 +1,6 @@
 # Geoclick — Roadmap
 
-- **v1.3.1 release preparation:** player documentation #352 and tutorial tap-to-place guidance #353 are merged; direct-challenge #345 and outreach metadata #346 are closed after production desktop/touch-phone and preview checks. The owner deferred first-time-player pilot #347 until after this patch. The v1.3.0 public notes now lead with GitHub Pages. The v1.3.1 candidate requires the normal independent milestone review before tagging.
+- **v1.3.1 release preparation:** player documentation #352 and tutorial tap-to-place guidance #353 are merged; direct-challenge #345 and outreach metadata #346 are closed after production desktop/touch-phone and preview checks. The owner deferred first-time-player pilot #347 until after this patch. The v1.3.0 public notes now lead with GitHub Pages. Milestone #355 gave round-one AGREE; the owner chose to correct reuse notice #356 before tagging, so the candidate moves to this review fix. GitHub Pages is the only launch platform (#240/#241 closed).
 
 - **Public browser outreach (merged #350):** GitHub Pages is the primary public play URL; the served HTML has search and Open Graph metadata, and the reuse notice distinguishes original code/content from map-data attribution. Direct first challenge #345 and metadata verification #346 are complete; first-time-player pilot #347 remains open for post-release outreach.
 
