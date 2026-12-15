@@ -1,6 +1,6 @@
 # Geoclick — Roadmap
 
-- **v1.3.1 release preparation:** player documentation #352 and tutorial tap-to-place guidance #353 are merged; direct-challenge #345 and outreach metadata #346 are closed after production desktop/touch-phone and preview checks. The owner deferred first-time-player pilot #347 until after this patch. The v1.3.0 public notes now lead with GitHub Pages. Milestone #355 gave round-one AGREE; the owner chose to correct reuse notice #356 before tagging, so the candidate moves to this review fix. GitHub Pages is the only launch platform (#240/#241 closed).
+- **Released 2026-12-15: v1.3.1** (annotated tag `8681e9b`, [milestone #355](https://github.com/diegoami/Geoclick2027/issues/355): MiniMax-M4 exact-SHA AGREE in both review rounds; [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.3.1)). Forum-launch player documentation #352, direct challenge #345, outreach metadata #346, and EN/DE/IT tutorial tap-to-place guidance #353; reuse notice #356 corrected before the second review. Candidate Windows setup installed and USA States drew; signed APK installed on the Medium_Phone `android-37.1` emulator and Oceania Countries drew. Candidate HTML5 passed nested byte-range serving, Italy answer/reload and all EN/DE/IT manual image URLs. Final tag-push gates passed and all seven uploaded hashes match. MSI was built but not separately installed; no physical-phone or live cloud/account acceptance is claimed. Pilot #347 remains open for post-release outreach; GitHub Pages is the only launch platform (#240/#241 closed).
 
 - **Public browser outreach (merged #350):** GitHub Pages is the primary public play URL; the served HTML has search and Open Graph metadata, and the reuse notice distinguishes original code/content from map-data attribution. Direct first challenge #345 and metadata verification #346 are complete; first-time-player pilot #347 remains open for post-release outreach.
 
@@ -27,7 +27,7 @@ Check items off as they land; update "Status" as iterations complete.
 
 ### Next release
 
-Prepare **v1.3.1 forum-launch readiness** under [plan #351](https://github.com/diegoami/Geoclick2027/issues/351): the player documentation (#352), direct challenge (#345), tutorial guidance (#353) and outreach metadata (#346) have landed. Run the release-prep gates, merge the version/CHANGELOG PR, and open the formal milestone issue; the owner starts the independent review and the tag waits for AGREE plus the required installer/device checks. The owner deferred pilot #347 until after this patch. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign remain excluded. The Supabase branch remains paused. Milestone #339 records v1.3.0's review and tagged installer evidence; historical candidate packages are not release artifacts.
+No next release is called. Complete the deferred first-time-player pilot #347 when participants are available; only launch-blocking findings warrant another patch. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign remain deferred. The Supabase branch remains paused. Milestones #339 and #355 record the v1.3.0/v1.3.1 reviews and installer evidence; historical candidate packages are not release artifacts.
 
 ### Earlier iteration record
 

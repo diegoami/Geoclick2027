@@ -5,7 +5,7 @@ day-to-day build log and [`DECISIONS.md`](DECISIONS.md) for the reasoning
 behind product/design choices — this file is the release-facing summary,
 one entry per tagged version on `main`.
 
-## v1.3.1 — 2026-12-13 — Clearer first play for public launch
+## v1.3.1 — 2026-12-15 — Clearer first play for public launch
 
 **A documentation and first-time-play patch for sharing the guest-only browser game on forums.**
 
@@ -23,7 +23,7 @@ Release scope and verification:
 - The owner accepted the desktop/phone-sized tutorial walkthrough. All four local gates passed on the documentation and tutorial branches; focused manual/tutorial checks also passed.
 - The first full-suite run on #353 had one unrelated AccountDialog click timeout; its five tests passed in isolation and the full gates passed on retry. No unrelated code changed.
 - The first-time-player pilot #347 is deliberately deferred until after this release by the owner and remains open. Firebase completion, new maps, gameplay balancing, native features and cosmetic redesign are not part of this patch.
-- Milestone review, tagged installer/device evidence and published-artifact hashes are recorded separately before publication; this entry does not claim them before they happen.
+- Published from reviewed tag `v1.3.1` / `8681e9b9d60b57bd449cd624717c03655881059a`: [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.3.1), [milestone #355](https://github.com/diegoami/Geoclick2027/issues/355). MiniMax-M4 recorded exact-SHA AGREE in both review rounds; #356 was corrected before the second round, and #358 remained OUT OF SCOPE. The tag-push gates passed again. The candidate at the same commit installed on Windows and drew USA States; its signed APK installed on the Medium_Phone `android-37.1` emulator and drew Oceania Countries. The candidate HTML5 ZIP passed nested HTTP byte-range serving, Italy quiz answer/reload and every EN/DE/IT manual image URL. Final artifacts were rebuilt from the tag and all seven uploaded SHA-256 digests match. MSI was built but not separately installed; no physical-phone or live cloud/account acceptance is claimed.
 
 ## v1.3.0 — 2026-11-07 — Experimental accounts and quieter maps
 
