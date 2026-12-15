@@ -1851,6 +1851,11 @@ answers:
   The owner selected **1.0.0** for this public distribution and 22-country
   expansion, superseding the earlier reservation for domain/app-store work.
   The public play link now points to [GitHub Pages](https://diegoami.github.io/Geoclick2027/).
+  **Amended 2026-12-15:** for the forum launch the owner chose GitHub Pages as
+  the only public play platform and retired the itch.io plan for now (#240 and
+  #241 closed, milestone #355). Releases and installers remain in this source
+  repository; an itch.io launch can be reconsidered only by an explicit later
+  decision.
 - **Installers are built manually**, on the local machine with a
   checklist and script. No CI for now.
 - **Claude drafts 2-3 logo candidates**, and the product owner picks one.
