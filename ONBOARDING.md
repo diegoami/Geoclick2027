@@ -446,6 +446,13 @@ so a step can use the real quiz freely. The home page's "New here?" nudge
 or dismissed; to see it again, delete `geoclick:tutorial-seen:v1` from
 localStorage.
 
+## Updating a Rivers map
+
+Start with the Rivers maps section in MAPS.md. It explains how to audit and
+rebuild the river sets. For a play check, open a qualifying map such as
+Italy, choose **Rivers** in the map type picker, then open **Quiz** and
+place a name on its course.
+
 ## Building a new map, on Windows (added when France/Spain/GB/Poland/
 Ukraine/Sweden were added, 2026-09-12)
 

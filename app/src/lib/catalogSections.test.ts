@@ -73,6 +73,7 @@ describe('country map order', () => {
 		expect(idsFor('Italy')).toEqual([
 			'italy-regions',
 			'italy-towns-100k',
+			'italy-rivers',
 			'italy-provinces',
 			'italy-towns-50k',
 			'italy-provinces-north',
@@ -85,17 +86,24 @@ describe('country map order', () => {
 		expect(idsFor('France')).toEqual([
 			'france-regions',
 			'france-towns-100k',
+			'france-rivers',
 			'france-departments',
 			'france-departments-north',
 			'france-departments-south'
 		]);
-		expect(idsFor('Spain')).toEqual(['spain-regions', 'spain-towns-100k', 'spain-provinces']);
+		expect(idsFor('Spain')).toEqual([
+			'spain-regions',
+			'spain-towns-100k',
+			'spain-rivers',
+			'spain-provinces'
+		]);
 	});
 
 	it('puts Germany’s whole-nation maps first, then the district and towns parts', () => {
 		expect(idsFor('Germany')).toEqual([
 			'germany-states',
 			'germany-towns-100k',
+			'germany-rivers',
 			'germany-towns-50k',
 			'germany-districts-center',
 			'germany-districts-east',
@@ -128,6 +136,7 @@ describe('country map order', () => {
 		expect(idsFor('Poland')).toEqual([
 			'poland-regions',
 			'poland-towns-100k',
+			'poland-rivers',
 			'poland-counties-north',
 			'poland-counties-west',
 			'poland-counties-east',
@@ -137,13 +146,14 @@ describe('country map order', () => {
 		expect(idsFor('USA')).toEqual([
 			'usa-states',
 			'usa-cities',
+			'united-states-rivers',
 			'usa-cities-east',
 			'usa-cities-center',
 			'usa-cities-west'
 		]);
 	});
 
-	it("orders a continent's maps broad to specific: countries, capitals, then city splits", () => {
+	it("orders a continent's maps broad to specific: countries, capitals, any city splits, then rivers", () => {
 		for (const [continent, prefix] of [
 			['Africa', 'africa'],
 			['Asia', 'asia'],
@@ -151,11 +161,16 @@ describe('country map order', () => {
 			['Oceania', 'oceania'],
 			['South America', 'south-america']
 		] as const) {
-			expect(idsFor(continent)).toEqual([`${prefix}-countries`, `${prefix}-capitals`]);
+			expect(idsFor(continent)).toEqual([
+				`${prefix}-countries`,
+				`${prefix}-capitals`,
+				`${prefix}-rivers`
+			]);
 		}
 		const europe = idsFor('Europe');
 		expect(europe[0]).toBe('europe-countries');
 		expect(europe[1]).toBe('europe-capitals');
-		expect(europe.slice(2).every((id) => id.startsWith('europe-cities-'))).toBe(true);
+		expect(europe.at(-1)).toBe('europe-rivers');
+		expect(europe.slice(2, -1).every((id) => id.startsWith('europe-cities-'))).toBe(true);
 	});
 });

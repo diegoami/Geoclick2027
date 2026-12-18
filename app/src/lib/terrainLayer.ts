@@ -219,7 +219,8 @@ export class TerrainLayer {
 
 	constructor(
 		private map: maplibregl.Map,
-		private mapId: string
+		private mapId: string,
+		private showSummitLabels = true
 	) {}
 
 	/**
@@ -402,9 +403,7 @@ export class TerrainLayer {
 
 		this.map.addSource(TERRAIN_SOURCE, { type: 'vector', url: `pmtiles://${url}` });
 		const before = this.map.getLayer(BEFORE_LAYER) ? BEFORE_LAYER : undefined;
-		for (const layer of LAYERS) {
-			this.map.addLayer(layer, before);
-		}
+		for (const layer of LAYERS) this.map.addLayer(layer, before);
 		this.added = true;
 
 		// The player may have switched Terrain off while the archive was
@@ -427,9 +426,8 @@ export class TerrainLayer {
 		this.removeLabels();
 		const seen = new Set<string>();
 		// Ranges and seas, then the peaks, then the great circles. Each is a
-		// point layer in the same archive; the peaks add their height to the
-		// name, because "Mont Blanc 4 807 m" is a better hook than the name
-		// alone, and a circle's label rides on the line itself.
+		// point layer in the same archive. Political maps use unlabelled
+		// summit markers.
 		this.drawLabelLayer(
 			'physical_labels',
 			seen,
@@ -439,8 +437,13 @@ export class TerrainLayer {
 		this.drawLabelLayer(
 			'peaks',
 			seen,
-			(p) =>
-				`${labelFor(p, language)}${typeof p.elevation === 'number' ? ` ${formatMetres(p.elevation, language)}` : ''}`,
+			(p) => {
+				const name = labelFor(p, language);
+				if (!this.showSummitLabels) return p.kind === 'depression' ? name : '';
+				if (typeof p.elevation !== 'number') return name;
+				const elevation = formatMetres(p.elevation, language);
+				return name ? name + ' ' + elevation : elevation;
+			},
 			// Above the ranges and seas, below every target name: a summit is a
 			// sharper hook than the range it sits in, and the tallest wins.
 			(p) => PEAK_LABEL_PRIORITY + (typeof p.elevation === 'number' ? p.elevation / 1e5 : 0)
@@ -465,7 +468,7 @@ export class TerrainLayer {
 			const properties = (feature.properties ?? {}) as Record<string, unknown>;
 			const label = text(properties);
 			// A feature split across tile boundaries comes back once per tile.
-			if (label === '' || seen.has(label)) continue;
+			if (label === '') continue;
 			const geometry = feature.geometry;
 			// A great circle is a line: its label goes where the line enters
 			// the map, which for a clipped line is its first point.
@@ -479,6 +482,7 @@ export class TerrainLayer {
 							])
 						: undefined;
 			if (!at) continue;
+			if (seen.has(label)) continue;
 			seen.add(label);
 			const popup = this.createPopup(`geoclick-terrain-label geoclick-terrain-${sourceLayer}`)
 				.setLngLat(at)

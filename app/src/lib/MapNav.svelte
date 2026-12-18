@@ -28,6 +28,7 @@
 	import { mapGroups, mapTypeLabel } from './mapCatalog';
 	import FavouriteStar from './FavouriteStar.svelte';
 	import TutorialButton from './TutorialButton.svelte';
+	import { isRiverMap } from './riverMaps';
 	import TerrainButton from './TerrainButton.svelte';
 	import SoundButton from './SoundButton.svelte';
 	import { tutorialState } from './tutorial.svelte';
@@ -247,7 +248,7 @@
 			{/if}
 			<div class="prefs-row">
 				<LanguageSwitcher bind:open={languageMenuOpen} />
-				<TerrainButton />
+				{#if !isRiverMap(mapId)}<TerrainButton />{/if}
 				{#if active === 'quiz'}<SoundButton />{/if}
 				<AppearanceButton />
 				<TutorialButton />

@@ -5,6 +5,7 @@
 	import * as maplibregl from 'maplibre-gl';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import { fetchMapDefAndStyle, createMap } from './geoclickMap';
+	import { isRiverMap, targetFeature } from './riverMaps';
 	import type { TerrainLayer } from './terrainLayer';
 	import { followTerrainLanguage } from './terrainLanguage.svelte';
 	import { terrainShown } from './mapPrefs.svelte';
@@ -97,7 +98,9 @@
 			// (FT-46). A map's tileset only ever has features for one of the
 			// two (MAPS.md, "Point-target design"). Never bind targets-circle
 			// as well: targets-hit covers it, so a tap would fire twice.
-			for (const layerId of ['targets-fill', 'targets-hit']) {
+			for (const layerId of isRiverMap(mapId)
+				? ['targets-river-hit']
+				: ['targets-fill', 'targets-hit']) {
 				map.on('click', layerId, (e: maplibregl.MapLayerMouseEvent) => {
 					const name = e.features?.[0]?.properties?.name as string | undefined;
 					const target = loadedMapDef.targets.find((t) => t.name === name);
@@ -126,10 +129,7 @@
 				// come back as you zoom in.
 				const shares = areaShares(loadedMapDef.targets);
 				for (const target of loadedMapDef.targets) {
-					map.setFeatureState(
-						{ source: 'targets', sourceLayer: 'targets', id: target.name },
-						{ quizCorrect: true }
-					);
+					map.setFeatureState(targetFeature(mapId, target.name), { quizCorrect: true });
 					const popup = new maplibregl.Popup({
 						closeButton: false,
 						closeOnClick: false,

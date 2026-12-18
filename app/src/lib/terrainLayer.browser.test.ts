@@ -272,6 +272,25 @@ const FEATURES = {
 describe('terrain labels and the language', () => {
 	beforeEach(() => setLanguage('en'));
 
+	it('draws summit markers without labels on political maps', async () => {
+		const map = fakeMap({
+			...FEATURES,
+			peaks: [
+				FEATURES.peaks[0],
+				{
+					properties: { name: 'Example Depression', kind: 'depression', elevation: -90 },
+					geometry: { type: 'Point', coordinates: [7, 45.8] }
+				}
+			]
+		});
+		const layer = new TestTerrainLayer(map, 'test-map', false);
+		await layer.setVisible(true);
+
+		expect(layer.labels()).toEqual(['Alps', 'Example Depression']);
+		expect(map.layerDefinitions.has('peaks-point')).toBe(true);
+		expect(map.layerDefinitions.get('peaks-point')?.filter).toBeUndefined();
+	});
+
 	it('are drawn in the language the map opened in', async () => {
 		const layer = new TestTerrainLayer(fakeMap(FEATURES), 'test-map');
 		await layer.setVisible(true);

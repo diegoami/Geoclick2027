@@ -117,6 +117,54 @@ See `DECISIONS.md`'s Data & maps section for the *why* behind choices
 like public-domain-only sourcing; this file is the *what was actually
 run*.
 
+## Rivers maps (#360)
+
+Choose **Rivers** beside the other map types for a qualifying country or
+continent. Its physical map shows coasts, lakes, city dots and curated
+river courses, with the standard Known, Overview, Quiz and Tour views.
+The runtime reads `app/src/lib/riverMaps.json` for availability and loads one
+bundled file from `app/static/rivers/`. The initial catalogue audit considers
+every map group and ships 52 sets of 8 to 14 rivers. Austria is outside the
+initial rollout. The source audit reports every group's candidate count.
+Portugal uses mainland framing. Iceland gives its two Hvítá rivers separate
+names and identities. Iraq's candidate count includes channels and branches,
+leaving too few distinct targets.
+
+Rebuild from the repository root with Python 3 and `python -m pip install
+pyshp shapely`. Download the following Natural Earth ZIP archives into a
+local source directory. Use the filenames below so the builder can find them.
+
+| Natural Earth download directory | Archives |
+| --- | --- |
+| [10m physical](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) | `ne_10m_rivers_lake_centerlines.zip`, `ne_10m_rivers_europe.zip`, `ne_10m_rivers_north_america.zip`, `ne_10m_rivers_australia.zip` |
+| [10m cultural](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) | `ne_10m_admin_0_countries.zip` |
+| [50m physical](https://www.naturalearthdata.com/downloads/50m-physical-vectors/) | `ne_50m_ocean.zip`, `ne_50m_lakes.zip` |
+| [50m cultural](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/) | `ne_50m_populated_places.zip` |
+
+```text
+python data/scripts/build-river-maps.py <source-directory>
+python data/scripts/build-river-maps.py <source-directory> --write
+```
+
+The first command audits named courses with enough visible length at the
+geography's scale. Update `CURATED` in the builder after checking the set
+for distinct courses and recognizable names. The second command writes the
+bundled geometry and availability manifest. Facts come from the [CC0 Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing)
+snapshot and original notes in `data/rivers/`. The snapshot retains river and
+related-place item IDs. The notes retain source links and original English,
+German and Italian text. The map geometry supplies nearby city context and
+a measured visible stretch where structured claims are unavailable.
+
+After adding new river targets, refresh the snapshot and rebuild.
+
+```text
+python data/scripts/refresh-river-facts.py
+python data/scripts/build-river-maps.py <source-directory> --write
+```
+
+Test the changed maps at phone
+width, including taps near tributary junctions and the opening frame.
+
 ## Maps currently shipping
 
 Exact commands, so any of these can be regenerated identically:
@@ -1300,6 +1348,8 @@ npx tsx data/scripts/build-points-map.ts --country=Morocco --min-population=1000
 ```
 
 ## The Terrain layer: `terrain.pmtiles` (FT-33, 2026-09-19)
+
+On political maps, Terrain draws summit markers without names or elevations.
 
 Every map has a **second** tileset beside its `tiles.pmtiles`, holding the
 sea, the rivers and the named physical features around it. The app's Terrain

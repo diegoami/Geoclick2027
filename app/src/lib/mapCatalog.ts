@@ -7,6 +7,7 @@
 // (real proper nouns, out of scope, same as region/target names), only
 // the map-type word (Regions/Towns/...) is translated.
 
+import { isRiverMap } from './riverMaps';
 import { t, type TranslationKey } from './i18n.svelte';
 
 // Only the map-type keys belong here, not the full TranslationKey union -
@@ -902,6 +903,16 @@ export function mapTypeLabel(entry: Pick<MapEntry, 'labelKey' | 'partKey'>): str
 	return entry.partKey ? `${t(entry.labelKey)} — ${t(entry.partKey)}` : t(entry.labelKey);
 }
 
+for (const group of mapGroups) {
+	const riverId = pickerIdOf(group) + '-rivers';
+	if (!isRiverMap(riverId)) continue;
+	const firstDetail = group.maps.findIndex((entry) => entry.advanced || entry.partKey);
+	group.maps.splice(firstDetail < 0 ? group.maps.length : firstDetail, 0, {
+		id: riverId,
+		labelKey: 'mapType.rivers'
+	});
+}
+
 const mapIndex = new Map<string, { country: string; entry: MapEntry }>();
 for (const group of mapGroups) {
 	for (const map of group.maps) {
@@ -924,6 +935,10 @@ export function isCatalogMap(mapId: string): boolean {
 /** Whether a catalog map is one of the advanced (detailed) ones. */
 export function isAdvancedMap(mapId: string): boolean {
 	return mapIndex.get(mapId)?.entry.advanced === true;
+}
+
+export function mapCountry(mapId: string): string | undefined {
+	return mapIndex.get(mapId)?.country;
 }
 
 export function mapDisplayName(mapId: string): string | undefined {

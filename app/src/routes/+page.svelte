@@ -3,7 +3,7 @@
 	import AccountButton from '$lib/AccountButton.svelte';
 	import { accountAvailable } from '$lib/account.svelte';
 	import { accountProgressRevision } from '$lib/account.svelte';
-	import mapIndex from '../../../data/maps/index.json';
+	import { mapTargetIndex } from '$lib/mapTargetIndex';
 	import { createProgressRepository, type ProgressRepository } from '$lib/progressRepository';
 	import { loadHomeProgress, type Mastery } from '$lib/homeProgress';
 	import { countMaps, filterGroups } from '$lib/mapSearch';
@@ -30,7 +30,7 @@
 	// Every map's target ids, bundled at build time from data/maps/index.json
 	// (npm run build-map-index). Replaces 44 runtime fetches of whole map.json
 	// files (~484 KB) that the due counts below only needed the ids from.
-	const targetIdsByMap = new Map(mapIndex.map((entry) => [entry.id, entry.targetIds]));
+	const targetIdsByMap = new Map(mapTargetIndex.map((entry) => [entry.id, entry.targetIds]));
 
 	// How well each map is known (FT-26), read by loadHomeProgress. A map
 	// never played has no mastery at all and says nothing - it is a map to

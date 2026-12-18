@@ -3,7 +3,7 @@
 	// screen and behind the toolbar's star, as the card games keep History
 	// behind an icon. A returning player's own choices come first.
 	import { onMount } from 'svelte';
-	import mapIndex from '../../../../data/maps/index.json';
+	import { mapTargetIndex } from '$lib/mapTargetIndex';
 	import { loadHomeProgress, type Mastery } from '$lib/homeProgress';
 	import { t } from '$lib/i18n.svelte';
 	import MapCard from '$lib/MapCard.svelte';
@@ -12,7 +12,7 @@
 	import PageBar from '$lib/PageBar.svelte';
 	import { createProgressRepository, type SessionSummary } from '$lib/progressRepository';
 
-	const targetIdsByMap = new Map(mapIndex.map((entry) => [entry.id, entry.targetIds]));
+	const targetIdsByMap = new Map(mapTargetIndex.map((entry) => [entry.id, entry.targetIds]));
 
 	let lastSessions = $state<Record<string, SessionSummary | undefined>>({});
 	let masteries = $state<Record<string, Mastery | undefined>>({});

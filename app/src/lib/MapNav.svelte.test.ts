@@ -102,11 +102,13 @@ describe('MapNav sibling map buttons', () => {
 		expect(buttons.map((button) => button.dataset.mapId)).toEqual([
 			'italy-regions',
 			'italy-towns-100k',
+			'italy-rivers',
 			'italy-provinces'
 		]);
 		expect(buttons.map((button) => button.textContent?.trim())).toEqual([
 			'Regions',
 			'Towns',
+			'Rivers',
 			'Provinces'
 		]);
 		expect(
@@ -116,6 +118,8 @@ describe('MapNav sibling map buttons', () => {
 
 		buttons[0].click();
 		expect(gotoMock).toHaveBeenCalledWith('/map/italy-regions');
+		buttons[2].click();
+		expect(gotoMock).toHaveBeenLastCalledWith('/map/italy-rivers');
 	});
 
 	it('leaves the advanced maps out of the row while a standard map is open', async () => {
@@ -128,7 +132,8 @@ describe('MapNav sibling map buttons', () => {
 		const buttons = [...document.querySelectorAll<HTMLButtonElement>('.map-type-btn')];
 		expect(buttons.map((button) => button.dataset.mapId)).toEqual([
 			'germany-states',
-			'germany-towns-100k'
+			'germany-towns-100k',
+			'germany-rivers'
 		]);
 	});
 
@@ -150,7 +155,8 @@ describe('MapNav sibling map buttons', () => {
 			'europe-cities-east',
 			'europe-cities-north',
 			'europe-cities-south',
-			'europe-cities-west'
+			'europe-cities-west',
+			'europe-rivers'
 		]);
 		expect(
 			buttons.find((button) => button.getAttribute('aria-pressed') === 'true')?.textContent
@@ -186,7 +192,7 @@ describe('MapNav sibling map buttons', () => {
 			[...document.querySelectorAll<HTMLButtonElement>('.map-type-btn')].map(
 				(b) => b.dataset.mapId
 			);
-		expect(ids()).toEqual(['germany-states', 'germany-towns-100k']);
+		expect(ids()).toEqual(['germany-states', 'germany-towns-100k', 'germany-rivers']);
 
 		(document.querySelector('.settings-panel > summary') as HTMLElement).click();
 		const box = document.querySelector<HTMLInputElement>('.detailed-toggle input');
@@ -198,7 +204,9 @@ describe('MapNav sibling map buttons', () => {
 		expect(ids()).toContain('germany-towns-center');
 
 		box!.click();
-		await vi.waitFor(() => expect(ids()).toEqual(['germany-states', 'germany-towns-100k']));
+		await vi.waitFor(() =>
+			expect(ids()).toEqual(['germany-states', 'germany-towns-100k', 'germany-rivers'])
+		);
 	});
 
 	it('keeps Singapore detail discovery available before a visit and after hiding it (#249)', async () => {
@@ -282,7 +290,12 @@ describe('MapNav sibling map buttons', () => {
 		const ids = [...document.querySelectorAll<HTMLButtonElement>('.map-type-btn')].map(
 			(b) => b.dataset.mapId
 		);
-		expect(ids).toEqual(['germany-states', 'germany-towns-100k', 'germany-districts-north']);
+		expect(ids).toEqual([
+			'germany-states',
+			'germany-towns-100k',
+			'germany-rivers',
+			'germany-districts-north'
+		]);
 	});
 
 	it('puts a detailed map away again with its X', async () => {

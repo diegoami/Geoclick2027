@@ -4,6 +4,7 @@
 	import * as maplibregl from 'maplibre-gl';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import { fetchMapDefAndStyle, createMap } from './geoclickMap';
+	import { isRiverMap, targetFeature } from './riverMaps';
 	import type { TerrainLayer } from './terrainLayer';
 	import { followTerrainLanguage } from './terrainLanguage.svelte';
 	import { terrainShown } from './mapPrefs.svelte';
@@ -265,7 +266,9 @@
 			// apply. Never bind targets-circle as well: targets-hit covers it
 			// completely, so a tap would fire twice and undo itself. See
 			// MAPS.md's "Point-target design" section.
-			for (const layerId of ['targets-fill', 'targets-hit']) {
+			for (const layerId of isRiverMap(mapId)
+				? ['targets-river-hit']
+				: ['targets-fill', 'targets-hit']) {
 				// A tap turns a name on, or off if it is already there (FT-39).
 				// The name stays until it is tapped again, so what is on the
 				// map is the set the player has chosen to study.
@@ -284,17 +287,11 @@
 					// Which place the map is pointing at, so a tap has an answer
 					// even when it hid the name.
 					if (selectedFeatureId !== undefined) {
-						map!.setFeatureState(
-							{ source: 'targets', sourceLayer: 'targets', id: selectedFeatureId },
-							{ highlighted: false }
-						);
+						map!.setFeatureState(targetFeature(mapId, selectedFeatureId), { highlighted: false });
 					}
 					selectedFeatureId = next === 'shown' ? feature.id : undefined;
 					if (selectedFeatureId !== undefined) {
-						map!.setFeatureState(
-							{ source: 'targets', sourceLayer: 'targets', id: feature.id! },
-							{ highlighted: true }
-						);
+						map!.setFeatureState(targetFeature(mapId, feature.id!), { highlighted: true });
 					}
 
 					// The fact card opens when a tap REVEALS a name and not when

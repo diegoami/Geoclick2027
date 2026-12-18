@@ -14,3 +14,7 @@ bun.lockb
 /.svelte-kit-html5/
 /.html5-routes/
 /build-html5/
+
+# Generated Natural Earth river quiz geometry.
+static/rivers/
+src/lib/riverMaps.json
