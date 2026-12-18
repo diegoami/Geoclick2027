@@ -74,6 +74,7 @@ function formatMetres(elevation: number, language: Language): string {
 	return `${Math.round(elevation).toLocaleString(language)} m`;
 }
 
+const MOUNTAIN_TERRAIN = ['Range/mtn', 'Foothills'];
 const LAYERS: LayerSpecification[] = [
 	{
 		id: 'sea-fill',
@@ -219,7 +220,8 @@ export class TerrainLayer {
 
 	constructor(
 		private map: maplibregl.Map,
-		private mapId: string
+		private mapId: string,
+		private showMountains = true
 	) {}
 
 	/**
@@ -403,7 +405,25 @@ export class TerrainLayer {
 		this.map.addSource(TERRAIN_SOURCE, { type: 'vector', url: `pmtiles://${url}` });
 		const before = this.map.getLayer(BEFORE_LAYER) ? BEFORE_LAYER : undefined;
 		for (const layer of LAYERS) {
-			this.map.addLayer(layer, before);
+			if (!this.showMountains && layer.type === 'fill' && layer.id === 'terrain-fill') {
+				this.map.addLayer(
+					{
+						...layer,
+						filter: ['!', ['in', ['get', 'kind'], ['literal', MOUNTAIN_TERRAIN]]]
+					},
+					before
+				);
+			} else if (!this.showMountains && layer.type === 'circle' && layer.id === 'peaks-point') {
+				this.map.addLayer(
+					{
+						...layer,
+						filter: ['==', ['get', 'kind'], 'depression']
+					},
+					before
+				);
+			} else {
+				this.map.addLayer(layer, before);
+			}
 		}
 		this.added = true;
 
@@ -433,14 +453,19 @@ export class TerrainLayer {
 		this.drawLabelLayer(
 			'physical_labels',
 			seen,
-			(p) => labelFor(p, language),
+			(p) =>
+				!this.showMountains && MOUNTAIN_TERRAIN.includes(String(p.kind))
+					? ''
+					: labelFor(p, language),
 			(p) => terrainPriority(p.rank)
 		);
 		this.drawLabelLayer(
 			'peaks',
 			seen,
 			(p) =>
-				`${labelFor(p, language)}${typeof p.elevation === 'number' ? ` ${formatMetres(p.elevation, language)}` : ''}`,
+				!this.showMountains && p.kind !== 'depression'
+					? ''
+					: `${labelFor(p, language)}${typeof p.elevation === 'number' ? ` ${formatMetres(p.elevation, language)}` : ''}`,
 			// Above the ranges and seas, below every target name: a summit is a
 			// sharper hook than the range it sits in, and the tallest wins.
 			(p) => PEAK_LABEL_PRIORITY + (typeof p.elevation === 'number' ? p.elevation / 1e5 : 0)

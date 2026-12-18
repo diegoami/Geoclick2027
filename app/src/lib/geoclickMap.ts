@@ -180,7 +180,9 @@ export function createMap(
 	// of live maps in this module with a refreshTerrain() the button called,
 	// which broke as soon as terrainLayer.ts imported back into this file -
 	// see pmtilesSource.ts for what that cycle did.
-	const terrain = isRiverMap(mapDef.id) ? undefined : new TerrainLayer(map, mapDef.id);
+	const terrain = isRiverMap(mapDef.id)
+		? undefined
+		: new TerrainLayer(map, mapDef.id, mapDef.targets[0]?.type === 'city');
 	map.once('remove', () => terrain?.destroy());
 
 	// Magnify a name label under the mouse (FT-02) or on a tap (FT-03). Labels
