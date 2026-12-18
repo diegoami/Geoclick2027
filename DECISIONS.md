@@ -2156,8 +2156,8 @@ review and quizzing through the standard views.
 
 ## Peaks and the great circles (2026-09-19, FT-37)
 
-Political maps now omit mountain ranges, foothills and summits from Terrain.
-The app applies this when it draws the overlay, using the existing archives.
+Terrain on political maps labels summit markers with their elevations.
+Summit names are hidden when the app draws those labels.
 
 - **Two more landmark sets inside the same Terrain toggle**, not a second
   switch. The product owner, after trying FT-33: _"any other landmarks that

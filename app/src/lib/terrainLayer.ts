@@ -74,7 +74,6 @@ function formatMetres(elevation: number, language: Language): string {
 	return `${Math.round(elevation).toLocaleString(language)} m`;
 }
 
-const MOUNTAIN_TERRAIN = ['Range/mtn', 'Foothills'];
 const LAYERS: LayerSpecification[] = [
 	{
 		id: 'sea-fill',
@@ -221,7 +220,7 @@ export class TerrainLayer {
 	constructor(
 		private map: maplibregl.Map,
 		private mapId: string,
-		private showMountains = true
+		private showPeakNames = true
 	) {}
 
 	/**
@@ -404,27 +403,7 @@ export class TerrainLayer {
 
 		this.map.addSource(TERRAIN_SOURCE, { type: 'vector', url: `pmtiles://${url}` });
 		const before = this.map.getLayer(BEFORE_LAYER) ? BEFORE_LAYER : undefined;
-		for (const layer of LAYERS) {
-			if (!this.showMountains && layer.type === 'fill' && layer.id === 'terrain-fill') {
-				this.map.addLayer(
-					{
-						...layer,
-						filter: ['!', ['in', ['get', 'kind'], ['literal', MOUNTAIN_TERRAIN]]]
-					},
-					before
-				);
-			} else if (!this.showMountains && layer.type === 'circle' && layer.id === 'peaks-point') {
-				this.map.addLayer(
-					{
-						...layer,
-						filter: ['==', ['get', 'kind'], 'depression']
-					},
-					before
-				);
-			} else {
-				this.map.addLayer(layer, before);
-			}
-		}
+		for (const layer of LAYERS) this.map.addLayer(layer, before);
 		this.added = true;
 
 		// The player may have switched Terrain off while the archive was
@@ -447,25 +426,23 @@ export class TerrainLayer {
 		this.removeLabels();
 		const seen = new Set<string>();
 		// Ranges and seas, then the peaks, then the great circles. Each is a
-		// point layer in the same archive; the peaks add their height to the
-		// name, because "Mont Blanc 4 807 m" is a better hook than the name
-		// alone, and a circle's label rides on the line itself.
+		// point layer in the same archive. Peak elevations remain visible
+		// on political maps, where the summit names are hidden.
 		this.drawLabelLayer(
 			'physical_labels',
 			seen,
-			(p) =>
-				!this.showMountains && MOUNTAIN_TERRAIN.includes(String(p.kind))
-					? ''
-					: labelFor(p, language),
+			(p) => labelFor(p, language),
 			(p) => terrainPriority(p.rank)
 		);
 		this.drawLabelLayer(
 			'peaks',
 			seen,
-			(p) =>
-				!this.showMountains && p.kind !== 'depression'
-					? ''
-					: `${labelFor(p, language)}${typeof p.elevation === 'number' ? ` ${formatMetres(p.elevation, language)}` : ''}`,
+			(p) => {
+				const name = this.showPeakNames || p.kind === 'depression' ? labelFor(p, language) : '';
+				if (typeof p.elevation !== 'number') return name;
+				const elevation = formatMetres(p.elevation, language);
+				return name ? name + ' ' + elevation : elevation;
+			},
 			// Above the ranges and seas, below every target name: a summit is a
 			// sharper hook than the range it sits in, and the tallest wins.
 			(p) => PEAK_LABEL_PRIORITY + (typeof p.elevation === 'number' ? p.elevation / 1e5 : 0)
@@ -490,7 +467,7 @@ export class TerrainLayer {
 			const properties = (feature.properties ?? {}) as Record<string, unknown>;
 			const label = text(properties);
 			// A feature split across tile boundaries comes back once per tile.
-			if (label === '' || seen.has(label)) continue;
+			if (label === '') continue;
 			const geometry = feature.geometry;
 			// A great circle is a line: its label goes where the line enters
 			// the map, which for a clipped line is its first point.
@@ -504,7 +481,13 @@ export class TerrainLayer {
 							])
 						: undefined;
 			if (!at) continue;
-			seen.add(label);
+			// Different summits can have the same elevation.
+			const key =
+				sourceLayer === 'peaks' && !this.showPeakNames
+					? JSON.stringify([properties.name, at])
+					: label;
+			if (seen.has(key)) continue;
+			seen.add(key);
 			const popup = this.createPopup(`geoclick-terrain-label geoclick-terrain-${sourceLayer}`)
 				.setLngLat(at)
 				.setText(label)

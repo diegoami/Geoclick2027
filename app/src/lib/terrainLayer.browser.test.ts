@@ -272,31 +272,24 @@ const FEATURES = {
 describe('terrain labels and the language', () => {
 	beforeEach(() => setLanguage('en'));
 
-	it('keeps seas and depressions while omitting mountain terrain on political maps', async () => {
+	it('shows elevations without naming summits on political maps', async () => {
 		const map = fakeMap({
-			physical_labels: [
-				{ ...FEATURES.physical_labels[0], properties: { name: 'Alps', kind: 'Range/mtn' } },
-				{ ...FEATURES.physical_labels[0], properties: { name: 'Adriatic Sea', kind: 'Sea' } }
-			],
+			...FEATURES,
 			peaks: [
 				FEATURES.peaks[0],
-				{ ...FEATURES.peaks[0], properties: { name: 'Example Depression', kind: 'depression' } }
+				FEATURES.peaks[0],
+				{
+					properties: { name: 'Another summit', elevation: 4807 },
+					geometry: { type: 'Point', coordinates: [7, 45.8] }
+				}
 			]
 		});
 		const layer = new TestTerrainLayer(map, 'test-map', false);
 		await layer.setVisible(true);
 
-		expect(layer.labels()).toEqual(['Adriatic Sea', 'Example Depression']);
-		expect(map.layerDefinitions.get('terrain-fill')?.filter).toEqual([
-			'!',
-			['in', ['get', 'kind'], ['literal', ['Range/mtn', 'Foothills']]]
-		]);
-		expect(map.layerDefinitions.get('peaks-point')?.filter).toEqual([
-			'==',
-			['get', 'kind'],
-			'depression'
-		]);
-		expect(map.layerDefinitions.has('rivers-line')).toBe(true);
+		expect(layer.labels()).toEqual(['Alps', '4,807 m', '4,807 m']);
+		expect(map.layerDefinitions.get('terrain-fill')?.filter).toBeUndefined();
+		expect(map.layerDefinitions.get('peaks-point')?.filter).toBeUndefined();
 	});
 
 	it('are drawn in the language the map opened in', async () => {

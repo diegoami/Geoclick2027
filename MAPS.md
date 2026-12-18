@@ -1349,8 +1349,8 @@ npx tsx data/scripts/build-points-map.ts --country=Morocco --min-population=1000
 
 ## The Terrain layer: `terrain.pmtiles` (FT-33, 2026-09-19)
 
-On political maps, Terrain omits mountain ranges, foothills and named
-summits. It still shows coastlines, rivers and other physical context.
+On political maps, Terrain shows summit markers with elevation labels.
+Summit names are hidden.
 
 Every map has a **second** tileset beside its `tiles.pmtiles`, holding the
 sea, the rivers and the named physical features around it. The app's Terrain
