@@ -113,6 +113,15 @@ export type TranslationKey =
 	| 'retention.nearly'
 	| 'retention.seen'
 	| 'nav.quiz'
+	| 'nav.rivers'
+	| 'rivers.find'
+	| 'rivers.correct'
+	| 'rivers.revealed'
+	| 'rivers.next'
+	| 'rivers.show'
+	| 'rivers.score'
+	| 'rivers.again'
+	| 'rivers.unavailable'
 	| 'nav.tour'
 	| 'nav.terrain'
 	| 'nav.sound'
@@ -405,6 +414,15 @@ const en: Dictionary = {
 	'retention.nearly': 'Nearly',
 	'retention.seen': 'Seen once',
 	'nav.quiz': 'Quiz',
+	'nav.rivers': 'Rivers',
+	'rivers.find': 'Find {name}',
+	'rivers.correct': 'Correct. That is {name}.',
+	'rivers.revealed': 'This is {name}.',
+	'rivers.next': 'Next',
+	'rivers.show': 'Show river',
+	'rivers.score': '{correct} of {total} rivers found',
+	'rivers.again': 'Play again',
+	'rivers.unavailable': 'Rivers are unavailable for this map.',
 	'nav.tour': 'Tour',
 	'nav.terrain': 'Terrain',
 	'nav.sound': 'Sound',
@@ -719,6 +737,15 @@ const de: Dictionary = {
 	'retention.nearly': 'Fast',
 	'retention.seen': 'Einmal',
 	'nav.quiz': 'Quiz',
+	'nav.rivers': 'Flüsse',
+	'rivers.find': 'Finde {name}',
+	'rivers.correct': 'Richtig. Das ist {name}.',
+	'rivers.revealed': 'Das ist {name}.',
+	'rivers.next': 'Weiter',
+	'rivers.show': 'Fluss zeigen',
+	'rivers.score': '{correct} von {total} Flüssen gefunden',
+	'rivers.again': 'Noch einmal spielen',
+	'rivers.unavailable': 'Für diese Karte sind keine Flüsse verfügbar.',
 	'nav.tour': 'Tour',
 	'nav.terrain': 'Gelände',
 	'nav.sound': 'Ton',
@@ -1039,6 +1066,15 @@ const it: Dictionary = {
 	'retention.nearly': 'Quasi',
 	'retention.seen': 'Una volta',
 	'nav.quiz': 'Quiz',
+	'nav.rivers': 'Fiumi',
+	'rivers.find': 'Trova {name}',
+	'rivers.correct': 'Esatto. È {name}.',
+	'rivers.revealed': 'Questo è {name}.',
+	'rivers.next': 'Avanti',
+	'rivers.show': 'Mostra il fiume',
+	'rivers.score': '{correct} fiumi trovati su {total}',
+	'rivers.again': 'Gioca ancora',
+	'rivers.unavailable': 'I fiumi non sono disponibili per questa mappa.',
 	'nav.tour': 'Tour',
 	'nav.terrain': 'Rilievo',
 	'nav.sound': 'Suono',

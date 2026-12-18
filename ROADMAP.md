@@ -27,7 +27,7 @@ Check items off as they land; update "Status" as iterations complete.
 
 ### Next release
 
-No next release is called. Complete the deferred first-time-player pilot #347 when participants are available; only launch-blocking findings warrant another patch. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign remain deferred. The Supabase branch remains paused. Milestones #339 and #355 record the v1.3.0/v1.3.1 reviews and installer evidence; historical candidate packages are not release artifacts.
+The next release has no version assigned. [Rivers mode #360](https://github.com/diegoami/Geoclick2027/issues/360) covers 50 qualifying countries and continents with physical quiz maps. Complete the deferred first-time-player pilot #347 when participants are available. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign remain deferred. The Supabase branch remains paused. Milestones #339 and #355 record the v1.3.0/v1.3.1 reviews and installer evidence; historical candidate packages are not release artifacts.
 
 ### Earlier iteration record
 

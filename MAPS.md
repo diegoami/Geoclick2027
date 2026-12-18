@@ -117,6 +117,39 @@ See `DECISIONS.md`'s Data & maps section for the *why* behind choices
 like public-domain-only sourcing; this file is the *what was actually
 run*.
 
+## Rivers quizzes (#360)
+
+Open a qualifying country or continent and choose **Rivers**. The map shows
+coasts, lakes and city dots, with a curated set of unlabeled river courses.
+The runtime reads `app/src/lib/riverMaps.json` for availability and loads one
+bundled file from `app/static/rivers/`. The initial catalogue audit considers
+every map group and ships 50 sets of 8 to 14 rivers. Austria is outside the
+initial rollout. The source audit reports every group's candidate count.
+Iceland needs a name and course check on its eight raw candidates. Iraq's
+raw count includes channels and branches, leaving too few distinct targets.
+
+Rebuild from the repository root with Python 3 and `python -m pip install
+pyshp shapely`. Download the following Natural Earth ZIP archives into a
+local source directory. Use the filenames below so the builder can find them.
+
+| Natural Earth download directory | Archives |
+| --- | --- |
+| [10m physical](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) | `ne_10m_rivers_lake_centerlines.zip`, `ne_10m_rivers_europe.zip`, `ne_10m_rivers_north_america.zip` |
+| [10m cultural](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) | `ne_10m_admin_0_countries.zip` |
+| [50m physical](https://www.naturalearthdata.com/downloads/50m-physical-vectors/) | `ne_50m_ocean.zip`, `ne_50m_lakes.zip` |
+| [50m cultural](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/) | `ne_50m_populated_places.zip` |
+
+```text
+python data/scripts/build-river-maps.py <source-directory>
+python data/scripts/build-river-maps.py <source-directory> --write
+```
+
+The first command audits named courses with enough visible length at the
+geography's scale. Update `CURATED` in the builder after checking the set
+for distinct courses and recognizable names. The second command writes the
+bundled geometry and availability manifest. Test the changed maps at phone
+width, including taps near tributary junctions and the opening frame.
+
 ## Maps currently shipping
 
 Exact commands, so any of these can be regenerated identically:

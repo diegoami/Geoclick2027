@@ -28,6 +28,7 @@
 	import { mapGroups, mapTypeLabel } from './mapCatalog';
 	import FavouriteStar from './FavouriteStar.svelte';
 	import TutorialButton from './TutorialButton.svelte';
+	import { riverMapFor } from './riverMaps';
 	import TerrainButton from './TerrainButton.svelte';
 	import SoundButton from './SoundButton.svelte';
 	import { tutorialState } from './tutorial.svelte';
@@ -40,7 +41,7 @@
 	}: {
 		mapId: string;
 		mapName: string | undefined;
-		active?: 'overview' | 'explore' | 'quiz' | 'tour';
+		active?: 'overview' | 'explore' | 'quiz' | 'tour' | 'rivers';
 		// Primary gameplay actions stay visible above the Settings disclosure.
 		controls?: Snippet;
 	} = $props();
@@ -63,7 +64,9 @@
 	$effect(() => {
 		if (!settingsOpen) languageMenuOpen = false;
 	});
-	const hidden = $derived(mapNavHidden() && tutorialState().status === 'idle');
+	const hidden = $derived(
+		active !== 'rivers' && mapNavHidden() && tutorialState().status === 'idle'
+	);
 	const currentGroup = $derived(
 		mapGroups.find((group) => group.maps.some((map) => map.id === mapId))
 	);
@@ -181,6 +184,24 @@
 			>
 			<span class="nav-label">{t('nav.tour')}</span>
 		</a>
+		{#if riverMapFor(mapId)}
+			<a
+				class="nav-btn nav-btn--action"
+				class:nav-btn--active={active === 'rivers'}
+				aria-current={active === 'rivers' ? 'page' : undefined}
+				href={resolve('/map/[mapId]/rivers', { mapId })}
+			>
+				<svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+					<path
+						d="M7 2c0 5 10 5 10 10S7 17 7 22M17 7l4-4"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+					/>
+				</svg>
+				<span class="nav-label">{t('nav.rivers')}</span>
+			</a>
+		{/if}
 		<AccountSyncStatus />
 	</div>
 	<!-- Keep the favourite star beside the map-type row/title, not in the tab
@@ -247,7 +268,7 @@
 			{/if}
 			<div class="prefs-row">
 				<LanguageSwitcher bind:open={languageMenuOpen} />
-				<TerrainButton />
+				{#if active !== 'rivers'}<TerrainButton />{/if}
 				{#if active === 'quiz'}<SoundButton />{/if}
 				<AppearanceButton />
 				<TutorialButton />

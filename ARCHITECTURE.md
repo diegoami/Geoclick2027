@@ -391,6 +391,15 @@ Installed/live Windows verification and Android integration remain separate.
 /mobile                        Capacitor wrapper
 ```
 
+### Rivers quizzes
+
+The shared map bar uses the geography's availability in `riverMaps.json`
+to offer the `/map/[mapId]/rivers` mode. `RiversView.svelte` loads a bundled
+physical map for the group and projects each course into screen space for
+`riverHit.ts`. Hit-testing supplies a river ID to the existing matching engine,
+which owns correct answers, reveals and round scores. River rounds are
+self-contained. The builder and source inputs are documented in MAPS.md.
+
 ### How built map data reaches all three shells
 
 There is exactly one copy of the map data in the repo, and three shells
