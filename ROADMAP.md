@@ -27,7 +27,7 @@ Check items off as they land; update "Status" as iterations complete.
 
 ### Next release
 
-The next release has no version assigned. [Rivers map type #360](https://github.com/diegoami/Geoclick2027/issues/360) covers 52 qualifying countries and continents with physical maps and multilingual river fact cards. Complete the deferred first-time-player pilot #347 when participants are available. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign remain deferred. The Supabase branch remains paused. Milestones #339 and #355 record the v1.3.0/v1.3.1 reviews and installer evidence; historical candidate packages are not release artifacts.
+v1.4.0 (#362) pairs Rivers with first-play guidance, quiz terrain filtering, focused review and replay with earned-level feedback (#363–366). [Rivers map type #360](https://github.com/diegoami/Geoclick2027/issues/360) covers 52 qualifying countries and continents with physical maps and multilingual river fact cards. Complete the deferred first-time-player pilot #347 when participants are available. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign remain deferred. The Supabase branch remains paused. Milestones #339 and #355 record the v1.3.0/v1.3.1 reviews and installer evidence; historical candidate packages are not release artifacts.
 
 ### Earlier iteration record
 

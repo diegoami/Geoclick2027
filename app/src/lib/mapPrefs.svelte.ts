@@ -362,6 +362,7 @@ function dropLegacyOverrides(): void {
 dropLegacyOverrides();
 
 /** Every override this session, keyed `<mapId>/<targetId>`. */
+export const studyQueue = $state<{ mapId: string; ids: string[] }>({ mapId: '', ids: [] });
 let overrides = $state<Record<string, NameOverride>>({});
 
 const overrideKey = (mapId: string, targetId: string) => `${mapId}/${targetId}`;
