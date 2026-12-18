@@ -220,7 +220,7 @@ export class TerrainLayer {
 	constructor(
 		private map: maplibregl.Map,
 		private mapId: string,
-		private showPeakNames = true
+		private showSummitLabels = true
 	) {}
 
 	/**
@@ -426,8 +426,8 @@ export class TerrainLayer {
 		this.removeLabels();
 		const seen = new Set<string>();
 		// Ranges and seas, then the peaks, then the great circles. Each is a
-		// point layer in the same archive. Peak elevations remain visible
-		// on political maps, where the summit names are hidden.
+		// point layer in the same archive. Political maps use unlabelled
+		// summit markers.
 		this.drawLabelLayer(
 			'physical_labels',
 			seen,
@@ -438,7 +438,8 @@ export class TerrainLayer {
 			'peaks',
 			seen,
 			(p) => {
-				const name = this.showPeakNames || p.kind === 'depression' ? labelFor(p, language) : '';
+				const name = labelFor(p, language);
+				if (!this.showSummitLabels) return p.kind === 'depression' ? name : '';
 				if (typeof p.elevation !== 'number') return name;
 				const elevation = formatMetres(p.elevation, language);
 				return name ? name + ' ' + elevation : elevation;
@@ -481,13 +482,8 @@ export class TerrainLayer {
 							])
 						: undefined;
 			if (!at) continue;
-			// Different summits can have the same elevation.
-			const key =
-				sourceLayer === 'peaks' && !this.showPeakNames
-					? JSON.stringify([properties.name, at])
-					: label;
-			if (seen.has(key)) continue;
-			seen.add(key);
+			if (seen.has(label)) continue;
+			seen.add(label);
 			const popup = this.createPopup(`geoclick-terrain-label geoclick-terrain-${sourceLayer}`)
 				.setLngLat(at)
 				.setText(label)

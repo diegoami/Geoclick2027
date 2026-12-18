@@ -272,14 +272,13 @@ const FEATURES = {
 describe('terrain labels and the language', () => {
 	beforeEach(() => setLanguage('en'));
 
-	it('shows elevations without naming summits on political maps', async () => {
+	it('draws summit markers without labels on political maps', async () => {
 		const map = fakeMap({
 			...FEATURES,
 			peaks: [
 				FEATURES.peaks[0],
-				FEATURES.peaks[0],
 				{
-					properties: { name: 'Another summit', elevation: 4807 },
+					properties: { name: 'Example Depression', kind: 'depression', elevation: -90 },
 					geometry: { type: 'Point', coordinates: [7, 45.8] }
 				}
 			]
@@ -287,8 +286,8 @@ describe('terrain labels and the language', () => {
 		const layer = new TestTerrainLayer(map, 'test-map', false);
 		await layer.setVisible(true);
 
-		expect(layer.labels()).toEqual(['Alps', '4,807 m', '4,807 m']);
-		expect(map.layerDefinitions.get('terrain-fill')?.filter).toBeUndefined();
+		expect(layer.labels()).toEqual(['Alps', 'Example Depression']);
+		expect(map.layerDefinitions.has('peaks-point')).toBe(true);
 		expect(map.layerDefinitions.get('peaks-point')?.filter).toBeUndefined();
 	});
 
