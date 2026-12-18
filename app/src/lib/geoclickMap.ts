@@ -4,6 +4,14 @@
 import * as maplibregl from 'maplibre-gl';
 import type { StyleSpecification } from 'maplibre-gl';
 import { asset } from '$lib/appPaths';
+import { mapCountry } from './mapCatalog';
+import {
+	fetchRiverMapData,
+	isRiverMap,
+	makeRiverMapDefinition,
+	riverMapStyle,
+	targetFeature
+} from './riverMaps';
 import { fetchMapResource } from './mapResource';
 import { enableLabelMagnify } from './labelMagnify';
 import { enableLabelCollision } from './labelCollision';
@@ -20,6 +28,13 @@ import { followMapControlLanguage, mapControlLocale } from './mapControlsLanguag
 export async function fetchMapDefAndStyle(
 	mapId: string
 ): Promise<{ mapDef: MapDefinition; style: StyleSpecification }> {
+	if (isRiverMap(mapId)) {
+		const data = await fetchRiverMapData(mapId);
+		return {
+			mapDef: makeRiverMapDefinition(mapId, mapCountry(mapId) ?? mapId, data),
+			style: riverMapStyle(data)
+		};
+	}
 	// Registers the pmtiles:// protocol before any style referencing it is
 	// handed to MapLibre. registerTilesArchive below calls this too, but only
 	// on the native shells.
@@ -85,13 +100,14 @@ export function createMap(
 	container: HTMLDivElement,
 	mapDef: MapDefinition,
 	style: StyleSpecification
-): { map: maplibregl.Map; terrain: TerrainLayer } {
+): { map: maplibregl.Map; terrain: TerrainLayer | undefined } {
 	ensurePmtilesProtocol();
 	const map = new maplibregl.Map({
 		container,
 		locale: mapControlLocale(),
 		style,
 		bounds: overallExtent(mapDef),
+		renderWorldCopies: !isRiverMap(mapDef.id),
 		// The map bar is already on screen, so the opening fit can keep the
 		// whole map clear of it (FT-25).
 		fitBoundsOptions: { padding: mapFitPadding(container) },
@@ -126,10 +142,7 @@ export function createMap(
 	const applyColorIndex = () => {
 		for (const target of mapDef.targets) {
 			if (target.colorIndex === undefined) continue;
-			map.setFeatureState(
-				{ source: 'targets', sourceLayer: 'targets', id: target.name },
-				{ colorIndex: target.colorIndex }
-			);
+			map.setFeatureState(targetFeature(mapDef.id, target.name), { colorIndex: target.colorIndex });
 		}
 	};
 	map.on('style.load', applyColorIndex);
@@ -167,8 +180,8 @@ export function createMap(
 	// of live maps in this module with a refreshTerrain() the button called,
 	// which broke as soon as terrainLayer.ts imported back into this file -
 	// see pmtilesSource.ts for what that cycle did.
-	const terrain = new TerrainLayer(map, mapDef.id);
-	map.once('remove', () => terrain.destroy());
+	const terrain = isRiverMap(mapDef.id) ? undefined : new TerrainLayer(map, mapDef.id);
+	map.once('remove', () => terrain?.destroy());
 
 	// Magnify a name label under the mouse (FT-02) or on a tap (FT-03). Labels
 	// take no pointer input, so drags on them move the map (FT-18).

@@ -15,7 +15,8 @@ import {
 	serializeMapIndex
 } from '../../../data/scripts/build-map-index';
 import { authoredResolver, storedHooksFor } from '../../../data/scripts/factsHooks';
-import { mapGroups } from './mapCatalog';
+import { mapCountry, mapGroups } from './mapCatalog';
+import { makeRiverMapDefinition, riverMapIndex, type RiverMapData } from './riverMaps';
 
 interface TargetLike {
 	id: unknown;
@@ -167,14 +168,31 @@ describe('map data integrity - every committed map', () => {
 		expect(tourProblems(loadMap(id), loadTour(id))).toEqual([]);
 	});
 
-	it('map directories and mapCatalog list exactly the same ids', () => {
+	it('map packages and mapCatalog list exactly the same ids', () => {
 		const catalogIds = mapGroups.flatMap((g) => g.maps.map((m) => m.id));
-		expect(catalogDrift(mapIds, catalogIds)).toEqual({
+		expect(catalogDrift([...mapIds, ...riverMapIndex.map(({ id }) => id)], catalogIds)).toEqual({
 			notInCatalog: [],
 			noDirectory: [],
 			duplicatedInCatalog: []
 		});
 	});
+
+	it.each(riverMapIndex)(
+		'$id: bundled river geometry matches the catalogue',
+		({ id, targetIds }) => {
+			const file = path.resolve(
+				DEFAULT_MAPS_DIR,
+				'../../app/static/rivers',
+				id.replace(/-rivers$/, '.json')
+			);
+			const data: RiverMapData = JSON.parse(readFileSync(file, 'utf8'));
+			const map = makeRiverMapDefinition(id, mapCountry(id) ?? id, data);
+			expect(mapProblems(map)).toEqual([]);
+			expect(map.targets.map((target) => target.id)).toEqual(targetIds);
+			expect(map.targets.every((target) => target.type === 'river')).toBe(true);
+			expect(targetIds.length).toBeGreaterThanOrEqual(8);
+		}
+	);
 
 	// FT-33: the Terrain layer is its own archive, fetched only when the
 	// player switches it on. A map missing one would fail silently - the

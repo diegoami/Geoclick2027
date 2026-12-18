@@ -1,10 +1,12 @@
+import type { MultiLineString } from 'geojson';
+
 // Mirrors the map.json shape produced by data/scripts/build-map.ts.
 
 // 'county' added for Sweden's län - carried as metadata only, like every
 // other value here (confirmed nothing in app/ branches on TargetType).
 // 'country' for the maps of a continent (#39), the same kind of metadata.
 export type TargetType =
-	'region' | 'division' | 'wilaya' | 'state' | 'province' | 'city' | 'county' | 'country';
+	'region' | 'division' | 'wilaya' | 'state' | 'province' | 'city' | 'county' | 'country' | 'river';
 
 export interface Target {
 	id: string;
@@ -60,6 +62,8 @@ export interface MapDefinition {
 	tiles: string;
 	targets: Target[];
 	tourOrder: string[];
+	bounds?: Target['bbox'];
+	riverLines?: { id: string; geometry: MultiLineString }[];
 }
 
 /**
@@ -76,6 +80,7 @@ export interface MapDefinition {
  * was built from centroids in the first place.
  */
 export function overallExtent(map: MapDefinition): [number, number, number, number] {
+	if (map.bounds) return map.bounds;
 	let [minLon, minLat, maxLon, maxLat] = overallBounds(map);
 	for (const target of map.targets) {
 		const [west, south, east, north] = target.bbox;

@@ -117,10 +117,11 @@ See `DECISIONS.md`'s Data & maps section for the *why* behind choices
 like public-domain-only sourcing; this file is the *what was actually
 run*.
 
-## Rivers quizzes (#360)
+## Rivers maps (#360)
 
-Open a qualifying country or continent and choose **Rivers**. The map shows
-coasts, lakes and city dots, with a curated set of unlabeled river courses.
+Choose **Rivers** beside the other map types for a qualifying country or
+continent. Its physical map shows coasts, lakes, city dots and curated
+river courses, with the standard Known, Overview, Quiz and Tour views.
 The runtime reads `app/src/lib/riverMaps.json` for availability and loads one
 bundled file from `app/static/rivers/`. The initial catalogue audit considers
 every map group and ships 50 sets of 8 to 14 rivers. Austria is outside the

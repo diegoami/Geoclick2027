@@ -391,14 +391,14 @@ Installed/live Windows verification and Android integration remain separate.
 /mobile                        Capacitor wrapper
 ```
 
-### Rivers quizzes
+### Rivers maps
 
-The shared map bar uses the geography's availability in `riverMaps.json`
-to offer the `/map/[mapId]/rivers` mode. `RiversView.svelte` loads a bundled
-physical map for the group and projects each course into screen space for
-`riverHit.ts`. Hit-testing supplies a river ID to the existing matching engine,
-which owns correct answers, reveals and round scores. River rounds are
-self-contained. The builder and source inputs are documented in MAPS.md.
+The map catalogue adds Rivers entries from the generated target index.
+The shared map loader builds a physical MapLibre style from bundled GeoJSON.
+Known, Overview, Quiz and Tour use the same routes and target IDs as other
+map types. In the Quiz, riverHit.ts projects courses into screen space and
+selects the nearest line under the tap or drop. The builder and source
+inputs are documented in MAPS.md.
 
 ### How built map data reaches all three shells
 

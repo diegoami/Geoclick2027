@@ -1,4 +1,5 @@
 import { asset } from './appPaths';
+import { fetchRiverMapData, isRiverMap } from './riverMaps';
 export type MapResource = 'map.json' | 'facts.json' | 'tour.json';
 interface Bundle {
 	map: Record<string, unknown>;
@@ -15,6 +16,22 @@ export function createMapResourceFetcher(
 ) {
 	const cache = new Map<string, Promise<Result>>();
 	return async (mapId: string, file: MapResource): Promise<Response> => {
+		if (isRiverMap(mapId)) {
+			if (file === 'facts.json') return Response.json({});
+			const data = await fetchRiverMapData(mapId);
+			if (file === 'tour.json') {
+				return Response.json({
+					mapId,
+					steps: data.rivers.features.map(({ properties }) => ({
+						targetId: properties.id,
+						dwellMs: 4500
+					}))
+				});
+			}
+			const { mapCountry } = await import('./mapCatalog');
+			const { makeRiverMapDefinition } = await import('./riverMaps');
+			return Response.json(makeRiverMapDefinition(mapId, mapCountry(mapId) ?? mapId, data));
+		}
 		const path = '/maps/' + encodeURIComponent(mapId) + '/';
 		if (!bundled) return fetch(assetPath(path + file));
 		let pending = cache.get(mapId);

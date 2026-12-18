@@ -1954,14 +1954,14 @@ answers:
   player needs. Dropping it would have made the first meeting with a map a
   wall of blank shapes.
 
-## Rivers get a physical quiz map (#360)
+## Rivers are a physical map type (#360)
 
 A river can cross an entire country or follow its border. The quiz gives each
 qualifying geography a physical view with coastline, lakes and a few city
 dots, so internal boundaries do not compete with the courses. Country and
 continent views can share river source data and use different extents and
-target sets. A round needs enough named, distinguishable rivers to justify
-the mode in that geography.
+target sets. Each map needs enough named, distinguishable rivers to support learning,
+review and quizzing through the standard views.
 
 ## A module cycle made the Terrain button do nothing (2026-09-19, FT-33 fix)
 

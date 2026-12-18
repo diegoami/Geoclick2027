@@ -315,7 +315,7 @@ def main():
         )
         target_directory = ROOT / "app/static/rivers"
         target_directory.mkdir(exist_ok=True)
-    enabled = []
+    enabled = {}
     for country, map_id in catalogue():
         if country == "Austria":
             print(f"{country}: excluded by scope")
@@ -359,12 +359,12 @@ def main():
             json.dumps(product, ensure_ascii=False, separators=(",", ":")) + "\n",
             encoding="utf-8", newline="\n",
         )
-        enabled.append(map_id)
+        enabled[map_id + "-rivers"] = curated
     if args.write:
-        if set(enabled) != CURATED.keys():
+        if {key.removesuffix("-rivers") for key in enabled} != CURATED.keys():
             raise ValueError("Curated geography missing from the catalogue")
         (ROOT / "app/src/lib/riverMaps.json").write_text(
-            json.dumps(sorted(enabled), indent="\t") + "\n", encoding="utf-8"
+            json.dumps(enabled, sort_keys=True, indent="\t") + "\n", encoding="utf-8"
         )
 
 

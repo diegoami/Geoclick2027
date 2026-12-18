@@ -3,6 +3,8 @@
 	import * as maplibregl from 'maplibre-gl';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import { fetchMapDefAndStyle, createMap } from './geoclickMap';
+	import { targetFeature } from './riverMaps';
+	import { riverAt } from './riverHit';
 	import type { TerrainLayer } from './terrainLayer';
 	import { followTerrainLanguage } from './terrainLanguage.svelte';
 	import { terrainShown } from './mapPrefs.svelte';
@@ -561,8 +563,22 @@
 	const WRONG_PAUSE_MS = 700;
 
 	function regionAtPoint(clientX: number, clientY: number): string | undefined {
+		if (mapDef?.riverLines) return riverNameAt(clientX, clientY, 7);
 		const names = regionsNear(clientX, clientY, 0);
 		return names[0];
+	}
+
+	function riverNameAt(clientX: number, clientY: number, tolerance: number, expected = '') {
+		const activeMap = map;
+		if (!activeMap || !mapDef?.riverLines || !isOverMap(clientX, clientY)) return;
+		const rect = container.getBoundingClientRect();
+		return riverAt(
+			mapDef.riverLines,
+			{ x: clientX - rect.left, y: clientY - rect.top },
+			(position) => activeMap.project(position),
+			expected,
+			tolerance
+		);
 	}
 
 	function isOverMap(clientX: number, clientY: number): boolean {
@@ -648,17 +664,11 @@
 	function setHover(name: string | undefined) {
 		if (name === hoveredName) return;
 		if (hoveredName && map) {
-			map.setFeatureState(
-				{ source: 'targets', sourceLayer: 'targets', id: hoveredName },
-				{ quizHover: false }
-			);
+			map.setFeatureState(targetFeature(mapId, hoveredName), { quizHover: false });
 		}
 		hoveredName = name;
 		if (name && map) {
-			map.setFeatureState(
-				{ source: 'targets', sourceLayer: 'targets', id: name },
-				{ quizHover: true }
-			);
+			map.setFeatureState(targetFeature(mapId, name), { quizHover: true });
 		}
 	}
 
@@ -715,7 +725,7 @@
 	) {
 		if (!map) return;
 		map.setFeatureState(
-			{ source: 'targets', sourceLayer: 'targets', id: name },
+			targetFeature(mapId, name),
 			revealed ? { quizRevealed: true } : { quizCorrect: true }
 		);
 		const popup = new maplibregl.Popup({
@@ -801,6 +811,12 @@
 	 */
 	function answerAt(targetId: string, name: string, clientX: number, clientY: number): boolean {
 		if (!map || !session || !mapDef) return false;
+		if (mapDef.riverLines) {
+			const hit = riverNameAt(clientX, clientY, 13, name);
+			if (!hit) return false;
+			resolveAnswer(targetId, hit === name, hit);
+			return true;
+		}
 		const isPointMap = mapDef?.targets[0]?.type === 'city';
 		const exactName = regionAtPoint(clientX, clientY);
 		const tolerance = isPointMap ? POINT_DROP_TOLERANCE_PX : DROP_TOLERANCE_PX;
@@ -941,19 +957,13 @@
 	function flashWrongRegion(targetId: string, exactName: string | undefined) {
 		wrongFlashId = targetId;
 		if (exactName && map) {
-			map.setFeatureState(
-				{ source: 'targets', sourceLayer: 'targets', id: exactName },
-				{ quizWrong: true }
-			);
+			map.setFeatureState(targetFeature(mapId, exactName), { quizWrong: true });
 		}
 		const timer = setTimeout(() => {
 			flashTimers.delete(timer);
 			if (wrongFlashId === targetId) wrongFlashId = undefined;
 			if (exactName && map) {
-				map.setFeatureState(
-					{ source: 'targets', sourceLayer: 'targets', id: exactName },
-					{ quizWrong: false }
-				);
+				map.setFeatureState(targetFeature(mapId, exactName), { quizWrong: false });
 			}
 		}, WRONG_PAUSE_MS);
 		flashTimers.add(timer);
@@ -997,10 +1007,12 @@
 		// before a round has been played on a loaded map anyway.
 		if (!mapDef || !map || !styleLoaded) return;
 		for (const target of mapDef.targets) {
-			map.setFeatureState(
-				{ source: 'targets', sourceLayer: 'targets', id: target.name },
-				{ quizCorrect: false, quizRevealed: false, quizHover: false, quizWrong: false }
-			);
+			map.setFeatureState(targetFeature(mapId, target.name), {
+				quizCorrect: false,
+				quizRevealed: false,
+				quizHover: false,
+				quizWrong: false
+			});
 		}
 		for (const [id, popup] of solvedPopups) {
 			popup.remove();

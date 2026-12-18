@@ -3,6 +3,7 @@
 	import * as maplibregl from 'maplibre-gl';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import { fetchMapDefAndStyle, createMap } from './geoclickMap';
+	import { targetFeature } from './riverMaps';
 	import type { TerrainLayer } from './terrainLayer';
 	import { followTerrainLanguage } from './terrainLanguage.svelte';
 	import { terrainShown } from './mapPrefs.svelte';
@@ -81,10 +82,7 @@
 
 	function clearHighlight(name: string | undefined) {
 		if (!map || !name) return;
-		map.setFeatureState(
-			{ source: 'targets', sourceLayer: 'targets', id: name },
-			{ highlighted: false }
-		);
+		map.setFeatureState(targetFeature(mapId, name), { highlighted: false });
 	}
 
 	function showStep(index: number) {
@@ -103,10 +101,7 @@
 		// on: a second run of the tour tells you something different.
 		tourFacts = placeFacts(mapId, target.id, facts[target.id]);
 
-		map.setFeatureState(
-			{ source: 'targets', sourceLayer: 'targets', id: target.name },
-			{ highlighted: true }
-		);
+		map.setFeatureState(targetFeature(mapId, target.name), { highlighted: true });
 		const flightDuration = Math.max(150, BASE_FLIGHT_MS / speed);
 		// Frame the stop in the space the map bar and the controls leave, not
 		// in the whole canvas (FT-25) - otherwise a northern target flies to
