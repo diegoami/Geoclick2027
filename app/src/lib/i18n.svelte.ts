@@ -131,6 +131,12 @@ export type TranslationKey =
 	| 'fact.terrain'
 	| 'fact.peak'
 	| 'fact.largestCity'
+	| 'fact.riverNamesake'
+	| 'fact.riverHeadwaters'
+	| 'fact.riverMouth'
+	| 'fact.riverNearCity'
+	| 'fact.riverLength'
+	| 'fact.riverMappedStretch'
 	| 'fact.cityIn'
 	| 'fact.capital'
 	| 'fact.cityRank'
@@ -424,6 +430,12 @@ const en: Dictionary = {
 	'fact.terrain': 'Lies in the {name}.',
 	'fact.peak': 'Highest point: {name}, {elevation} m.',
 	'fact.largestCity': 'Biggest city: {name} ({population}).',
+	'fact.riverNamesake': 'Its name comes from {name}.',
+	'fact.riverHeadwaters': 'It rises near {name}.',
+	'fact.riverMouth': 'Its waters reach {name}.',
+	'fact.riverNearCity': 'Its course passes near {name}.',
+	'fact.riverLength': 'It is about {km} km long.',
+	'fact.riverMappedStretch': 'One continuous stretch shown on the map is about {km} km long.',
 	'fact.cityIn': 'In {region}.',
 	'fact.capital': "The country's capital.",
 	'fact.cityRank': 'No. {rank} by population on this map.',
@@ -739,6 +751,12 @@ const de: Dictionary = {
 	'fact.terrain': 'Liegt in {name}.',
 	'fact.peak': 'Höchster Punkt: {name}, {elevation} m.',
 	'fact.largestCity': 'Größte Stadt: {name} ({population}).',
+	'fact.riverNamesake': 'Der Fluss ist nach {name} benannt.',
+	'fact.riverHeadwaters': 'Er entspringt bei {name}.',
+	'fact.riverMouth': 'Der Fluss mündet in das Gewässer {name}.',
+	'fact.riverNearCity': 'Er fließt an {name} vorbei.',
+	'fact.riverLength': 'Er ist etwa {km} km lang.',
+	'fact.riverMappedStretch': 'Ein durchgehender Abschnitt auf der Karte ist etwa {km} km lang.',
 	'fact.cityIn': 'In {region}.',
 	'fact.capital': 'Hauptstadt des Landes.',
 	'fact.cityRank': 'Nr. {rank} nach Einwohnern auf dieser Karte.',
@@ -1060,6 +1078,12 @@ const it: Dictionary = {
 	'fact.terrain': 'Si trova in {name}.',
 	'fact.peak': 'Punto più alto: {name}, {elevation} m.',
 	'fact.largestCity': 'Città più grande: {name} ({population}).',
+	'fact.riverNamesake': 'Prende il nome da {name}.',
+	'fact.riverHeadwaters': 'Nasce nei pressi di {name}.',
+	'fact.riverMouth': 'Le sue acque raggiungono {name}.',
+	'fact.riverNearCity': 'Il suo corso passa vicino a {name}.',
+	'fact.riverLength': 'È lungo circa {km} km.',
+	'fact.riverMappedStretch': 'Un tratto continuo sulla mappa è lungo circa {km} km.',
 	'fact.cityIn': 'In {region}.',
 	'fact.capital': 'Capitale del paese.',
 	'fact.cityRank': 'N. {rank} per abitanti su questa mappa.',

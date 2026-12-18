@@ -17,8 +17,17 @@ export function createMapResourceFetcher(
 	const cache = new Map<string, Promise<Result>>();
 	return async (mapId: string, file: MapResource): Promise<Response> => {
 		if (isRiverMap(mapId)) {
-			if (file === 'facts.json') return Response.json({});
 			const data = await fetchRiverMapData(mapId);
+			if (file === 'facts.json') {
+				return Response.json(
+					Object.fromEntries(
+						data.rivers.features.map(({ properties }) => [
+							properties.id,
+							{ kind: 'river', river: properties.facts }
+						])
+					)
+				);
+			}
 			if (file === 'tour.json') {
 				return Response.json({
 					mapId,

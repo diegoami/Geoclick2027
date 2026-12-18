@@ -32,6 +32,36 @@ const seattle: Fact = {
 	position: 'north-west'
 };
 
+describe('river fact clauses', () => {
+	it('uses localized notes and named waterways', () => {
+		setLanguage('de');
+		try {
+			expect(
+				factClauses({
+					kind: 'river',
+					river: {
+						note: { en: 'Its delta has wetlands.', de: 'Das Delta hat Feuchtgebiete.' },
+						mouth: { en: 'Adriatic Sea', de: 'Adria' },
+						lengthKm: 652
+					}
+				})
+			).toEqual([
+				'Das Delta hat Feuchtgebiete.',
+				'Der Fluss mündet in das Gewässer Adria.',
+				'Er ist etwa 652 km lang.'
+			]);
+		} finally {
+			setLanguage('en');
+		}
+	});
+
+	it('describes a mapped stretch without presenting it as the full river length', () => {
+		expect(factClauses({ kind: 'river', river: { mappedStretchKm: 85 } })).toEqual([
+			'One continuous stretch shown on the map is about 85 km long.'
+		]);
+	});
+});
+
 describe('factClauses (FT-45: only what the map does not already show)', () => {
 	// This used to compose a whole sentence - position, coast, terrain, peak,
 	// neighbours, population, growth since 1950. The product owner's verdict

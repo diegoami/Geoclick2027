@@ -1,6 +1,7 @@
 import type { FeatureCollection, MultiLineString, Point, Polygon, MultiPolygon } from 'geojson';
 import type { StyleSpecification } from 'maplibre-gl';
 import { asset } from './appPaths';
+import type { RiverFact } from './facts';
 import type { MapDefinition, Target } from './mapDefinition';
 import manifest from './riverMaps.json';
 
@@ -18,6 +19,7 @@ export function targetFeature(mapId: string, id: string | number) {
 }
 
 interface RiverProperties {
+	facts: RiverFact;
 	id: string;
 	name: string;
 	de?: string;

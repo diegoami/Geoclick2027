@@ -7,7 +7,7 @@ Without --write this audits the catalogue and prints the candidate sets.
 import argparse
 from collections import defaultdict
 import json
-from math import cos, radians
+from math import asin, cos, radians, sin, sqrt
 from pathlib import Path
 import re
 import unicodedata
@@ -36,6 +36,7 @@ COUNTRY_BOUNDS = {
     "France": (-6, 41, 10, 52),
     "Great Britain": (-8, 49, 3, 60),
     "Norway": (3, 57, 32, 72),
+    "Portugal": (-10, 36, -6, 43),
     "Russia": (19, 41, 180, 79),
     "Spain": (-10, 35, 5, 44),
     "USA": (-126, 23, -66, 50),
@@ -50,6 +51,7 @@ RIVER_SOURCES = (
     "ne_10m_rivers_lake_centerlines",
     "ne_10m_rivers_europe",
     "ne_10m_rivers_north_america",
+    "ne_10m_rivers_australia",
 )
 MIN_RIVERS = 8
 MAX_RIVERS = 14
@@ -64,7 +66,7 @@ CURATED = {
     "asia":
         "lena yangtze irrawaddy ob mekong brahmaputra irtysh yellow amur ganges indus euphrates yenisey salween".split(),
     "australia":
-        "murray darling lachlan macquarie mackenzie swan mitchell burdekin derwent daly blackwood".split(),
+        "murray darling lachlan macquarie mackenzie swan mitchell burdekin derwent daly blackwood murrumbidgee-river snowy-river goulburn-river".split(),
     "bolivia":
         "guapore mamore grande madeira pilcomayo-river madre-de-dios beni yapacani bermejo san-martin".split(),
     "brazil":
@@ -97,6 +99,8 @@ CURATED = {
         "maritsa haliacmon struma pineios nestos achelous vjose loudias arda".split(),
     "hungary":
         "danube tisza mur mures raba zagyva zala hornad koros latorica ipoly sajo".split(),
+    "iceland":
+        "jorsa skjalfandafljot jokulsa-a-dal hvita-south hvita-west jokulsa-i-fljotsdal blanda herasvotn kaldakvisl".split(),
     "india":
         "brahmaputra ganges indus godavari narmada yamuna krishna chenab sutlej mahanadi tapti ghaghara chambal kaveri".split(),
     "indonesia":
@@ -118,11 +122,13 @@ CURATED = {
     "norway":
         "glomma vorma klaralven paatsjoki altaelva begna barduelva numedalslagen namsen otta hallingdalselva rena".split(),
     "oceania":
-        "murray darling barwon lachlan macquarie digul purari sepik ramu".split(),
+        "murray darling barwon lachlan macquarie digul purari sepik ramu murrumbidgee-river".split(),
     "peru":
         "ucayali amazon maranon madre-de-dios purus putumayo napo huallaga tumbes jurua javary santa tambo".split(),
     "poland":
         "oder vistula warta western-bug narew notec san wieprz dunajec pilica lusatian-neisse bobr".split(),
+    "portugal":
+        "tagus douro guadiana minho sorraia mondego zezere sado".split(),
     "romania":
         "danube tisza prut mures olt ialomita siret timis moldova trotus arges jiu buzau bistrita".split(),
     "russia":
@@ -193,9 +199,19 @@ def rivers(directory):
     by_name = defaultdict(list)
     for source in RIVER_SOURCES:
         for row, geometry in records(directory, source):
-            if row["featurecla"] != "River" or not row["name"] or not row["name_en"]:
+            if row["featurecla"] != "River" or not (row["name_en"] or row["name"]):
                 continue
-            key = slug(row["name_en"])
+            key = slug(row["name_en"] or row["name"])
+            if key == "hvita":
+                # These names identify different rivers on opposite sides of Iceland.
+                suffixes = {"Q410410": ("south", "Gullfoss"), "Q1303762": ("west", "Borgarfjörður")}
+                distinct = suffixes.get(row["wikidataid"])
+                if distinct:
+                    suffix, landmark = distinct
+                    key += "-" + suffix
+                    for field in ("name", "name_en", "name_de", "name_it"):
+                        if row[field]:
+                            row[field] += f" ({landmark})"
             if key:
                 by_name[key].append((row, geometry))
     return by_name
@@ -215,7 +231,7 @@ def candidates(area, by_name, continent):
         relevant = [(row, geo) for row, geo in records_for_name if coverage.intersects(geo)]
         if not relevant:
             continue
-        row = min(relevant, key=lambda member: member[0]["scalerank"])[0]
+        row = min(relevant, key=lambda member: (member[0]["scalerank"], not member[0]["name_en"]))[0]
         lines = [
             line
             for _, geo in relevant
@@ -231,12 +247,15 @@ def candidates(area, by_name, continent):
              for line in parts(merged, "LineString")),
             default=0,
         )
-        if longest < span * (0.055 if continent else 0.035):
+        if longest < span * (0.055 if continent else 0.026):
             continue
-        properties = {"id": key, "name": row["name_en"]}
+        properties = {"id": key, "name": row["name_en"] or row["name"]}
+        item = row["wikidataid"]
+        if item and re.fullmatch(r"Q[1-9][0-9]*", item):
+            properties["item"] = item
         for language in ("de", "it"):
             localized = row["name_" + language]
-            if localized and localized != row["name_en"]:
+            if localized and localized != properties["name"]:
                 properties[language] = localized
         lines = [
             line for line in parts(merged.simplify(span / 1350), "LineString")
@@ -265,7 +284,47 @@ def collection(features):
     return {"type": "FeatureCollection", "features": list(features)}
 
 
-def map_data(bounds, targets, water, cities):
+def stretch_km(geometry):
+    def distance(first, second):
+        lon1, lat1, lon2, lat2 = map(radians, (*first, *second))
+        value = sin((lat2 - lat1) / 2) ** 2 + (
+            cos(lat1) * cos(lat2) * sin((lon2 - lon1) / 2) ** 2
+        )
+        return 12_742 * asin(min(1, sqrt(value)))
+
+    return max(1, round(max(
+        sum(distance(a, b) for a, b in zip(line.coords, line.coords[1:]))
+        for line in geometry.geoms
+    )))
+
+
+def nearby_river_city(geometry, city_index):
+    tree, cities = city_index
+    nearby = [
+        cities[index] for index in tree.query(geometry.buffer(0.13), predicate="intersects")
+    ]
+    if not nearby:
+        return None
+    _, name, _ = min(nearby, key=lambda city: (city[0], city[1]))
+    return name
+
+
+def river_feature(map_id, geometry, properties, structured, notes, cities):
+    item = properties.get("item")
+    facts = {**structured.get(item, {})}
+    note = notes.get(map_id + ":" + properties["id"]) or notes.get(item)
+    if note:
+        facts["note"] = {language: note[language] for language in ("en", "de", "it")}
+    if not facts.get("mouth") or not facts.get("headwaters"):
+        nearby = nearby_river_city(geometry, cities)
+        if nearby:
+            facts["nearCity"] = nearby
+    if not facts.get("lengthKm"):
+        facts["mappedStretchKm"] = stretch_km(geometry)
+    return feature(geometry, {**properties, "facts": facts})
+
+
+def map_data(map_id, bounds, targets, water, city_index, structured, notes):
     west, south, east, north = bounds
     margin = max(east - west, north - south) * 0.75
     viewport = box(max(-180, west - margin), max(-85, south - margin),
@@ -278,7 +337,7 @@ def map_data(bounds, targets, water, cities):
         water_shapes.extend(p for p in parts(clipped, "Polygon") if p.area >= tolerance ** 2)
     inner = box(*bounds)
     visible_cities = []
-    for _, city in cities:
+    for _, _, city in city_index[1]:
         if inner.covers(city) and all(city.distance(previous) > tolerance * 95
                                      for previous in visible_cities):
             visible_cities.append(city)
@@ -288,7 +347,10 @@ def map_data(bounds, targets, water, cities):
         "bounds": rounded(bounds),
         "water": collection(feature(polygon) for polygon in water_shapes),
         "cities": collection(feature(city) for city in visible_cities),
-        "rivers": collection(feature(geometry, properties) for _, _, properties, geometry in targets),
+        "rivers": collection(
+            river_feature(map_id, geometry, properties, structured, notes, city_index)
+            for _, _, properties, geometry in targets
+        ),
     }
 
 
@@ -309,10 +371,16 @@ def main():
             for part in parts(make_valid(geometry), "Polygon")
         ])
         cities = sorted(
-            ((-row["POP_MAX"], Point(geometry.x, geometry.y))
+            ((-row["POP_MAX"], row["NAME"], Point(geometry.x, geometry.y))
              for row, geometry in records(args.sources, "ne_50m_populated_places")),
-            key=lambda entry: entry[0],
+            key=lambda entry: (entry[0], entry[1]),
         )
+        city_index = STRtree([city for _, _, city in cities]), cities
+        fact_dir = ROOT / "data/rivers"
+        snapshot = fact_dir / "wikidata-facts.json"
+        note_path = fact_dir / "notes.json"
+        structured = json.loads(snapshot.read_text(encoding="utf-8"))["items"] if snapshot.exists() else {}
+        notes = json.loads(note_path.read_text(encoding="utf-8")) if note_path.exists() else {}
         target_directory = ROOT / "app/static/rivers"
         target_directory.mkdir(exist_ok=True)
     enabled = {}
@@ -354,7 +422,7 @@ def main():
             bounds = unary_union([entry[3] for entry in selected]).bounds
         else:
             bounds = area.bounds
-        product = map_data(bounds, selected, water, cities)
+        product = map_data(map_id, bounds, selected, water, city_index, structured, notes)
         (target_directory / (map_id + ".json")).write_text(
             json.dumps(product, ensure_ascii=False, separators=(",", ":")) + "\n",
             encoding="utf-8", newline="\n",

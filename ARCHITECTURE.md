@@ -397,8 +397,9 @@ The map catalogue adds Rivers entries from the generated target index.
 The shared map loader builds a physical MapLibre style from bundled GeoJSON.
 Known, Overview, Quiz and Tour use the same routes and target IDs as other
 map types. In the Quiz, riverHit.ts projects courses into screen space and
-selects the nearest line under the tap or drop. The builder and source
-inputs are documented in MAPS.md.
+selects the nearest line under the tap or drop. The standard fact card reads
+authored notes and structured river facts from the same offline bundle.
+The builder and source inputs are documented in MAPS.md.
 
 ### How built map data reaches all three shells
 

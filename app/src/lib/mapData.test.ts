@@ -15,6 +15,7 @@ import {
 	serializeMapIndex
 } from '../../../data/scripts/build-map-index';
 import { authoredResolver, storedHooksFor } from '../../../data/scripts/factsHooks';
+import { factClauses } from './facts';
 import { mapCountry, mapGroups } from './mapCatalog';
 import { makeRiverMapDefinition, riverMapIndex, type RiverMapData } from './riverMaps';
 
@@ -178,7 +179,7 @@ describe('map data integrity - every committed map', () => {
 	});
 
 	it.each(riverMapIndex)(
-		'$id: bundled river geometry matches the catalogue',
+		'$id: bundled river geometry and facts match the catalogue',
 		({ id, targetIds }) => {
 			const file = path.resolve(
 				DEFAULT_MAPS_DIR,
@@ -191,6 +192,10 @@ describe('map data integrity - every committed map', () => {
 			expect(map.targets.map((target) => target.id)).toEqual(targetIds);
 			expect(map.targets.every((target) => target.type === 'river')).toBe(true);
 			expect(targetIds.length).toBeGreaterThanOrEqual(8);
+			for (const { properties } of data.rivers.features) {
+				const clauses = factClauses({ kind: 'river', river: properties.facts });
+				expect(clauses.length, properties.id).toBeGreaterThan(0);
+			}
 		}
 	);
 

@@ -32,8 +32,21 @@ export type CompassPosition =
 export type LangHooks = Partial<Record<Language, string[]>>;
 
 /** Mirrors DerivedFact in data/scripts/build-facts.ts. */
+type RiverLabel = Partial<Record<Language, string>> & { en: string };
+
+export interface RiverFact {
+	mouth?: RiverLabel;
+	headwaters?: RiverLabel;
+	namesake?: RiverLabel;
+	note?: RiverLabel;
+	lengthKm?: number;
+	mappedStretchKm?: number;
+	nearCity?: string;
+}
+
 export interface Fact {
-	kind?: 'region' | 'city';
+	kind?: 'region' | 'city' | 'river';
+	river?: RiverFact;
 	type?: string;
 	localName?: string;
 	borders?: string[];
@@ -130,6 +143,23 @@ export function factClauses(fact: Fact | undefined): string[] {
 	const clauses: string[] = [];
 	const add = (key: TranslationKey, params?: Record<string, string | number>) =>
 		clauses.push(t(key, params));
+
+	if (fact.kind === 'river' && fact.river) {
+		const river = fact.river;
+		const language = getLanguage();
+		const name = (label: RiverLabel) => label[language] ?? label.en;
+		if (river.note) clauses.push(name(river.note));
+		if (river.namesake && !river.note) add('fact.riverNamesake', { name: name(river.namesake) });
+		if (river.headwaters && !river.note)
+			add('fact.riverHeadwaters', { name: name(river.headwaters) });
+		if (river.mouth) add('fact.riverMouth', { name: name(river.mouth) });
+		if (river.nearCity && !river.mouth && !river.headwaters)
+			add('fact.riverNearCity', { name: river.nearCity });
+		if (river.lengthKm) add('fact.riverLength', { km: formatCount(river.lengthKm, language) });
+		if (!clauses.length && river.mappedStretchKm)
+			add('fact.riverMappedStretch', { km: formatCount(river.mappedStretchKm, language) });
+		return clauses.slice(0, 3);
+	}
 
 	if (fact.kind === 'city') {
 		if (fact.region) add('fact.cityIn', { region: fact.region });
