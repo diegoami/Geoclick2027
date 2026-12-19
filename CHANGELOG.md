@@ -16,10 +16,12 @@ For players:
 - Quiz prompts guide the first move. Terrain names matching answers stay hidden during quizzes. Political maps keep summit dots without names or elevations.
 - A miss names both places and lets you open the fact when ready. Results explain level gains and mastery. Play again or step through the names you missed.
 - On phones, the smaller world preview leaves room for the country list. Larger answer buttons, clearer study labels and larger fact text make more of the map usable.
+- Coming back to the start screen no longer shows the first-time "Pick a map" line for a moment before your suggestion replaces it (#378). Two river fact cards no longer say they rise "near confluence" or "near source of the Seine River": the Dora Baltea and the Seine now tell where their waters reach and how long they are (#379).
 
 Under the hood:
 
-- Rivers (#361) and first-play improvements (#374, #375) follow v1.3.1. Saved progress, the learning algorithm and river hit tolerance are unchanged.
+- Rivers (#361) and first-play improvements (#374, #375) follow v1.3.1. Saved progress and the learning algorithm are unchanged since v1.3.1. The river hit tolerance is the one #361 introduced; #374 and #375 left it as it was.
+- The independent review of candidate `b48a358` (round 1) returned AGREE with six findings, none to fix before the tag: #378, #379 and #382 are fixed above, #380 and #381 gained the tests they lacked, and #383 (a MAPS.md sentence on Terrain's default) is out of scope and waits for the next release. The details are on milestone #377.
 - The participant pilot (#347) remains separate. Physical-phone river targeting still needs confirmation.
 
 ## v1.3.1 — 2026-12-15 — Clearer first play for public launch
