@@ -5,7 +5,7 @@ installing or running it. Every screen is shown with a screenshot, and every
 button, label and message is explained: what it looks like, what it does, and
 what the player sees in return. Geoclick is made by Diego Amicabile.
 
-It describes **Geoclick v1.3.1**, including the current fixes on main. The
+It describes **Geoclick v1.4.0**, including the current fixes on main. The
 running version and build identifier appear in the small version badge and on
 the About page.
 
@@ -17,13 +17,15 @@ screens (see [Getting Geoclick](#2-getting-geoclick)); the two pictures of the
 app windows in that section are older. The progress shown in the screenshots
 (how much of each map is known, favourites and so on) is made-up example data.
 
+Choose **Play Italy — Regions** to start immediately. Switching map type keeps your activity. On a **Rivers** map, tap anywhere along a river and zoom in near junctions. In **Pick the name**, follow the line from the question mark. After a miss, compare both names and choose **Read fact** for more. At the end, check levels gained, play again or step through missed names with **Study these**.
+
 ## Your first five minutes
 
 1. Open Geoclick and choose **List**. Search for **Denmark** and choose its
    **Regions** map: five regions make a manageable first round.
 2. The map opens on **Known**. With no quiz answers yet, it has no earned names.
    Choose **Overview** to study the five names. Zoom in when a label is small.
-3. Choose **Quiz** and leave **Place names** selected. Click or tap a name in
+3. Choose **Quiz** and leave **Find on map** selected. Click or tap a name in
    the tray, then its region. You can also drag the name onto the region.
 4. A correct answer stays green. A mistake shows the right location in brown;
    read it, then continue with the next name. Each name gets one answer per round.
@@ -213,7 +215,7 @@ and a screen reader reads it:
 - **Exit**: closes the app, in the Windows and Android apps only.
 
 **The version badge**, in small grey type at the top right, shows the version
-number and a short build code, for example `v1.3.1 · <build>`. It is useful
+number and a short build code, for example `v1.4.0 · <build>`. It is useful
 when reporting a problem.
 
 ### Choosing a map on the world map
@@ -358,8 +360,8 @@ The quiz-mode buttons remain outside Settings, directly under the map selector.
 - **Tutorial**: starts the tutorial.
 - **Appearance**: choose 50–300% text size and a color scheme (see
   [Appearance and text size](#appearance-and-text-size)).
-- **On the quiz only**, the visible **Place names / Name places** pair chooses
-  how the quiz asks (see [Name places](#name-places)). Before your first answer,
+- **On the quiz only**, the visible **Find on map / Pick the name** pair chooses
+  how the quiz asks (see [Pick the name](#pick-the-name)). Before your first answer,
   **Practise the N not yet known** may appear beside it (see
   [Every round is the whole map](#every-round-is-the-whole-map)).
   These gameplay controls are outside Settings. There is no instruction or
@@ -549,8 +551,7 @@ There are no second tries. The region you dropped on flashes red for a moment,
 and at the same time the name is placed where it really belongs, so the mistake
 shows you the answer. That name is marked differently from one you placed
 yourself: its region turns a muted gold-brown instead of green, and its label is
-brown. A fact card about it stays up until your next drop, because that is the
-moment worth reading it.
+brown. Choose **Read fact** to open its card.
 
 ![A wrong drop: Syddanmark dropped elsewhere is shown in its own place](manual/quiz-wrong.jpg)
 
@@ -666,30 +667,30 @@ You can step out of a round and come back to it. Looking a name up in the
 the names you placed are still marked, and the tray still holds the ones you
 haven't. Reloading the page, or coming back another day, starts a fresh round.
 
-### Name places
+### Pick the name
 
 The quiz can also ask the other way round. Below the map selector, two joined
-buttons choose how it asks: **Place names** (the quiz described so far) and
-**Name places**. In **Name places**, one place on the map lights up blue, and
+buttons choose how it asks: **Find on map** (the quiz described so far) and
+**Pick the name**. In **Pick the name**, one place on the map lights up blue, and
 the tray offers its name among four names. The other names are its nearest
 neighbours, so you can't guess by distance. As you learn the map, the choice
 grows to five names (from 60 % known) and six (from 85 %).
 
-![Name places: a region lights up and the tray offers numbered answers](manual/quiz-name-places.jpg)
+![Pick the name: a region lights up and the tray offers numbered answers](manual/quiz-name-places.jpg)
 
 Pick a name with a tap or a click, or with the number keys **1** to **6**: each
 name shows its number. A wrong pick works as in the drag quiz: the place you picked flashes
-red, the right name is shown on the lit-up place, and its fact card opens.
-Answers count towards the same levels as in **Place names**.
+red, the right name is shown on the lit-up place, and you can open the fact card.
+Answers count towards the same levels as in **Find on map**.
 
 Switching between the two starts a new round. Your choice is kept for next
-time. The tutorial always uses **Place names**.
+time. The tutorial always uses **Find on map**.
 
 ### What the quiz needs
 
-**Place names** needs a mouse, a trackpad, a finger or a pen to choose the
+**Find on map** needs a mouse, a trackpad, a finger or a pen to choose the
 place, by dragging or by tapping. A name in the tray can be picked up with Tab
-and Enter, but its place is chosen with the pointer. **Name places** can be
+and Enter, but its place is chosen with the pointer. **Pick the name** can be
 played with the keyboard alone, with the number keys.
 
 ## 9. What counts as known
@@ -789,8 +790,7 @@ may explain that its derivation is uncertain.
 A **fact card** opens at the bottom of the screen:
 
 - when you **tap a place** in Known or the Overview;
-- **after a wrong drop** in the quiz, so it can never give an answer away (it
-  stays until your next drop; a correct drop opens no card);
+- when you choose **Read fact** after a wrong answer;
 - at every **stop of the tour**, where there is something to show.
 
 The card shows the name's origin, another sentence about the place, and a line
@@ -863,12 +863,14 @@ It opens with a welcome card:
 
 ### What it looks like
 
-Each step is a white card with the step number ("Step 1 of 14"), a short
+Each step is a white card with the step number ("Step 1 of 5"), a short
 instruction, and buttons. On most steps the rest of the screen is dimmed, except
 for the thing the step is about, which is outlined in orange; a few steps only
 point at a control without dimming. The screen keeps working during the tutorial
 (the Map / List switch on the start screen is the exception, so that the map
 stays in view), and the dimming is only there to draw the eye.
+
+Start opens five practice steps in Italy (rows 9–13 in the reference table). Place Sicilia, try a mistake, look up a name in Overview and come back. **Play Italy — Regions** starts real play without saving practice answers. **Explore controls** takes you through the picker and map controls (rows 1–8), then Tour (14).
 
 ### The steps
 
@@ -876,26 +878,26 @@ stays in view), and the dimming is only there to draw the eye.
 |---|---|---|---|
 | 1 | start screen, the world map | "Every map starts from the world. Choose **Europe**." | the map opens Europe |
 | 2 | start screen, Europe | "Now click **Italy** on the map. Its row in the list lights up." | you click Italy |
-| 3 | start screen, Europe | "Choose **Regions** in Italy's row to open that map." | you open Italy — Regions |
+| 3 | start screen, Europe | "Tap **Italy** to open Regions." | you open Italy — Regions |
 | 4 | the Known map | "Zoom with the mouse wheel or the **+** and **−** buttons, and drag the map to move around. Try it now." | you zoom or move the map |
 | 5 | the Known map | "This is **Known**, the map you build. Click a region to put its name on the map — it stays there. Click it again to take it off, so you choose which names to study." | you click a region and its name lands on the map |
 | 6 | the Known map | "**Terrain** adds geographic detail behind the map, including rivers, mountain ranges and the sea overlay. The land and sea remain distinct when Terrain is off. Press **Terrain** to hide or show this extra detail." | you press **Terrain**, either direction |
-| 7 | the Known map, then overview | "Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows every name at once — open it." | you open the Overview |
+| 7 | the Known map, then overview | "Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows place names. Open it and zoom in to see more." | you open the Overview |
 | 8 | overview | "Ready for a quiz? Open the **Quiz**." | you open the Quiz |
 | 9 | quiz | "Click or tap a name in the tray, then its region; you can also drag it there. Try **Sicilia**: the big island off the toe of the boot." | you place any name correctly |
 | 10 | quiz | "Now get one wrong on purpose: place **any** name on a region it does not belong to — **Sardegna** on the mainland, say. The region you choose flashes red, and the name is shown where it really belongs." | you make a wrong answer |
 | 11 | quiz | "Not sure where a region is? Look it up in the **overview**." | you open the Overview |
 | 12 | overview | "Found Sardegna? Go back to the **Quiz**." | you open the Quiz |
-| 13 | quiz | "The regions you placed are still marked. Place a name right three times and it counts as known; a mistake takes it back one step — **Known** shows how far you have got." | you press **Next** |
+| 13 | quiz | "The regions you placed are still marked. Place a name right three times and it counts as known; a mistake takes it back one step — **Known** shows how far you have got." | you choose real play or more controls |
 | 14 | quiz | "Last one: the **Tour** flies you to each region in turn and shows its name. Open it." | you open the Tour |
 
-The first three steps show the map even if you chose the list; the list comes
+The first three optional controls steps show the map even if you chose the list; the list comes
 back after the tutorial. On touch screens the steps say "tap", "pinch" and "drag
 with one finger" instead of mentioning the mouse. In the quiz steps the card sits
 at the top, so it never covers the tray or the island you're asked to find.
 
-The last card, on the Tour, says "You're all set" and offers **Finish**, which
-ends the tutorial and leaves you on the tour, and **Replay**, which starts it
+The last card, on the Tour, says "You're all set" and offers **Play Italy — Regions** (formerly **Finish**), which
+ends the tutorial and opens Quiz, and **Replay**, which starts it
 again.
 
 ### The buttons on the cards
@@ -1028,7 +1030,7 @@ language; use its contents links to jump to a topic.
     the names you have mixed up;
   - your favourites and recent maps, and the detailed maps you have opened;
   - the language you chose, whether Terrain and Sound are on, and how the quiz
-    asks (Place names or Name places);
+    asks (Find on map or Pick the name);
   - whether you've seen or dismissed the tutorial offer.
 - **Consequences:**
   - without signing in, playing on a phone and on a laptop gives two separate
@@ -1129,7 +1131,7 @@ offer box itself normally stays dismissed when storage is available, but can
 return in a later session if that choice could not be stored.
 
 **Which version do I have?** Look at the grey badge at the top right of any screen,
-or at the About page, for example `v1.3.1 · <build>`.
+or at the About page, for example `v1.4.0 · <build>`.
 
 **Windows says the installer is from an unknown publisher.** It isn't
 code-signed; choose *More info*, then *Run anyway*.
@@ -1160,9 +1162,9 @@ browser or app, device, and a screenshot when reporting it through the
 |---|---|
 | Switch map mode | Known, Overview, Quiz or Tour in the map bar |
 | Move / zoom | Drag the map / wheel, pinch, or + and − |
-| Answer in Place names | Drag a tray name to its place, or tap the name and then its place |
+| Answer in Find on map | Drag a tray name to its place, or tap the name and then its place |
 | Cancel a selected name | Tap it again, tap empty tray space, or Escape |
-| Answer in Name places | Tap an answer or press its number, 1–6 |
+| Answer in Pick the name | Tap an answer or press its number, 1–6 |
 | Resize the name tray | Drag its handle; with keyboard focus on the handle, use the arrow keys |
 | Study a missed answer | Study these on the results panel |
 | Hide / restore map controls | Eye button on the right |
@@ -1177,7 +1179,7 @@ browser or app, device, and a screenshot when reporting it through the
 | **Place** / **target** | One region, state, province, town or country on a map. |
 | **Known** | The map you build: each name earned in the quiz drawn as strongly as you know it, plus the names you tap. |
 | **Overview** | The map with its names shown, as many as fit without overlapping (a town's name sits beside its dot); zoom in for the rest. |
-| **Quiz** | The game: drag or tap each name from the tray onto the map (**Place names**), or name the place that lights up (**Name places**). |
+| **Quiz** | The game: drag or tap each name from the tray onto the map (**Find on map**), or name the place that lights up (**Pick the name**). |
 | **Tour** | The automatic flight from place to place. |
 | **Tray** | The strip of names at the bottom of the quiz. |
 | **Slip** | One name in the tray. |

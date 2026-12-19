@@ -5,6 +5,23 @@ day-to-day build log and [`DECISIONS.md`](DECISIONS.md) for the reasoning
 behind product/design choices — this file is the release-facing summary,
 one entry per tagged version on `main`.
 
+## v1.4.0 — 2026-12-19 — Rivers and a clearer first round
+
+**Explore 603 river targets across 52 maps and learn how to play with a practice round in Italy.**
+
+For players:
+
+- Follow a river on a physical map, tap along its course or identify the highlighted river by name. Read offline facts in English, German and Italian. The question marker now points to the course without sitting on it.
+- Start Italy directly from home or practise a placement, a deliberate mistake and an Overview lookup without changing your progress. Switch between Regions, Towns and Rivers while staying in the same activity.
+- Quiz prompts guide the first move. Terrain names matching answers stay hidden during quizzes. Political maps keep summit dots without names or elevations.
+- A miss names both places and lets you open the fact when ready. Results explain level gains and mastery. Play again or step through the names you missed.
+- On phones, the smaller world preview leaves room for the country list. Larger answer buttons, clearer study labels and larger fact text make more of the map usable.
+
+Under the hood:
+
+- Rivers (#361) and first-play improvements (#374, #375) follow v1.3.1. Saved progress, the learning algorithm and river hit tolerance are unchanged.
+- The participant pilot (#347) remains separate. Physical-phone river targeting still needs confirmation.
+
 ## v1.3.1 — 2026-12-15 — Clearer first play for public launch
 
 **A documentation and first-time-play patch for sharing the guest-only browser game on forums.**

@@ -1,8 +1,10 @@
 # Geoclick — Handbuch
 
-Geoclick ist ein Geografiespiel von Diego Amicabile. Dieses Handbuch beschreibt **Geoclick v1.3.1**. Die tatsächlich laufende Version und ihre Build-Kennung stehen im kleinen Versionsfeld und auf der Informationsseite.
+Geoclick ist ein Geografiespiel von Diego Amicabile. Dieses Handbuch beschreibt **Geoclick v1.4.0**. Die tatsächlich laufende Version und ihre Build-Kennung stehen im kleinen Versionsfeld und auf der Informationsseite.
 
 Die gemeinsam mit dem englischen Handbuch verwendeten Bilder zeigen englische Beschriftungen und beispielhafte Lernstände. Die Schaltflächennamen in diesem Text entsprechen der deutschen Oberfläche. Die Abbildungen der Windows- und Android-App stammen aus früheren Versionen; die beschriebenen Funktionen entsprechen dem aktuellen Spiel.
+
+Mit **Italien spielen — Regionen** geht es direkt los. Beim Kartenwechsel im selben Land bleibst du in deiner Aktivität. Tippe auf Flusskarten irgendwo auf den Flusslauf. Zoome an Mündungen heran. Bei **Namen wählen** zeigt die Linie am Fragezeichen auf den Fluss. Nach einem Fehler siehst du beide Namen. Am Ende kannst du die gewonnenen Stufen sehen, erneut spielen oder die Fehler einzeln durchgehen.
 
 ## Deine ersten fünf Minuten
 
@@ -11,7 +13,7 @@ Die gemeinsam mit dem englischen Handbuch verwendeten Bilder zeigen englische Be
 2. Die Karte öffnet sich in **Gewusst**. Ohne Quizantworten gibt es dort noch
    keine verdienten Namen. Öffne **Übersicht**, um die fünf Namen zu lernen,
    und zoome kleine Beschriftungen heran.
-3. Öffne **Quiz** und lasse **Namen platzieren** ausgewählt. Klicke oder tippe
+3. Öffne **Quiz** und lasse **Auf Karte finden** ausgewählt. Klicke oder tippe
    einen Namen in der Ablage und dann seine Region an; du kannst den Namen auch
    dorthin ziehen.
 4. Eine richtige Antwort bleibt grün. Bei einem Fehler zeigt braun die richtige
@@ -187,7 +189,7 @@ Drücke auf einen Namen in der Ablage, ziehe ihn auf seine Region oder den Stadt
 Statt zu ziehen kannst du einen Namen in der Ablage antippen oder anklicken: Er hebt sich ab, wird umrandet, und „Tippe jetzt auf seinen Ort auf der Karte“ erscheint. Tippe dann auf seinen Ort. Ein zweiter Tipp auf den Namen, ein Tipp auf die leere Ablage oder Esc lässt ihn wieder los. Es gelten dieselben Regeln wie beim Ziehen. Die Karte zu verschieben zählt nicht als Antwort.
 
 - Richtig platziert bleibt der Name auf der Karte und verschwindet aus der Ablage.
-- Ein falscher Abwurf beendet den Zug dieses Namens; in derselben Runde gibt es keinen zweiten Versuch. Der getroffene Ort blinkt rot, und der Name wird an der richtigen Stelle gezeigt, goldbraun statt grün. Die Ortsinformation bleibt bis zum nächsten Abwurf stehen.
+- Ein falscher Abwurf beendet den Zug dieses Namens; in derselben Runde gibt es keinen zweiten Versuch. Der getroffene Ort blinkt rot, und der Name wird an der richtigen Stelle gezeigt, goldbraun statt grün. Mit **Mehr erfahren** öffnest du die Ortskarte.
 - Ein Abwurf aufs Meer, außerhalb der Karte oder zurück in die Ablage zählt nicht als Antwort. Der Name bleibt verfügbar.
 - Kleine Ziele lassen sich durch Hineinzoomen leichter treffen. Ein kleiner Toleranzbereich erleichtert den richtigen Treffer.
 - Verwechslungen merkt sich das Spiel: Ist der andere Name noch offen, wird er beim nächsten Auffüllen bevorzugt angeboten, auch in derselben Runde. Solange die Verwechslung gespeichert ist, kommen beide Namen auch in späteren Runden zusammen in die Ablage, damit du sie unterscheiden lernst. Das Paar wird vergessen, sobald du beide Namen weißt.
@@ -211,9 +213,9 @@ Eine Runde behandelt normalerweise die gesamte Karte. Kennst du einige Namen, ab
 
 Weißt du alle Namen einer Karte, wird jede Runde gestoppt. Es zählt nur die Zeit im Quiz, und beim Spielen ist keine Uhr zu sehen. Die Ergebnisanzeige zeigt etwa „Zeit: 1:42“ und **Neue Bestzeit!**, wenn eine fehlerfreie Runde deine Bestzeit schlägt. Nach einer Runde mit Fehlern steht dort „Nur eine Runde ohne Fehler zählt als Bestzeit.“
 
-**Namen platzieren** und **Orte benennen**, zwei verbundene Knöpfe unter der Kartenauswahl, wählen, wie das Quiz fragt. Bei **Orte benennen** leuchtet ein Ort blau auf, und die Ablage bietet seinen Namen unter vier Namen an; die anderen sind seine nächsten Nachbarn. Ab 60 % gewusst sind es fünf, ab 85 % sechs Namen. Wähle durch Tippen, Klicken oder mit den Zifferntasten 1 bis 6; jeder Name zeigt seine Ziffer. Eine falsche Wahl wirkt wie im Ziehquiz: Der gewählte Ort blinkt rot, der richtige Name wird gezeigt, die Ortskarte öffnet sich. Beide Arten zählen für dieselben Stufen. Ein Wechsel beginnt eine neue Runde; die Wahl wird gespeichert. Das Tutorial verwendet immer **Namen platzieren**.
+**Auf Karte finden** und **Namen wählen**, zwei verbundene Knöpfe unter der Kartenauswahl, wählen, wie das Quiz fragt. Bei **Namen wählen** leuchtet ein Ort blau auf, und die Ablage bietet seinen Namen unter vier Namen an; die anderen sind seine nächsten Nachbarn. Ab 60 % gewusst sind es fünf, ab 85 % sechs Namen. Wähle durch Tippen, Klicken oder mit den Zifferntasten 1 bis 6; jeder Name zeigt seine Ziffer. Eine falsche Wahl wirkt wie im Ziehquiz: Der gewählte Ort blinkt rot, der richtige Name wird gezeigt, die Ortskarte lässt sich öffnen. Beide Arten zählen für dieselben Stufen. Ein Wechsel beginnt eine neue Runde; die Wahl wird gespeichert. Das Tutorial verwendet immer **Auf Karte finden**.
 
-Zum Platzieren brauchst du Maus, Touchpad, Finger oder Stift; einen Namen in der Ablage kannst du auch mit Tab und Enter aufnehmen. **Orte benennen** lässt sich ganz mit der Tastatur spielen.
+Zum Platzieren brauchst du Maus, Touchpad, Finger oder Stift; einen Namen in der Ablage kannst du auch mit Tab und Enter aufnehmen. **Namen wählen** lässt sich ganz mit der Tastatur spielen.
 
 Du kannst in die Übersicht schauen und zum Quiz zurückkehren, ohne die laufende Runde zu verlieren. Bereits beantwortete Orte ändern ihren Lernstand sofort. Wenn du die Karte ganz verlässt, wird für noch nicht bearbeitete Namen kein abgeschlossener Rundenausgang erfunden.
 
@@ -263,6 +265,8 @@ Das Tutorial verwendet Italien — Regionen als getrennte Übung, die den echten
 
 ![Die Begrüßung des Tutorials](manual/tutorial.jpg)
 
+Die Übung beginnt direkt im Italien-Quiz mit fünf Schritten (Zeilen 9–13). Platziere Sicilia, mache absichtlich einen Fehler und schlage den Namen in der Übersicht nach. **Italien spielen — Regionen** startet das echte Quiz ohne Übungsergebnisse. **Bedienung erkunden** zeigt die Kartenauswahl und weitere Funktionen (1–8 und 14).
+
 | Schritt | Handlung |
 |---|---|
 | 1 | Europa auf der Weltkarte auswählen |
@@ -280,7 +284,7 @@ Das Tutorial verwendet Italien — Regionen als getrennte Übung, die den echten
 | 13 | Die Erklärung zu den Stufen lesen und weitergehen |
 | 14 | Tour öffnen |
 
-Erfolgreiche Handlungen führen zum nächsten Schritt. Eine reine Erklärung nutzt den Knopf zum Weitergehen. Zurück führt zum vorherigen Schritt. **Tutorial beenden** oder Esc beendet die Übung und stellt das normale Spiel wieder her, ohne Übungsergebnisse zu übernehmen. Die letzte Karte bietet **Fertig** zum Beenden und **Nochmal** zum Wiederholen. Wenn du während der Übung anderswohin wechselst, kannst du zum vorgesehenen Ablauf zurückkehren. Auf Touchscreens sprechen die Hinweise von Tippen und Gesten anstelle der Maus.
+Erfolgreiche Handlungen führen zum nächsten Schritt. Eine reine Erklärung nutzt den Knopf zum Weitergehen. Zurück führt zum vorherigen Schritt. **Tutorial beenden** oder Esc beendet die Übung und stellt das normale Spiel wieder her, ohne Übungsergebnisse zu übernehmen. Die letzte Karte bietet **Italien spielen — Regionen** (früher **Fertig**) zum Spielen und **Nochmal** zum Wiederholen. Wenn du während der Übung anderswohin wechselst, kannst du zum vorgesehenen Ablauf zurückkehren. Auf Touchscreens sprechen die Hinweise von Tippen und Gesten anstelle der Maus.
 
 ## 16. Sprachen
 
