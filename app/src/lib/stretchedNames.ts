@@ -220,6 +220,12 @@ export class StretchedNames {
 		this.names.delete(id);
 	}
 
+	/** The place whose stretched name is drawn by this element, if any (#393). */
+	idOf(element: Element): string | undefined {
+		for (const [id, drawn] of this.names) if (drawn.text === element) return id;
+		return undefined;
+	}
+
 	destroy(): void {
 		for (const id of [...this.names.keys()]) this.delete(id);
 		this.map.off('render', this.draw);
