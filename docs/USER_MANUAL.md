@@ -528,9 +528,10 @@ pointer is, as before.
 ### Tapping instead of dragging
 
 You don't have to drag. Tap (or click) a name in the tray to pick it up: it
-lifts and is outlined, and the line "Now tap its place on the map" appears.
-Then tap its place on the map. To let the name go without answering, tap it
-again, tap the tray's empty space, or press Escape.
+lifts and is outlined, and the game asks for its place by name, with a line
+such as "Tap Midtjylland on the map". Then tap its place on the map. To let
+the name go without answering, tap it again, tap the tray's empty space, or
+press Escape.
 
 ![Midtjylland selected: the game asks you to tap its place on the map](manual/quiz-selected.jpg)
 

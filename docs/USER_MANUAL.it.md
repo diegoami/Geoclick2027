@@ -184,7 +184,7 @@ Con il mouse, passa sopra un nome per ingrandirlo. Sullo schermo tattile, toccal
 
 Premi un nome nel vassoio, trascinalo sulla regione o sul punto della città e rilascialo. Il nome segue il puntatore; il colore blu evidenzia il luogo sopra cui ti trovi, senza suggerire se la risposta sia corretta. Sullo schermo tattile il nome resta sollevato sopra il dito, con un piccolo spillo cerchiato d’arancione sotto: conta il punto dello spillo, così il dito non nasconde il luogo. Vicino al bordo superiore lo spillo passa sotto il dito. Con il mouse conta la punta del puntatore.
 
-Invece di trascinare puoi toccare o cliccare un nome nel vassoio: si solleva, viene contornato e compare «Ora tocca il suo posto sulla mappa». Poi tocca il suo posto. Per lasciarlo andare tocca di nuovo il nome, lo spazio vuoto del vassoio o premi Esc. Valgono le stesse regole del rilascio. Spostare la mappa non conta come risposta.
+Invece di trascinare puoi toccare o cliccare un nome nel vassoio: si solleva, viene contornato e il gioco chiede il suo posto per nome, per esempio «Tocca Midtjylland sulla mappa». Poi tocca il suo posto. Per lasciarlo andare tocca di nuovo il nome, lo spazio vuoto del vassoio o premi Esc. Valgono le stesse regole del rilascio. Spostare la mappa non conta come risposta.
 
 - Una risposta corretta colloca il nome e lo rimuove dal vassoio.
 - Una risposta errata conclude il turno di quel nome: non ci sono secondi tentativi nella stessa prova. Il luogo raggiunto lampeggia in rosso e il nome viene collocato nella posizione corretta, in marrone dorato anziché nel verde delle risposte giuste. Tocca **Scopri di più** per aprire la scheda.

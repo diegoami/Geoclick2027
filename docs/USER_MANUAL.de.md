@@ -186,7 +186,7 @@ Mit der Maus kannst du auf einen Namen zeigen, um ihn zu vergrößern. Auf einem
 
 Drücke auf einen Namen in der Ablage, ziehe ihn auf seine Region oder den Stadtpunkt und lass los. Der Name folgt dem Zeiger. Die blaue Hervorhebung zeigt nur, über welchem Gebiet du bist, nicht ob die Antwort stimmt. Auf einem Touchscreen schwebt der Name über deinem Finger, mit einer kleinen orange umrandeten Nadel darunter; die Nadel ist der Punkt, der zählt, damit dein Finger den Ort nicht verdeckt. Am oberen Bildschirmrand steht die Nadel unter dem Finger. Mit der Maus zählt die Zeigerspitze.
 
-Statt zu ziehen kannst du einen Namen in der Ablage antippen oder anklicken: Er hebt sich ab, wird umrandet, und „Tippe jetzt auf seinen Ort auf der Karte“ erscheint. Tippe dann auf seinen Ort. Ein zweiter Tipp auf den Namen, ein Tipp auf die leere Ablage oder Esc lässt ihn wieder los. Es gelten dieselben Regeln wie beim Ziehen. Die Karte zu verschieben zählt nicht als Antwort.
+Statt zu ziehen kannst du einen Namen in der Ablage antippen oder anklicken: Er hebt sich ab, wird umrandet, und das Spiel fragt seinen Ort mit Namen ab, etwa „Tippe auf Midtjylland auf der Karte“. Tippe dann auf seinen Ort. Ein zweiter Tipp auf den Namen, ein Tipp auf die leere Ablage oder Esc lässt ihn wieder los. Es gelten dieselben Regeln wie beim Ziehen. Die Karte zu verschieben zählt nicht als Antwort.
 
 - Richtig platziert bleibt der Name auf der Karte und verschwindet aus der Ablage.
 - Ein falscher Abwurf beendet den Zug dieses Namens; in derselben Runde gibt es keinen zweiten Versuch. Der getroffene Ort blinkt rot, und der Name wird an der richtigen Stelle gezeigt, goldbraun statt grün. Mit **Mehr erfahren** öffnest du die Ortskarte.
