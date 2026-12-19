@@ -5,7 +5,7 @@ installing or running it. Every screen is shown with a screenshot, and every
 button, label and message is explained: what it looks like, what it does, and
 what the player sees in return. Geoclick is made by Diego Amicabile.
 
-It describes **Geoclick v1.4.0**, including the current fixes on main. The
+It describes **Geoclick v1.4.1**, including the current fixes on main. The
 running version and build identifier appear in the small version badge and on
 the About page.
 
@@ -215,7 +215,7 @@ and a screen reader reads it:
 - **Exit**: closes the app, in the Windows and Android apps only.
 
 **The version badge**, in small grey type at the top right, shows the version
-number and a short build code, for example `v1.4.0 · <build>`. It is useful
+number and a short build code, for example `v1.4.1 · <build>`. It is useful
 when reporting a problem.
 
 ### Choosing a map on the world map
@@ -1133,7 +1133,7 @@ offer box itself normally stays dismissed when storage is available, but can
 return in a later session if that choice could not be stored.
 
 **Which version do I have?** Look at the grey badge at the top right of any screen
-but the start screen, or at the About page, for example `v1.4.0 · <build>`.
+but the start screen, or at the About page, for example `v1.4.1 · <build>`.
 
 **Windows says the installer is from an unknown publisher.** It isn't
 code-signed; choose *More info*, then *Run anyway*.
