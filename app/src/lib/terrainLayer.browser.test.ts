@@ -7,7 +7,7 @@ import { tick } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 import type * as maplibregl from 'maplibre-gl';
 import { getLanguage, setLanguage } from './i18n.svelte';
-import { TERRAIN_SOURCE, TerrainLayer } from './terrainLayer';
+import { TERRAIN_SOURCE, TerrainLayer, quizNames } from './terrainLayer';
 import TerrainLanguageFixture from './terrainLanguage.fixture.svelte';
 
 // The popup MapLibre would create, without a map or a WebGL context - the
@@ -341,6 +341,52 @@ describe('terrain labels and the language', () => {
 		await layer.setVisible(true);
 		expect(map.layerDefinitions.has('sea-chart-decoration')).toBe(false);
 		expect(map.visibility.get('sea-fill')).toBe('visible');
+	});
+
+	// #364, #380: a range or a sea named like an answer would give it away,
+	// whichever of its names the map is showing.
+	it('draws no label for a terrain feature named like a quiz answer', async () => {
+		const map = fakeMap({
+			physical_labels: [
+				FEATURES.physical_labels[0],
+				{
+					properties: { name: 'Calabria', name_it: 'calabria', name_de: 'Kalabrien', rank: 2 },
+					geometry: { type: 'Point', coordinates: [16.5, 39] }
+				},
+				{
+					properties: { name: 'Calabre Coast', name_it: 'Calabre', rank: 3 },
+					geometry: { type: 'Point', coordinates: [16, 39] }
+				},
+				{
+					properties: { name: 'Aspromonte', name_it: 'Aspromonte', name_de: 'Kalabrien', rank: 4 },
+					geometry: { type: 'Point', coordinates: [15.9, 38.3] }
+				},
+				{
+					properties: {
+						name: 'Tyrrhenian Sea',
+						name_it: 'Mar Tirreno',
+						name_de: 'Tyrrhenisches Meer',
+						rank: 5
+					},
+					geometry: { type: 'Point', coordinates: [15, 39.5] }
+				}
+			],
+			peaks: [],
+			lines: []
+		});
+		const layer = new TestTerrainLayer(map, 'test-map');
+		layer.hiddenNames = quizNames([
+			{ name: 'Calabria', aliases: ['Calabre'], names: { de: 'Kalabrien' } }
+		]);
+
+		await layer.setVisible(true);
+		expect(layer.labels()).toEqual(['Alps', 'Tyrrhenian Sea']);
+
+		layer.refreshLabels('de');
+		expect(layer.labels()).toEqual(['Alpen', 'Tyrrhenisches Meer']);
+
+		layer.refreshLabels('it');
+		expect(layer.labels()).toEqual(['Alpi', 'Mar Tirreno']);
 	});
 });
 

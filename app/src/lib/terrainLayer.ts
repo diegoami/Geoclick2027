@@ -193,8 +193,8 @@ function labelFor(properties: Record<string, unknown>, language: Language): stri
 }
 
 /**
- * Adds or removes the Terrain layer on a live map. One instance per map
- * view; `setVisible` is what the button calls.
+ * Every name a quiz answer can be shown under - its own, its aliases and its
+ * other languages - normalised as `normalizeName` has it.
  */
 export function quizNames(
 	targets: Pick<import('./mapDefinition').Target, 'name' | 'names' | 'aliases'>[]
@@ -202,13 +202,25 @@ export function quizNames(
 	return new Set(
 		targets
 			.flatMap((t) => [t.name, ...t.aliases, ...Object.values(t.names ?? {})])
+			// A river target carries a language it does not have as undefined.
+			.filter((name): name is string => typeof name === 'string')
 			.map(normalizeName)
 	);
 }
 function normalizeName(name: string) {
 	return name.trim().normalize('NFC').toLowerCase();
 }
+
+/**
+ * Adds or removes the Terrain layer on a live map. One instance per map
+ * view; `setVisible` is what the button calls.
+ */
 export class TerrainLayer {
+	/**
+	 * The quiz's answers (#364). A terrain feature named like one of them, in
+	 * any language the map can show, gets no label: the label would give the
+	 * answer away.
+	 */
 	hiddenNames?: ReadonlySet<string>;
 
 	private popups: maplibregl.Popup[] = [];
