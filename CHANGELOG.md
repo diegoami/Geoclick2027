@@ -21,8 +21,12 @@ For players:
 Under the hood:
 
 - Rivers (#361) and first-play improvements (#374, #375) follow v1.3.1. Saved progress and the learning algorithm are unchanged since v1.3.1. The river hit tolerance is the one #361 introduced; #374 and #375 left it as it was.
-- The independent review of candidate `b48a358` (round 1) returned AGREE with six findings, none to fix before the tag: #378, #379 and #382 are fixed above, #380 and #381 gained the tests they lacked, and #383 (a MAPS.md sentence on Terrain's default) is out of scope and waits for the next release. The details are on milestone #377.
+- The independent review of candidate `b48a358` (round 1) returned AGREE with six findings, none to fix before the tag. #378 and #379 are fixed above; the tutorial table and the three manuals quote the release's copy again (#382); #380 and #381 gained the tests they lacked; #383 (a MAPS.md sentence on Terrain's default) is out of scope and waits for the next release. Round 2 agreed to the candidate with those fixes. The details are on milestone #377.
 - The participant pilot (#347) remains separate. Physical-phone river targeting still needs confirmation.
+
+Release scope and verification:
+
+- Published from reviewed tag `v1.4.0` / `34aa268e81f1785f8a5b2454f84558020602426d`: [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.4.0), [milestone #377](https://github.com/diegoami/Geoclick2027/issues/377). MiniMax-M4 recorded AGREE on `b48a358` in round 1 and deepseek-v4.1-flash AGREE on the candidate in round 2, after #384 to #390 fixed #378 to #382 and took some of the review's nits; #383 remained out of scope. The tag-push gates passed again. The candidate's setup installed on Windows over v1.3.1 and answered Italy — Rivers in both directions, with the Dora Baltea fact card in EN, DE and IT and no request outside the app. Its signed APK updated v1.3.1 in place on the `Medium_Phone` emulator with the device offline, with the same answers and fact cards in three languages. The candidate HTML5 ZIP passed nested byte-range serving (HTTP 206), the Rivers quiz, a reload and the manual pictures in EN, DE and IT. Final artifacts were rebuilt from the tag and all six uploaded SHA-256 digests match. The MSI was built but not installed; no physical phone (so #372 stays open), participant pilot or live deployment check is claimed.
 
 ## v1.3.1 — 2026-12-15 — Clearer first play for public launch
 
