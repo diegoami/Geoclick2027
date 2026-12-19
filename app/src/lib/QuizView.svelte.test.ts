@@ -17,6 +17,7 @@ import { createInMemoryProgressRepository, todayLocalDate } from './progressRepo
 import type { ProgressRepository, QuizProgressWriter } from './progressRepository';
 import { forgetRound } from './quizRound';
 import { quizMode, setQuizMode } from './mapPrefs.svelte';
+import type { MapDefinition } from './mapDefinition';
 
 const fake = vi.hoisted(() => {
 	type Point = [number, number];
@@ -57,9 +58,49 @@ const fake = vi.hoisted(() => {
 		tourOrder: targets.map((t) => t.id)
 	};
 
+	// A Rivers map (#381): sixteen straight courses 20 px apart, further than
+	// the 13 px an answer may be off. As in the bundled files a river's id is
+	// a slug and its course is named, so the river hit and the river asked
+	// for are not the same string.
+	const RIVER_NAMES = [...NAMES, ...MORE];
+	const courseY = (name: string) => 70 + RIVER_NAMES.indexOf(name) * 20;
+	const riverTargets = RIVER_NAMES.map((name) => ({
+		id: 'river-' + name.toLowerCase(),
+		name,
+		type: 'river' as const,
+		tier: 1,
+		aliases: [],
+		centroid: [220, courseY(name)] as [number, number],
+		bbox: [40, courseY(name), 400, courseY(name)] as [number, number, number, number]
+	}));
+	const riverMapDef: MapDefinition = {
+		id: 'test-rivers',
+		name: 'Test rivers',
+		country: 'test',
+		attribution: '',
+		tiles: '',
+		targets: riverTargets,
+		tourOrder: riverTargets.map((t) => t.id),
+		bounds: [40, 70, 400, courseY(MORE[MORE.length - 1])],
+		riverLines: riverTargets.map((target) => ({
+			id: target.name,
+			geometry: {
+				type: 'MultiLineString',
+				coordinates: [
+					[
+						[40, courseY(target.name)],
+						[400, courseY(target.name)]
+					]
+				]
+			}
+		}))
+	};
+
 	const state = {
 		container: undefined as HTMLElement | undefined,
 		repository: undefined as ProgressRepository | undefined,
+		// The map to open instead of the region map, for one test.
+		mapDef: undefined as MapDefinition | undefined,
 		// The map's own listeners (a tap on the map, #260), by event type.
 		handlers: {} as Record<string, ((e: { point: { x: number; y: number } }) => void)[]>,
 		// The place lit up by quizHover: the one Name-it mode asks about (#264).
@@ -132,7 +173,7 @@ const fake = vi.hoisted(() => {
 		}
 	}
 
-	return { mapDef, state, createMap, Popup };
+	return { mapDef, riverMapDef, courseY, state, createMap, Popup };
 });
 
 vi.mock('maplibre-gl', () => ({
@@ -156,7 +197,7 @@ vi.mock('maplibre-gl', () => ({
 	}
 }));
 vi.mock('./geoclickMap', () => ({
-	fetchMapDefAndStyle: async () => ({ mapDef: fake.mapDef, style: {} }),
+	fetchMapDefAndStyle: async () => ({ mapDef: fake.state.mapDef ?? fake.mapDef, style: {} }),
 	createMap: fake.createMap
 }));
 vi.mock('./progressRepository', async (importOriginal) => {
@@ -184,13 +225,12 @@ const slipNames = () =>
 const placedNames = () =>
 	[...fake.state.container!.querySelectorAll('.maplibregl-popup')].map((p) => p.textContent);
 
-/** Drags the named slip onto a region, the way a mouse does. pointerId 1 is
- * the mouse's own: setPointerCapture rejects a synthetic touch. */
-async function drop(name: string, onto: string) {
+/** Lets the named slip go at a point of the map container, in px. pointerId 1
+ * is the mouse's own: setPointerCapture rejects a synthetic touch. */
+function dropAt(name: string, x: number, y: number) {
 	const slip = [...document.querySelectorAll<HTMLElement>('.slip')].find(
 		(s) => s.textContent?.trim() === name
 	)!;
-	const target = fake.mapDef.targets.find((t) => t.name === onto)!;
 	const box = fake.state.container!.getBoundingClientRect();
 	const from = slip.getBoundingClientRect();
 	const event = (type: string, clientX: number, clientY: number) =>
@@ -203,9 +243,13 @@ async function drop(name: string, onto: string) {
 			clientY
 		});
 	slip.dispatchEvent(event('pointerdown', from.left + 5, from.top + 5));
-	slip.dispatchEvent(
-		event('pointerup', box.left + target.centroid[0], box.top + target.centroid[1])
-	);
+	slip.dispatchEvent(event('pointerup', box.left + x, box.top + y));
+}
+
+/** Drags the named slip onto a region, the way a mouse does. */
+async function drop(name: string, onto: string) {
+	const target = fake.mapDef.targets.find((t) => t.name === onto)!;
+	dropAt(name, target.centroid[0], target.centroid[1]);
 	await expect.poll(() => slipNames()).not.toContain(name);
 }
 
@@ -240,7 +284,12 @@ describe('QuizView (FT-59)', () => {
 		saveSummary = vi.spyOn(repository, 'saveLastSessionSummary');
 		fake.state.repository = repository;
 	});
-	afterEach(() => forgetRound(MAP_ID));
+	// The fake map's `off` does nothing, so a view unmounted between tests
+	// leaves its listeners behind: drop them with its round.
+	afterEach(() => {
+		forgetRound(MAP_ID);
+		fake.state.handlers = {};
+	});
 
 	it('captures actual answer operations and one completion across a resumed sitting', async () => {
 		const answer = vi.fn<QuizProgressWriter['answer']>(async () => undefined),
@@ -511,6 +560,75 @@ describe('QuizView (FT-59)', () => {
 			targetId: name.toLowerCase(),
 			...rate(undefined, 'good', todayLocalDate())
 		});
+	});
+
+	// #381: a Rivers map has no regions to query, so the answer is the course
+	// nearest the point, and it is right when that course is the river asked
+	// for. Hover is exact (7 px); an answer may be 13 px off.
+	it('scores a river by the course it lands on, with a tap or a drop (#381)', async () => {
+		const RIVER_ID = fake.riverMapDef.id;
+		const idOf = (name: string) => 'river-' + name.toLowerCase();
+		const y = fake.courseY;
+		const tapAt = (x: number, at: number) => {
+			for (const fn of fake.state.handlers.click ?? []) fn({ point: { x, y: at } });
+		};
+		const saved = () => saveCardState.mock.calls.at(-1);
+		fake.state.mapDef = fake.riverMapDef;
+		try {
+			const screen = await render(QuizView, { mapId: RIVER_ID });
+			await expect.poll(() => slipNames().length).toBe(10);
+			const today = todayLocalDate();
+
+			// With a slip selected, the course lights up within 7 px of the
+			// pointer and not at 10; a tap answers within 13 px of a course.
+			const [name] = slipNames();
+			await screen.getByRole('button', { name, exact: true }).click();
+			const hover = (at: number) =>
+				fake.state.handlers.mousemove!.at(-1)!({ point: { x: 220, y: y(name) + at } });
+			hover(5);
+			await expect.poll(() => fake.state.hovered).toBe(name);
+			hover(10);
+			await expect.poll(() => fake.state.hovered).toBeUndefined();
+			tapAt(220, y(name) + 9);
+			await expect.poll(slipNames).not.toContain(name);
+			await expect
+				.poll(saved)
+				.toEqual([RIVER_ID, { targetId: idOf(name), ...rate(undefined, 'good', today) }]);
+
+			// A drop on the course asked for is right. One on a neighbour's
+			// course is a miss that names both rivers and offers the fact.
+			await expect.poll(() => slipNames().length).toBe(10);
+			const [own, other] = slipNames();
+			dropAt(own, 220, y(own));
+			await expect.poll(slipNames).not.toContain(own);
+			await expect
+				.poll(saved)
+				.toEqual([RIVER_ID, { targetId: idOf(own), ...rate(undefined, 'good', today) }]);
+
+			await expect.poll(() => slipNames().length).toBe(10);
+			dropAt(other, 220, y(own));
+			await expect
+				.element(screen.getByText(new RegExp(`Your answer: ${own}\\. Correct answer: ${other}\\.`)))
+				.toBeVisible();
+			await expect.element(screen.getByText('Read fact')).toBeVisible();
+			await expect
+				.poll(saved)
+				.toEqual([RIVER_ID, { targetId: idOf(other), ...rate(undefined, 'again', today) }]);
+			await expect
+				.poll(() => fake.state.repository!.getMapRecords(RIVER_ID))
+				.toEqual({ confusions: [{ targetId: idOf(other), chosenId: idOf(own), count: 1 }] });
+
+			// A drop on no course at all records nothing and keeps the slip.
+			await expect.poll(() => slipNames().length).toBe(10);
+			const [loose] = slipNames();
+			dropAt(loose, 20, y(loose));
+			expect(slipNames()).toContain(loose);
+			expect(saveCardState).toHaveBeenCalledTimes(3);
+		} finally {
+			fake.state.mapDef = undefined;
+			fake.state.hovered = undefined;
+			forgetRound(RIVER_ID);
+		}
 	});
 
 	it('lets a selected slip go on a second tap, and ignores map taps with none selected', async () => {
