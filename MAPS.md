@@ -151,7 +151,9 @@ geography's scale. Update `CURATED` in the builder after checking the set
 for distinct courses and recognizable names. The second command writes the
 bundled geometry and availability manifest. Facts come from the [CC0 Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing)
 snapshot and original notes in `data/rivers/`. The snapshot retains river and
-related-place item IDs. The notes retain source links and original English,
+related-place item IDs, and leaves out a related place whose English label is
+only a generic term, such as a confluence or the source of the river itself
+(#379). The notes retain source links and original English,
 German and Italian text. The map geometry supplies nearby city context and
 a measured visible stretch where structured claims are unavailable.
 
