@@ -700,6 +700,37 @@ describe('QuizView (FT-59)', () => {
 		);
 		expect(saveRecords).toHaveBeenCalledWith(MAP_ID, { bestTimeMs: expect.any(Number) });
 	});
+	// #392: a name the round has put on the map is ruled out by looking, not by
+	// knowing, so it is not offered while others are still to be found.
+	it('does not offer a name that is already on the map in Name-it mode (#392)', async () => {
+		// The picks made fixed, so the questions are the same every time.
+		const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+		try {
+			const screen = await mount();
+			await screen.getByRole('button', { name: 'Pick the name' }).click();
+			const choices = () =>
+				[...document.querySelectorAll<HTMLElement>('[data-testid="choice"]')].map((c) =>
+					c.textContent?.replace(/^\s*\d+\s*/, '').trim()
+				);
+			const placed: string[] = [];
+			for (let question = 0; question < 4; question++) {
+				await expect.poll(() => fake.state.hovered).toBeDefined();
+				await expect.poll(() => choices().length).toBe(4);
+				const asked = fake.state.hovered!;
+				expect(choices()).toContain(asked);
+				// Twelve names or more are still to be found: none already on the
+				// map is offered.
+				expect(choices().filter((c) => placed.includes(c))).toEqual([]);
+				placed.push(asked);
+				window.dispatchEvent(
+					new KeyboardEvent('keydown', { key: String(choices().indexOf(asked) + 1) })
+				);
+				await expect.poll(() => saveCardState.mock.calls.length).toBe(question + 1);
+			}
+		} finally {
+			random.mockRestore();
+		}
+	});
 	it('asks for the name of a lit-up place in Name-it mode, and keeps the choice (#264)', async () => {
 		const screen = await mount();
 		await screen.getByRole('button', { name: 'Pick the name' }).click();

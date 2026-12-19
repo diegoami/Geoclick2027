@@ -4,6 +4,11 @@
 // the better the map is known, the more names are on offer - the same ladder
 // the tray's hand climbs the other way (difficulty.ts).
 //
+// A name the round has already put on the map is not offered while nearer
+// names are still to be found (#392): it is ruled out by looking, not by
+// knowing. It fills the count only near the end of a round, when too few
+// names remain.
+//
 // Pure: no DOM, no map. QuizView owns the highlight and the buttons.
 
 import type { Level } from './difficulty';
@@ -39,14 +44,22 @@ export function nearestOthers(places: readonly Place[], id: string, count: numbe
 		.map((p) => p.id);
 }
 
-/** The names on offer for `askedId`: it and its nearest neighbours, shuffled. */
+/**
+ * The names on offer for `askedId`: it and its nearest neighbours, shuffled.
+ * Neighbours already on the map (`onMap`) come last, so they are offered
+ * only when fewer than `count - 1` others remain (#392).
+ */
 export function choicesFor(
 	places: readonly Place[],
 	askedId: string,
 	count: number,
-	random: () => number = Math.random
+	random: () => number = Math.random,
+	onMap: ReadonlySet<string> = new Set()
 ): string[] {
-	const ids = [askedId, ...nearestOthers(places, askedId, count - 1)];
+	const neighbours = nearestOthers(places, askedId, places.length);
+	const waiting = neighbours.filter((id) => !onMap.has(id));
+	const shown = neighbours.filter((id) => onMap.has(id));
+	const ids = [askedId, ...[...waiting, ...shown].slice(0, count - 1)];
 	for (let i = ids.length - 1; i > 0; i--) {
 		const j = Math.floor(random() * (i + 1));
 		[ids[i], ids[j]] = [ids[j], ids[i]];
