@@ -169,8 +169,27 @@
 	function askNext(preferred: readonly string[]) {
 		const [next] = refillHand(pendingIds(), [], 1, Math.random, preferred);
 		asking = next;
-		choices = next && mapDef ? choicesFor(mapDef.targets, next, choiceCount(level)) : [];
+		choices =
+			next && mapDef
+				? choicesFor(mapDef.targets, next, choiceCount(level), Math.random, namesOnMap())
+				: [];
 		showAsked();
+	}
+
+	/**
+	 * The names the round has put on the map: answered, or placed at the start
+	 * of a practice round (#265). They are offered last (#392): one of them is
+	 * ruled out by looking at the map, not by knowing the place.
+	 */
+	function namesOnMap(): ReadonlySet<string> {
+		const items = session?.items ?? [];
+		const answered = items.filter((i) => i.status !== 'pending').map((i) => i.target.id);
+		// A practice round starts with the known names placed (paintKnown).
+		const asked = new Set(items.map((i) => i.target.id));
+		const knownAtStart = practice
+			? (mapDef?.targets ?? []).filter((t) => !asked.has(t.id)).map((t) => t.id)
+			: [];
+		return new Set([...answered, ...knownAtStart]);
 	}
 
 	// A pulsing "?" on the place asked about. The hover blue alone sits too

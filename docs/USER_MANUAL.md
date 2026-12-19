@@ -674,7 +674,8 @@ The quiz can also ask the other way round. Below the map selector, two joined
 buttons choose how it asks: **Find on map** (the quiz described so far) and
 **Pick the name**. In **Pick the name**, one place on the map lights up blue, and
 the tray offers its name among four names. The other names are its nearest
-neighbours, so you can't guess by distance. As you learn the map, the choice
+neighbours among the names not yet on the map, so you can't guess by
+distance or by what the round has already shown. As you learn the map, the choice
 grows to five names (from 60 % known) and six (from 85 %).
 
 ![Pick the name: a region lights up and the tray offers numbered answers](manual/quiz-name-places.jpg)

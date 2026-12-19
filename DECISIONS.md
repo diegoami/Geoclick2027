@@ -2788,3 +2788,23 @@ from the persistent Appearance text preference and geographic map zoom.
   it would still miss a name moved further off.
 - **Found by:** the owner, the day v1.4.0 was released. The "Before the tag"
   checks of #377 exercised the Quiz and its fact card, not Known or Overview.
+
+## Pick the name offers names still to be found (2026-12-19, #392)
+
+- **The rule:** the wrong names on offer in "Pick the name" are the asked
+  place's nearest neighbours among the names not yet on the map in this
+  round. Names already on the map, placed right or shown after a miss, are
+  offered only when too few others remain to fill the count
+  (`app/src/lib/nameIt.ts`; `namesOnMap` in `QuizView.svelte`).
+- **Why:** #264 chose the nearest places so that the choice is made on
+  knowledge rather than on distance. It did not look at what the round had
+  shown, and a name already written elsewhere on the map is ruled out by
+  looking. On a fourteen-river map with three wrong names on offer, a good
+  share of an asked river's neighbours are on the map by the middle of a
+  round. "Find on map" always offered names still to be found only.
+- **What it costs:** late in a round the wrong names lie farther from the
+  asked place, which helps a player who knows where those are. That is the
+  smaller give-away of the two. The count is unchanged (`CHOICE_COUNTS`). A
+  practice round starts with the known names placed (#265), so they are left
+  out too.
+- **Found by:** the owner, the day v1.4.0 was released.

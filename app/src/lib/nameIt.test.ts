@@ -31,4 +31,36 @@ describe('Name-it choices (#264)', () => {
 	it('offers what there is on a map smaller than the count', () => {
 		expect(choicesFor(places.slice(0, 2), 'centre', 6)).toHaveLength(2);
 	});
+
+	it('leaves out a name already on the map while others are still to be found (#392)', () => {
+		// `near` is the nearest to `centre` and is on the map: `far`, the farthest,
+		// is offered before it.
+		expect([...choicesFor(places, 'centre', 4, () => 0, new Set(['near']))].sort()).toEqual([
+			'centre',
+			'east',
+			'far',
+			'north'
+		]);
+	});
+
+	it('offers names already on the map only to keep the count, nearest first (#392)', () => {
+		const onMap = new Set(['near', 'east', 'north']);
+		// Only `far` is left to be found: `near`, the nearest shown, fills the count.
+		expect([...choicesFor(places, 'centre', 4, () => 0, onMap)].sort()).toEqual([
+			'centre',
+			'east',
+			'far',
+			'near'
+		]);
+		// With one more wanted, `east`, the next nearest shown, comes too.
+		expect([...choicesFor(places, 'centre', 5, () => 0, onMap)].sort()).toEqual(
+			places.map((p) => p.id).sort()
+		);
+	});
+
+	it('always offers the name asked for', () => {
+		expect(
+			[...choicesFor(places, 'centre', 4, () => 0, new Set(['centre', 'near']))].sort()
+		).toEqual(['centre', 'east', 'far', 'north']);
+	});
 });
