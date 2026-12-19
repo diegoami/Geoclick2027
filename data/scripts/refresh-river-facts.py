@@ -84,6 +84,18 @@ def clean_label(entity):
     }
 
 
+# A related place that is only a generic term says nothing a player could
+# find on a map ("It rises near confluence.", #379). Its fact is left out and
+# the card falls back to the map's own context.
+GENERIC_LABELS = ("confluence",)
+GENERIC_LABEL_PREFIXES = ("source of",)
+
+
+def generic_label(labels):
+    label = labels.get("en", "").strip().casefold()
+    return label in GENERIC_LABELS or label.startswith(GENERIC_LABEL_PREFIXES)
+
+
 def main():
     assets = ROOT / "app/static/rivers"
     source_items = defaultdict(set)
@@ -112,7 +124,7 @@ def main():
         for label in ITEM_PROPERTIES.keys() & row.keys():
             related_item = row[label]
             translated = labels.get(related_item, {})
-            if "en" not in translated:
+            if "en" not in translated or generic_label(translated):
                 del row[label]
             else:
                 row[label] = {"item": related_item, **translated}
