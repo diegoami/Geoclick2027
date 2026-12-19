@@ -5,6 +5,21 @@ day-to-day build log and [`DECISIONS.md`](DECISIONS.md) for the reasoning
 behind product/design choices — this file is the release-facing summary,
 one entry per tagged version on `main`.
 
+## v1.4.1 — 2026-12-19 — Two fixes for Rivers maps
+
+**On a Rivers map, a river's name answers a tap, and "Pick the name" keeps to names still to be found.**
+
+For players:
+
+- In **Known** and **Overview** of a Rivers map, tap a river's name to open its fact card. Until now only the thin course answered, and a tap beside a name could open a neighbouring river's card (#393).
+- In **Pick the name**, the wrong names on offer are the nearest ones still to be found. A name already written on the map is no longer offered while others remain, so the answer cannot be had by looking at the map (#392).
+
+Under the hood:
+
+- Both were found by the owner the day v1.4.0 came out. Each has a browser test that fails on v1.4.0's code, and a DECISIONS.md entry: "A tap on a name is a tap on that place" and "Pick the name offers names still to be found".
+- Nothing else changes: no map data, no saved progress, no learning algorithm.
+- Not in this patch: #383 (a stale MAPS.md sentence on Terrain's default), the physical-phone check for #372, and whether the start screen's "Pick a map" line should show to a player who has nothing to suggest (#378).
+
 ## v1.4.0 — 2026-12-19 — Rivers and a clearer first round
 
 **Explore 603 river targets across 52 maps and learn how to play with a practice round in Italy.**
