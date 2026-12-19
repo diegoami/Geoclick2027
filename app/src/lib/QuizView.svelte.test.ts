@@ -502,7 +502,7 @@ describe('QuizView (FT-59)', () => {
 		const slip = screen.getByRole('button', { name, exact: true });
 		await slip.click();
 		await expect.element(slip).toHaveAttribute('aria-pressed', 'true');
-		await expect.element(screen.getByText('Now tap its place on the map')).toBeVisible();
+		await expect.element(screen.getByText(`Tap ${name} on the map`)).toBeVisible();
 		tapMap(name);
 		await expect.poll(slipNames).not.toContain(name);
 		expect(saveCardState).toHaveBeenLastCalledWith(MAP_ID, {

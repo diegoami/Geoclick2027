@@ -16,6 +16,7 @@
 	import { createProgressRepository } from './progressRepository';
 	import { tapOverride, visibleTier } from './shownNames';
 	import {
+		studyQueue,
 		clearNameOverrides,
 		hasNameOverrides,
 		nameOverride,
@@ -30,6 +31,7 @@
 	import { publishBottomOverlay } from './mapBottomOverlay';
 	import { forgetRound } from './quizRound';
 
+	import { resolve } from './appPaths';
 	let { mapId }: { mapId: string } = $props();
 
 	let container: HTMLDivElement;
@@ -41,6 +43,13 @@
 	let terrain = $state<TerrainLayer | undefined>(undefined);
 	let mapDef = $state<MapDefinition | undefined>(undefined);
 	let error = $state<string | undefined>(undefined);
+	let studyIndex = $state(0);
+	const review = $derived(studyQueue.mapId === mapId ? studyQueue.ids : []);
+	const current = $derived(mapDef?.targets.find((t) => t.id === review[studyIndex]));
+	function nextMiss() {
+		studyIndex = (studyIndex + 1) % review.length;
+		if (current) map?.easeTo({ center: current.centroid });
+	}
 	let selectedFeatureId: number | string | undefined;
 	// The fact box (FT-35), on the click that already reveals the name.
 	let facts = $state<Facts>({});
@@ -127,6 +136,7 @@
 				priority: TIER_RANK[tier] + (shares.get(target.id) ?? 0),
 				beside: target.type === 'city' ? DOT_CLEARANCE_PX : undefined
 			});
+			markFocused(popup, target.id === untrack(() => asked?.id ?? current?.id));
 			shownPopups.set(target.id, popup);
 			// Along the region where it fits; the popup is its fallback (FT-66).
 			if (target.spine && target.type !== 'city')
@@ -139,7 +149,7 @@
 	// so the collision pass may not hide it behind a stretched neighbour. When
 	// the card closes, it competes like any other name again.
 	$effect(() => {
-		const focused = asked?.id;
+		const focused = asked?.id ?? current?.id;
 		for (const [id, popup] of shownPopups) markFocused(popup, id === focused);
 	});
 
@@ -179,6 +189,7 @@
 
 	/** Back to plain: the map shows what is known and nothing else. */
 	function clearChosen() {
+		if (studyQueue.mapId === mapId) studyQueue.ids = [];
 		clearNameOverrides(mapId);
 		if (mapDef) redrawNames(mapDef);
 		asked = undefined;
@@ -211,6 +222,7 @@
 			const repository = await createProgressRepository();
 			await repository.resetKnown(mapId);
 			forgetRound(mapId);
+			if (studyQueue.mapId === mapId) studyQueue.ids = [];
 			clearNameOverrides(mapId);
 			streaks = {};
 			asked = undefined;
@@ -281,6 +293,7 @@
 
 					const streak = streaks[target.id] ?? 0;
 					const next = tapOverride(streak, nameOverride(mapId, target.id));
+					if (studyQueue.mapId === mapId) studyQueue.ids = [];
 					setNameOverride(mapId, target.id, next);
 					redrawNames(loadedMapDef);
 
@@ -343,6 +356,20 @@
 	<ChartMapShell>
 		<div class="container" bind:this={container}></div>
 	</ChartMapShell>
+	{#if current && !asked}
+		<div class="prompt">
+			{targetName(current)}
+			{#if review.length > 1}<button onclick={nextMiss}
+					>{t('study.next')} {studyIndex + 1}/{review.length}</button
+				>{/if}<button aria-label={t('quiz.closeAriaLabel')} onclick={() => (studyQueue.ids = [])}
+				>×</button
+			>
+		</div>
+	{:else if mapDef && !anyShown && !showsClear}
+		<div class="prompt">
+			{t('known.first')} · <a href={resolve('/map/[mapId]/quiz', { mapId })}>{t('nav.quiz')} →</a>
+		</div>
+	{/if}
 	{#if asked}
 		<FactCard
 			name={askedName ?? asked.name}
@@ -405,6 +432,27 @@
 </div>
 
 <style>
+	.prompt {
+		position: absolute;
+		z-index: 2;
+		bottom: 5rem;
+		left: 50%;
+		transform: translateX(-50%);
+		width: max-content;
+		max-width: 90%;
+		font: 0.95rem system-ui;
+		background: var(--gc-surface, white);
+		border-radius: 0.5rem;
+		padding: 0.45rem;
+		text-align: center;
+	}
+	.prompt a,
+	.prompt button {
+		color: var(--gc-accent, #914e18);
+		font-weight: bold;
+		padding: 0.5rem;
+	}
+
 	.map-view {
 		position: relative;
 		width: 100%;

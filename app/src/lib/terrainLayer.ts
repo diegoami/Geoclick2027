@@ -196,7 +196,21 @@ function labelFor(properties: Record<string, unknown>, language: Language): stri
  * Adds or removes the Terrain layer on a live map. One instance per map
  * view; `setVisible` is what the button calls.
  */
+export function quizNames(
+	targets: Pick<import('./mapDefinition').Target, 'name' | 'names' | 'aliases'>[]
+) {
+	return new Set(
+		targets
+			.flatMap((t) => [t.name, ...t.aliases, ...Object.values(t.names ?? {})])
+			.map(normalizeName)
+	);
+}
+function normalizeName(name: string) {
+	return name.trim().normalize('NFC').toLowerCase();
+}
 export class TerrainLayer {
+	hiddenNames?: ReadonlySet<string>;
+
 	private popups: maplibregl.Popup[] = [];
 	private added = false;
 	/**
@@ -468,7 +482,14 @@ export class TerrainLayer {
 			const properties = (feature.properties ?? {}) as Record<string, unknown>;
 			const label = text(properties);
 			// A feature split across tile boundaries comes back once per tile.
-			if (label === '') continue;
+			if (
+				label === '' ||
+				(this.hiddenNames &&
+					[label, properties.name, properties.name_it, properties.name_de].some(
+						(n) => typeof n === 'string' && this.hiddenNames?.has(normalizeName(n))
+					))
+			)
+				continue;
 			const geometry = feature.geometry;
 			// A great circle is a line: its label goes where the line enters
 			// the map, which for a clipped line is its first point.

@@ -29,7 +29,8 @@
 	import { isNewBest, isTimedRound, roundChange, type RoundChange } from './roundReport';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$lib/appPaths';
-	import { setNameOverride } from './mapPrefs.svelte';
+	import { quizNames } from './terrainLayer';
+	import { studyQueue, setNameOverride } from './mapPrefs.svelte';
 	import ChartMapShell from './ChartMapShell.svelte';
 	import { fetchFacts, placeFacts, type Facts } from './facts';
 	import {
@@ -415,6 +416,7 @@
 	// What the round changed (#259): every target's earned level as the round
 	// started, and the difference once it is over. Plain, like
 	// cardStatesByTargetId: only read when a round ends.
+	let gains = $state(0);
 	let levelsAtStart = new Map<string, number>();
 	let change = $state<RoundChange | undefined>(undefined);
 	// The round before this one, read once on mount and then replaced by each
@@ -470,6 +472,8 @@
 
 	/** "Study these": Known, with the names to work on chosen (FT-39's taps). */
 	function studyMissed() {
+		studyQueue.mapId = mapId;
+		studyQueue.ids = toWorkOn.map((i) => i.id);
 		for (const item of toWorkOn) setNameOverride(mapId, item.id, 'shown');
 		goto(resolve('/map/[mapId]', { mapId }));
 	}
@@ -518,6 +522,7 @@
 					mapDef.targets.map((t) => cardStatesByTargetId.get(t.id)?.cleanStreak ?? 0)
 				);
 				const levels = currentLevels(mapDef);
+				gains = [...levels].filter(([id, n]) => n > (levelsAtStart.get(id) ?? 0)).length;
 				change = roundChange(
 					mapDef.targets.map((t) => t.id),
 					levelsAtStart,
@@ -1160,6 +1165,7 @@
 			mapDef = loadedMapDef;
 
 			({ map, terrain } = createMap(container, loadedMapDef, style));
+			if (terrain) terrain.hiddenNames = quizNames(loadedMapDef.targets);
 			if (loadedMapDef.targets.some((target) => target.spine && target.type !== 'city'))
 				stretched = new StretchedNames(map);
 			// MapLibre sends 'click' only for a tap that did not pan the map.
@@ -1287,6 +1293,8 @@
 				revealedCount={toWorkOn.length}
 				knownLine={knownAfterRound !== undefined && mapDef
 					? t('quiz.known', { known: knownAfterRound, total: mapDef.targets.length }) +
+						' · ' +
+						t('quiz.gains', { count: gains }) +
 						(level > 0
 							? ` · ${tPlural('quiz.namesAtATime', handSize(level), { count: handSize(level) })}`
 							: '')
@@ -1297,6 +1305,7 @@
 				slippedCount={change?.slipped.length ?? 0}
 				onclose={() => (scorePanelDismissed = true)}
 				onfact={showFact}
+				onagain={playAgain}
 				onstudy={studyMissed}
 				practiseCount={canPractise ? practiseCount : 0}
 				time={timeResult}
@@ -1339,9 +1348,11 @@
 		<!-- Where a finger's drag lands (#261): a fingertip above the finger. -->
 		<div class="drop-pin" style="left: {aim.x}px; top: {aim.y}px" aria-hidden="true"></div>
 	{/if}
-	{#if selectedId && !complete}
+	{#if mode === 'place' && session && !complete && (selectedId || roundFresh) && !inTutorialMap()}
 		<p class="tap-hint" role="status" style="bottom: calc({trayHeightPx ?? trayMinPx}px + 0.5rem)">
-			{t('quiz.tapPlace')}
+			{selectedId
+				? t('quiz.find', { name: shownName(selectedId, selectedId) })
+				: (mapDisplayName(mapId) ?? mapId) + ' · ' + t('quiz.choose')}
 		</p>
 	{/if}
 	{#if session}
@@ -1537,6 +1548,7 @@
 		transform: translateY(-2px);
 	}
 	.tap-hint {
+		width: max-content;
 		position: absolute;
 		left: 50%;
 		z-index: 2;

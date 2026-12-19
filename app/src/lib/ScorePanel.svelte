@@ -21,6 +21,7 @@
 		slippedCount,
 		onclose,
 		onfact,
+		onagain,
 		onstudy,
 		practiseCount,
 		onpractise,
@@ -42,6 +43,7 @@
 		/** Opens a name's fact card. */
 		onfact: (id: string) => void;
 		/** Opens Known with the names to work on chosen. */
+		onagain?: () => void;
 		onstudy: () => void;
 		/** Names a practice round would ask for (#265); 0 offers none. */
 		practiseCount: number;
@@ -126,8 +128,9 @@
 			{#if mixed.more > 0}<span class="more">{t('quiz.more', { count: mixed.more })}</span>{/if}
 		</div>
 	{/if}
-	{#if toWorkOn.length > 0 || practiseCount > 0}
+	{#if onagain || toWorkOn.length > 0 || practiseCount > 0}
 		<div class="actions">
+			{#if onagain}<button class="action" onclick={onagain}>{t('quiz.playAgain')}</button>{/if}
 			{#if toWorkOn.length > 0}
 				<button type="button" class="action" data-testid="study-these" onclick={onstudy}>
 					{t('quiz.studyThese')}

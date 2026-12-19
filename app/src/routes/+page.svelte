@@ -127,6 +127,13 @@
 <StartBar {showMap} switchDisabled={tutorialRuns} onView={setHomeView} {isApp} {myMapsCount} />
 
 <main>
+	{#if mounted && !tutorialRuns && !suggestion}
+		<div class="first">
+			<span>{t('home.first')}</span><a
+				href={resolve('/map/[mapId]/quiz', { mapId: 'italy-regions' })}>{t('home.play')} →</a
+			>
+		</div>
+	{/if}
 	<!-- First visit only, and never while a tutorial is running; after mount,
 	     since only the device knows (FT-12). -->
 	{#if mounted && showTutorialNudge() && tutorialState().status === 'idle'}
@@ -205,6 +212,24 @@
 {/if}
 
 <style>
+	.first {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 0.45rem 1rem;
+		margin: 0.5rem auto;
+		font: 1rem/1.35 system-ui;
+		text-align: center;
+	}
+	.first a {
+		background: var(--gc-accent, #914e18);
+		color: white;
+		padding: 0.55rem 0.9rem;
+		border-radius: 0.6rem;
+		font-weight: 600;
+	}
+
 	.account-entry {
 		text-align: center;
 		padding: 0 1rem 1rem;

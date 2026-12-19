@@ -237,6 +237,13 @@ export type TranslationKey =
 	| 'mapControl.map'
 	| 'mapControl.attribution'
 	| 'quiz.closeAriaLabel'
+	| 'home.first'
+	| 'home.play'
+	| 'known.first'
+	| 'quiz.choose'
+	| 'quiz.find'
+	| 'quiz.gains'
+	| 'study.next'
 	| 'quiz.known'
 	| 'quiz.done'
 	| 'quiz.scoreLineRest'
@@ -541,6 +548,13 @@ const en: Dictionary = {
 	'mapControl.map': 'Map',
 	'mapControl.attribution': 'Toggle attribution',
 	'quiz.closeAriaLabel': 'Close and view the map',
+	'home.first': 'Pick a map. Choose a name, then tap where it belongs.',
+	'home.play': 'Play Italy — Regions',
+	'known.first': 'Tap the map to reveal a name',
+	'quiz.choose': 'Choose a name below',
+	'quiz.find': 'Tap {name} on the map',
+	'quiz.gains': 'Levels gained: {count}. Level 3 means known. A miss costs one level.',
+	'study.next': 'Next',
 	'quiz.known': '{known} / {total} known',
 	'quiz.done': 'Done!',
 	'quiz.scoreLineRest': '/ {total} placed correctly on the first try.',
@@ -864,6 +878,14 @@ const de: Dictionary = {
 	'mapControl.map': 'Karte',
 	'mapControl.attribution': 'Quellenangaben ein- oder ausblenden',
 	'quiz.closeAriaLabel': 'Schließen und Karte ansehen',
+	'home.first': 'Wähle eine Karte und einen Namen. Tippe dann auf den passenden Ort.',
+	'home.play': 'Italien spielen — Regionen',
+	'known.first': 'Tippe auf die Karte, um einen Namen zu sehen',
+	'quiz.choose': 'Wähle unten einen Namen',
+	'quiz.find': 'Tippe auf {name} auf der Karte',
+	'quiz.gains':
+		'Gewonnene Stufen: {count}. Ab Stufe 3 gilt ein Name als gewusst. Ein Fehler kostet eine Stufe.',
+	'study.next': 'Weiter',
 	'quiz.known': '{known} / {total} gewusst',
 	'quiz.done': 'Fertig!',
 	'quiz.scoreLineRest': 'von {total} beim ersten Versuch richtig platziert.',
@@ -1191,6 +1213,14 @@ const it: Dictionary = {
 	'mapControl.map': 'Mappa',
 	'mapControl.attribution': 'Mostra o nascondi le attribuzioni',
 	'quiz.closeAriaLabel': 'Chiudi e guarda la mappa',
+	'home.first': 'Scegli una mappa e un nome, poi tocca il posto giusto.',
+	'home.play': 'Gioca con le regioni italiane',
+	'known.first': 'Tocca la mappa per vedere un nome',
+	'quiz.choose': 'Scegli un nome qui sotto',
+	'quiz.find': 'Tocca {name} sulla mappa',
+	'quiz.gains':
+		'Livelli guadagnati: {count}. Al livello 3 conosci il nome. Un errore costa un livello.',
+	'study.next': 'Avanti',
 	'quiz.known': 'Sai {known} / {total}',
 	'quiz.done': 'Fatto!',
 	'quiz.scoreLineRest': 'su {total} posizionati correttamente al primo tentativo.',
