@@ -361,8 +361,9 @@ function dropLegacyOverrides(): void {
 
 dropLegacyOverrides();
 
-/** Every override this session, keyed `<mapId>/<targetId>`. */
+/** The names "Study these" picked after a round (FT-39), as the review list on their map. */
 export const studyQueue = $state<{ mapId: string; ids: string[] }>({ mapId: '', ids: [] });
+/** Every override this session, keyed `<mapId>/<targetId>`. */
 let overrides = $state<Record<string, NameOverride>>({});
 
 const overrideKey = (mapId: string, targetId: string) => `${mapId}/${targetId}`;
