@@ -31,6 +31,7 @@
 	import { isRiverMap } from './riverMaps';
 	import TerrainButton from './TerrainButton.svelte';
 	import SoundButton from './SoundButton.svelte';
+	import { STEPS } from './tutorialMachine';
 	import { tutorialState } from './tutorial.svelte';
 
 	let {
@@ -59,7 +60,8 @@
 	let settingsOpen = $state(false);
 	// Tutorial targets inside Settings must be available while it runs.
 	$effect(() => {
-		if (tutorialState().status !== 'idle') settingsOpen = true;
+		const state = tutorialState();
+		if (state.status === 'running') settingsOpen = STEPS[state.step].id === 'terrain';
 	});
 	$effect(() => {
 		if (!settingsOpen) languageMenuOpen = false;
@@ -204,7 +206,16 @@
 								aria-pressed={countryMap.id === mapId}
 								onclick={() => {
 									if (countryMap.id !== mapId) {
-										goto(resolve('/map/[mapId]', { mapId: countryMap.id }));
+										const params = { mapId: countryMap.id };
+										goto(
+											active === 'quiz'
+												? resolve('/map/[mapId]/quiz', params)
+												: active === 'overview'
+													? resolve('/map/[mapId]/overview', params)
+													: active === 'tour'
+														? resolve('/map/[mapId]/tour', params)
+														: resolve('/map/[mapId]', params)
+										);
 									}
 								}}
 							>
@@ -258,6 +269,27 @@
 </div>
 
 <style>
+	@media (max-width: 480px) {
+		.nav-overlay .map-type-scroll:has(.map-type-chip:nth-child(5)) {
+			max-height: 4.5rem;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+		}
+		.nav-overlay .nav-row {
+			gap: 2px;
+			flex-wrap: nowrap;
+		}
+		.nav-overlay .nav-btn {
+			min-width: 0;
+			padding-inline: 1px;
+			flex: auto;
+			min-height: 36px;
+		}
+		.nav-overlay .nav-label {
+			font-size: 0.68rem;
+			overflow-wrap: anywhere;
+		}
+	}
 	/* Menus must escape the badge's stacking level while open; keep the
 	 * ordinary toolbar below quiz trays and other overlays otherwise. */
 	.nav-overlay.language-menu-open {

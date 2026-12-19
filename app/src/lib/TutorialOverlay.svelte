@@ -21,7 +21,9 @@
 	const step = $derived(STEPS[tut.step]);
 	const running = $derived(tut.status === 'running');
 	const highlight = $derived<Highlight>(step.highlight[tut.place as Screen] ?? { dim: false });
-	const stepNo = $derived(stepNumber(tut.step));
+	const firstPractice = STEPS.findIndex((s) => s.id === 'correct-drop');
+	const practicing = $derived(tut.step >= firstPractice && tut.step <= firstPractice + 4);
+	const stepNo = $derived(practicing ? tut.step - firstPractice + 1 : stepNumber(tut.step));
 
 	// Phones and tablets get the "tap" wording (same test as docs/TUTORIAL.md).
 	let touch = $state(false);
@@ -189,7 +191,9 @@
 			: ''} visibility: {placedFor === `${tut.step}:${tut.place}` ? 'visible' : 'hidden'}"
 	>
 		{#if stepNo}
-			<p class="counter">{t('tutorial.stepCounter', { n: stepNo, total: NUMBERED_STEPS })}</p>
+			<p class="counter">
+				{t('tutorial.stepCounter', { n: stepNo, total: practicing ? 5 : NUMBERED_STEPS })}
+			</p>
 		{/if}
 		{#if step.title}
 			<h2 class="title">{t(step.title)}</h2>
@@ -203,15 +207,22 @@
 				<button type="button" class="secondary" onclick={() => dispatch({ type: 'skip' })}
 					>{t('tutorial.skip')}</button
 				>
-				<button type="button" class="primary" onclick={() => dispatch({ type: 'next' })}
+				<button type="button" class="primary" onclick={() => dispatch({ type: 'practice' })}
 					>{t('tutorial.start')}</button
+				>
+			{:else if step.id === 'spaced-repetition'}
+				<button type="button" class="secondary" onclick={() => dispatch({ type: 'controls' })}
+					>{t('tutorial.controls')}</button
+				>
+				<button type="button" class="primary" onclick={() => dispatch({ type: 'play' })}
+					>{t('home.play')}</button
 				>
 			{:else if step.id === 'outro'}
 				<button type="button" class="secondary" onclick={() => dispatch({ type: 'replay' })}
 					>{t('tutorial.replay')}</button
 				>
-				<button type="button" class="primary" onclick={() => dispatch({ type: 'next' })}
-					>{t('tutorial.finish')}</button
+				<button type="button" class="primary" onclick={() => dispatch({ type: 'play' })}
+					>{t('home.play')}</button
 				>
 			{:else}
 				{#if (stepNo ?? 0) >= 2}

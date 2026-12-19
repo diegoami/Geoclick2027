@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { vi, afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
 import TutorialOverlay from './TutorialOverlay.svelte';
@@ -6,6 +6,7 @@ import { setLanguage } from './i18n.svelte';
 import { dispatch, tutorialState } from './tutorial.svelte';
 import { isTutorialSandboxActive } from './tutorialSandbox.svelte';
 
+vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 // Stand-ins for the real elements the steps point at.
 function anchor(name: string): HTMLElement {
 	const el = document.createElement('div');
@@ -39,7 +40,7 @@ describe('TutorialOverlay', () => {
 	});
 
 	it('opens on the intro, then Start moves to step 1 and spotlights its element', async () => {
-		anchor('picker-europe');
+		anchor('slip-sicilia');
 		const screen = await render(TutorialOverlay);
 		dispatch({ type: 'start' });
 		expect(isTutorialSandboxActive()).toBe(true);
@@ -48,11 +49,12 @@ describe('TutorialOverlay', () => {
 			.toBeVisible();
 
 		await screen.getByRole('button', { name: 'Start' }).click();
-		await expect.poll(counter).toBe('Step 1 of 14');
-		expect(cardText()).toBe('Every map starts from the world. Choose Europe.');
-		expect(dialog()!.querySelector('strong')?.textContent).toBe('Europe');
+		dispatch({ type: 'route', place: 'quiz' });
+		await expect.poll(counter).toBe('Step 1 of 5');
+		expect(cardText()).toContain('Sicilia');
+		expect(dialog()!.querySelector('strong')?.textContent).toBe('Sicilia');
 		await expect.poll(spotlight).not.toBeNull();
-		// Step 1 waits for Europe to be opened: no Next, no Back.
+		// Step 1 waits for Sicilia to be placed: no Next, no Back.
 		const labels = [...dialog()!.querySelectorAll('button')].map((b) => b.textContent?.trim());
 		expect(labels).toEqual(['Exit tutorial']);
 	});
@@ -118,7 +120,7 @@ describe('TutorialOverlay', () => {
 		await expect.poll(() => near(spots[1])).toBe(true);
 		dispatch({ type: 'country', id: 'italy' });
 		await expect.poll(() => near(spots[2])).toBe(true);
-		expect(cardText()).toBe("Choose Regions in Italy's row to open that map.");
+		expect(cardText()).toBe('Tap Italy to open Regions.');
 	});
 
 	it('pauses off-script, and Resume brings the card back', async () => {

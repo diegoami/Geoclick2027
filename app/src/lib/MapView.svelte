@@ -457,6 +457,7 @@
 		position: relative;
 		width: 100%;
 		height: 100vh;
+		height: 100dvh;
 	}
 	.error {
 		position: relative;
@@ -523,7 +524,7 @@
 	}
 	.swatch.retention-seen {
 		font-size: 0.7rem;
-		opacity: 0.45;
+		opacity: 0.62;
 	}
 	.reset-actions {
 		display: flex;

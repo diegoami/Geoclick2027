@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy, untrack } from 'svelte';
-	import { getLanguage } from './i18n.svelte';
+	import { t, getLanguage } from './i18n.svelte';
 	import { targetName } from './targetName';
 	import * as maplibregl from 'maplibre-gl';
 	import 'maplibre-gl/dist/maplibre-gl.css';
@@ -12,7 +12,7 @@
 	import MapNav from './MapNav.svelte';
 	import type { MapDefinition } from './mapDefinition';
 	import { mapDisplayName } from './mapCatalog';
-	import { DOT_CLEARANCE_PX, areaShares, registerLabel } from './labelCollision';
+	import { FOCUSED_CLASS, DOT_CLEARANCE_PX, areaShares, registerLabel } from './labelCollision';
 	import FactCard from './FactCard.svelte';
 	import ChartMapShell from './ChartMapShell.svelte';
 	import { fetchFacts, placeFacts, type Facts } from './facts';
@@ -54,6 +54,15 @@
 					stretched?.set(target.id, { name: shown, spine: target.spine, tier: 'known', popup });
 			}
 		});
+	});
+	$effect(() => {
+		const focused = asked?.id;
+		getLanguage();
+		for (const [id, popup] of popups)
+			popup
+				.getElement()
+				?.querySelector('.maplibregl-popup-content')
+				?.classList.toggle(FOCUSED_CLASS, id === focused);
 	});
 	const askedName = $derived.by(() => {
 		const target = asked && mapDef?.targets.find((x) => x.id === asked?.id);
@@ -185,6 +194,7 @@
 	<ChartMapShell>
 		<div class="container" bind:this={container}></div>
 	</ChartMapShell>
+	{#if !asked}<div class="zoom-tip">{t('overview.zoom')}</div>{/if}
 	{#if asked}
 		<FactCard
 			name={askedName ?? asked.name}
@@ -197,10 +207,26 @@
 </div>
 
 <style>
+	.zoom-tip {
+		position: absolute;
+		bottom: 0.75rem;
+		left: 2.5rem;
+		right: 2.5rem;
+		margin: auto;
+		width: fit-content;
+		padding: 0.4rem;
+		border-radius: 0.5rem;
+		background: var(--gc-surface, white);
+		font: 0.9rem system-ui;
+		pointer-events: none;
+		text-align: center;
+	}
+
 	.overview-view {
 		position: relative;
 		width: 100%;
 		height: 100vh;
+		height: 100dvh;
 	}
 	.error {
 		position: relative;

@@ -31,7 +31,7 @@
 </script>
 
 <header class="gc-bar" aria-label={t('home.toolbar')}>
-	<h1 class="gc-wordmark gc-narrow-hidden">Geoclick</h1>
+	<h1 class="gc-wordmark">Geoclick</h1>
 
 	<!-- The map or the list (FT-78), kept on the device. -->
 	<div class="gc-toggle" role="group" aria-label={t('home.viewLabel')}>

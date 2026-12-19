@@ -120,9 +120,9 @@ replace maps, alter camera state or access private MapLibre locale fields.
   which `app.css` (the map's bottom controls) and `VersionBadge.svelte`
   read. `createMap` also folds the compact credit on a narrow screen.
 - **Appearance** (#284). The map toolbar keeps secondary view status and preferences in a native
-  `Settings` disclosure, collapsed on each map mount (opened for tutorials).
+  `Settings` disclosure, collapsed on each map mount (opened for the Terrain tutorial step).
   Primary quiz-mode controls render above Settings through a separate snippet;
-  the old quiz instruction line is removed. Its tutorial anchor follows the map.
+  a compact prompt above the tray tracks selection and feedback. Map-type switches preserve the activity.
   `AppearanceButton.svelte` opens the shared native dialog
   `AppearanceSettings.svelte`, mounted once in `+layout.svelte`.
   The synchronous `app.html` bootstrap applies stored appearance before paint;
@@ -461,7 +461,7 @@ card and the map bar has a star (`FavouriteStar.svelte`). A map card opens that 
 |---|---|---|
 | Overview | `/map/<id>/overview` | `OverviewView`: every name labelled |
 | Progress | `/map/<id>` | `MapView`: every name you know, drawn as strongly as you know it (FT-22); clicking a region still names it |
-| Quiz | `/map/<id>/quiz` | `QuizView`: place the names (drag, or tap then tap) or, in Name places, pick the name of the lit-up place |
+| Quiz | `/map/<id>/quiz` | `QuizView`: place the names (drag, or tap then tap) or, in Pick the name, pick the name of the lit-up place |
 | Tour | `/map/<id>/tour` | `TourView`: a guided tour |
 
 Until v0.4.0 a map opened on Explore. FT-13 made Overview the first

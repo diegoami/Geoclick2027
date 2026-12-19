@@ -137,7 +137,7 @@ const fake = vi.hoisted(() => {
 
 vi.mock('maplibre-gl', () => ({
 	Popup: fake.Popup,
-	// Name places' "?" on the asked place (#264): an element in the container.
+	// Pick the name' "?" on the asked place (#264): an element in the container.
 	Marker: class {
 		private readonly el: HTMLElement;
 		constructor({ element }: { element: HTMLElement }) {
@@ -373,16 +373,16 @@ describe('QuizView (FT-59)', () => {
 		const panel = screen.container.querySelector<HTMLDetailsElement>('.settings-panel')!;
 		expect(panel.open).toBe(false);
 		await expect
-			.element(screen.getByRole('button', { name: 'Place names', exact: true }))
+			.element(screen.getByRole('button', { name: 'Find on map', exact: true }))
 			.toBeVisible();
 		await expect
-			.element(screen.getByRole('button', { name: 'Name places', exact: true }))
+			.element(screen.getByRole('button', { name: 'Pick the name', exact: true }))
 			.toBeVisible();
 		const controls = screen.container.querySelector('[data-testid="quiz-controls"]')!;
 		expect(controls.closest('details')).toBeNull();
-		expect(controls.textContent?.replace(/\s+/g, ' ').trim()).toBe('Place namesName places');
+		expect(controls.textContent?.replace(/\s+/g, ' ').trim()).toBe('Find on mapPick the name');
 		expect(screen.container.querySelector('.subtitle')).toBeNull();
-		await screen.getByRole('button', { name: 'Name places', exact: true }).click();
+		await screen.getByRole('button', { name: 'Pick the name', exact: true }).click();
 		await expect.poll(() => screen.container.querySelectorAll('.choice').length).toBe(4);
 		expect(panel.open).toBe(false);
 	});
@@ -444,6 +444,8 @@ describe('QuizView (FT-59)', () => {
 			...rate(undefined, 'again', today)
 		});
 		expect(placedNames()).toEqual([right, wrong]);
+		await expect.element(screen.getByText('Read fact')).toBeVisible();
+		await screen.getByText('Read fact').click();
 		expect(fake.state.container!.querySelector('.revealed')?.textContent).toBe(wrong);
 		expect(document.querySelector('.geoclick-stretched text.retention-seen')).not.toBeNull();
 		setLanguage('de');
@@ -582,7 +584,7 @@ describe('QuizView (FT-59)', () => {
 	});
 	it('asks for the name of a lit-up place in Name-it mode, and keeps the choice (#264)', async () => {
 		const screen = await mount();
-		await screen.getByRole('button', { name: 'Name places' }).click();
+		await screen.getByRole('button', { name: 'Pick the name' }).click();
 		const choices = () => [...document.querySelectorAll<HTMLElement>('[data-testid="choice"]')];
 		await expect.poll(() => choices().length).toBe(4);
 		await expect.poll(() => fake.state.hovered).toBeDefined();
