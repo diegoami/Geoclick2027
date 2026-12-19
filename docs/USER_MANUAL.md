@@ -1130,8 +1130,8 @@ guest-only.
 offer box itself normally stays dismissed when storage is available, but can
 return in a later session if that choice could not be stored.
 
-**Which version do I have?** Look at the grey badge at the top right of any screen,
-or at the About page, for example `v1.4.0 · <build>`.
+**Which version do I have?** Look at the grey badge at the top right of any screen
+but the start screen, or at the About page, for example `v1.4.0 · <build>`.
 
 **Windows says the installer is from an unknown publisher.** It isn't
 code-signed; choose *More info*, then *Run anyway*.

@@ -418,10 +418,11 @@
 	// forcing a replay. Reset whenever a new session starts, so the next
 	// completion shows the panel again.
 	let scorePanelDismissed = $state(false);
+	// How many names rose a level this round (#259), for the score panel.
+	let gains = $state(0);
 	// What the round changed (#259): every target's earned level as the round
 	// started, and the difference once it is over. Plain, like
 	// cardStatesByTargetId: only read when a round ends.
-	let gains = $state(0);
 	let levelsAtStart = new Map<string, number>();
 	let change = $state<RoundChange | undefined>(undefined);
 	// The round before this one, read once on mount and then replaced by each

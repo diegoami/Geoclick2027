@@ -61,7 +61,12 @@
 </script>
 
 <div class="score-panel" data-testid="score-panel">
-	<button class="score-panel-close" aria-label={t('quiz.closeAriaLabel')} onclick={onclose}>
+	<button
+		type="button"
+		class="score-panel-close"
+		aria-label={t('quiz.closeAriaLabel')}
+		onclick={onclose}
+	>
 		&times;
 	</button>
 	<h2>{t('quiz.done')}</h2>
@@ -130,7 +135,9 @@
 	{/if}
 	{#if onagain || toWorkOn.length > 0 || practiseCount > 0}
 		<div class="actions">
-			{#if onagain}<button class="action" onclick={onagain}>{t('quiz.playAgain')}</button>{/if}
+			{#if onagain}<button type="button" class="action" onclick={onagain}
+					>{t('quiz.playAgain')}</button
+				>{/if}
 			{#if toWorkOn.length > 0}
 				<button type="button" class="action" data-testid="study-these" onclick={onstudy}>
 					{t('quiz.studyThese')}
