@@ -1,8 +1,10 @@
 # Geoclick — Manuale
 
-Geoclick è un gioco di geografia di Diego Amicabile. Questo manuale descrive **Geoclick v1.3.1**. La versione effettiva e l’identificativo della build compaiono nell’angolo dello schermo e nella pagina Informazioni.
+Geoclick è un gioco di geografia di Diego Amicabile. Questo manuale descrive **Geoclick v1.4.0**. La versione effettiva e l’identificativo della build compaiono nell’angolo dello schermo e nella pagina Informazioni.
 
 Le immagini condivise con il manuale inglese mostrano l’interfaccia in inglese e progressi di esempio. I nomi dei pulsanti nel testo seguono invece l’interfaccia italiana. Le immagini delle finestre Windows e Android provengono da versioni precedenti; le funzioni descritte sono quelle attuali.
+
+Con **Gioca con le regioni italiane** inizi subito. Se cambi tipo di mappa mantieni la stessa attività. Tocca un punto lungo il fiume e ingrandisci la mappa vicino alle confluenze. In **Scegli il nome** segui la linea del punto interrogativo. Dopo un errore puoi confrontare i due nomi. Alla fine puoi vedere i livelli guadagnati, rigiocare o ripassare gli errori uno alla volta.
 
 ## I primi cinque minuti
 
@@ -11,7 +13,7 @@ Le immagini condivise con il manuale inglese mostrano l’interfaccia in inglese
 2. La mappa si apre in **Conoscenza**. Senza risposte al quiz non ci sono ancora
    nomi guadagnati. Apri **Panoramica** per studiare i cinque nomi e ingrandisci
    le etichette piccole.
-3. Apri **Quiz** e lascia selezionato **Posiziona i nomi**. Tocca o clicca un
+3. Apri **Quiz** e lascia selezionato **Trova sulla mappa**. Tocca o clicca un
    nome nel vassoio e poi la sua regione; puoi anche trascinarvi il nome.
 4. Una risposta corretta resta verde. Un errore mostra in marrone la posizione
    giusta; leggila e continua con il nome successivo. Ogni nome viene chiesto
@@ -185,7 +187,7 @@ Premi un nome nel vassoio, trascinalo sulla regione o sul punto della città e r
 Invece di trascinare puoi toccare o cliccare un nome nel vassoio: si solleva, viene contornato e compare «Ora tocca il suo posto sulla mappa». Poi tocca il suo posto. Per lasciarlo andare tocca di nuovo il nome, lo spazio vuoto del vassoio o premi Esc. Valgono le stesse regole del rilascio. Spostare la mappa non conta come risposta.
 
 - Una risposta corretta colloca il nome e lo rimuove dal vassoio.
-- Una risposta errata conclude il turno di quel nome: non ci sono secondi tentativi nella stessa prova. Il luogo raggiunto lampeggia in rosso e il nome viene collocato nella posizione corretta, in marrone dorato anziché nel verde delle risposte giuste. La scheda rimane aperta fino al trascinamento successivo.
+- Una risposta errata conclude il turno di quel nome: non ci sono secondi tentativi nella stessa prova. Il luogo raggiunto lampeggia in rosso e il nome viene collocato nella posizione corretta, in marrone dorato anziché nel verde delle risposte giuste. Tocca **Scopri di più** per aprire la scheda.
 - Rilasciare sul mare, fuori dalla mappa o nel vassoio non conta come risposta: il nome torna disponibile.
 - Per luoghi molto piccoli conviene ingrandire la mappa. Una piccola tolleranza aiuta a raggiungere il bersaglio corretto.
 - Il gioco ricorda le confusioni: se l’altro nome è ancora da collocare, viene preferito al riempimento successivo, anche nella stessa prova. Finché la confusione resta registrata, i due nomi arrivano insieme nel vassoio anche nelle prove successive, così impari a distinguerli. La coppia viene dimenticata quando conosci entrambi i nomi.
@@ -209,9 +211,9 @@ Di norma una prova ripercorre l’intera mappa. Quando conosci alcuni nomi ma no
 
 Quando conosci tutti i nomi di una mappa, le prove sono cronometrate. Conta solo il tempo passato nel quiz e durante il gioco non si vede alcun orologio. Il pannello mostra per esempio «Tempo: 1:42» e **Nuovo record!** quando una prova senza errori batte il tuo record; dopo una prova con errori dice «Solo un giro senza errori vale come record.»
 
-Due pulsanti uniti sotto la scelta della mappa, **Posiziona i nomi** e **Dai i nomi**, scelgono come chiede il quiz. In **Dai i nomi** un luogo si illumina di blu e il vassoio offre il suo nome fra quattro; gli altri sono i luoghi più vicini. Dal 60% conosciuto i nomi diventano cinque, dall’85% sei. Scegli con un tocco, un clic o i tasti numerici da 1 a 6: ogni nome mostra il suo numero. Una scelta sbagliata funziona come nel quiz a trascinamento: il luogo scelto lampeggia in rosso, viene mostrato il nome giusto e si apre la scheda. Entrambi i modi contano per gli stessi gradini. Cambiare modo avvia una nuova prova; la scelta viene ricordata. Il tutorial usa sempre **Posiziona i nomi**.
+Due pulsanti uniti sotto la scelta della mappa, **Trova sulla mappa** e **Scegli il nome**, scelgono come chiede il quiz. In **Scegli il nome** un luogo si illumina di blu e il vassoio offre il suo nome fra quattro; gli altri sono i luoghi più vicini. Dal 60% conosciuto i nomi diventano cinque, dall’85% sei. Scegli con un tocco, un clic o i tasti numerici da 1 a 6: ogni nome mostra il suo numero. Una scelta sbagliata funziona come nel quiz a trascinamento: il luogo scelto lampeggia in rosso, viene mostrato il nome giusto e puoi aprire la scheda. Entrambi i modi contano per gli stessi gradini. Cambiare modo avvia una nuova prova; la scelta viene ricordata. Il tutorial usa sempre **Trova sulla mappa**.
 
-Per posizionare i nomi servono mouse, touchpad, dito o penna; un nome del vassoio si può anche prendere con Tab e Invio. **Dai i nomi** si può giocare interamente da tastiera.
+Per posizionare i nomi servono mouse, touchpad, dito o penna; un nome del vassoio si può anche prendere con Tab e Invio. **Scegli il nome** si può giocare interamente da tastiera.
 
 Puoi consultare Panoramica e tornare al Quiz senza perdere la prova in corso. Le risposte già registrate aggiornano la conoscenza. Se lasci completamente la mappa, non viene inventato un risultato finale per i nomi non ancora affrontati.
 
@@ -261,6 +263,8 @@ Il Tutorial usa Italia — Regioni come esercitazione separata dai progressi rea
 
 ![La scheda iniziale del tutorial](manual/tutorial.jpg)
 
+Il tutorial inizia con cinque passi nel quiz italiano (righe 9–13). Posiziona la Sicilia, prova a sbagliare e cerca il nome nella panoramica. **Gioca con le regioni italiane** avvia il quiz vero senza salvare i risultati di prova. **Esplora i comandi** mostra la scelta della mappa e le altre funzioni (1–8 e 14).
+
 | Passo | Azione |
 |---|---|
 | 1 | Scegli Europa sulla mappa del mondo |
@@ -278,7 +282,7 @@ Il Tutorial usa Italia — Regioni come esercitazione separata dai progressi rea
 | 13 | Leggi la spiegazione dei gradini e prosegui |
 | 14 | Apri Tour |
 
-Le azioni riuscite fanno avanzare il percorso; una spiegazione senza azione usa il comando per proseguire. Il pulsante indietro torna alla tappa precedente. **Esci dal tutorial** o Esc interrompe l’esercitazione; la schermata torna al gioco normale senza trasferire i risultati di prova. Nella barra mostrata mentre il tutorial è in pausa, **Termina il tutorial** svolge la stessa funzione. All’ultima scheda **Fine** termina il tutorial e **Ricomincia** lo ripete. Se navighi altrove durante l’esercitazione, il tutorial offre il modo di riprendere il percorso. Sui dispositivi tattili le istruzioni parlano di tocchi e gesti anziché del mouse.
+Le azioni riuscite fanno avanzare il percorso; una spiegazione senza azione usa il comando per proseguire. Il pulsante indietro torna alla tappa precedente. **Esci dal tutorial** o Esc interrompe l’esercitazione; la schermata torna al gioco normale senza trasferire i risultati di prova. Nella barra mostrata mentre il tutorial è in pausa, **Termina il tutorial** svolge la stessa funzione. All’ultima scheda **Gioca con le regioni italiane** (prima **Fine**) avvia il quiz e **Ricomincia** lo ripete. Se navighi altrove durante l’esercitazione, il tutorial offre il modo di riprendere il percorso. Sui dispositivi tattili le istruzioni parlano di tocchi e gesti anziché del mouse.
 
 ## 16. Lingue
 
