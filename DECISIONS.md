@@ -709,6 +709,16 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   `publish-release.mjs` refuses unless HEAD is the tag and names the
   tagged commit in the notes. Baseline: `v0.9.4` (`5387ff2`), already
   tagged on `main`; the first milestone under these rules is `v0.10.0`.
+- **Amended 2026-12-19, with v1.4.0 ([#377](https://github.com/diegoami/Geoclick2027/issues/377)):**
+  an AGREE does not keep the candidate when its findings are fixed
+  anyway. SHOULD findings fixed after the verdict are ordinary PRs, like
+  BLOCK fixes; they move the candidate, and the tag cannot go on the SHA
+  round 1 named. The owner then chooses between a second round on the
+  delta (`<first candidate>..<new candidate>`) and "tagged without review
+  (owner)", and the milestone issue records which. v1.4.0 took the second
+  round: AGREE at `b48a358`, seven fix PRs, AGREE again at `34aa268`,
+  tagged there. The round-1 record stays on the issue, and the new
+  candidate's installer checks run on the new SHA.
 
 ## An independent model reviews at milestones, on GitHub (2026-09-23, amended the same day)
 
