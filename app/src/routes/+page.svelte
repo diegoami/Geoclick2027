@@ -38,6 +38,12 @@
 	let masteries = $state<Record<string, Mastery | undefined>>({});
 	// What to play next (#263): read from the recent maps once progress is in.
 	let suggestion = $state<Suggestion | undefined>(undefined);
+	// Set once saved progress has been read, or could not be opened. Until
+	// then there is no telling a first-time player from a returning one, so
+	// the "how to start" line below waits (#378): shown on mount, it appeared
+	// to every returning player until the suggestion replaced it, and the
+	// page under it jumped back up.
+	let progressLoaded = $state(false);
 	/** The other main maps of a map's country, for "Next: ..." */
 	function siblingsOf(mapId: string): string[] {
 		const group = mapGroups.find((g) => g.maps.some((m) => m.id === mapId));
@@ -96,6 +102,7 @@
 				// The home page is a list, not the game: showing it with no
 				// progress data beats not showing it at all (FT-57).
 				console.error('Could not open saved progress for the home page.', e);
+				progressLoaded = true;
 				return;
 			}
 			const progress = await loadHomeProgress(
@@ -115,6 +122,7 @@
 			}
 			if (stale) return;
 			suggestion = suggestNext({ recent, masteries, slipped, siblingsOf });
+			progressLoaded = true;
 		})();
 		return () => {
 			stale = true;
@@ -127,7 +135,7 @@
 <StartBar {showMap} switchDisabled={tutorialRuns} onView={setHomeView} {isApp} {myMapsCount} />
 
 <main>
-	{#if mounted && !tutorialRuns && !suggestion}
+	{#if mounted && progressLoaded && !tutorialRuns && !suggestion}
 		<div class="first">
 			<span>{t('home.first')}</span><a
 				href={resolve('/map/[mapId]/quiz', { mapId: 'italy-regions' })}>{t('home.play')} →</a
