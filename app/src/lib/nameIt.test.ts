@@ -58,6 +58,27 @@ describe('Name-it choices (#264)', () => {
 		);
 	});
 
+	it('fills the count with the nearest names shown, and only as many as needed (#392)', () => {
+		const six = [...places, { id: 'south', centroid: [10, 44] as [number, number] }];
+		const onMap = new Set(['near', 'east', 'north']);
+		// `far` and `south` are left to be found: one shown name is needed for
+		// four, and it is `near`, the nearest; `east`, the next, makes five.
+		// `north`, the third, is left out both times.
+		expect([...choicesFor(six, 'centre', 4, () => 0, onMap)].sort()).toEqual([
+			'centre',
+			'far',
+			'near',
+			'south'
+		]);
+		expect([...choicesFor(six, 'centre', 5, () => 0, onMap)].sort()).toEqual([
+			'centre',
+			'east',
+			'far',
+			'near',
+			'south'
+		]);
+	});
+
 	it('always offers the name asked for', () => {
 		expect(
 			[...choicesFor(places, 'centre', 4, () => 0, new Set(['centre', 'near']))].sort()

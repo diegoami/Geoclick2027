@@ -179,7 +179,9 @@
 	/**
 	 * The names the round has put on the map: answered, or placed at the start
 	 * of a practice round (#265). They are offered last (#392): one of them is
-	 * ruled out by looking at the map, not by knowing the place.
+	 * ruled out by looking at the map, not by knowing the place. Counted
+	 * whether or not the collision pass found room to draw the name: one name
+	 * too many left out of the offer costs nothing.
 	 */
 	function namesOnMap(): ReadonlySet<string> {
 		const items = session?.items ?? [];

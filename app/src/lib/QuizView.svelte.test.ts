@@ -731,6 +731,45 @@ describe('QuizView (FT-59)', () => {
 			random.mockRestore();
 		}
 	});
+	it('does not offer a name that a miss has shown on the map either (#392)', async () => {
+		// Nothing is shuffled, so the first place asked is the Alpha and the
+		// Beta next: the Alpha is the Beta's nearest neighbour.
+		const random = vi.spyOn(Math, 'random').mockReturnValue(0.999);
+		try {
+			const screen = await mount();
+			await screen.getByRole('button', { name: 'Pick the name' }).click();
+			const choices = () =>
+				[...document.querySelectorAll<HTMLElement>('[data-testid="choice"]')].map((c) =>
+					c.textContent?.replace(/^\s*\d+\s*/, '').trim()
+				);
+			const answer = (name: string) => {
+				window.dispatchEvent(
+					new KeyboardEvent('keydown', { key: String(choices().indexOf(name) + 1) })
+				);
+			};
+			await expect.poll(() => fake.state.hovered).toBe('Alpha');
+			await expect.poll(() => choices().length).toBe(4);
+			// The fixture's px are read as degrees, so a step east counts for
+			// less than one north: the Gamma, two steps east, is nearer than
+			// the Zeta, one of each.
+			expect([...choices()].sort()).toEqual(['Alpha', 'Beta', 'Epsilon', 'Gamma']);
+
+			// A miss: the Alpha is shown where it belongs.
+			answer('Beta');
+			await expect
+				.poll(() => fake.state.container!.querySelector('.revealed')?.textContent)
+				.toBe('Alpha');
+
+			// The Beta is asked next. Its nearest neighbour, the Alpha, is on the
+			// map now, and is not offered.
+			await expect.poll(() => fake.state.hovered).toBe('Beta');
+			await expect.poll(() => choices().length).toBe(4);
+			expect(choices()).toContain('Beta');
+			expect(choices()).not.toContain('Alpha');
+		} finally {
+			random.mockRestore();
+		}
+	});
 	it('asks for the name of a lit-up place in Name-it mode, and keeps the choice (#264)', async () => {
 		const screen = await mount();
 		await screen.getByRole('button', { name: 'Pick the name' }).click();
