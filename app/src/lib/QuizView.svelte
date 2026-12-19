@@ -188,10 +188,15 @@
 		setHover(target?.name);
 		if (!target) return;
 		const el = document.createElement('div');
-		el.className = 'ask-marker';
+		el.className = mapDef?.riverLines ? 'ask-marker river' : 'ask-marker';
 		el.textContent = '?';
 		el.setAttribute('aria-hidden', 'true');
-		askMarker = new maplibregl.Marker({ element: el }).setLngLat(target.centroid).addTo(map);
+		askMarker = new maplibregl.Marker({
+			element: el,
+			offset: mapDef?.riverLines ? [0, -32] : [0, 0]
+		})
+			.setLngLat(target.centroid)
+			.addTo(map);
 		const at = map.project(target.centroid);
 		const rect = container.getBoundingClientRect();
 		const trayTop = rect.height - (trayHeightPx ?? trayMinPx);
@@ -306,7 +311,7 @@
 			// yet, so it is passed in rather than measured.
 			if (map && mapDef && container)
 				map.fitBounds(overallExtent(mapDef), {
-					padding: mapFitPadding(container, { bottom: trayHeightPx }),
+					padding: mapFitPadding(container, { bottom: trayHeightPx + 32 }),
 					duration: 0
 				});
 		} else {
@@ -708,6 +713,7 @@
 			suppressClick = false;
 			return;
 		}
+		told = undefined;
 		selectedId = selectedId === targetId ? undefined : targetId;
 	}
 
@@ -774,18 +780,9 @@
 				tier,
 				popup
 			});
-
-		// Now that the name is on the map, say what the place is (FT-35), but
-		// only for a name the player could NOT place (FT-62): a correct drop
-		// replaces the card with nothing, so it stops competing with the next
-		// slip, and the fact lands at the one moment the player has a reason to
-		// read it. No timer either way - the next resolved drop, or the close
-		// button, takes it away.
-		told = revealed
-			? { id: targetId, name, ...placeFacts(mapId, targetId, facts[targetId]) }
-			: undefined;
 	}
 
+	let feedback = $state<{ id: string; correct: boolean; guess?: string }>();
 	function onSlipPointerUp(e: PointerEvent) {
 		if (!dragging || !map || !session || !mapDef) return;
 		// Measured here too: a quick flick can arrive with no move in between.
@@ -905,6 +902,8 @@
 			const writer = progressRepository.quizOperations?.(mapId);
 			const chosen =
 				!isCorrect && wrongName ? mapDef.targets.find((t) => t.name === wrongName) : undefined;
+			feedback = { id: targetId, correct: isCorrect, guess: chosen?.id };
+			told = undefined;
 			const saved = writer
 				? writer.answer({
 						roundId,
@@ -1025,6 +1024,7 @@
 		}
 		solvedPopups.clear();
 		solvedTiers.clear();
+		feedback = undefined;
 		told = undefined;
 	}
 
@@ -1348,10 +1348,29 @@
 		<!-- Where a finger's drag lands (#261): a fingertip above the finger. -->
 		<div class="drop-pin" style="left: {aim.x}px; top: {aim.y}px" aria-hidden="true"></div>
 	{/if}
-	{#if mode === 'place' && session && !complete && (selectedId || roundFresh) && !inTutorialMap()}
+	{#if feedback && session && !complete && !selectedId && !told && !inTutorialMap()}
+		{@const answer = feedback}
+		<p class="tap-hint" role="status" style="bottom: calc({trayHeightPx ?? trayMinPx}px + 0.25rem)">
+			{#if answer.correct}
+				{t('quiz.hit', {
+					placed: session.items.filter((i) => i.status !== 'pending').length,
+					total: session.items.length
+				})}
+			{:else}
+				{t('quiz.miss', {
+					guess: answer.guess ? shownName(answer.guess, answer.guess) : '—',
+					right: shownName(answer.id, answer.id)
+				})}
+				{t('quiz.choose')}
+				<button onclick={() => showFact(answer.id)}>{t('quiz.read')}</button>
+			{/if}
+		</p>
+	{:else if mode === 'place' && session && !complete && (selectedId || roundFresh) && !inTutorialMap()}
 		<p class="tap-hint" role="status" style="bottom: calc({trayHeightPx ?? trayMinPx}px + 0.5rem)">
 			{selectedId
-				? t('quiz.find', { name: shownName(selectedId, selectedId) })
+				? mapDef?.riverLines
+					? t('quiz.river')
+					: t('quiz.find', { name: shownName(selectedId, selectedId) })
 				: (mapDisplayName(mapId) ?? mapId) + ' · ' + t('quiz.choose')}
 		</p>
 	{/if}
@@ -1432,6 +1451,7 @@
 		position: relative;
 		width: 100%;
 		height: 100vh;
+		height: 100dvh;
 		overflow: hidden;
 	}
 	.tray {
@@ -1482,7 +1502,8 @@
 		flex-wrap: wrap;
 		align-content: flex-start;
 		gap: 0.5rem;
-		padding: 0 8px 8px;
+		padding: 0 8px calc(9px + env(safe-area-inset-bottom, 0px));
+		overscroll-behavior: contain;
 		overflow-y: auto;
 	}
 	.slip {
@@ -1547,6 +1568,21 @@
 			0 3px 8px rgba(0, 0, 0, 0.15);
 		transform: translateY(-2px);
 	}
+	.tap-hint button {
+		pointer-events: auto;
+		font: inherit;
+		font-weight: bold;
+		border: 0;
+		border-radius: 0.35rem;
+		padding: 0.45rem;
+		cursor: pointer;
+	}
+	@media (pointer: coarse) {
+		.tray .slip,
+		.tray .choice {
+			min-height: 40px;
+		}
+	}
 	.tap-hint {
 		width: max-content;
 		position: absolute;
@@ -1561,7 +1597,7 @@
 		font-family: system-ui, sans-serif;
 		font-size: 0.85rem;
 		pointer-events: none;
-		max-width: calc(100% - 1rem);
+		max-width: calc(100% - 5rem);
 		box-sizing: border-box;
 		text-align: center;
 	}
@@ -1626,6 +1662,15 @@
 		box-shadow: 0 0 0 0 var(--gc-accent-soft, rgba(181, 105, 31, 0.6));
 		animation: ask-pulse 1.6s ease-out infinite;
 		pointer-events: none;
+	}
+	:global(.ask-marker.river)::after {
+		content: '';
+		position: absolute;
+		top: 100%;
+		height: 17px;
+		width: 2px;
+		background: var(--gc-accent, #914e18);
+		box-shadow: 0 0 0 1px white;
 	}
 	@keyframes ask-pulse {
 		to {

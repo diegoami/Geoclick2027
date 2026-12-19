@@ -83,7 +83,7 @@ describe('MapNav sibling map buttons', () => {
 		setDetailedMapsShown(false);
 	});
 
-	it('offers only maps from the current country and opens another map on Known', async () => {
+	it('offers only maps from the current country and keeps Overview on another map', async () => {
 		await render(MapNav, {
 			mapId: 'italy-provinces',
 			mapName: 'Italy — Provinces',
@@ -117,9 +117,9 @@ describe('MapNav sibling map buttons', () => {
 		expect(document.querySelector('.map-type-row .star')).not.toBeNull();
 
 		buttons[0].click();
-		expect(gotoMock).toHaveBeenCalledWith('/map/italy-regions');
+		expect(gotoMock).toHaveBeenCalledWith('/map/italy-regions/overview');
 		buttons[2].click();
-		expect(gotoMock).toHaveBeenLastCalledWith('/map/italy-rivers');
+		expect(gotoMock).toHaveBeenLastCalledWith('/map/italy-rivers/overview');
 	});
 
 	it('leaves the advanced maps out of the row while a standard map is open', async () => {
@@ -164,7 +164,7 @@ describe('MapNav sibling map buttons', () => {
 		expect(document.querySelector('.map-label')).toBeNull();
 
 		buttons[1].click();
-		expect(gotoMock).toHaveBeenCalledWith('/map/europe-capitals');
+		expect(gotoMock).toHaveBeenCalledWith('/map/europe-capitals/overview');
 	});
 
 	it('keeps the map title when the country has no map switcher', async () => {

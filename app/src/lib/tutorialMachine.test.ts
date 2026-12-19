@@ -31,6 +31,26 @@ const route = (place: Place): TutorialEvent => ({ type: 'route', place });
 const atIntro = play([route('home'), { type: 'start' }]).state;
 
 describe('tutorial steps', () => {
+	it('starts directly with practice and exits the sandbox into a real quiz', () => {
+		const practice = play([{ type: 'practice' }], atIntro);
+		expect(practice.id).toBe('correct-drop');
+		expect(practice.effects).toEqual([{ type: 'navigate', screen: 'quiz' }]);
+		const review = play(
+			[
+				route('quiz'),
+				{ type: 'drop', correct: true },
+				{ type: 'drop', correct: false },
+				route('overview'),
+				route('quiz')
+			],
+			practice.state
+		);
+		expect(review.id).toBe('spaced-repetition');
+		expect(play([{ type: 'play' }], review.state).effects).toEqual([
+			{ type: 'endSandbox' },
+			{ type: 'navigate', screen: 'quiz' }
+		]);
+	});
 	it('has fourteen numbered steps between the intro and the outro', () => {
 		// Twelve since FT-43 added the Terrain step, fourteen since FT-79's
 		// Europe and Italy. The counter the card shows is derived from

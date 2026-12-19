@@ -40,10 +40,10 @@ Settled elsewhere, not reopened here (FEATURE_PLAN.md, product decisions):
 > at and that the button turns it off, which is what this step does.
 
 
-An intro card, fourteen steps, and an outro card. The player does the real
-thing at every action step; the tutorial waits for it and moves on by
-itself. The explanation step (13) has a Next button; steps whose required
-action has already happened also offer Next.
+The first run uses five practice steps (9–13 in the reference table below).
+Start opens Italy Quiz directly. Play Italy ends the sandbox and opens the real quiz.
+Explore controls opens the guided picker (1–8), then Tour (14) and the outro.
+The step IDs below follow the original machine order so existing references still work.
 
 | # | Where | Highlights (`data-tutorial`) | Moves on when | What the player learns |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ action has already happened also offer Next.
 | 4 | Known map | `map` (the map), `zoom-control` (the `+`/`−` buttons) | the player zooms or pans the map | zoom and pan, with mouse, touch or buttons |
 | 5 | the Known map | `map` | the player taps a region and its name lands on the map | **the map you build**: tap a name on, tap it off again |
 | 6 | the Known map | `terrain-toggle` (the Terrain button) | the player presses Terrain, either direction | Terrain's geographic detail; land and sea stay distinct when it is off |
-| 7 | the Known map, then overview | `nav-overview`, then `map` | the route becomes `/map/italy-regions/overview` | names you earn appear on their own; Overview shows every name at once |
+| 7 | the Known map, then overview | `nav-overview`, then `map` | the route becomes `/map/italy-regions/overview` | names you earn appear on their own; zooming in reveals more names |
 | 8 | overview | `nav-quiz` | the route becomes `/map/italy-regions/quiz` | where the quiz is |
 | 9 | quiz | `slip-sicilia` (a name slip in the tray) | a correct answer, of any slip | tap a name and then its region, or drag it there |
 | 10 | quiz | `slip-sardegna` | a wrong answer, of any slip | what a mistake looks like |
@@ -62,7 +62,7 @@ action has already happened also offer Next.
 | 12 | overview | `nav-quiz` | the route becomes `/map/italy-regions/quiz` | going back to the quiz |
 | 13 | quiz | `quiz-progress` (the whole map container) | Next | solved regions stay solved; level-based progress |
 | 14 | quiz | `nav-tour` | the route becomes `/map/italy-regions/tour` | Tour mode |
-| Outro | tour | nothing (centred card) | Finish, or Replay | the star, and how to replay the tutorial |
+| Outro | tour | nothing (centred card) | Play Italy, or Replay | the star, and how to replay the tutorial |
 
 How this maps onto the original request (FEATURE_BACKLOG.md §3): 1 select
 a map · 2 zoom and pan (added 2026-09-13) · 3 the map you build, which in
@@ -89,7 +89,7 @@ keyed by the translation key FT-11 will add.
 >
 > [Exit tutorial] [Start]
 
-A centred card with no highlight. Start goes to step 1.
+A centred card with no highlight. Start goes to the first practice placement (9).
 
 ### 1. Choose Europe — home page, the world
 
@@ -116,7 +116,7 @@ A centred card with no highlight. Start goes to step 1.
 
 ### 3. Choose a map — home page, Europe
 
-> Choose **Regions** in Italy's row to open that map.
+> Tap **Italy** to open Regions.
 
 - **Highlight:** Italy's row in the panel, lit (the tutorial lights it
   however the player reached the step). The overlay scrolls it into view.
@@ -177,8 +177,7 @@ Touch:
 ### 7. The overview — the Known map, then overview
 
 > Names you place right in the quiz appear here on their own, as strongly as
-> you know them. New to a map? **Overview** shows every name at once — open
-> it.
+> you know them. New to a map? **Overview** shows place names. Open it and zoom in to see more.
 
 - **Highlight:** the Overview tab while still on the Known map; once the
   route is `/map/italy-regions/overview`, the map instead. Same card, same
@@ -257,7 +256,7 @@ Touch:
 
 - **Highlight:** the whole map container (`quiz-progress`). There is no
   running "N / M placed" line.
-- **Moves on:** Next.
+- **Moves on** with Play Italy or Explore controls.
 - **Rewritten at FT-26 (v0.6.0):** it used to explain spaced repetition
   ("each comes back for review later"). The scheduler still runs, but
   nothing in the interface talks about review dates any more, so the step
@@ -285,12 +284,11 @@ Touch:
 > Pick any map and play. Tip: the star on a map keeps it at the top of your
 > list. You can replay this tutorial any time with the Tutorial button.
 >
-> [Replay] [Finish]
+> [Replay] [Play Italy — Regions]
 
 - A card at the top, below the map bar, clear of the tour's own controls
   at the bottom, so the tour stays visible and usable behind it.
-- **Finish** ends the tutorial and leaves the player on the tour, which
-  keeps playing (product owner, 2026-09-14).
+- **Play Italy** ends practice and opens the real quiz.
 - **Replay** starts again from the intro, with a fresh sandbox.
 - The star gets a sentence here rather than a step (product owner,
   2026-09-14).
@@ -498,7 +496,7 @@ mark that up in the strings.
 | `tutorial.continent` | Every map starts from the world. Choose **Europe**. | Jede Karte beginnt bei der Welt. Wähle **Europa**. | Ogni mappa parte dal mondo. Scegli **Europa**. |
 | `tutorial.country` | Now click **Italy** on the map. Its row in the list lights up. | Klicke jetzt auf der Karte auf **Italien**. Seine Zeile in der Liste leuchtet auf. | Ora fai clic sull'**Italia** nella mappa. La sua riga nell'elenco si illumina. |
 | `tutorial.country.touch` | Now tap **Italy** on the map. Its row in the list lights up. | Tippe jetzt auf der Karte auf **Italien**. Seine Zeile in der Liste leuchtet auf. | Ora tocca l'**Italia** sulla mappa. La sua riga nell'elenco si illumina. |
-| `tutorial.step1` | Choose **Regions** in Italy's row to open that map. | Wähle **Regionen** in Italiens Zeile, um diese Karte zu öffnen. | Scegli **Regioni** nella riga dell'Italia per aprire questa mappa. |
+| `tutorial.step1` | Tap **Italy** to open Regions. | Wähle **Regionen** in Italiens Zeile, um diese Karte zu öffnen. | Scegli **Regioni** nella riga dell'Italia per aprire questa mappa. |
 | `tutorial.step2` | Zoom with the mouse wheel or the **+** and **−** buttons, and drag the map to move around. Try it now. | Zoome mit dem Mausrad oder den Tasten **+** und **−**, und ziehe die Karte, um dich zu bewegen. Probier es aus. | Usa la rotellina del mouse o i pulsanti **+** e **−** per lo zoom, e trascina la mappa per spostarti. Prova ora. |
 | `tutorial.step2.touch` | Pinch to zoom, or use the **+** and **−** buttons, and drag with one finger to move around. Try it now. | Zoome mit zwei Fingern oder den Tasten **+** und **−**, und verschiebe die Karte mit einem Finger. Probier es aus. | Usa due dita o i pulsanti **+** e **−** per lo zoom, e trascina la mappa con un dito per spostarti. Prova ora. |
 | `tutorial.step3` | This is **Known**, the map you build. Click a region to put its name on the map — it stays there. Click it again to take it off, so you choose which names to study. | Das ist **Gewusst**, deine eigene Karte. Klicke auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal klicken nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst. | Questa è **Conoscenza**, la mappa che costruisci tu. Clicca una regione per mettere il suo nome sulla mappa: resta lì. Cliccala di nuovo per toglierlo — scegli tu quali nomi studiare. |
@@ -538,7 +536,7 @@ Notes on the copy:
 - **The sandbox covers Italy — Regions only**; every other map's progress
   stays live ([The sandbox](#the-sandbox)).
 - **The star is a tip in the outro**, not a step.
-- **Finish leaves the player on the tour.**
+- **Play Italy opens Quiz** after ending the sandbox (#369).
 - **The copy is approved as drafted.** Italian uses neutral forms instead
   of the masculine "Benvenuto" / "tu stesso".
 - **The button says "Tutorial"** in all three languages.

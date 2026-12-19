@@ -244,6 +244,9 @@ export interface TutorialState {
 
 export type TutorialEvent =
 	| { type: 'start' } // the Tutorial button
+	| { type: 'controls' }
+	| { type: 'practice' }
+	| { type: 'play' }
 	| { type: 'next' } // Start, Next, Finish
 	| { type: 'back' }
 	| { type: 'skip' } // Skip, End tutorial, Esc
@@ -358,6 +361,17 @@ export function transition(
 		let target = state.step;
 		while (['continent', 'country'].includes(STEPS[target].advance.kind)) target++;
 		const own = STEPS[target].advance;
+		if (
+			own.kind === 'route' &&
+			event.place === own.to &&
+			STEPS[target].id === 'open-quiz' &&
+			state.done.correctDrop &&
+			state.done.wrongDrop
+		)
+			return goTo(
+				moved,
+				STEPS.findIndex((s) => s.id === 'tour')
+			);
 		if (own.kind === 'route' && event.place === own.to)
 			return { state: { ...moved, step: target + 1 }, effects: [] };
 		// Anywhere the step doesn't belong: pause until the player chooses.
@@ -381,6 +395,21 @@ export function transition(
 		case 'resume':
 			return state.status === 'paused' ? goTo(state, state.step) : same;
 
+		case 'controls':
+			return state.status === 'running' ? goTo(state, 1) : same;
+		case 'practice':
+			return state.status === 'running' && step.id === 'intro'
+				? goTo(
+						state,
+						STEPS.findIndex((s) => s.id === 'correct-drop')
+					)
+				: same;
+		case 'play':
+			if (state.status !== 'running') return same;
+			return {
+				state: ended(state).state,
+				effects: [{ type: 'endSandbox' }, { type: 'navigate', screen: 'quiz' }]
+			};
 		case 'next':
 			if (state.status !== 'running') return same;
 			if (step.advance.kind === 'finish') return ended(state);

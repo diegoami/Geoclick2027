@@ -316,6 +316,7 @@
 		position: relative;
 		width: 100%;
 		height: 100vh;
+		height: 100dvh;
 	}
 	.controls {
 		position: absolute;

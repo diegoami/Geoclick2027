@@ -415,7 +415,7 @@ relaunch from Android Studio after any app change.
 
 ## Adding or editing a tutorial step (FT-11/FT-12)
 
-The tutorial walks a new player through Italy — Regions on the real
+Start jumps to correct-drop in the Italy sandbox. After the mistake and Overview lookup, Play ends the sandbox while Explore controls opens the guided map picker. The tutorial walks a new player through Italy — Regions on the real
 screens. Its script is `docs/TUTORIAL.md`; change that first, since the
 product owner reviews tutorial copy there. Then:
 

@@ -603,6 +603,7 @@
 		{/if}
 	</div>
 	<aside class="panel" bind:this={panelEl}>
+		<strong class="choose">{t('home.country')}</strong>
 		{#if note}
 			<p class="note" aria-live="polite">{note}</p>
 		{/if}
@@ -619,6 +620,11 @@
 </div>
 
 <style>
+	.choose {
+		display: block;
+		font: 600 1rem system-ui;
+		padding: 0.4rem;
+	}
 	.picker {
 		display: flex;
 		gap: 1rem;
@@ -688,8 +694,8 @@
 		}
 		.stage {
 			flex: none;
-			height: 60vh;
-			min-height: 18rem;
+			height: 35dvh;
+			min-height: 12rem;
 		}
 		.panel {
 			width: auto;

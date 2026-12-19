@@ -244,6 +244,13 @@ export type TranslationKey =
 	| 'quiz.find'
 	| 'quiz.gains'
 	| 'study.next'
+	| 'quiz.hit'
+	| 'quiz.miss'
+	| 'quiz.read'
+	| 'quiz.river'
+	| 'home.country'
+	| 'overview.zoom'
+	| 'tutorial.controls'
 	| 'quiz.known'
 	| 'quiz.done'
 	| 'quiz.scoreLineRest'
@@ -555,6 +562,13 @@ const en: Dictionary = {
 	'quiz.find': 'Tap {name} on the map',
 	'quiz.gains': 'Levels gained: {count}. Level 3 means known. A miss costs one level.',
 	'study.next': 'Next',
+	'quiz.hit': 'Correct · {placed} / {total}',
+	'quiz.miss': 'Your answer: {guess}. Correct answer: {right}.',
+	'quiz.read': 'Read fact',
+	'quiz.river': 'Tap anywhere along the river. Zoom in to separate branches.',
+	'home.country': 'Choose a country',
+	'overview.zoom': 'Zoom in for more names. Tap to focus.',
+	'tutorial.controls': 'Explore controls',
 	'quiz.known': '{known} / {total} known',
 	'quiz.done': 'Done!',
 	'quiz.scoreLineRest': '/ {total} placed correctly on the first try.',
@@ -580,8 +594,8 @@ const en: Dictionary = {
 	'quiz.confusions': 'Mixed up',
 	'quiz.confusedWith': '{a} placed on {b}',
 	'quiz.modeAria': 'Which way the quiz asks',
-	'quiz.modePlace': 'Place names',
-	'quiz.modeName': 'Name places',
+	'quiz.modePlace': 'Find on map',
+	'quiz.modeName': 'Pick the name',
 	'quiz.resizeTrayAriaLabel': 'Resize name tray',
 	'quiz.storageWarning':
 		'Progress cannot be saved on this device right now, so this round will not be remembered.',
@@ -614,7 +628,7 @@ const en: Dictionary = {
 	'tutorial.continent': 'Every map starts from the world. Choose **Europe**.',
 	'tutorial.country': 'Now click **Italy** on the map. Its row in the list lights up.',
 	'tutorial.country.touch': 'Now tap **Italy** on the map. Its row in the list lights up.',
-	'tutorial.step1': "Choose **Regions** in Italy's row to open that map.",
+	'tutorial.step1': 'Tap **Italy** to open Regions.',
 	'tutorial.step2':
 		'Zoom with the mouse wheel or the **+** and **−** buttons, and drag the map to move around. Try it now.',
 	'tutorial.step2.touch':
@@ -628,9 +642,9 @@ const en: Dictionary = {
 	'tutorial.terrain.touch':
 		'**Terrain** adds geographic detail behind the map, including rivers, mountain ranges and the sea overlay. The land and sea remain distinct when Terrain is off. Tap **Terrain** to hide or show this extra detail.',
 	'tutorial.step4':
-		'Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows every name at once — open it.',
+		'Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows place names. Open it and zoom in to see more.',
 	'tutorial.step4.touch':
-		'Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows every name at once — open it.',
+		'Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows place names. Open it and zoom in to see more.',
 	'tutorial.step5': 'Ready for a quiz? Open the **Quiz**.',
 	'tutorial.step6':
 		'Click or tap a name in the tray, then its region; you can also drag it there. Try **Sicilia**: the big island off the toe of the boot.',
@@ -886,6 +900,13 @@ const de: Dictionary = {
 	'quiz.gains':
 		'Gewonnene Stufen: {count}. Ab Stufe 3 gilt ein Name als gewusst. Ein Fehler kostet eine Stufe.',
 	'study.next': 'Weiter',
+	'quiz.hit': 'Richtig · {placed} / {total}',
+	'quiz.miss': 'Deine Antwort: {guess}. Richtig: {right}.',
+	'quiz.read': 'Mehr erfahren',
+	'quiz.river': 'Tippe auf den Flusslauf. Zoome für nahe Flüsse heran.',
+	'home.country': 'Land auswählen',
+	'overview.zoom': 'Für mehr Namen heranzoomen. Zum Hervorheben antippen.',
+	'tutorial.controls': 'Bedienung erkunden',
 	'quiz.known': '{known} / {total} gewusst',
 	'quiz.done': 'Fertig!',
 	'quiz.scoreLineRest': 'von {total} beim ersten Versuch richtig platziert.',
@@ -911,8 +932,8 @@ const de: Dictionary = {
 	'quiz.confusions': 'Verwechselt',
 	'quiz.confusedWith': '{a} auf {b} gelegt',
 	'quiz.modeAria': 'Wie das Quiz fragt',
-	'quiz.modePlace': 'Namen platzieren',
-	'quiz.modeName': 'Orte benennen',
+	'quiz.modePlace': 'Auf Karte finden',
+	'quiz.modeName': 'Namen wählen',
 	'quiz.resizeTrayAriaLabel': 'Größe der Namensablage anpassen',
 	'quiz.storageWarning':
 		'Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden — diese Runde wird nicht gemerkt.',
@@ -947,7 +968,7 @@ const de: Dictionary = {
 		'Klicke jetzt auf der Karte auf **Italien**. Seine Zeile in der Liste leuchtet auf.',
 	'tutorial.country.touch':
 		'Tippe jetzt auf der Karte auf **Italien**. Seine Zeile in der Liste leuchtet auf.',
-	'tutorial.step1': 'Wähle **Regionen** in Italiens Zeile, um diese Karte zu öffnen.',
+	'tutorial.step1': 'Tippe auf **Italien**, um die Regionen zu öffnen.',
 	'tutorial.step2':
 		'Zoome mit dem Mausrad oder den Tasten **+** und **−**, und ziehe die Karte, um dich zu bewegen. Probier es aus.',
 	'tutorial.step2.touch':
@@ -961,9 +982,9 @@ const de: Dictionary = {
 	'tutorial.terrain.touch':
 		'**Gelände** ergänzt geografische Details hinter der Karte, darunter Flüsse, Gebirge und die Meeresdarstellung. Land und Meer bleiben auch ohne Gelände unterscheidbar. Tippe auf **Gelände**, um diese Details ein- oder auszublenden.',
 	'tutorial.step4':
-		'Namen, die du im Quiz richtig platzierst, erscheinen hier von selbst — so deutlich, wie du sie kennst. Neu auf einer Karte? Die **Übersicht** zeigt alle Namen auf einmal. Öffne sie.',
+		'Namen, die du im Quiz richtig platzierst, erscheinen hier von selbst — so deutlich, wie du sie kennst. Neu auf einer Karte? Die **Übersicht** zeigt Ortsnamen. Öffne sie und zoome für mehr Namen heran.',
 	'tutorial.step4.touch':
-		'Namen, die du im Quiz richtig platzierst, erscheinen hier von selbst — so deutlich, wie du sie kennst. Neu auf einer Karte? Die **Übersicht** zeigt alle Namen auf einmal. Öffne sie.',
+		'Namen, die du im Quiz richtig platzierst, erscheinen hier von selbst — so deutlich, wie du sie kennst. Neu auf einer Karte? Die **Übersicht** zeigt Ortsnamen. Öffne sie und zoome für mehr Namen heran.',
 	'tutorial.step5': 'Bereit für ein Quiz? Öffne das **Quiz**.',
 	'tutorial.step6':
 		'Klicke oder tippe einen Namen in der Ablage und dann seine Region an; du kannst ihn auch dorthin ziehen. Versuch es mit **Sicilia**, der großen Insel vor der Stiefelspitze.',
@@ -1221,6 +1242,13 @@ const it: Dictionary = {
 	'quiz.gains':
 		'Livelli guadagnati: {count}. Al livello 3 conosci il nome. Un errore costa un livello.',
 	'study.next': 'Avanti',
+	'quiz.hit': 'Giusto · {placed} / {total}',
+	'quiz.miss': 'Hai scelto {guess}. Risposta corretta: {right}.',
+	'quiz.read': 'Scopri di più',
+	'quiz.river': 'Tocca lungo il fiume. Ingrandisci per distinguere i rami.',
+	'home.country': 'Scegli un paese',
+	'overview.zoom': 'Ingrandisci per vedere altri nomi. Tocca per evidenziare.',
+	'tutorial.controls': 'Esplora i comandi',
 	'quiz.known': 'Sai {known} / {total}',
 	'quiz.done': 'Fatto!',
 	'quiz.scoreLineRest': 'su {total} posizionati correttamente al primo tentativo.',
@@ -1246,8 +1274,8 @@ const it: Dictionary = {
 	'quiz.confusions': 'Confusi',
 	'quiz.confusedWith': '{a} messo su {b}',
 	'quiz.modeAria': 'Come chiede il quiz',
-	'quiz.modePlace': 'Posiziona i nomi',
-	'quiz.modeName': 'Dai i nomi',
+	'quiz.modePlace': 'Trova sulla mappa',
+	'quiz.modeName': 'Scegli il nome',
 	'quiz.resizeTrayAriaLabel': 'Ridimensiona il vassoio dei nomi',
 	'quiz.storageWarning':
 		'Al momento non è possibile salvare i progressi su questo dispositivo, quindi questa partita non verrà ricordata.',
@@ -1282,7 +1310,7 @@ const it: Dictionary = {
 		"Ora fai clic sull'**Italia** nella mappa. La sua riga nell'elenco si illumina.",
 	'tutorial.country.touch':
 		"Ora tocca l'**Italia** sulla mappa. La sua riga nell'elenco si illumina.",
-	'tutorial.step1': "Scegli **Regioni** nella riga dell'Italia per aprire questa mappa.",
+	'tutorial.step1': 'Tocca **Italia** per aprire le regioni.',
 	'tutorial.step2':
 		'Usa la rotellina del mouse o i pulsanti **+** e **−** per lo zoom, e trascina la mappa per spostarti. Prova ora.',
 	'tutorial.step2.touch':
@@ -1296,9 +1324,9 @@ const it: Dictionary = {
 	'tutorial.terrain.touch':
 		'**Rilievo** aggiunge dettagli geografici dietro la mappa, tra cui fiumi, catene montuose e la rappresentazione del mare. Terra e mare restano distinti anche quando Rilievo è disattivato. Tocca **Rilievo** per nascondere o mostrare questi dettagli.',
 	'tutorial.step4':
-		'I nomi che indovini nel quiz compaiono qui da soli, con la forza con cui li sai. Mappa nuova? La **Panoramica** mostra tutti i nomi insieme: aprila.',
+		'I nomi che indovini nel quiz compaiono qui da soli, con la forza con cui li sai. Mappa nuova? La **Panoramica** mostra i nomi. Aprila e ingrandisci per vederne altri.',
 	'tutorial.step4.touch':
-		'I nomi che indovini nel quiz compaiono qui da soli, con la forza con cui li sai. Mappa nuova? La **Panoramica** mostra tutti i nomi insieme: aprila.',
+		'I nomi che indovini nel quiz compaiono qui da soli, con la forza con cui li sai. Mappa nuova? La **Panoramica** mostra i nomi. Aprila e ingrandisci per vederne altri.',
 	'tutorial.step5': 'Vuoi fare un quiz? Apri il **Quiz**.',
 	'tutorial.step6':
 		"Tocca o clicca un nome nel vassoio e poi la sua regione; puoi anche trascinarvelo. Prova con **Sicilia**, l'isola grande davanti alla punta dello stivale.",

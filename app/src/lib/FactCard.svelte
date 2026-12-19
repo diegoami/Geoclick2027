@@ -151,7 +151,7 @@
 		align-items: flex-start;
 		gap: 0.5rem;
 		box-sizing: border-box;
-		max-width: 34rem;
+		max-width: min(34rem, calc(100% - 5rem));
 		pointer-events: none;
 		margin: 0 auto;
 		padding: 0.55rem 0.7rem;
@@ -170,7 +170,7 @@
 		overflow-y: auto;
 		flex: 1;
 		min-width: 0;
-		font-size: 0.8125rem;
+		font-size: 0.9375rem;
 		line-height: 1.35;
 		color: var(--gc-text, #2b332e);
 	}
@@ -189,7 +189,7 @@
 	.fact-city {
 		margin-top: 0.15rem;
 		color: var(--gc-muted, #6b7770);
-		font-size: 0.75rem;
+		font-size: 0.875rem;
 	}
 	.fact-name {
 		font-weight: 700;
