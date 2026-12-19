@@ -5,6 +5,7 @@
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import { fetchMapDefAndStyle, createMap } from './geoclickMap';
 	import { isRiverMap, targetFeature } from './riverMaps';
+	import { HIT_LAYERS, hitLayersOf, namedAt, pagePoint } from './nameTap';
 	import type { TerrainLayer } from './terrainLayer';
 	import { followTerrainLanguage } from './terrainLanguage.svelte';
 	import { terrainShown } from './mapPrefs.svelte';
@@ -270,58 +271,23 @@
 				if (!cancelled) facts = loaded;
 			});
 
-			// Bound to the polygon layer (targets-fill) and to the point
-			// maps' invisible HIT layer (targets-hit), not to the dot itself -
-			// the dot is 9 px in radius and a finger needs about 22 (FT-46).
-			// A given map's tileset only ever has features for one of the two,
-			// so binding both is a harmless no-op for whichever does not
-			// apply. Never bind targets-circle as well: targets-hit covers it
-			// completely, so a tap would fire twice and undo itself. See
-			// MAPS.md's "Point-target design" section.
-			for (const layerId of isRiverMap(mapId)
-				? ['targets-river-hit']
-				: ['targets-fill', 'targets-hit']) {
-				// A tap turns a name on, or off if it is already there (FT-39).
-				// The name stays until it is tapped again, so what is on the
-				// map is the set the player has chosen to study.
-				map.on('click', layerId, (e: maplibregl.MapLayerMouseEvent) => {
-					const feature = e.features?.[0];
-					if (!feature) return;
-					const name = feature.properties?.name as string;
-					const target = loadedMapDef.targets.find((t) => t.name === name);
-					if (!target) return;
-
-					const streak = streaks[target.id] ?? 0;
-					const next = tapOverride(streak, nameOverride(mapId, target.id));
-					if (studyQueue.mapId === mapId) studyQueue.ids = [];
-					setNameOverride(mapId, target.id, next);
-					redrawNames(loadedMapDef);
-
-					// Which place the map is pointing at, so a tap has an answer
-					// even when it hid the name.
-					if (selectedFeatureId !== undefined) {
-						map!.setFeatureState(targetFeature(mapId, selectedFeatureId), { highlighted: false });
-					}
-					selectedFeatureId = next === 'shown' ? feature.id : undefined;
-					if (selectedFeatureId !== undefined) {
-						map!.setFeatureState(targetFeature(mapId, feature.id!), { highlighted: true });
-					}
-
-					// The fact card opens when a tap REVEALS a name and not when
-					// it puts one away (decision 4): you are not asking about a
-					// place you are hiding.
-					asked =
-						next === 'shown'
-							? {
-									id: target.id,
-									name: target.name,
-									...placeFacts(mapId, target.id, facts[target.id])
-								}
-							: undefined;
-					// The tutorial's step (FT-11) moves on once a name shows.
-					if (next === 'shown') tutorialExploreReveal();
-				});
-
+			// A tap turns a name on, or off if it is already there (FT-39).
+			// The name stays until it is tapped again, so what is on the map
+			// is the set the player has chosen to study.
+			//
+			// The name under the tap counts first (#393, nameTap.ts): on a
+			// Rivers map only the course, 14 px wide, is drawn to be tapped,
+			// and the collision pass moves the names off their courses. Then
+			// the place under the tap: the polygon layer (targets-fill) and
+			// the point maps' invisible HIT layer (targets-hit), not the dot
+			// itself - the dot is 9 px in radius and a finger needs about 22
+			// (FT-46). A given map's tileset only ever has features for one of
+			// the two, so asking for both is a harmless no-op for whichever
+			// does not apply. Never targets-circle as well: targets-hit
+			// covers it completely. See MAPS.md's "Point-target design".
+			const river = isRiverMap(mapId);
+			const hitLayers = river ? HIT_LAYERS.river : HIT_LAYERS.place;
+			for (const layerId of hitLayers) {
 				map.on('mouseenter', layerId, () => {
 					map!.getCanvas().style.cursor = 'pointer';
 				});
@@ -329,6 +295,47 @@
 					map!.getCanvas().style.cursor = '';
 				});
 			}
+			map.on('click', (e: maplibregl.MapMouseEvent) => {
+				const named = namedAt(container, pagePoint(container, e.point), shownPopups, stretched);
+				const feature = named
+					? undefined
+					: map!.queryRenderedFeatures(e.point, { layers: hitLayersOf(map!, river) })[0];
+				const target = loadedMapDef.targets.find((t) =>
+					named ? t.id === named : t.name === feature?.properties?.name
+				);
+				if (!target) return;
+
+				const streak = streaks[target.id] ?? 0;
+				const next = tapOverride(streak, nameOverride(mapId, target.id));
+				if (studyQueue.mapId === mapId) studyQueue.ids = [];
+				setNameOverride(mapId, target.id, next);
+				redrawNames(loadedMapDef);
+
+				// Which place the map is pointing at, so a tap has an answer
+				// even when it hid the name. A name is its feature's id
+				// (promoteId), so a tap on a name can point too.
+				if (selectedFeatureId !== undefined) {
+					map!.setFeatureState(targetFeature(mapId, selectedFeatureId), { highlighted: false });
+				}
+				selectedFeatureId = next === 'shown' ? (feature?.id ?? target.name) : undefined;
+				if (selectedFeatureId !== undefined) {
+					map!.setFeatureState(targetFeature(mapId, selectedFeatureId), { highlighted: true });
+				}
+
+				// The fact card opens when a tap REVEALS a name and not when
+				// it puts one away (decision 4): you are not asking about a
+				// place you are hiding.
+				asked =
+					next === 'shown'
+						? {
+								id: target.id,
+								name: target.name,
+								...placeFacts(mapId, target.id, facts[target.id])
+							}
+						: undefined;
+				// The tutorial's step (FT-11) moves on once a name shows.
+				if (next === 'shown') tutorialExploreReveal();
+			});
 		})().catch((e) => {
 			error = e instanceof Error ? e.message : String(e);
 		});

@@ -2766,3 +2766,25 @@ whole interface, including widgets, as in the web browser. Enable Tauri's
 native `zoomHotkeysEnabled` window setting; on Windows this controls
 WebView2's IsZoomControlEnabled for both keyboard and wheel. This is distinct
 from the persistent Appearance text preference and geographic map zoom.
+
+## A tap on a name is a tap on that place (2026-12-19, #393)
+
+- **The rule:** in Known and Overview a tap that lands on a name belongs to
+  the place it names. Only a tap on no name asks for the feature drawn under
+  it (`app/src/lib/nameTap.ts`).
+- **Why:** a Rivers map sets a name at the middle of its course, and the
+  collision pass moves it from there when names would overlap
+  (`labelCollision.ts`). Only the course, 14 px wide, answered a tap.
+  Measured in v1.4.0 on Italy — Rivers in Overview: of 29 taps in and around
+  the name "Po", 4 reached a river, all 18 to 40 px above the name, and they
+  opened the Adda's and the Oglio's cards. None reached the Po. A region
+  never had the problem: the whole region answers, name or not.
+- **What it costs:** a name lying over a neighbouring place now answers for
+  its own place. That is the intent: the name is what the player aimed at.
+  Names take no pointer input themselves (FT-18), so a drag that starts on a
+  name still moves the map.
+- **Not taken:** a wider hit layer. In the Po valley the courses run 20 to
+  40 px apart at that zoom, so it would take taps meant for a neighbour, and
+  it would still miss a name moved further off.
+- **Found by:** the owner, the day v1.4.0 was released. The "Before the tag"
+  checks of #377 exercised the Quiz and its fact card, not Known or Overview.

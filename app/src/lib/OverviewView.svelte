@@ -13,6 +13,7 @@
 	import type { MapDefinition } from './mapDefinition';
 	import { mapDisplayName } from './mapCatalog';
 	import { FOCUSED_CLASS, DOT_CLEARANCE_PX, areaShares, registerLabel } from './labelCollision';
+	import { HIT_LAYERS, hitLayersOf, namedAt, pagePoint } from './nameTap';
 	import FactCard from './FactCard.svelte';
 	import ChartMapShell from './ChartMapShell.svelte';
 	import { fetchFacts, placeFacts, type Facts } from './facts';
@@ -101,26 +102,34 @@
 				if (!cancelled) facts = loaded;
 			});
 
-			// Tap or click a place to be told what it is. Bound to the polygon
-			// layer and to the point maps' invisible HIT layer, not to the dot
-			// itself - the dot is 9 px in radius and a finger needs about 22
-			// (FT-46). A map's tileset only ever has features for one of the
-			// two (MAPS.md, "Point-target design"). Never bind targets-circle
-			// as well: targets-hit covers it, so a tap would fire twice.
-			for (const layerId of isRiverMap(mapId)
-				? ['targets-river-hit']
-				: ['targets-fill', 'targets-hit']) {
-				map.on('click', layerId, (e: maplibregl.MapLayerMouseEvent) => {
-					const name = e.features?.[0]?.properties?.name as string | undefined;
-					const target = loadedMapDef.targets.find((t) => t.name === name);
-					asked = target
-						? {
-								id: target.id,
-								name: target.name,
-								...placeFacts(mapId, target.id, facts[target.id])
-							}
-						: undefined;
-				});
+			// Tap or click a place to be told what it is. The name under the tap
+			// counts first (#393, nameTap.ts): on a Rivers map only the course,
+			// 14 px wide, is drawn to be tapped, and the collision pass moves
+			// the names off their courses. Then the place under the tap: the
+			// polygon layer and the point maps' invisible HIT layer, not the
+			// dot itself - the dot is 9 px in radius and a finger needs about
+			// 22 (FT-46). A map's tileset only ever has features for one of the
+			// two (MAPS.md, "Point-target design"). Never targets-circle as
+			// well: targets-hit covers it.
+			const river = isRiverMap(mapId);
+			const hitLayers = river ? HIT_LAYERS.river : HIT_LAYERS.place;
+			map.on('click', (e: maplibregl.MapMouseEvent) => {
+				const named = namedAt(container, pagePoint(container, e.point), popups, stretched);
+				const drawn = named
+					? undefined
+					: (map!.queryRenderedFeatures(e.point, { layers: hitLayersOf(map!, river) })[0]
+							?.properties?.name as string | undefined);
+				const target = loadedMapDef.targets.find((t) =>
+					named ? t.id === named : t.name === drawn
+				);
+				if (target)
+					asked = {
+						id: target.id,
+						name: target.name,
+						...placeFacts(mapId, target.id, facts[target.id])
+					};
+			});
+			for (const layerId of hitLayers) {
 				map.on('mouseenter', layerId, () => {
 					map!.getCanvas().style.cursor = 'pointer';
 				});

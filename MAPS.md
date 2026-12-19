@@ -1611,7 +1611,7 @@ pipeline and app today assumes polygon targets:
 |---|---|---|
 | Domain model | `Target.bbox` — used for tour camera framing | `TourView.svelte:57`, `map.fitBounds(target.bbox, ...)` — the *only* place `bbox` is read anywhere in `app/` |
 | Hit-testing | `queryRenderedFeatures` against the `targets-fill` layer only | `QuizView.svelte`'s `regionsNear` |
-| Click/hover | Bound to the `targets-fill` layer only | `MapView.svelte`'s `map.on('click'/'mouseenter'/'mouseleave', 'targets-fill', ...)` |
+| Click/hover | Hover bound to the hit layers; one `click` listener on the map, which takes the name under the tap first and then asks `queryRenderedFeatures` on `targets-fill` and `targets-hit` (#393) | `MapView.svelte`, `OverviewView.svelte` |
 | Style | `targets-fill` (fill) + `targets-outline` (line) | `data/styles/base.json` |
 | Labels | A separate `labels` point source-layer, one point per target | `build-map.ts` — but confirmed **unused**: nothing in `app/` actually queries it; every popup (`QuizView`, `OverviewView`, `TourView`) anchors at `target.centroid` from `map.json` directly, not a tile query |
 
