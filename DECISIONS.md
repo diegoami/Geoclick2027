@@ -718,7 +718,8 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   (owner)", and the milestone issue records which. v1.4.0 took the second
   round: AGREE at `b48a358`, seven fix PRs, AGREE again at `34aa268`,
   tagged there. The round-1 record stays on the issue, and the new
-  candidate's installer checks run on the new SHA.
+  candidate's installer checks run on the new SHA. v1.4.1 went the same way
+  (#397): AGREE at `5d0851a`, three fix PRs, AGREE again at `00fc83a`.
 
 ## An independent model reviews at milestones, on GitHub (2026-09-23, amended the same day)
 
