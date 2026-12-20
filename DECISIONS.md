@@ -475,6 +475,30 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   SVG labels to all four map views (Known, Overview, Quiz, Tour), preserving
   each view's label states. Polygon regions without a usable spine keep the
   popup fallback; towns remain point labels beside their dots.
+- **Amended 2026-12-20 ([#407](https://github.com/diegoami/Geoclick2027/issues/407)):
+  a shape too twisted for one curve gets the name on its largest thick part.**
+  The owner finished China — Provinces and Hebei, the largest province on the
+  screen, had the smallest name: the popup at 13 px, set on its centroid,
+  which falls in the neck between Beijing and Tianjin, while its neighbours
+  were written along their shape at 28 px. Hebei is three thick parts joined
+  by corridors, with Beijing and Tianjin cut out of its east; through the
+  whole of it every curve left the shape, so it had no spine, as had 93 other
+  regions of 3,683. Now, when the whole-shape fit fails and only then, the
+  shape is thinned by 5 per cent of its longer side, the largest core that
+  remains is kept, on the ground as the mainland is, and grown back inside
+  the shape; if no curve fits that part either, the same once more at 10 per
+  cent. *A curve on a thick part fits it cleanly or not at all:* no sample
+  outside, and along the middle of the curve, where the name is drawn, room
+  for the letters on either side, 35 per cent of the part's thickness,
+  between 2 and 8 cells. A first try without that rule drew eight names
+  across an enclosed city or within a hair of a coast. The 3,589 spines that
+  existed are unchanged, checked against a snapshot; 73 of the 94 regions
+  without one gained a spine, and 21 keep the popup.
+- **Not taken (#407):** a hand-made spine for Hebei, which leaves the next
+  Gyeonggi (the same shape, around Seoul) to be found by a player; a bigger
+  popup where there is no spine, which does not move the name out of the
+  neck; and letting the whole-shape fit through with more samples outside,
+  which puts Hebei's name across Beijing and Tianjin.
 
 ## The v0.10.0 language decisions (2026-09-22, v0.10.0)
 

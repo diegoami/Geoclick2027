@@ -79,11 +79,12 @@ data/scripts/build-terrain.ts         terrain.pmtiles for a map that exists
    tiles it just built; for a committed map, `npm run build-map-spines
    -- --map=<id>` (omit `--map` to redo every map). Node only, like the
    colours: it reads `tiles.pmtiles`, stitches each region's clipped
-   pieces on a raster mask, and only adds/updates/drops `spine` in
-   `map.json`. Point maps are skipped. A region too small or twisted
-   for a curve (Maryland, Rieti, 17 of ~1 000 in all) gets none and
-   keeps its centred name. `app/src/lib/mapData.test.ts` checks every
-   spine is well formed and ends inside its target's bbox.
+    pieces on a raster mask, and only adds/updates/drops `spine` in
+    `map.json`. Point maps are skipped. A region too twisted for one
+    curve gets it on its largest thick part (#407, Hebei); one too
+    small or thin for that too (21 of 3,683 in all) gets none and
+    keeps its centred name. `app/src/lib/mapData.test.ts` checks every
+    spine is well formed and ends inside its target's bbox.
 
 ### Build-script settings and known quirks (GC-031)
 
