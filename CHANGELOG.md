@@ -5,7 +5,7 @@ day-to-day build log and [`DECISIONS.md`](DECISIONS.md) for the reasoning
 behind product/design choices — this file is the release-facing summary,
 one entry per tagged version on `main`.
 
-## v1.4.1 — 2026-12-19 — Two fixes for Rivers maps
+## v1.4.1 — 2026-12-20 — Two fixes for Rivers maps
 
 **On a Rivers map, a river's name answers a tap, and "Pick the name" keeps to names still to be found.**
 
@@ -19,6 +19,10 @@ Under the hood:
 - Both were found by the owner the day v1.4.0 came out. Each has a browser test that fails on v1.4.0's code, and a DECISIONS.md entry: "A tap on a name is a tap on that place" and "Pick the name offers names still to be found".
 - Nothing else changes: no map data, no saved progress, no learning algorithm.
 - Not in this patch: #383 (a stale MAPS.md sentence on Terrain's default), the physical-phone check for #372, and whether the start screen's "Pick a map" line should show to a player who has nothing to suggest (#378).
+
+Release scope and verification:
+
+- Published from reviewed tag `v1.4.1` / `00fc83abd436b1b84b216c4be1c540c9d914108d`: [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.4.1), [milestone #397](https://github.com/diegoami/Geoclick2027/issues/397). MiniMax-M4 recorded AGREE in round 1 on `5d0851a`, with two findings, #398 and #399, fixed in #400 to #402; GPT-6 via Codex recorded AGREE in round 2 on the candidate with those fixes, with no findings. The tag-push gates passed again. The candidate's setup installed on Windows over v1.4.0, with the owner's progress and settings saved beforehand and put back afterwards: on a Rivers map a tap on a river's name opened its card in Overview and put a shown name away in Known, "Pick the name" offered no name already on the map in nine questions, and the quiz was answered in both directions with the Dora Baltea fact card in EN, DE and IT. Its signed APK replaced the previous one on the `Medium_Phone` emulator with the device offline, where the same Overview tap opened the Po's card and, on the first candidate, "Pick the name" and "Find on map" were answered too. The candidate HTML5 ZIP passed nested byte-range serving (HTTP 206), a run of 14 checks, both fixes, a reload and the manual pictures in EN (36), DE (13) and IT (13). Final artifacts were rebuilt from the tag; the first build stopped once in the NSIS step on an I/O error and went through when run again, and all six uploaded SHA-256 digests match. The MSI was built but not installed; no physical phone (so #372 stays open), participant pilot or live deployment check is claimed.
 
 ## v1.4.0 — 2026-12-19 — Rivers and a clearer first round
 
