@@ -14,6 +14,10 @@
 //
 // Everything here is normalised Web Mercator (0..1, y down), so "longer" and
 // "wider" mean what they look like on the map.
+//
+// A shape too twisted for one curve (Hebei wraps around Beijing and Tianjin)
+// gets its name on its largest thick part instead (#407): the shape thinned
+// until the corridors drop off, the largest core kept, then grown back.
 
 export type Point = [number, number];
 export type Ring = Point[];
@@ -41,6 +45,15 @@ const MAX_BOW = 0.12;
 const CRESCENT_BOW = 0.3;
 /** Sample points along the curve that may fall outside the shape. */
 const OUTSIDE_ALLOWED = 2;
+/** A shape with no curve of its own is thinned by these shares of its longer
+ * side, one after the other, until a thick part carries one (#407). */
+const PART_THINNING = [0.05, 0.1];
+/** On a thick part, the middle of the curve keeps this share of the part's
+ * thickness on either side: the letters of a name stand on the curve. */
+const LETTER_ROOM = 0.35;
+/** That room is never fewer, nor more, cells. */
+const MIN_ROOM = 2;
+const MAX_ROOM = 8;
 
 export const unproject = ([x, y]: Point): Point => [
 	x * 360 - 180,
@@ -189,15 +202,83 @@ function fit(body: { a: number; mid: number; w: number }[], degree: 1 | 2): numb
 const round = (v: number, places: number) => Math.round(v * 10 ** places) / 10 ** places;
 
 /**
+ * The largest thick part of a shape (#407): thinned by `radius` cells, so
+ * that corridors and thin arms drop off; only the largest core is kept, on
+ * the ground as the mainland is; then it is grown back by the same radius
+ * inside the shape. Null when nothing is left.
+ */
+function largestThickPart(mask: Mask, radius: number): Mask | null {
+	const at = (m: Mask, column: number, row: number) =>
+		column >= 0 &&
+		row >= 0 &&
+		column < m.cols &&
+		row < m.rows &&
+		m.cells[row * m.cols + column] === 1;
+	const offsets: [number, number][] = [];
+	for (let dc = -radius; dc <= radius; dc++)
+		for (let dr = -radius; dr <= radius; dr++)
+			if (dc * dc + dr * dr <= radius * radius) offsets.push([dc, dr]);
+	const core = new Mask(mask.x0, mask.y0, mask.cell, mask.cols, mask.rows);
+	for (let i = 0; i < mask.cells.length; i++) {
+		if (!mask.cells[i]) continue;
+		const column = i % mask.cols;
+		const row = Math.floor(i / mask.cols);
+		if (offsets.every(([dc, dr]) => at(mask, column + dc, row + dr))) core.cells[i] = 1;
+	}
+	if (keepLargestPart(core).length < 12) return null;
+	const part = new Mask(mask.x0, mask.y0, mask.cell, mask.cols, mask.rows);
+	const queue: [number, number][] = [];
+	for (let i = 0; i < core.cells.length; i++)
+		if (core.cells[i]) {
+			part.cells[i] = 1;
+			queue.push([i, 0]);
+		}
+	for (let k = 0; k < queue.length; k++) {
+		const [i, depth] = queue[k];
+		if (depth >= radius) continue;
+		const column = i % mask.cols;
+		const row = Math.floor(i / mask.cols);
+		for (let dc = -1; dc <= 1; dc++)
+			for (let dr = -1; dr <= 1; dr++) {
+				if ((!dc && !dr) || !at(mask, column + dc, row + dr)) continue;
+				const next = (row + dr) * mask.cols + column + dc;
+				if (part.cells[next]) continue;
+				part.cells[next] = 1;
+				queue.push([next, depth + 1]);
+			}
+	}
+	return part;
+}
+
+/**
  * The spine of one region, from its polygon pieces (each a list of rings,
  * filled even-odd, in normalised Web Mercator). Null for a shape too small or
  * too twisted to carry a curve - the app then keeps the name on its centroid.
+ *
+ * A shape too twisted for one curve gets it on its largest thick part, and
+ * only if it fits there cleanly.
  */
 export function computeSpine(pieces: Ring[][]): Spine | null {
 	const mask = rasterise(pieces);
 	if (!mask) return null;
-	const cells = keepLargestPart(mask);
-	if (cells.length < 12) return null;
+	if (keepLargestPart(mask).length < 12) return null;
+	const whole = spineOfMask(mask, false);
+	if (whole) return whole;
+	for (const share of PART_THINNING) {
+		const part = largestThickPart(mask, Math.max(2, Math.round(GRID * share)));
+		if (!part) continue;
+		const spine = spineOfMask(part, true);
+		if (spine) return spine;
+	}
+	return null;
+}
+
+/**
+ * The curve through the middle of one mask, along its own axis. `strict` is
+ * for a thick part: the curve has to fit it cleanly (see `largestThickPart`).
+ */
+function spineOfMask(mask: Mask, strict: boolean): Spine | null {
+	const cells = [...mask.cells.keys()].filter((i) => mask.cells[i] === 1);
 
 	// The shape's own axis, from its area rather than its outline, so a
 	// wiggly coast does not outweigh a straight border.
@@ -289,12 +370,30 @@ export function computeSpine(pieces: Ring[][]): Spine | null {
 		const bow = Math.abs(c2) * (len / 2) ** 2;
 		if (bow > maxBow * len) c2 *= (maxBow * len) / bow;
 		const f = (a: number) => c0 + c1 * a + c2 * a * a;
+		// On a thick part the curve fits cleanly or not at all: no sample
+		// outside, and along the middle, where the name is drawn, room for its
+		// letters on either side.
+		const room = strict
+			? Math.min(MAX_ROOM, Math.max(MIN_ROOM, Math.round((LETTER_ROOM * thickness) / mask.cell)))
+			: 0;
 		let outside = 0;
 		for (let k = 0; k <= 20; k++) {
 			const a = a0 + (k / 20) * len;
-			if (!inside([a, f(a)])) outside++;
+			const b = f(a);
+			if (!inside([a, b])) {
+				outside++;
+				continue;
+			}
+			if (room === 0 || k < 4 || k > 16) continue;
+			for (let d = 1; d <= room; d++) {
+				const across = d * mask.cell;
+				if (!inside([a, b - across]) || !inside([a, b + across])) {
+					outside++;
+					break;
+				}
+			}
 		}
-		if (outside > OUTSIDE_ALLOWED) continue;
+		if (outside > (strict ? 0 : OUTSIDE_ALLOWED)) continue;
 		const am = (a0 + a1) / 2;
 		// A parabola's Bezier control point: where the end tangents meet.
 		const control: Point = [am, f(a0) + (c1 + 2 * c2 * a0) * (am - a0)];
