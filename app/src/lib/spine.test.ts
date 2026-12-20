@@ -33,6 +33,18 @@ const arch = (): Ring[] => {
 	return [ring.map(project)];
 };
 
+/** A lon/lat polygon with holes, as one piece. */
+const withHoles = (outer: [number, number][], ...holes: [number, number][][]): Ring[] =>
+	[outer, ...holes].map((ring) => [...ring, ring[0]].map(project));
+
+/** Two thick parts, north and south, joined by a corridor 3 degrees wide:
+ * Hebei's shape, simplified. Through the whole of it no curve fits. */
+const twoParts = (north: Ring[], south: Ring[] = box(0, 0, 13, 6)): Ring[][] => [
+	north,
+	south,
+	box(4, 6, 7, 10)
+];
+
 describe('computeSpine', () => {
 	it('lays a long east-west region level, along its middle', () => {
 		const spine = computeSpine([box(0, 0, 10, 2)])!;
@@ -85,5 +97,66 @@ describe('computeSpine', () => {
 
 	it('gives up on nothing at all', () => {
 		expect(computeSpine([])).toBeNull();
+	});
+
+	// A shape too twisted for one curve gets the name on its largest thick
+	// part (#407).
+	it('puts the name on a thick part when no curve fits the whole shape', () => {
+		const [s, c, e] = computeSpine(twoParts(box(4, 10, 19, 16)))!.curve;
+		for (const p of [s, c, e]) {
+			expect(p[0]).toBeGreaterThan(4);
+			expect(p[0]).toBeLessThan(19);
+			expect(p[1]).toBeGreaterThan(10);
+			expect(p[1]).toBeLessThan(16);
+		}
+	});
+
+	it('chooses the larger of two parts', () => {
+		const [s, , e] = computeSpine(twoParts(box(6, 11, 16, 15)))!.curve;
+		for (const p of [s, e]) {
+			expect(p[0]).toBeGreaterThan(0);
+			expect(p[0]).toBeLessThan(13);
+			expect(p[1]).toBeGreaterThan(0);
+			expect(p[1]).toBeLessThan(6);
+		}
+	});
+
+	it('leaves a part with an enclosed city across the curve, for the other part', () => {
+		// Without the hole the name goes north, the larger part. With it, every
+		// curve through the north part crosses the hole or hugs it.
+		const north = withHoles(
+			[
+				[4, 10],
+				[19, 10],
+				[19, 16],
+				[4, 16]
+			],
+			[
+				[10, 12],
+				[10, 14],
+				[12, 14],
+				[12, 12]
+			]
+		);
+		const [s, , e] = computeSpine(twoParts(north))!.curve;
+		for (const p of [s, e]) expect(p[1]).toBeLessThan(6);
+	});
+
+	it('gives a thin wall no curve, thick part or not', () => {
+		const wall = withHoles(
+			[
+				[0, 0],
+				[20, 0],
+				[20, 20],
+				[0, 20]
+			],
+			[
+				[1, 1],
+				[1, 19],
+				[19, 19],
+				[19, 1]
+			]
+		);
+		expect(computeSpine([wall])).toBeNull();
 	});
 });
