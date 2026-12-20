@@ -131,11 +131,11 @@ Puoi scegliere una vista geografica oppure un elenco. Nella vista geografica sce
 
 ![Il catalogo in elenco](manual/home-list.jpg)
 
-Premi il tipo di mappa che vuoi aprire. Una barra di avanzamento accanto a ogni mappa indica quanti luoghi conosci; il conteggio esatto è disponibile alle tecnologie assistive. La barra non rappresenta un voto dell’ultima partita. La scelta fra mappa ed elenco e le preferenze vengono ricordate. L’offerta del tutorial normalmente appare una sola volta quando la scelta può essere salvata, ma il comando Tutorial rimane disponibile.
+Premi il tipo di mappa che vuoi aprire. Una barra di avanzamento accanto a ogni mappa indica a che gradino sono i suoi luoghi, con le tre intensità della mappa Conoscenza; compare dopo il primo round senza errori. I conteggi esatti sono disponibili alle tecnologie assistive. La barra non rappresenta un voto dell’ultima partita. La scelta fra mappa ed elenco e le preferenze vengono ricordate. L’offerta del tutorial normalmente appare una sola volta quando la scelta può essere salvata, ma il comando Tutorial rimane disponibile.
 
-Sulla mappa del mondo i paesi con mappe proprie mantengono il colore del continente, qualunque sia il progresso. I paesi senza mappe proprie restano neutri, senza colore. Esercitarsi non fa sbiadire il colore. Un paese conosciuto del tutto riceve un **bordo dorato**; contano regioni e città, non le mappe dettagliate. Le barre accanto alle mappe e il totale numerico dei nomi conosciuti mostrano il progresso separatamente dai colori delle aree.
+Sulla mappa del mondo i paesi con mappe proprie mantengono il colore del continente, qualunque sia il progresso. I paesi senza mappe proprie restano neutri, senza colore. Esercitarsi non fa sbiadire il colore. Un paese conosciuto del tutto riceve un **bordo dorato**; contano regioni e città, non le mappe dettagliate. Le barre accanto alle mappe e la riga numerica mostrano il progresso separatamente dai colori delle aree. La riga conta anche i nomi in cammino, per esempio «1 240 saputi · 830 in cammino, su 9 800 nomi»; con un continente aperto conta quello invece del mondo.
 
-Una riga sopra la mappa o l’elenco suggerisce che cosa giocare: per esempio «Continua Italy — Regioni — sai 14 / 20», «Rigioca Italy — Regioni — l’ultima volta 3 sono scesi di un gradino» oppure «Prossima: Italy — Città — conosci tutta Italy — Regioni». Premendola si apre il quiz di quella mappa. La riga manca quando non c’è nulla da suggerire e durante il tutorial.
+Una riga sopra la mappa o l’elenco suggerisce che cosa giocare: per esempio «Continua Italy — Regioni — 0 saputi · 14 in cammino», «Rigioca Italy — Regioni — l’ultima volta 3 sono scesi di un gradino» oppure «Prossima: Italy — Città — conosci tutta Italy — Regioni». Premendola si apre il quiz di quella mappa. La riga manca quando non c’è nulla da suggerire e durante il tutorial.
 
 ## 5. I comandi delle mappe
 

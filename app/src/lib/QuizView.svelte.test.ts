@@ -518,6 +518,16 @@ describe('QuizView (FT-59)', () => {
 		expect(saveSummary).not.toHaveBeenCalled();
 	});
 
+	// #404: one clean round leaves every name seen once and none known. The
+	// panel used to open with "0 / 16 known" for it.
+	it('counts the names a first round put on their way (#404)', async () => {
+		const screen = await mount();
+		await finish();
+		await expect
+			.element(screen.getByText(/0 known · 16 on the way, of 16 names · Levels gained: 16/))
+			.toBeVisible();
+	});
+
 	it('saves exactly one summary per finished round', async () => {
 		const screen = await mount();
 		await finish();

@@ -19,7 +19,13 @@
 	import { followMapControlLanguage, mapControlLocale } from './mapControlsLanguage.svelte';
 	import { enableLabelCollision, registerLabel } from './labelCollision';
 	import { CROWDED_CLASS, MAGNIFIED_CLASS } from './labelMagnify';
-	import { worldProgress, type Mastery } from './homeProgress';
+	import {
+		ladderStarted,
+		sumProgress,
+		worldProgress,
+		type Mastery,
+		type ProgressCounts
+	} from './homeProgress';
 	import MapSections from './MapSections.svelte';
 	import ChartMapShell from './ChartMapShell.svelte';
 	import { isAdvancedMap, pickerDefaultMapIdOf, pickerIdOf } from './mapCatalog';
@@ -111,6 +117,20 @@
 			isAdvancedMap
 		)
 	);
+	// The counts the legend shows (#404): the world's, or, with one continent
+	// open, that continent's, its countries' and its own maps'. The whole
+	// catalogue's names barely move for one map; a continent's total is one a
+	// player can see themselves climbing.
+	const shown = $derived.by(() => {
+		if (view === 'world' || !picker) return progress;
+		const own = [progress.byGroup.get(view)];
+		const countries = picker.countries
+			.filter((country) => country.continent === view)
+			.map((country) => progress.byGroup.get(country.id));
+		const continent = sumProgress([...own, ...countries].filter((c): c is ProgressCounts => !!c));
+		// A continent nothing of which was played yet has no counts of its own.
+		return ladderStarted(continent) ? continent : progress;
+	});
 	$effect(() => {
 		const { byGroup } = progress;
 		if (!loaded || !map || !picker) return;
@@ -586,9 +606,10 @@
 		{#if progress.byGroup.size > 0}
 			<!-- Progress stays in counts and completion outlines, separate from fills. -->
 			<div class="progress-legend" data-testid="world-progress">
-				{t('picker.namesKnown', {
-					known: progress.known.toLocaleString(getLanguage()),
-					total: progress.total.toLocaleString(getLanguage())
+				{t('picker.namesLadder', {
+					known: shown.known.toLocaleString(getLanguage()),
+					onTheWay: (shown.seen + shown.nearly).toLocaleString(getLanguage()),
+					total: shown.total.toLocaleString(getLanguage())
 				})}
 				<span class="complete-key"><span aria-hidden="true"></span>{t('picker.complete')}</span>
 			</div>

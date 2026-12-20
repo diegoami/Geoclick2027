@@ -94,6 +94,27 @@ it("keeps the first-timer prompt off a returning player's screen until progress 
 	expect(firstPrompt()).toBeNull();
 });
 
+// #404: after one clean round no name is known, and the line used to read
+// "0 / N known" for it.
+it('counts the names on their way in the suggestion (#404)', async () => {
+	const repository = held.repository!;
+	const denmark = mapTargetIndex.find((entry) => entry.id === 'denmark-regions')!;
+	for (const targetId of denmark.targetIds) {
+		await repository.saveCardState('denmark-regions', {
+			...rate(undefined, 'good', '2026-12-18'),
+			targetId
+		});
+	}
+	recordVisit('denmark-regions');
+	const screen = await open();
+	held.release();
+	await expect
+		.element(screen.getByTestId('suggestion'))
+		.toHaveTextContent(
+			`Continue Denmark — Regions — 0 known · ${denmark.targetIds.length} on the way`
+		);
+});
+
 it('shows the prompt to a first-time player once progress is in', async () => {
 	const screen = await open();
 	expect(firstPrompt()).toBeNull();

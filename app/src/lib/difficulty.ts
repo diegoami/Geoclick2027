@@ -32,6 +32,29 @@ export function knownCount(streaks: readonly number[]): number {
 	return streaks.filter((s) => s >= KNOWN_CLEAN_STREAK).length;
 }
 
+/** How many names sit at each step of the ladder (#404): seen once, nearly
+ * known, known. An old streak above three reads as known. */
+export interface LadderCounts {
+	seen: number;
+	nearly: number;
+	known: number;
+}
+
+export function levelCounts(streaks: readonly number[]): LadderCounts {
+	const counts: LadderCounts = { seen: 0, nearly: 0, known: 0 };
+	for (const streak of streaks) {
+		if (streak >= KNOWN_CLEAN_STREAK) counts.known++;
+		else if (streak === 2) counts.nearly++;
+		else if (streak === 1) counts.seen++;
+	}
+	return counts;
+}
+
+/** The names on their way to known: seen once or nearly known. */
+export function onTheWay(counts: LadderCounts): number {
+	return counts.seen + counts.nearly;
+}
+
 /** The map's level, from one clean streak per target of the map. An empty map
  * (no targets at all) is level 0. */
 export function mapLevel(streaks: readonly number[]): Level {

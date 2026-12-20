@@ -41,7 +41,15 @@
 		type QuizSession
 	} from '@geoclick/quiz-engine';
 	import { overallExtent, type MapDefinition } from './mapDefinition';
-	import { handSize, knownCount, mapLevel, refillHand, type Level } from './difficulty';
+	import {
+		handSize,
+		levelCounts,
+		mapLevel,
+		onTheWay,
+		refillHand,
+		type LadderCounts,
+		type Level
+	} from './difficulty';
 	import { publishBottomOverlay } from './mapBottomOverlay';
 	import {
 		loadPlayableCardStates,
@@ -429,11 +437,11 @@
 	let summarySaved = false;
 	let roundId = '';
 
-	// How much of the map is known once the round is over (FT-26). The score
-	// panel's copy stays written text while the map card's became a bar
-	// (FT-65): the two record different things - what this round left behind,
-	// against a map's standing. Undefined until a round ends.
-	let knownAfterRound = $state<number | undefined>(undefined);
+	// How far the map's names are up the ladder once the round is over (FT-26,
+	// #404). The score panel's copy stays written text while the map card's
+	// became a bar (FT-65): the two record different things - what this round
+	// left behind, against a map's standing. Undefined until a round ends.
+	let ladderAfterRound = $state<LadderCounts | undefined>(undefined);
 	// Lets the score panel be dismissed to see the finished map underneath
 	// (it's a centered overlay with no other way to look past it) without
 	// forcing a replay. Reset whenever a new session starts, so the next
@@ -545,7 +553,7 @@
 			// What the round did to the map: how many names are known now, and
 			// whether that moved the tray to a smaller hand (FT-21).
 			if (mapDef) {
-				knownAfterRound = knownCount(
+				ladderAfterRound = levelCounts(
 					mapDef.targets.map((t) => cardStatesByTargetId.get(t.id)?.cleanStreak ?? 0)
 				);
 				const levels = currentLevels(mapDef);
@@ -1056,7 +1064,7 @@
 	// is taken from the streaks the last round wrote.
 	function startRound(practiceRound = false) {
 		if (!mapDef || !map) return;
-		knownAfterRound = undefined;
+		ladderAfterRound = undefined;
 		change = undefined;
 		scorePanelDismissed = false;
 		summarySaved = false;
@@ -1093,7 +1101,7 @@
 		)
 			return false;
 		roundId = round.roundId ?? createRoundId();
-		knownAfterRound = undefined;
+		ladderAfterRound = undefined;
 		change = undefined;
 		scorePanelDismissed = false;
 		summarySaved = false;
@@ -1313,8 +1321,12 @@
 				total={score.total}
 				totalErrors={score.totalErrors}
 				revealedCount={toWorkOn.length}
-				knownLine={knownAfterRound !== undefined && mapDef
-					? t('quiz.known', { known: knownAfterRound, total: mapDef.targets.length }) +
+				knownLine={ladderAfterRound !== undefined && mapDef
+					? t('quiz.ladder', {
+							known: ladderAfterRound.known,
+							onTheWay: onTheWay(ladderAfterRound),
+							total: mapDef.targets.length
+						}) +
 						' · ' +
 						t('quiz.gains', { count: gains }) +
 						(level > 0

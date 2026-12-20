@@ -5,9 +5,10 @@
 // Pure: the start screen hands in its recent maps, masteries and records.
 
 import type { Mastery } from './homeProgress';
+import { onTheWay } from './difficulty';
 
 export type Suggestion =
-	| { kind: 'continue'; mapId: string; known: number; total: number }
+	| { kind: 'continue'; mapId: string; known: number; onTheWay: number; total: number }
 	| { kind: 'slipped'; mapId: string; slipped: number }
 	| { kind: 'next'; mapId: string; from: string };
 
@@ -37,7 +38,13 @@ export function suggestNext({
 		const count = slipped[mapId] ?? 0;
 		return count > 0
 			? { kind: 'slipped', mapId, slipped: count }
-			: { kind: 'continue', mapId, known: mastery.known, total: mastery.total };
+			: {
+					kind: 'continue',
+					mapId,
+					known: mastery.known,
+					onTheWay: onTheWay(mastery),
+					total: mastery.total
+				};
 	}
 	for (const mapId of recent) {
 		if (!complete(masteries[mapId])) continue;

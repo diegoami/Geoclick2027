@@ -229,8 +229,10 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 		];
 		for (const step of cases) {
 			const masteries = {
-				'usa-states': { known: step.known, total: 48, level: 0 as const },
-				...(step.complete ? { 'usa-cities': { known: 50, total: 50, level: 3 as const } } : {})
+				'usa-states': { seen: 0, nearly: 0, known: step.known, total: 48, level: 0 as const },
+				...(step.complete
+					? { 'usa-cities': { seen: 0, nearly: 0, known: 50, total: 50, level: 3 as const } }
+					: {})
 			};
 			await screen.rerender({ groups, masteries, targetCount });
 			await expect
@@ -240,8 +242,9 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 			expect(fake.state.featureStates.belarus?.hasMaps).toBe(false);
 			const current = fake.state.paintProperties['countries-fill:fill-color'] ?? initial;
 			expect(current).toEqual(initial);
-			const expected = t('picker.namesKnown', {
+			const expected = t('picker.namesLadder', {
 				known: String(step.complete ? 98 : step.known),
+				onTheWay: '0',
 				total: '98'
 			});
 			await expect
@@ -252,6 +255,45 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 			(layer) => layer.id === 'countries-complete'
 		)!;
 		expect(JSON.stringify(complete.paint)).toContain('complete');
+	});
+
+	it('counts the names on their way, and gives an open continent its own totals (#404)', async () => {
+		const groups = [
+			{
+				country: 'Italy',
+				pickerId: 'italy',
+				maps: [
+					{ id: 'italy-regions', label: 'Regions' },
+					{ id: 'italy-rivers', label: 'Rivers' }
+				]
+			},
+			{
+				country: 'USA',
+				pickerId: 'united-states',
+				maps: [{ id: 'usa-states', label: 'States' }]
+			}
+		];
+		const targetCount = (id: string) =>
+			({ 'italy-regions': 20, 'italy-rivers': 14, 'usa-states': 48 })[id] ?? 0;
+		// One clean round on each of Italy's maps: every name seen once, none known.
+		const masteries = {
+			'italy-regions': { seen: 20, nearly: 0, known: 0, total: 20, level: 0 as const },
+			'italy-rivers': { seen: 11, nearly: 0, known: 0, total: 14, level: 0 as const },
+			'usa-states': { seen: 8, nearly: 2, known: 38, total: 48, level: 2 as const }
+		};
+		const screen = await render(WorldPicker, { groups, masteries, targetCount });
+		await expect.poll(() => fake.state.load !== undefined).toBe(true);
+		fake.state.load!();
+		const legend = async () =>
+			(await screen.container.querySelector('[data-testid="world-progress"]')?.textContent) ?? '';
+		// One continent open: its countries' and its own maps' counts, a total a
+		// player can see themselves climbing.
+		setPickerView('europe');
+		await expect.poll(legend).toContain('0 known · 31 on the way, of 34 names');
+		// The world: both counts, so the line moves after a first round; it did
+		// not, and read "0 / 82 names known".
+		setPickerView('world');
+		await expect.poll(legend).toContain('38 known · 41 on the way, of 82 names');
 	});
 	beforeEach(() => {
 		setLanguage('en');

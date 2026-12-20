@@ -2,15 +2,41 @@
 // and mastery, read so that one map's storage failing costs that one card
 // rather than the whole page. Apart from the repository it is handed, this is
 // pure - no DOM, no Svelte - so it is unit-tested directly.
-import { knownCount, mapLevel, type Level } from './difficulty';
+import { levelCounts, mapLevel, type LadderCounts, type Level } from './difficulty';
 import type { ProgressRepository, SessionSummary } from './progressRepository';
 
+/** The names of one map, one country or the whole world at each step of the
+ * ladder (#404), over all their names. The steps below known are counted
+ * too: one clean round leaves every name of a map at "seen once", and a count
+ * of known names alone does not move for it. */
+export interface ProgressCounts extends LadderCounts {
+	total: number;
+}
+
 /** `bestTimeMs` only once every name is known and a clean round was timed (#267). */
-export type Mastery = { known: number; total: number; level: Level; bestTimeMs?: number };
+export type Mastery = ProgressCounts & { level: Level; bestTimeMs?: number };
 
 export interface HomeProgress {
 	summaries: Record<string, SessionSummary | undefined>;
 	masteries: Record<string, Mastery | undefined>;
+}
+
+/** Whether a name has taken the first step. */
+export function ladderStarted(counts: LadderCounts): boolean {
+	return counts.known + counts.nearly + counts.seen > 0;
+}
+
+/** Adds a map's names to a running count. */
+function add(into: ProgressCounts, counts: LadderCounts | undefined, total: number): void {
+	into.seen += counts?.seen ?? 0;
+	into.nearly += counts?.nearly ?? 0;
+	into.known += counts?.known ?? 0;
+	into.total += total;
+}
+
+/** Adds counts already made, names and total, as a country's to a continent's. */
+function addAll(into: ProgressCounts, counts: ProgressCounts): void {
+	add(into, counts, counts.total);
 }
 
 /** How well one map is known (FT-26), or undefined if it was never played. */
@@ -26,13 +52,13 @@ async function readMastery(
 	// unknown, and progress for a since-renamed or removed target is ignored -
 	// the same semantics the due counts had.
 	const streaks = targetIds.map((id) => byId.get(id)?.cleanStreak ?? 0);
-	const known = knownCount(streaks);
+	const { seen, nearly, known } = levelCounts(streaks);
 	// Records are read only for a mastered map: the rest have no best time.
 	const bestTimeMs =
 		known === targetIds.length && known > 0
 			? (await repository.getMapRecords(mapId)).bestTimeMs
 			: undefined;
-	return { known, total: targetIds.length, level: mapLevel(streaks), bestTimeMs };
+	return { seen, nearly, known, total: targetIds.length, level: mapLevel(streaks), bestTimeMs };
 }
 
 /**
@@ -70,21 +96,17 @@ export async function loadHomeProgress(
 
 /**
  * How well a whole country (or continent) is known, for its row in the list
- * (FT-78): the names known across its maps, over the names on them. Nothing
- * until one name is known, like a map's own bar (FT-65).
+ * (FT-78): the names at each step across its maps, over the names on them.
+ * Nothing until a name has taken the first step, like a map's own bar (FT-65).
  */
 export function groupProgress(
 	mapIds: string[],
 	masteries: Record<string, Mastery | undefined>,
 	targetCount: (mapId: string) => number
-): { known: number; total: number } | undefined {
-	let known = 0;
-	let total = 0;
-	for (const id of mapIds) {
-		known += masteries[id]?.known ?? 0;
-		total += targetCount(id);
-	}
-	return known > 0 ? { known, total } : undefined;
+): ProgressCounts | undefined {
+	const counts: ProgressCounts = { seen: 0, nearly: 0, known: 0, total: 0 };
+	for (const id of mapIds) add(counts, masteries[id], targetCount(id));
+	return ladderStarted(counts) ? counts : undefined;
 }
 
 /**
@@ -97,24 +119,27 @@ export function worldProgress(
 	masteries: Record<string, Mastery | undefined>,
 	targetCount: (mapId: string) => number,
 	isDetailed: (mapId: string) => boolean
-): { byGroup: Map<string, { known: number; total: number }>; known: number; total: number } {
-	const byGroup = new Map<string, { known: number; total: number }>();
-	let known = 0;
-	let total = 0;
+): ProgressCounts & { byGroup: Map<string, ProgressCounts> } {
+	const byGroup = new Map<string, ProgressCounts>();
+	const world: ProgressCounts = { seen: 0, nearly: 0, known: 0, total: 0 };
 	for (const group of groups) {
 		const mapIds = group.mapIds.filter((id) => !isDetailed(id));
-		let groupKnown = 0;
-		let groupTotal = 0;
+		const counts: ProgressCounts = { seen: 0, nearly: 0, known: 0, total: 0 };
 		let played = false;
 		for (const id of mapIds) {
 			const mastery = masteries[id];
 			if (mastery) played = true;
-			groupKnown += mastery?.known ?? 0;
-			groupTotal += targetCount(id);
+			add(counts, mastery, targetCount(id));
 		}
-		known += groupKnown;
-		total += groupTotal;
-		if (played && groupTotal > 0) byGroup.set(group.id, { known: groupKnown, total: groupTotal });
+		addAll(world, counts);
+		if (played && counts.total > 0) byGroup.set(group.id, counts);
 	}
-	return { byGroup, known, total };
+	return { byGroup, ...world };
+}
+
+/** Adds up the counts of several groups, for the countries of one continent (#404). */
+export function sumProgress(counts: Iterable<ProgressCounts>): ProgressCounts {
+	const sum: ProgressCounts = { seen: 0, nearly: 0, known: 0, total: 0 };
+	for (const count of counts) addAll(sum, count);
+	return sum;
 }

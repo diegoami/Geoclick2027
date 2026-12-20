@@ -37,10 +37,12 @@
 		{/if}
 		{#if mastery}
 			<span class="mastery" class:all-known={mastery.known === mastery.total}>
-				<!-- A bar, not the number (FT-65); it renders nothing until the
-				     first name is known. -->
+				<!-- A bar, not the number (FT-65); it renders nothing until a name
+			     has taken the first step (#404). -->
 				<KnownProgress
 					known={mastery.known}
+					nearly={mastery.nearly}
+					seen={mastery.seen}
 					total={mastery.total}
 					allKnown={mastery.known === mastery.total}
 				/>

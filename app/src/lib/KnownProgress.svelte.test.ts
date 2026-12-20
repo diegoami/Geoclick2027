@@ -8,11 +8,38 @@ import { setLanguage } from './i18n.svelte';
 describe('KnownProgress', () => {
 	beforeEach(() => setLanguage('en'));
 
-	it('shows nothing until the first name is known', async () => {
+	it('shows nothing until a name has taken the first step', async () => {
 		// The line used to read "0 / 49 known" on a map that had been played
 		// but had no name at a clean streak yet; a bar at zero is worse.
 		const screen = await render(KnownProgress, { known: 0, total: 49 });
 		expect(screen.container.querySelector('[role="progressbar"]')).toBeNull();
+	});
+
+	it('draws a bar as soon as a name is seen once (#404)', async () => {
+		// One clean round on a map never played: every name seen, none known.
+		// Until #404 this showed no bar at all.
+		const screen = await render(KnownProgress, { known: 0, seen: 14, total: 14 });
+		const bar = screen.container.querySelector('[role="progressbar"]')!;
+		expect(bar.getAttribute('aria-valuenow')).toBe('14');
+		expect(bar.getAttribute('aria-label')).toBe('0 known · 14 on the way, of 14 names');
+		const fills = [...bar.querySelectorAll<HTMLElement>('.known-bar-fill')];
+		expect(fills.map((fill) => fill.style.width)).toEqual(['0%', '0%', '100%']);
+		expect(fills[2].classList.contains('faint')).toBe(true);
+	});
+
+	it('fills in the three strengths of the Known map, in order (#404)', async () => {
+		const screen = await render(KnownProgress, { known: 2, nearly: 1, seen: 3, total: 20 });
+		const bar = screen.container.querySelector('[role="progressbar"]')!;
+		expect(bar.getAttribute('aria-valuenow')).toBe('6');
+		expect(bar.getAttribute('aria-label')).toBe('2 known · 4 on the way, of 20 names');
+		const fills = [...bar.querySelectorAll<HTMLElement>('.known-bar-fill')];
+		expect(fills.map((fill) => [fill.style.left, fill.style.width])).toEqual([
+			['0%', '10%'],
+			['10%', '5%'],
+			['15%', '15%']
+		]);
+		expect(fills[1].classList.contains('lighter')).toBe(true);
+		expect(fills[2].classList.contains('faint')).toBe(true);
 	});
 
 	it('draws the bar, with the count as its accessible name', async () => {
@@ -20,7 +47,7 @@ describe('KnownProgress', () => {
 		const bar = screen.container.querySelector('[role="progressbar"]')!;
 		expect(bar.getAttribute('aria-valuenow')).toBe('3');
 		expect(bar.getAttribute('aria-valuemax')).toBe('6');
-		expect(bar.getAttribute('aria-label')).toBe('3 / 6 known');
+		expect(bar.getAttribute('aria-label')).toBe('3 known · 0 on the way, of 6 names');
 		expect(bar.querySelector<HTMLElement>('.known-bar-fill')!.style.width).toBe('50%');
 	});
 

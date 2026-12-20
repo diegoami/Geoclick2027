@@ -97,7 +97,7 @@ export type TranslationKey =
 	| 'picker.continents'
 	| 'picker.label'
 	| 'picker.world'
-	| 'picker.namesKnown'
+	| 'picker.namesLadder'
 	| 'picker.complete'
 	| 'picker.close'
 	| 'picker.noMaps'
@@ -176,12 +176,12 @@ export type TranslationKey =
 	| 'fav.remove'
 	| 'home.download.lead'
 	| 'home.download.link'
-	| 'home.known'
+	| 'home.ladder'
 	| 'home.lastResult'
 	| 'home.nameCount'
 	| 'home.mastered'
 	| 'home.bestTime'
-	| 'home.suggestContinue'
+	| 'home.suggestLadder'
 	| 'home.suggestSlipped'
 	| 'home.suggestNext'
 	| 'home.mistakeCount.one'
@@ -251,7 +251,7 @@ export type TranslationKey =
 	| 'home.country'
 	| 'overview.zoom'
 	| 'tutorial.controls'
-	| 'quiz.known'
+	| 'quiz.ladder'
 	| 'quiz.done'
 	| 'quiz.scoreLineRest'
 	| 'quiz.totalMistakes.one'
@@ -409,7 +409,7 @@ const en: Dictionary = {
 	'picker.continents': 'Continents',
 	'picker.label': 'World map: choose a continent, then a country',
 	'picker.world': 'World',
-	'picker.namesKnown': '{known} / {total} names known',
+	'picker.namesLadder': '{known} known · {onTheWay} on the way, of {total} names',
 	'picker.complete': 'complete',
 	'picker.close': 'Close',
 	'picker.noMaps': 'No maps of {country} yet: these are {continent}’s.',
@@ -491,12 +491,12 @@ const en: Dictionary = {
 	'fav.remove': 'Remove from favourites',
 	'home.download.lead': 'Prefer an app?',
 	'home.download.link': 'Download for Windows or Android',
-	'home.known': '{known} / {total} known',
+	'home.ladder': '{known} known · {onTheWay} on the way, of {total} names',
 	'home.lastResult': 'Last: {perfect}/{total}',
 	'home.nameCount': '{count} names',
 	'home.mastered': 'Mastered',
 	'home.bestTime': 'best {time}',
-	'home.suggestContinue': 'Continue {map} — {known} / {total} known',
+	'home.suggestLadder': 'Continue {map} — {known} known · {onTheWay} on the way',
 	'home.suggestSlipped': 'Play {map} again — {count} slipped a level last time',
 	'home.suggestNext': 'Next: {map} — you know all of {from}',
 	'home.mistakeCount.one': '({count} mistake)',
@@ -568,7 +568,7 @@ const en: Dictionary = {
 	'home.country': 'Choose a country',
 	'overview.zoom': 'Zoom in for more names. Tap to focus.',
 	'tutorial.controls': 'Explore controls',
-	'quiz.known': '{known} / {total} known',
+	'quiz.ladder': '{known} known · {onTheWay} on the way, of {total} names',
 	'quiz.done': 'Done!',
 	'quiz.scoreLineRest': '/ {total} placed correctly on the first try.',
 	'quiz.totalMistakes.one': '{count} total mistake.',
@@ -743,7 +743,7 @@ const de: Dictionary = {
 	'picker.continents': 'Kontinente',
 	'picker.label': 'Weltkarte: wähle einen Kontinent, dann ein Land',
 	'picker.world': 'Welt',
-	'picker.namesKnown': '{known} / {total} Namen gewusst',
+	'picker.namesLadder': '{known} gewusst · {onTheWay} auf dem Weg, von {total} Namen',
 	'picker.complete': 'vollständig',
 	'picker.close': 'Schließen',
 	'picker.noMaps': 'Noch keine Karten von {country}: hier die von {continent}.',
@@ -825,12 +825,12 @@ const de: Dictionary = {
 	'fav.remove': 'Aus Favoriten entfernen',
 	'home.download.lead': 'Lieber als App?',
 	'home.download.link': 'Für Windows oder Android herunterladen',
-	'home.known': '{known} / {total} gewusst',
+	'home.ladder': '{known} gewusst · {onTheWay} auf dem Weg, von {total} Namen',
 	'home.lastResult': 'Zuletzt: {perfect}/{total}',
 	'home.nameCount': '{count} Namen',
 	'home.mastered': 'Gemeistert',
 	'home.bestTime': 'Bestzeit {time}',
-	'home.suggestContinue': 'Weiter mit {map} — {known} / {total} gewusst',
+	'home.suggestLadder': 'Weiter mit {map} — {known} gewusst · {onTheWay} auf dem Weg',
 	'home.suggestSlipped': '{map} nochmal spielen — letztes Mal {count} eine Stufe verloren',
 	'home.suggestNext': 'Als Nächstes: {map} — {from} kannst du ganz',
 	'home.mistakeCount.one': '({count} Fehler)',
@@ -905,7 +905,7 @@ const de: Dictionary = {
 	'home.country': 'Land auswählen',
 	'overview.zoom': 'Für mehr Namen heranzoomen. Zum Hervorheben antippen.',
 	'tutorial.controls': 'Bedienung erkunden',
-	'quiz.known': '{known} / {total} gewusst',
+	'quiz.ladder': '{known} gewusst · {onTheWay} auf dem Weg, von {total} Namen',
 	'quiz.done': 'Fertig!',
 	'quiz.scoreLineRest': 'von {total} beim ersten Versuch richtig platziert.',
 	'quiz.totalMistakes.one': '{count} Fehler insgesamt.',
@@ -1084,7 +1084,7 @@ const it: Dictionary = {
 	'picker.continents': 'Continenti',
 	'picker.label': 'Mappa del mondo: scegli un continente, poi un paese',
 	'picker.world': 'Mondo',
-	'picker.namesKnown': 'Sai {known} / {total} nomi',
+	'picker.namesLadder': '{known} saputi · {onTheWay} in cammino, su {total} nomi',
 	'picker.complete': 'completa',
 	'picker.close': 'Chiudi',
 	'picker.noMaps': 'Ancora nessuna mappa di {country}: ecco quelle dell’{continent}.',
@@ -1166,12 +1166,12 @@ const it: Dictionary = {
 	'fav.remove': 'Rimuovi dai preferiti',
 	'home.download.lead': "Preferisci un'app?",
 	'home.download.link': 'Scarica per Windows o Android',
-	'home.known': 'Sai {known} / {total}',
+	'home.ladder': '{known} saputi · {onTheWay} in cammino, su {total} nomi',
 	'home.lastResult': 'Ultimo: {perfect}/{total}',
 	'home.nameCount': '{count} nomi',
 	'home.mastered': 'Padroneggiata',
 	'home.bestTime': 'record {time}',
-	'home.suggestContinue': 'Continua {map} — sai {known} / {total}',
+	'home.suggestLadder': 'Continua {map} — {known} saputi · {onTheWay} in cammino',
 	'home.suggestSlipped': 'Rigioca {map} — l’ultima volta {count} sono scesi di un gradino',
 	'home.suggestNext': 'Prossima: {map} — conosci tutta {from}',
 	'home.mistakeCount.one': '({count} errore)',
@@ -1246,7 +1246,7 @@ const it: Dictionary = {
 	'home.country': 'Scegli un paese',
 	'overview.zoom': 'Ingrandisci per vedere altri nomi. Tocca per evidenziare.',
 	'tutorial.controls': 'Esplora i comandi',
-	'quiz.known': 'Sai {known} / {total}',
+	'quiz.ladder': '{known} saputi · {onTheWay} in cammino, su {total} nomi',
 	'quiz.done': 'Fatto!',
 	'quiz.scoreLineRest': 'su {total} posizionati correttamente al primo tentativo.',
 	'quiz.totalMistakes.one': '{count} errore in totale.',

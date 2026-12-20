@@ -244,15 +244,19 @@ Once you have played, the world map shows how far you have got:
 - A country you know completely gets a **gold outline**. Its regions and towns
   maps count; detailed maps don't.
 - A progress bar beside each map/country and the numeric total legend show how
-  far you have got, for example "1 240 / 9 800 names known", separately from
-  the fill colours. Screen readers also receive each row's exact known/total
-  count.
+  far you have got, separately from the fill colours. Both count the names on
+  their way as well as the known ones (see
+  [What counts as known](#9-what-counts-as-known)): the legend reads, for
+  example, "1 240 known · 830 on the way, of 9 800 names", and with one
+  continent open it counts that continent instead of the world. Screen readers
+  also receive each row's exact counts.
 
 ### What to play next
 
 One line above the map (or the list) suggests a map to play, for example:
 
-- "Continue Italy — Regions — 14 / 20 known": a map you have started;
+- "Continue Italy — Regions — 0 known · 14 on the way": a map you have
+  started, the names known first and the ones on their way second;
 - "Play Italy — Regions again — 3 slipped a level last time": a map where your
   last round lost ground;
 - "Next: Italy — Towns — you know all of Italy — Regions": the next map of a
@@ -611,8 +615,9 @@ When the last name is placed, a panel appears over the map with your score:
 - **"2 total mistakes."** All wrong drops together.
 - **"2 shown after a mistake."** Only when some names had to be shown.
 - **"Time: 1:42"**, on a timed round only (see [Best time](#best-time)).
-- **"14 / 20 known"** (with "· 3 names at a time" when it applies): where the
-  round leaves you. "· Slipped a level: 2" is added when a mistake took names
+- **"0 known · 14 on the way, of 20 names"**: where the round leaves you,
+  the names known first and the ones on their way second (with "· 3 names
+  at a time" when it applies). "· Slipped a level: 2" is added when a mistake took names
   down a step.
 - **Newly known**: the names this round made known.
 - **To work on**: the names you got wrong.
@@ -713,10 +718,17 @@ means you have placed it right three times more than you have missed it. Time
 never lowers a level: a map you leave for a month is still known when you come
 back. That one number drives everything you see:
 
-- the bar on the map's card in [My maps](#14-my-maps-favourites-and-recent);
+- the bar on the map's card in [My maps](#14-my-maps-favourites-and-recent),
+  filled in the same three strengths, so it appears after your first clean
+  round;
 - the colours of the world map on the start screen;
 - the Known map, where a known name is written at full strength, a nearly known
   one more lightly, and one seen once faintly;
+- the counts: the legend on the start screen, the suggestion line and the
+  quiz's result line count the names **on the way** (seen once or nearly
+  known) beside the known ones, for example "0 known · 14 on the way, of 34
+  names". One clean round on a map moves them. A count of known names alone
+  would stay at 0 until your third clean round;
 - how many names the quiz offers at a time.
 
 Because a mistake takes a name down only one step, one slip on a name you know
@@ -833,7 +845,7 @@ Each card shows the map's name, and once you have played it:
 
 | On the card | Meaning |
 |---|---|
-| a **bar** | how much of the map you know (orange, green when you know all of it); its accessible name says "14 / 20 known" |
+| a **bar** | how far the map's names are up the ladder, in the Known map's three strengths, so it appears after your first clean round (orange, green when you know all of it); its accessible name says "0 known · 14 on the way, of 20 names" |
 | **"· 3 names at a time"** | the quiz now holds names back (see [Fewer names as you improve](#fewer-names-as-you-improve)) |
 | **"★ Mastered · best 1:42"** | you know every name of the map; the time is your best round with no mistakes (see [Best time](#best-time)) |
 | **"Last: 17/20 (3 mistakes)"** | your last finished quiz on this map: 17 of 20 places right on the first try, 3 wrong drops in total. The mistakes part is left out when there were none |

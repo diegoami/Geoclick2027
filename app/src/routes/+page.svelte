@@ -154,10 +154,10 @@
 		<p class="suggestion" data-testid="suggestion">
 			<a href={resolve('/map/[mapId]/quiz', { mapId: suggestion.mapId })}>
 				{#if suggestion.kind === 'continue'}
-					{t('home.suggestContinue', {
+					{t('home.suggestLadder', {
 						map: name,
 						known: suggestion.known,
-						total: suggestion.total
+						onTheWay: suggestion.onTheWay
 					})}
 				{:else if suggestion.kind === 'slipped'}
 					{t('home.suggestSlipped', { map: name, count: suggestion.slipped })}

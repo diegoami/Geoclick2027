@@ -2728,7 +2728,8 @@ question was answered "as recommended" in the issues.
   licence or credit, which the issue's CC0-files plan would have needed.
   Sounds are off by default; Android haptics are on and follow the system's
   reduce-motion setting.
-- **The start screen speaks completion (#262, #263; amended 2026-11-01, #296/#309):**
+- **The start screen speaks completion (#262, #263; amended 2026-11-01, #296/#309;
+  amended 2026-12-20, #404, "Progress counts show the whole ladder"):**
   the owner chose permanent continent fill colors, with learning progress
   shown separately through counts and gold completion outlines. Practice,
   including zero-known records, never fades or replaces an available country's color.
@@ -2819,3 +2820,42 @@ from the persistent Appearance text preference and geographic map zoom.
   practice round starts with the known names placed (#265), so they are left
   out too.
 - **Found by:** the owner, the day v1.4.0 was released.
+
+## Progress counts show the whole ladder (2026-12-20, #404)
+
+- **The rule:** wherever a count of known names was shown, two counts are
+  shown: names **known** and names **on the way**, that is seen once or nearly
+  known. The start screen's legend reads "1 240 known · 830 on the way, of
+  9 800 names"; the suggestion line and the quiz's result line use the same two
+  counts in the same order (`picker.namesLadder`, `home.suggestLadder`,
+  `quiz.ladder` in `app/src/lib/i18n.svelte.ts`). A map card's bar fills in
+  the three strengths the Known map draws its names in, so it appears after
+  the first clean round (`app/src/lib/KnownProgress.svelte`). With one
+  continent open, the legend counts that continent's own maps and countries,
+  not the world (`app/src/lib/WorldPicker.svelte`). The counts come from
+  `levelCounts` (`app/src/lib/difficulty.ts`) through `readMastery`,
+  `groupProgress` and `worldProgress` (`app/src/lib/homeProgress.ts`). One
+  form everywhere, at zero as well: it is the line a first round moves.
+- **Why:** the owner finished a map in v1.4.1 and the start screen still said
+  "0 / 5,155 names known"; the suggestion line said "0 / 20 known". A clean
+  placement raises a name one step and "known" is the third (#256), so one
+  perfect round leaves every name at step 1 and no count moved. The map
+  card's bar had met the same gap before and hidden it: it drew nothing at
+  all (FT-65).
+- **What it costs:** "on the way" can fall. A mistake takes a name at step 1
+  back to nothing, so the second count goes down by one, as the Known map
+  already shows. That is the rule of #256; a count that never fell would
+  lie. A continent's total is smaller than the world's, so its counts move
+  further per round. A new profile reads "0 known · 0 on the way" until its
+  first clean placement.
+- **Not changed:** the learning rule, saved progress, completion (a
+  country's gold outline still needs every name known), the practice round's
+  set (the names not yet known), and the world total.
+- **Not taken:** one weighted number, each name counted as its level over
+  three, which is a count of "known" that includes names that are not;
+  "known" at two clean placements, which would still read 0 after one
+  perfect round and reopens #256, #262 and #265; a bonus step for a perfect
+  round, which is often prepared a minute earlier by reading the Overview;
+  keeping the old "{known} / {total} known" wherever nothing was on the way,
+  which would have left a lone zero for a new profile and two forms of line.
+- **Found by:** the owner, playing v1.4.1 on 2026-12-20.

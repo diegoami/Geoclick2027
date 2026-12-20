@@ -131,6 +131,8 @@
 				<span class="progress">
 					<KnownProgress
 						known={progress.known}
+						nearly={progress.nearly}
+						seen={progress.seen}
 						total={progress.total}
 						allKnown={progress.known === progress.total}
 					/>
