@@ -378,10 +378,18 @@ export function setNameOverride(mapId: string, targetId: string, value: NameOver
 	overrides = { ...overrides, [overrideKey(mapId, targetId)]: value };
 }
 
-/** Hides the labels displayed on one map, keeping other maps' choices. */
-export function hideMapLabels(mapId: string, targetIds: Iterable<string>): void {
+/** Hides earned labels and puts away names revealed by tapping. */
+export function hideMapLabels(
+	mapId: string,
+	targetIds: Iterable<string>,
+	streaks: Record<string, number>
+): void {
 	const next = { ...overrides };
-	for (const id of targetIds) next[overrideKey(mapId, id)] = 'hidden';
+	for (const id of targetIds) {
+		const key = overrideKey(mapId, id);
+		if ((streaks[id] ?? 0) > 0) next[key] = 'hidden';
+		else delete next[key];
+	}
 	overrides = next;
 }
 

@@ -304,6 +304,9 @@ describe('MapRows: advanced maps (v0.17)', () => {
 			'Towns — East'
 		]);
 		expect(options[2].disabled).toBe(true);
+		const select = document.querySelector<HTMLSelectElement>('#maps-germany-states')!;
+		expect(select.selectedOptions[0]?.text).toBe('States');
+		expect([...select.options].filter((option) => option.value === select.value)).toHaveLength(1);
 	});
 
 	it('draws no separator for a country without advanced maps', async () => {

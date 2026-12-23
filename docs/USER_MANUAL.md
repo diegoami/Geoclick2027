@@ -568,7 +568,7 @@ When the last name is placed, a panel appears over the map with your score:
 
   Press a name in these lists to open its fact card. A long list ends with
   "+4 more".
-- **Retry** starts a fresh round on the same map in the current quiz mode.
+- **Retry** starts a full round on the same map in the current quiz mode.
 - **Revise** opens the missed names for study. After a clean round it opens the
   map's Overview.
 - **Practise (6)** starts a practice round (see

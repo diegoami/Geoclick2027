@@ -160,7 +160,7 @@
 					<option value={map.id}>{map.label}</option>
 				{/each}
 				{#if group.maps.some(isDetailed) && group.maps.some((m) => !isDetailed(m))}
-					<option disabled value="">──────</option>
+					<option disabled>──────</option>
 				{/if}
 				{#each group.maps.filter(isDetailed) as map (map.id)}
 					<option value={map.id}>{map.label}</option>

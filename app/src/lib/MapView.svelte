@@ -170,7 +170,7 @@
 			studyQueue.ids = [];
 			studyIndex = 0;
 		}
-		hideMapLabels(mapId, shownPopups.keys());
+		hideMapLabels(mapId, shownPopups.keys(), streaks);
 		if (selectedFeatureId !== undefined) {
 			map?.setFeatureState(targetFeature(mapId, selectedFeatureId), { highlighted: false });
 			selectedFeatureId = undefined;

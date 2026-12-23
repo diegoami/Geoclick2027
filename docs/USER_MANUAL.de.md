@@ -205,7 +205,7 @@ Eine Runde fragt alle Namen der Karte ab. Je mehr du bereits weißt, desto wenig
 
 Die Ablage füllt sich während der Runde nach. Ziehe den grauen Griff nach oben oder unten, um ihre Höhe anzupassen. Mit der Tastatur erreichst du ihn über Tab und verwendest die Pfeiltasten. Wenn nicht alles hineinpasst, kannst du die Ablage scrollen. Beim Öffnen wird die Karte zunächst in den Platz oberhalb der Ablage eingepasst.
 
-Am Ende zeigt **Fertig!** die beim ersten Versuch richtigen Antworten, das letzte Ergebnis und die Fehler. Unter **Zum Üben** und **Verwechselt** kannst du Ortskarten öffnen. **Wiederholen** startet eine frische Runde auf derselben Karte. **Nachschlagen** öffnet die verfehlten Namen zum Lernen oder nach einer fehlerfreien Runde die Übersicht. Die vorgeschlagene Karte öffnet ein neues Quiz. Mit X schließt du die Ergebnisanzeige; die Aktionen bleiben verfügbar.
+Am Ende zeigt **Fertig!** die beim ersten Versuch richtigen Antworten, das letzte Ergebnis und die Fehler. Unter **Zum Üben** und **Verwechselt** kannst du Ortskarten öffnen. **Wiederholen** startet eine volle Runde auf derselben Karte. **Nachschlagen** öffnet die verfehlten Namen zum Lernen oder nach einer fehlerfreien Runde die Übersicht. Die vorgeschlagene Karte öffnet ein neues Quiz. Mit X schließt du die Ergebnisanzeige; die Aktionen bleiben verfügbar.
 
 Eine Runde behandelt normalerweise die gesamte Karte. Kennst du einige Namen, aber nicht alle, bietet **Üben (6)** eine Übungsrunde an: neben der Quiz-Steuerung (nur vor der ersten Antwort einer Runde), in der Ergebnisanzeige und neben dem Vorschlag für die nächste Karte. Darin stehen die gewussten Namen schon auf der Karte, gefragt werden nur die übrigen; die Quiz-Steuerung beginnt mit „Übung ·“. Gewertet wird wie sonst.
 
@@ -219,7 +219,7 @@ Du kannst in die Übersicht schauen und zum Quiz zurückkehren, ohne die laufend
 
 ## 9. Wann ein Ort als gewusst zählt
 
-Jeder Ort hat eine **Stufe**: keine, Einmal, Fast oder Lernen. Jede richtige Antwort beim ersten Versuch hebt sie um eine Stufe; ein Fehler oder eine gezeigte Lösung senkt sie um eine Stufe, von Lernen über Fast und Einmal bis zu keiner. Lernen ist ein Ort nach drei Stufen nach oben, grob gesagt also, wenn du ihn dreimal öfter richtig als falsch platziert hast. Ein Ort kommt in jeder Runde einmal vor; die Stufen entstehen also über mehrere Runden. Die Zeit allein senkt keine Stufe.
+Jeder Ort hat eine **Stufe**: keine, Einmal, Fast oder Gewusst. Jede richtige Antwort beim ersten Versuch hebt sie um eine Stufe; ein Fehler oder eine gezeigte Lösung senkt sie um eine Stufe, von Gewusst über Fast und Einmal bis zu keiner. Ein Ort gilt nach drei Stufen nach oben als gewusst, grob gesagt also, wenn du ihn dreimal öfter richtig als falsch platziert hast. Ein Ort kommt in jeder Runde einmal vor; die Stufen entstehen also über mehrere Runden. Die Zeit allein senkt keine Stufe.
 
 Nachschlagen, Informationen lesen und Namen in Lernen auswählen machen einen Ort nicht von selbst gewusst. Deine Gesamtzahl kann sinken, wenn du einen bereits gelernten Ort falsch platzierst; eine richtige Antwort in einer späteren Runde macht ihn wieder gewusst. Lernstände früherer Versionen gelten weiter. Die Anzeige folgt deinem im Spiel gezeigten Wissen.
 
@@ -294,7 +294,7 @@ Das Sprachmenü bietet English, Deutsch und Italiano. Die Wahl betrifft Oberflä
 
 Tippen wählt Länder und Orte aus. Mit einem Finger verschiebst du die Karte, mit zwei Fingern zoomst du. Beginne einen Quiz-Zug direkt auf einem Namen in der Ablage; Ziehen auf der freien Karte bewegt stattdessen die Karte. Beim Ziehen schwebt der Name über dem Finger, und die orange umrandete Nadel darunter markiert den Punkt, der zählt. Du kannst einen Namen auch antippen und dann seinen Ort antippen. Die Höhe der Ablage lässt sich anpassen. Zoome kleine Ziele bei Bedarf heran. Ein Tipp auf einen Namen in der Übersicht vergrößert ihn; ein weiterer Tipp oder ein Tipp daneben verkleinert ihn.
 
-Androids Zurück-Taste führt von Quiz, Übersicht oder Tour zuerst zur höchsten Stufe und von dort zur Startseite. Auf der Startseite steigt sie zunächst aus einer tieferen geografischen Ansicht zur Welt auf; wenn nichts mehr geschlossen werden muss, kann sie die App verlassen. Native Apps haben zusätzlich einen Beenden-Knopf. In der Android-App gibt das Telefon bei einer richtigen Antwort einen leichten Tipp, bei einer falschen ein doppeltes Brummen, außer wenn es auf reduzierte Bewegung eingestellt ist. Ein Wechsel der Geräteausrichtung erfordert keinen Neustart der Quizrunde.
+Androids Zurück-Taste führt von Quiz, Übersicht oder Tour zuerst zu **Lernen** und von dort zur Startseite. Auf der Startseite steigt sie zunächst aus einer tieferen geografischen Ansicht zur Welt auf; wenn nichts mehr geschlossen werden muss, kann sie die App verlassen. Native Apps haben zusätzlich einen Beenden-Knopf. In der Android-App gibt das Telefon bei einer richtigen Antwort einen leichten Tipp, bei einer falschen ein doppeltes Brummen, außer wenn es auf reduzierte Bewegung eingestellt ist. Ein Wechsel der Geräteausrichtung erfordert keinen Neustart der Quizrunde.
 
 ## 18. Windows und Android
 
@@ -318,7 +318,7 @@ Zu den Quellen gehören Natural Earth, Wikidata und offen nutzbare Verwaltungsre
 
 **Warum sehe ich einen Namen nicht?** Zoome hinein: Beschriftungen ohne genügend Platz werden ausgeblendet. In Lernen bleiben ungelernte Namen verborgen, bis du sie selbst auswählst.
 
-**Warum sinkt die Zahl gewusster Orte?** Eine falsche Antwort senkt den betroffenen Ort um eine Stufe, von Lernen auf Fast. Eine richtige Antwort in einer späteren Runde macht ihn wieder gewusst.
+**Warum sinkt die Zahl gewusster Orte?** Eine falsche Antwort senkt den betroffenen Ort um eine Stufe, von Gewusst auf Fast. Eine richtige Antwort in einer späteren Runde macht ihn wieder gewusst.
 
 
 **Warum bietet das Quiz nur einen Namen an?** Du kennst mindestens 85% der Karte. Das Quiz zeigt dann weniger Hinweise gleichzeitig.
@@ -337,8 +337,8 @@ Zu den Quellen gehören Natural Earth, Wikidata und offen nutzbare Verwaltungsre
 |---|---|
 | Ort oder Ziel | Region, Stadt, Hauptstadt oder Land, das du erkennen sollst |
 | Karte | Eine Auswahl mit eigenem Lernstand |
-| Stufe | Wie gut du einen Ort weißt: keine, Einmal, Fast, Lernen; eine Stufe hoch je richtiger erster Antwort, eine herunter je Fehler |
-| Lernen | Die oberste Stufe, drei Stufen über keiner |
+| Stufe | Wie gut du einen Ort weißt: keine, Einmal, Fast, Gewusst; eine Stufe hoch je richtiger erster Antwort, eine herunter je Fehler |
+| Gewusst | Die oberste Stufe, drei Stufen über keiner |
 | Übungsrunde | Eine Runde nur mit den noch nicht gewussten Namen |
 | Gemeistert | Eine Karte, deren Namen du alle weißt; ihre Runden werden gestoppt |
 | Ablage | Unterer Bereich mit den zu ziehenden Namen |

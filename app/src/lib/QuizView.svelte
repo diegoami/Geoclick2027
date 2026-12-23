@@ -1127,10 +1127,10 @@
 		}
 	}
 
-	/** Starts a fresh round in the current mode. */
+	/** Starts a full round in the current quiz mode. */
 	function retry() {
 		clearAllVisuals();
-		startRound(practice);
+		startRound();
 	}
 
 	/** "Practise the N not yet known" (#265), from the quiz or its score panel. */
