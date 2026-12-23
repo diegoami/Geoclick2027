@@ -7,7 +7,7 @@
 // and the test fires it by hand, which is the one ordering the bug was in.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { setLanguage, t } from './i18n.svelte';
+import { setLanguage } from './i18n.svelte';
 import WorldPicker from './WorldPicker.svelte';
 import { pickerGoUp, setPickerShown, setPickerView } from './mapPrefs.svelte';
 
@@ -240,13 +240,9 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 			expect(fake.state.featureStates.belarus?.hasMaps).toBe(false);
 			const current = fake.state.paintProperties['countries-fill:fill-color'] ?? initial;
 			expect(current).toEqual(initial);
-			const expected = t('picker.namesKnown', {
-				known: String(step.complete ? 98 : step.known),
-				total: '98'
-			});
-			await expect
-				.poll(() => screen.container.querySelector('[data-testid="world-progress"]')?.textContent)
-				.toContain(expected);
+			expect(screen.container.querySelector('.progress-legend')?.textContent?.trim()).toBe(
+				'complete'
+			);
 		}
 		const complete = fake.state.mapOptions!.style!.layers.find(
 			(layer) => layer.id === 'countries-complete'

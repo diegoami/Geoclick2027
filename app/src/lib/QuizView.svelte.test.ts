@@ -538,11 +538,9 @@ describe('QuizView (FT-59)', () => {
 
 		const otherMap = screen.getByRole('link', { name: 'Try Africa — Countries' });
 		await expect.element(otherMap).toHaveAttribute('href', '/map/africa-countries/quiz');
-		await expect
-			.element(screen.getByRole('button', { name: 'Pick the name', exact: true }).last())
-			.toBeVisible();
+		await expect.element(screen.getByTestId('mode-name')).toBeVisible();
 
-		// Closing leaves both next-quiz choices on the finished map.
+		// Closing leaves the new map suggestion on the finished map.
 		await screen.getByRole('button', { name: 'Close and view the map' }).click();
 		expect(screen.container.querySelector('.score-panel')).toBeNull();
 		await expect.element(otherMap).toBeVisible();

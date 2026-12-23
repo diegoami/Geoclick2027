@@ -11,6 +11,8 @@ one entry per tagged version on `main`.
 
 For players:
 
+- Finish a quiz to get a suggestion for a new map. The start screen also suggests unplayed maps and removes the world-wide known count.
+- Pick any map type from a country or continent row to open it immediately, even when its label is already displayed.
 - In Overview, 73 more regions now show their names along the map. When a label cannot curve through the whole region, it can follow the largest part with room for the name. On China — Provinces, Hebei now reads across its southern part (#407, #408).
 
 ## v1.4.1 — 2026-12-20 — Two fixes for Rivers maps

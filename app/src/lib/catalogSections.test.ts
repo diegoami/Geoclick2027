@@ -4,15 +4,15 @@ import { mapGroups, mapTypeLabel, pickerDefaultMapIdOf } from './mapCatalog';
 import {
 	countryGroupsOf,
 	countryNameOf,
-	nextQuizMap,
+	quizMapCandidates,
 	rowNameOf,
 	withRowNameSearchAliases
 } from './catalogSections';
 import { setLanguage } from './i18n.svelte';
 
 it('suggests a different standard quiz from the same country or continent group', () => {
-	expect(nextQuizMap('italy-regions')).toBe('italy-towns-100k');
-	expect(nextQuizMap('asia-countries')).toBe('asia-capitals');
+	expect(quizMapCandidates('italy-regions')[0]).toBe('italy-towns-100k');
+	expect(quizMapCandidates('asia-countries')[0]).toBe('asia-capitals');
 });
 
 describe('countryGroupsOf', () => {

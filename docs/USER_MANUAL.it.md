@@ -19,7 +19,7 @@ Con **Gioca con le regioni italiane** inizi subito. Se cambi tipo di mappa manti
    giusta; leggila e continua con il nome successivo. Ogni nome viene chiesto
    una volta per prova.
 5. Completa tutti e cinque i nomi per vedere **Fatto!** e il punteggio. Chiudi
-   il pannello con **×**, poi scegli l’altra modalità o la carta suggerita, oppure apri
+   il pannello con **×**, poi scegli la carta suggerita oppure apri
    **Conoscenza** per vedere che cosa hai guadagnato.
 6. Torna per altre prove. Tre risposte corrette in prove diverse portano un
    nuovo nome al livello **Sai**, se non ci sono errori nel frattempo. Usa il
@@ -133,9 +133,9 @@ Puoi scegliere una vista geografica oppure un elenco. Nella vista geografica sce
 
 Premi il tipo di mappa che vuoi aprire. Una barra di avanzamento accanto a ogni mappa indica quanti luoghi conosci; il conteggio esatto è disponibile alle tecnologie assistive. La barra non rappresenta un voto dell’ultima partita. La scelta fra mappa ed elenco e le preferenze vengono ricordate. L’offerta del tutorial normalmente appare una sola volta quando la scelta può essere salvata, ma il comando Tutorial rimane disponibile.
 
-Sulla mappa del mondo i paesi con mappe proprie mantengono il colore del continente, qualunque sia il progresso. I paesi senza mappe proprie restano neutri, senza colore. Esercitarsi non fa sbiadire il colore. Un paese conosciuto del tutto riceve un **bordo dorato**; contano regioni e città, non le mappe dettagliate. Le barre accanto alle mappe e il totale numerico dei nomi conosciuti mostrano il progresso separatamente dai colori delle aree.
+Sulla mappa del mondo i paesi con mappe proprie mantengono il colore del continente, qualunque sia il progresso. I paesi senza mappe proprie restano neutri, senza colore. Esercitarsi non fa sbiadire il colore. Un paese conosciuto del tutto riceve un **bordo dorato**; contano regioni e città, non le mappe dettagliate. Le barre accanto alle mappe mostrano il progresso separatamente dai colori delle aree.
 
-Una riga sopra la mappa o l’elenco suggerisce che cosa giocare: per esempio «Continua Italy — Regioni — sai 14 / 20», «Rigioca Italy — Regioni — l’ultima volta 3 sono scesi di un gradino» oppure «Prossima: Italy — Città — conosci tutta Italy — Regioni». Premendola si apre il quiz di quella mappa. La riga manca quando non c’è nulla da suggerire e durante il tutorial.
+Dopo un quiz, una riga sopra la mappa o l’elenco suggerisce una carta che non hai ancora giocato. Premendola si apre il quiz di quella carta. La riga manca durante il tutorial e quando non ci sono nuove carte da suggerire.
 
 ## 5. I comandi delle mappe
 
@@ -207,9 +207,9 @@ La prova comprende tutti i nomi della mappa. Il numero presentato contemporaneam
 
 Il vassoio si riempie progressivamente. Trascina la maniglia grigia verso l’alto o il basso per regolarne l’altezza; da tastiera raggiungila con Tab e usa le frecce. Se i nomi non entrano, puoi scorrere il vassoio. La mappa viene inizialmente adattata allo spazio disponibile sopra di esso.
 
-Alla fine compare **Fatto!** con le risposte corrette al primo tentativo, il risultato della prova precedente («L’ultima volta: 14 su 20.»), gli errori totali, gli eventuali nomi mostrati e la conoscenza raggiunta, con «Scesi di un gradino: 2» quando serve. Solo una risposta giusta al primo rilascio conta nel primo conteggio. Seguono gli elenchi **Imparati ora**, **Da ripassare** e **Confusi** («Molise messo su Abruzzo»); premendo un nome si apre la sua scheda, e gli elenchi lunghi finiscono con «+ altri 4». **Studia questi** apre Conoscenza con i nomi da ripassare segnati come **Scelto**. Scegli l’altra modalità per una nuova prova sulla stessa carta oppure la carta suggerita per una prova diversa. La X chiude il risultato e lascia disponibili entrambe le possibilità.
+Alla fine compare **Fatto!** con le risposte corrette al primo tentativo, il risultato della prova precedente («L’ultima volta: 14 su 20.»), gli errori totali, gli eventuali nomi mostrati e la conoscenza raggiunta, con «Scesi di un gradino: 2» quando serve. Solo una risposta giusta al primo rilascio conta nel primo conteggio. Seguono gli elenchi **Imparati ora**, **Da ripassare** e **Confusi** («Molise messo su Abruzzo»); premendo un nome si apre la sua scheda, e gli elenchi lunghi finiscono con «+ altri 4». **Studia questi** apre Conoscenza con i nomi da ripassare segnati come **Scelto**. Scegli la carta suggerita per una prova su una nuova carta. La X chiude il risultato e lascia disponibile il suggerimento.
 
-Di norma una prova ripercorre l’intera mappa. Quando conosci alcuni nomi ma non tutti, **Esercitati sui 6 non ancora imparati** offre una prova più breve: accanto alla barra dei comandi del quiz (solo prima della prima risposta), nel pannello del risultato e accanto alle opzioni per la prossima prova. I nomi che sai partono già collocati e vengono chiesti solo gli altri; la barra dei comandi del quiz comincia con «Esercizio ·». Il punteggio funziona come sempre.
+Di norma una prova ripercorre l’intera mappa. Quando conosci alcuni nomi ma non tutti, **Esercitati sui 6 non ancora imparati** offre una prova più breve: accanto alla barra dei comandi del quiz (solo prima della prima risposta), nel pannello del risultato e accanto al suggerimento per la prossima carta. I nomi che sai partono già collocati e vengono chiesti solo gli altri; la barra dei comandi del quiz comincia con «Esercizio ·». Il punteggio funziona come sempre.
 
 Quando conosci tutti i nomi di una mappa, le prove sono cronometrate. Conta solo il tempo passato nel quiz e durante il gioco non si vede alcun orologio. Il pannello mostra per esempio «Tempo: 1:42» e **Nuovo record!** quando una prova senza errori batte il tuo record; dopo una prova con errori dice «Solo un giro senza errori vale come record.»
 

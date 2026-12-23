@@ -19,7 +19,7 @@
 	import { getLanguage, t, tPlural } from './i18n.svelte';
 	import { targetName } from './targetName';
 	import { mapDisplayName } from './mapCatalog';
-	import { nextQuizMap } from './catalogSections';
+	import { suggestAfterQuiz } from './suggestion';
 	import { tutorialDrop, tutorialQuizComplete, tutorialState } from './tutorial.svelte';
 	import { tutorialSlipIds } from './tutorialMachine';
 	import { TUTORIAL_MAP_ID } from './tutorialSandbox.svelte';
@@ -234,7 +234,7 @@
 	}
 
 	/** Switches the quiz's direction; the round starts again in the new one. */
-	function switchMode(next: 'place' | 'name', practiceRound = practice) {
+	function switchMode(next: 'place' | 'name') {
 		if (next === mode || !mapDef) return;
 		mode = next;
 		setQuizMode(next);
@@ -242,7 +242,7 @@
 		asking = undefined;
 		showAsked();
 		clearAllVisuals();
-		startRound(practiceRound);
+		startRound(practice);
 	}
 
 	/** The map's level from the clean streaks of its targets; a target with no
@@ -421,8 +421,18 @@
 	const solvedTiers = new Map<string, 'known' | 'seen'>();
 
 	let complete = $derived(session ? isSessionComplete(session) : false);
-	const otherMode = $derived(mode === 'place' ? 'name' : 'place');
-	const suggestedMap = $derived(complete && !inTutorialMap() ? nextQuizMap(mapId) : undefined);
+	let suggestedMap = $state<string | undefined>();
+	$effect(() => {
+		suggestedMap = undefined;
+		if (!complete || inTutorialMap()) return;
+		const request = new AbortController();
+		suggestAfterQuiz(progressRepository, mapId, request.signal)
+			.then((id) => {
+				if (!request.signal.aborted) suggestedMap = id;
+			})
+			.catch((error) => console.error('Could not suggest the next quiz:', error));
+		return () => request.abort();
+	});
 	let score = $derived(session ? scoreSession(session) : undefined);
 
 	// Not reactive state - just a guard so a completed session's score is
@@ -1356,15 +1366,10 @@
 			<button type="button" class="next-quiz-action" onclick={playAgain}
 				>{t('quiz.playAgain')}</button
 			>
-		{:else}
-			<button type="button" class="next-quiz-action" onclick={() => switchMode(otherMode, false)}>
-				{t(otherMode === 'place' ? 'quiz.modePlace' : 'quiz.modeName')}
-			</button>
-			{#if suggestedMap}
-				<a class="next-quiz-action" href={resolve('/map/[mapId]/quiz', { mapId: suggestedMap })}>
-					{t('quiz.tryMap', { map: mapDisplayName(suggestedMap) ?? suggestedMap })}
-				</a>
-			{/if}
+		{:else if suggestedMap}
+			<a class="next-quiz-action" href={resolve('/map/[mapId]/quiz', { mapId: suggestedMap })}>
+				{t('quiz.tryMap', { map: mapDisplayName(suggestedMap) ?? suggestedMap })}
+			</a>
 		{/if}
 	{/snippet}
 

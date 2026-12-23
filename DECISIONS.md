@@ -986,9 +986,10 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   and with that screen, the empty-chip glitch the v0.5.0 review found
   (F13).
   *Amended by [#410](https://github.com/diegoami/Geoclick2027/issues/410):*
-  the result now offers the other quiz mode for this map and a quiz on a
-  different map, preferring a related standard map. The two choices remain
-  available after closing the score panel.
+  the result and the start screen encourage exploration by suggesting an
+  unplayed map, preferring a related standard map. The result suggestion
+  remains available after closing the score panel. The world picker no
+  longer shows a catalogue-wide known count.
 
 ## Data & maps
 

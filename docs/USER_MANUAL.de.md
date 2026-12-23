@@ -20,7 +20,7 @@ Mit **Italien spielen — Regionen** geht es direkt los. Beim Kartenwechsel im s
    Lage; lies sie und mache mit dem nächsten Namen weiter. Jeder Name wird
    einmal pro Runde abgefragt.
 5. Beende alle fünf Namen, um **Fertig!** und dein Ergebnis zu sehen. Schließe
-   die Anzeige mit **×**, wähle dann den anderen Quizmodus oder die vorgeschlagene Karte, oder öffne
+   die Anzeige mit **×**, wähle dann die vorgeschlagene Karte oder öffne
    **Gewusst**, um deinen Fortschritt anzusehen.
 6. Komme für weitere Runden zurück. Drei richtige Antworten in verschiedenen
    Runden machen einen neuen Namen zu **Gewusst**, wenn kein Fehler dazwischen
@@ -135,9 +135,9 @@ Du kannst zwischen Weltkarte und Liste wählen. Auf der Weltkarte öffnest du zu
 
 Drücke auf den gewünschten Kartentyp, um ihn zu öffnen. Ein Fortschrittsbalken bei jeder Karte zeigt, wie viele ihrer Orte du kennst; die genaue Zahl ist für Bildschirmleser verfügbar. Der Balken ist keine Bewertung der letzten Runde. Die Darstellung und deine Einstellungen werden gespeichert. Das Angebot für das Tutorial erscheint normalerweise nur einmal, wenn die Auswahl gespeichert werden kann; der Tutorial-Knopf bleibt auch danach erreichbar.
 
-Auf der Weltkarte behalten Länder mit eigenen spielbaren Karten die Farbe ihres Kontinents, unabhängig vom Lernstand. Länder ohne eigene Karten bleiben neutral und ungefärbt. Üben lässt die Farbe nicht verblassen. Ein vollständig gewusstes Land bekommt einen **goldenen Rand**; Regionen- und Städtekarten zählen, Detailkarten nicht. Fortschrittsbalken bei den Karten und die numerische Gesamtzahl der gewussten Namen zeigen den Fortschritt getrennt von den Flächenfarben.
+Auf der Weltkarte behalten Länder mit eigenen spielbaren Karten die Farbe ihres Kontinents, unabhängig vom Lernstand. Länder ohne eigene Karten bleiben neutral und ungefärbt. Üben lässt die Farbe nicht verblassen. Ein vollständig gewusstes Land bekommt einen **goldenen Rand**; Regionen- und Städtekarten zählen, Detailkarten nicht. Fortschrittsbalken bei den Karten zeigen den Fortschritt getrennt von den Flächenfarben.
 
-Eine Zeile über Karte oder Liste schlägt vor, was du als Nächstes spielen kannst, zum Beispiel „Weiter mit Italy — Regionen — 14 / 20 gewusst“, „Italy — Regionen nochmal spielen — letztes Mal 3 eine Stufe verloren“ oder „Als Nächstes: Italy — Städte — Italy — Regionen kannst du ganz“. Ein Druck darauf öffnet das Quiz dieser Karte. Gibt es nichts vorzuschlagen, oder läuft das Tutorial, fehlt die Zeile.
+Nach einem Quiz schlägt die Zeile über der Karte oder Liste eine Karte vor, die du noch nicht gespielt hast. Ein Druck darauf öffnet das Quiz dieser Karte. Im Tutorial und ohne neue Karte fehlt die Zeile.
 
 ## 5. Bedienelemente auf der Karte
 
@@ -209,9 +209,9 @@ Eine Runde fragt alle Namen der Karte ab. Je mehr du bereits weißt, desto wenig
 
 Die Ablage füllt sich während der Runde nach. Ziehe den grauen Griff nach oben oder unten, um ihre Höhe anzupassen. Mit der Tastatur erreichst du ihn über Tab und verwendest die Pfeiltasten. Wenn nicht alles hineinpasst, kannst du die Ablage scrollen. Beim Öffnen wird die Karte zunächst in den Platz oberhalb der Ablage eingepasst.
 
-Am Ende erscheint **Fertig!** mit den beim ersten Versuch richtigen Antworten, dem Wert der vorigen Runde („Letztes Mal: 14 von 20.“), der gesamten Fehlerzahl, gegebenenfalls gezeigten Namen und dem erreichten Lernstand, bei Bedarf mit „Eine Stufe verloren: 2“. Nur ein sofort richtiger erster Abwurf zählt zur ersten Zahl. Darunter stehen die Listen **Neu gewusst**, **Zum Üben** und **Verwechselt** („Molise auf Abruzzo gelegt“); ein Druck auf einen Namen öffnet seine Ortskarte, lange Listen enden mit „+4 weitere“. **Diese lernen** öffnet Gewusst mit den Namen zum Üben als **Gewählt**. Wähle den anderen Quizmodus für eine neue Runde auf derselben Karte oder die vorgeschlagene Karte für ein anderes Quiz. Das X schließt die Ergebnisanzeige, beide Möglichkeiten bleiben verfügbar.
+Am Ende erscheint **Fertig!** mit den beim ersten Versuch richtigen Antworten, dem Wert der vorigen Runde („Letztes Mal: 14 von 20.“), der gesamten Fehlerzahl, gegebenenfalls gezeigten Namen und dem erreichten Lernstand, bei Bedarf mit „Eine Stufe verloren: 2“. Nur ein sofort richtiger erster Abwurf zählt zur ersten Zahl. Darunter stehen die Listen **Neu gewusst**, **Zum Üben** und **Verwechselt** („Molise auf Abruzzo gelegt“); ein Druck auf einen Namen öffnet seine Ortskarte, lange Listen enden mit „+4 weitere“. **Diese lernen** öffnet Gewusst mit den Namen zum Üben als **Gewählt**. Wähle die vorgeschlagene Karte für ein Quiz auf einer neuen Karte. Das X schließt die Ergebnisanzeige, der Vorschlag bleibt verfügbar.
 
-Eine Runde behandelt normalerweise die gesamte Karte. Kennst du einige Namen, aber nicht alle, bietet **Die 6 noch nicht gewussten üben** eine Übungsrunde an: neben der Quiz-Steuerung (nur vor der ersten Antwort einer Runde), in der Ergebnisanzeige und neben den Optionen für das nächste Quiz. Darin stehen die gewussten Namen schon auf der Karte, gefragt werden nur die übrigen; die Quiz-Steuerung beginnt mit „Übung ·“. Gewertet wird wie sonst.
+Eine Runde behandelt normalerweise die gesamte Karte. Kennst du einige Namen, aber nicht alle, bietet **Die 6 noch nicht gewussten üben** eine Übungsrunde an: neben der Quiz-Steuerung (nur vor der ersten Antwort einer Runde), in der Ergebnisanzeige und neben dem Vorschlag für die nächste Karte. Darin stehen die gewussten Namen schon auf der Karte, gefragt werden nur die übrigen; die Quiz-Steuerung beginnt mit „Übung ·“. Gewertet wird wie sonst.
 
 Weißt du alle Namen einer Karte, wird jede Runde gestoppt. Es zählt nur die Zeit im Quiz, und beim Spielen ist keine Uhr zu sehen. Die Ergebnisanzeige zeigt etwa „Zeit: 1:42“ und **Neue Bestzeit!**, wenn eine fehlerfreie Runde deine Bestzeit schlägt. Nach einer Runde mit Fehlern steht dort „Nur eine Runde ohne Fehler zählt als Bestzeit.“
 
