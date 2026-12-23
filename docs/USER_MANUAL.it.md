@@ -107,7 +107,7 @@ la sincronizzazione cloud si arresta; i progressi in attesa restano sul disposit
 
 ## 1. Che cos’è Geoclick
 
-Impari dove si trovano paesi, capitali, regioni e città, trascinando i loro nomi sulla mappa. Il catalogo comprende **221 mappe in 81 paesi e nei sei continenti**. Ogni mappa offre Impara, Panoramica, Quiz e Tour. L’applicazione ricorda i risultati sul dispositivo, senza account: ogni risposta giusta al primo tentativo fa salire un nome di un gradino, ogni errore lo fa scendere di uno. Pulsanti e curiosità sono disponibili in inglese, tedesco e italiano.
+Impari dove si trovano paesi, capitali, regioni e città, trascinando i loro nomi sulla mappa. Il catalogo comprende **237 mappe in 81 paesi e nei sei continenti**. Ogni mappa offre Impara, Panoramica, Quiz e Tour. L’applicazione ricorda i risultati sul dispositivo, senza account: ogni risposta giusta al primo tentativo fa salire un nome di un gradino, ogni errore lo fa scendere di uno. Pulsanti e curiosità sono disponibili in inglese, tedesco e italiano.
 
 Puoi usare il browser oppure le applicazioni per Windows e Android. Il tutorial iniziale presenta i comandi; puoi ripeterlo in seguito senza modificare i tuoi progressi reali.
 
@@ -121,13 +121,13 @@ Su Windows esegui il programma di installazione. Su Android installa il file APK
 
 Dalla schermata iniziale scegli continente, paese e tipo di mappa. La mappa si apre in **Impara**. La barra superiore permette di passare a **Panoramica**, **Quiz** e **Tour**. **Mappe** riporta al catalogo. Cambiare schermata non azzera la conoscenza acquisita.
 
-La stella conserva una mappa fra i preferiti. **Le mie mappe** raccoglie preferiti e mappe recenti. La pagina Informazioni contiene autore, versione, collegamenti e accesso al Manuale. La freccia indietro del Manuale e il tasto Esc riportano alla schermata iniziale.
+La stella conserva una mappa fra i preferiti. **Le mie mappe** raccoglie preferiti e mappe recenti. Il numero sulla stella indica quante mappe hai aggiunto ai preferiti. La pagina Informazioni contiene autore, versione, collegamenti e accesso al Manuale. La freccia indietro del Manuale e il tasto Esc riportano alla schermata iniziale.
 
 ## 4. La schermata iniziale
 
 ![Il catalogo con la mappa del mondo, interfaccia inglese](manual/home-map.jpg)
 
-Puoi scegliere una vista geografica oppure un elenco. Nella vista geografica scegli prima un continente e poi un paese. Se il paese dispone di mappe, la sua riga offre i tipi disponibili; altrimenti rimangono disponibili le mappe del continente. La ricerca filtra paesi e continenti, usando i nomi mostrati nella lingua selezionata.
+Puoi scegliere una vista geografica oppure un elenco. Nella vista geografica scegli prima un continente e poi un paese. In alto, **Mondo** torna alla vista mondiale, il nome del continente apre la sua carta dei paesi e **Altri continenti** passa alla vista di un altro continente. Se il paese dispone di mappe, la sua riga offre i tipi disponibili; altrimenti rimangono disponibili le mappe del continente. La ricerca filtra paesi e continenti, usando i nomi mostrati nella lingua selezionata.
 
 ![Il catalogo in elenco](manual/home-list.jpg)
 
@@ -308,7 +308,7 @@ Cancellare i dati del sito elimina i progressi di quel browser; disinstallare l�
 
 ## 20. Il catalogo
 
-Il catalogo comprende 221 mappe: paesi e capitali dei sei continenti, regioni o altre suddivisioni nazionali, città e mappe dettagliate. Cerca il paese nella schermata iniziale e apri la casella delle mappe dettagliate quando cerchi suddivisioni più fitte. Singapore usa regioni e 55 aree di pianificazione. Le mappe privilegiano il territorio principale, evitando territori oltremare molto distanti che renderebbero il resto troppo piccolo.
+Per ogni continente ci sono quattro carte principali: **Paesi**, **Capitali**, **Città** e **Fiumi**. La carta delle città copre l’intero continente. Le carte delle città di singole aree sono disponibili tra le mappe dettagliate. Cerca il paese nella schermata iniziale e apri la casella delle mappe dettagliate quando cerchi suddivisioni più fitte. Singapore usa regioni e 55 aree di pianificazione. Le mappe privilegiano il territorio principale, evitando territori oltremare molto distanti che renderebbero il resto troppo piccolo.
 
 Le fonti includono Natural Earth, Wikidata e registri o confini aperti con le rispettive attribuzioni. Una selezione di città non costituisce un censimento completo di ogni centro abitato. Dati e suddivisioni cambiano nel tempo; il gioco registra le fonti usate per costruire le mappe.
 

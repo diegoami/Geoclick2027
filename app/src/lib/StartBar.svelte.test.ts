@@ -11,7 +11,7 @@ const props = {
 	switchDisabled: false,
 	onView: () => {},
 	isApp: false,
-	myMapsCount: 0
+	favouriteCount: 0
 };
 
 describe('StartBar', () => {
@@ -42,7 +42,7 @@ describe('StartBar', () => {
 	});
 
 	it('marks the chosen view, and says how many maps My maps holds', async () => {
-		const screen = await render(StartBar, { ...props, showMap: false, myMapsCount: 3 });
+		const screen = await render(StartBar, { ...props, showMap: false, favouriteCount: 3 });
 		await expect
 			.element(screen.getByRole('button', { name: 'List' }))
 			.toHaveAttribute('aria-pressed', 'true');

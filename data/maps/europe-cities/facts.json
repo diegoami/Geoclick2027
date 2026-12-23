@@ -1,0 +1,1389 @@
+{
+	"helsinki": {
+		"kind": "city",
+		"population": 1115000,
+		"populationRank": 36,
+		"region": "Southern Finland",
+		"capitalOf": "country",
+		"coastal": true,
+		"position": "north",
+		"hooks": {
+			"en": [
+				"From Helsinge, a parish name probably brought by settlers from Hälsingland in Sweden.",
+				"Founded in 1550 to rival Tallinn, it stayed a small town for 250 years until Russia made it the capital in 1812.",
+				"Its centre was rebuilt in neoclassical style to resemble St Petersburg, which is why Cold War films used it as a stand-in for Moscow."
+			],
+			"it": [
+				"Da Helsinge, nome di una parrocchia portato probabilmente da coloni venuti dall’Hälsingland, in Svezia.",
+				"Fondata nel 1550 per rivaleggiare con Tallinn, rimase una piccola città per 250 anni, finché la Russia non ne fece la capitale nel 1812.",
+				"Il centro fu ricostruito in stile neoclassico sul modello di San Pietroburgo, ed è per questo che i film della guerra fredda lo usavano come controfigura di Mosca."
+			],
+			"de": [
+				"Von Helsinge, einem Gemeindenamen, der wahrscheinlich von Siedlern aus Hälsingland in Schweden mitgebracht wurde.",
+				"1550 gegründet, um mit Tallinn zu rivalisieren, blieb es 250 Jahre lang eine Kleinstadt, bis Russland es 1812 zur Hauptstadt machte.",
+				"Sein Zentrum wurde im neoklassizistischen Stil wieder aufgebaut, um St. Petersburg zu ähneln, weshalb Filme des Kalten Krieges es als Ersatz für Moskau nutzten."
+			]
+		}
+	},
+	"saint-petersburg": {
+		"kind": "city",
+		"population": 4553000,
+		"populationRank": 6,
+		"region": "City of St. Petersburg",
+		"coastal": true,
+		"position": "north-east",
+		"hooks": {
+			"en": [
+				"Named by Peter the Great for his patron saint, in Dutch-German form because he admired the Dutch.",
+				"Built on marsh from 1703 at great cost in lives, and the capital for two centuries.",
+				"The siege of 1941–44 lasted 872 days and killed about a million civilians, mostly by starvation."
+			],
+			"it": [
+				"Pietro il Grande le diede il nome del suo santo patrono, in forma olandese-tedesca, perché ammirava gli Olandesi.",
+				"Costruita su una palude a partire dal 1703, a un grande costo in vite umane, fu capitale per due secoli.",
+				"L’assedio del 1941-44 durò 872 giorni e uccise circa un milione di civili, per lo più di fame."
+			],
+			"de": [
+				"Von Peter dem Großen nach seinem Schutzheiligen benannt, in niederländisch-deutscher Form, weil er die Niederländer bewunderte.",
+				"Ab 1703 unter großen Menschenopfern auf Sumpfland gebaut, und zwei Jahrhunderte lang die Hauptstadt.",
+				"Die Belagerung von 1941–44 dauerte 872 Tage und tötete etwa eine Million Zivilisten, meist durch Hunger."
+			]
+		}
+	},
+	"oslo": {
+		"kind": "city",
+		"population": 835000,
+		"populationRank": 44,
+		"capitalOf": "country",
+		"coastal": true,
+		"position": "north",
+		"hooks": {
+			"en": [
+				"From 1624 to 1925 it was called Christiania, for the Danish king Christian IV.",
+				"The Nobel Peace Prize is awarded here.",
+				"Edvard Munch’s The Scream is in its museums."
+			],
+			"it": [
+				"Dal 1624 al 1925 si chiamò Christiania, dal re danese Cristiano IV.",
+				"Qui si assegna il premio Nobel per la pace.",
+				"L’Urlo di Edvard Munch è nei suoi musei."
+			],
+			"de": [
+				"Von 1624 bis 1925 hieß sie Christiania, nach dem dänischen König Christian IV.",
+				"Hier wird der Friedensnobelpreis verliehen.",
+				"Edvard Munchs „Der Schrei“ hängt in ihren Museen."
+			]
+		}
+	},
+	"stockholm": {
+		"kind": "city",
+		"population": 1264000,
+		"populationRank": 31,
+		"capitalOf": "country",
+		"coastal": true,
+		"position": "north",
+		"hooks": {
+			"en": [
+				"\"Log islet\" — stock, a log, plus holme, an islet: the city began on a fortified island in 1252.",
+				"It is built on fourteen islands where Lake Mälaren meets the Baltic, and its archipelago has about 30,000 more.",
+				"The Vasa, a warship that sank on her maiden voyage in 1628, was raised in 1961 and is 98% original timber."
+			],
+			"it": [
+				"\"Isolotto del tronco\": stock è il tronco, holme l’isolotto, e la città nacque su un’isola fortificata nel 1252.",
+				"È costruita su quattordici isole dove il lago Mälaren incontra il Baltico, e il suo arcipelago ne conta altre 30.000 circa.",
+				"Il Vasa, nave da guerra affondata durante il viaggio inaugurale nel 1628, fu recuperato nel 1961 e il suo legno è originale al 98%."
+			],
+			"de": [
+				"„Baumstamm-Eiland“ – stock, ein Baumstamm, plus holme, ein Eiland: Die Stadt begann 1252 auf einer befestigten Insel.",
+				"Sie ist auf vierzehn Inseln gebaut, wo der Mälarsee auf die Ostsee trifft, und ihr Schärengarten hat etwa 30.000 weitere.",
+				"Die Vasa, ein Kriegsschiff, das 1628 auf seiner Jungfernfahrt sank, wurde 1961 gehoben und besteht zu 98 % aus Originalholz."
+			]
+		}
+	},
+	"goteborg": {
+		"kind": "city",
+		"population": 537797,
+		"populationRank": 55,
+		"region": "Västra Götaland",
+		"coastal": true,
+		"position": "north",
+		"hooks": {
+			"en": [
+				"\"Fortress of the Geats\" — Göta plus borg, founded in 1621 by Gustav II Adolf with Dutch engineers, which is why it has canals.",
+				"Volvo was founded here in 1927, and the name is Latin for \"I roll\".",
+				"Its Liseberg is the largest amusement park in Scandinavia, and the city holds Sweden’s biggest port."
+			],
+			"it": [
+				"\"Fortezza dei Geati\", da Göta più borg: fu fondata nel 1621 da Gustavo II Adolfo con ingegneri olandesi, ed è per questo che ha i canali.",
+				"Qui nel 1927 nacque la Volvo, il cui nome in latino significa \"io rotolo\".",
+				"Il suo Liseberg è il più grande parco divertimenti della Scandinavia, e la città ha il maggior porto della Svezia."
+			],
+			"de": [
+				"„Burg der Götar“ – Göta plus borg, 1621 von Gustav II. Adolf mit niederländischen Ingenieuren gegründet, weshalb es Kanäle hat.",
+				"Volvo wurde 1927 hier gegründet, und der Name ist lateinisch für „ich rolle“.",
+				"Sein Liseberg ist der größte Vergnügungspark Skandinaviens, und die Stadt hat Schwedens größten Hafen."
+			]
+		}
+	},
+	"riga": {
+		"kind": "city",
+		"population": 742572,
+		"populationRank": 50,
+		"capitalOf": "country",
+		"coastal": true,
+		"position": "north",
+		"hooks": {
+			"en": [
+				"Founded in 1201 by Bishop Albert of Buxhoeveden; the name perhaps comes from a small river.",
+				"It was one of the great towns of the Hanseatic League.",
+				"By local tradition the first decorated Christmas tree stood here, in 1510."
+			],
+			"it": [
+				"Fondata nel 1201 dal vescovo Alberto di Buxhoeveden; il nome viene forse da un piccolo fiume.",
+				"Fu una delle grandi città della Lega anseatica.",
+				"Secondo la tradizione locale qui fu addobbato il primo albero di Natale, nel 1510."
+			],
+			"de": [
+				"1201 von Bischof Albert von Buxhoeveden gegründet; der Name kommt vielleicht von einem kleinen Fluss.",
+				"Sie war eine der großen Städte der Hanse.",
+				"Nach örtlicher Überlieferung stand hier 1510 der erste geschmückte Weihnachtsbaum."
+			]
+		}
+	},
+	"nizhny-novgorod": {
+		"kind": "city",
+		"population": 1278000,
+		"populationRank": 30,
+		"region": "Nizhegorod",
+		"coastal": false,
+		"position": "north-east",
+		"hooks": {
+			"en": [
+				"\"Lower new town\" — lower than Novgorod, and downstream.",
+				"Its trade fair was the largest in the Russian Empire, and the city stands where the Oka meets the Volga.",
+				"Closed to foreigners in Soviet times under the name Gorky, which is why Sakharov was exiled here."
+			],
+			"it": [
+				"\"Città nuova di sotto\": più in basso di Novgorod, e a valle.",
+				"La sua fiera era la più grande dell’Impero russo, e la città sorge dove l’Oka confluisce nel Volga.",
+				"In epoca sovietica, col nome di Gorkij, era chiusa agli stranieri, ed è per questo che Sacharov vi fu mandato in esilio."
+			],
+			"de": [
+				"„Untere Neustadt“ – tiefer als Nowgorod und flussabwärts.",
+				"Ihre Handelsmesse war die größte im Russischen Reich, und die Stadt liegt dort, wo die Oka in die Wolga mündet.",
+				"In der Sowjetzeit unter dem Namen Gorki für Ausländer gesperrt, weshalb Sacharow hierher verbannt wurde."
+			]
+		}
+	},
+	"moscow": {
+		"kind": "city",
+		"population": 10452000,
+		"populationRank": 1,
+		"region": "Moskva",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "north-east",
+		"hooks": {
+			"en": [
+				"Named for the river, whose own name is probably Finno-Ugric or Baltic, perhaps meaning wet or marshy.",
+				"The capital since 1480, except for the two centuries when St Petersburg was.",
+				"Its metro stations were built as palaces for the people, with chandeliers and mosaics, some 84 m down."
+			],
+			"it": [
+				"Prende il nome dal fiume, il cui nome è probabilmente ugrofinnico o baltico, e forse significa umido o paludoso.",
+				"Capitale dal 1480, tranne per i due secoli in cui lo fu San Pietroburgo.",
+				"Le sue stazioni della metropolitana furono costruite come palazzi per il popolo, con lampadari e mosaici, alcune a 84 m di profondità."
+			],
+			"de": [
+				"Nach dem Fluss benannt, dessen Name selbst wahrscheinlich finno-ugrisch oder baltisch ist und vielleicht „nass“ oder „sumpfig“ bedeutet.",
+				"Seit 1480 die Hauptstadt, abgesehen von den zwei Jahrhunderten, in denen Sankt Petersburg die Hauptstadt war.",
+				"Ihre Metrostationen wurden als Paläste für das Volk gebaut, mit Kronleuchtern und Mosaiken, einige 84 m tief."
+			]
+		}
+	},
+	"copenhagen": {
+		"kind": "city",
+		"population": 1085000,
+		"populationRank": 39,
+		"region": "Hovedstaden",
+		"capitalOf": "country",
+		"coastal": true,
+		"position": "north",
+		"hooks": {
+			"en": [
+				"Its Danish name København means merchants’ harbour.",
+				"The Little Mermaid statue was unveiled in 1913.",
+				"Tivoli Gardens opened in 1843."
+			],
+			"it": [
+				"Il nome danese København significa porto dei mercanti.",
+				"La statua della Sirenetta fu inaugurata nel 1913.",
+				"I Giardini di Tivoli aprirono nel 1843."
+			],
+			"de": [
+				"Der dänische Name København bedeutet Hafen der Kaufleute.",
+				"Die Statue der Kleinen Meerjungfrau wurde 1913 eingeweiht.",
+				"Der Tivoli eröffnete 1843."
+			]
+		}
+	},
+	"vilnius": {
+		"kind": "city",
+		"population": 542366,
+		"populationRank": 54,
+		"region": "Vilniaus",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "north",
+		"hooks": {
+			"en": [
+				"Named for the Vilnia river.",
+				"Its baroque old town, one of the largest in Europe, is a UNESCO site.",
+				"Its district of Užupis declared itself a republic in 1997, with its own constitution."
+			],
+			"it": [
+				"Prende il nome dal fiume Vilnia.",
+				"Il suo centro barocco, uno dei più grandi d’Europa, è un sito UNESCO.",
+				"Il suo quartiere di Užupis si è dichiarato repubblica nel 1997, con una sua costituzione."
+			],
+			"de": [
+				"Nach dem Fluss Vilnia benannt.",
+				"Ihre barocke Altstadt, eine der größten Europas, ist eine UNESCO-Stätte.",
+				"Ihr Stadtteil Užupis erklärte sich 1997 zur Republik, mit eigener Verfassung."
+			]
+		}
+	},
+	"minsk": {
+		"kind": "city",
+		"population": 1805000,
+		"populationRank": 21,
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "north-east",
+		"hooks": {
+			"en": [
+				"First mentioned in 1067; the name probably comes from a small river.",
+				"Almost destroyed in the Second World War, it was rebuilt in the grand Soviet style of the 1950s.",
+				"It is the headquarters of the Commonwealth of Independent States, formed as the Soviet Union ended in 1991."
+			],
+			"it": [
+				"Citata per la prima volta nel 1067; il nome viene probabilmente da un piccolo fiume.",
+				"Quasi distrutta nella Seconda guerra mondiale, fu ricostruita nel grandioso stile sovietico degli anni Cinquanta.",
+				"È la sede della Comunità degli Stati indipendenti, nata alla fine dell’Unione Sovietica nel 1991."
+			],
+			"de": [
+				"Erstmals 1067 erwähnt; der Name kommt wahrscheinlich von einem kleinen Fluss.",
+				"Im Zweiten Weltkrieg fast zerstört, wurde sie im prunkvollen sowjetischen Stil der 1950er-Jahre wieder aufgebaut.",
+				"Sie ist der Sitz der Gemeinschaft Unabhängiger Staaten, die beim Ende der Sowjetunion 1991 gebildet wurde."
+			]
+		}
+	},
+	"manchester": {
+		"kind": "city",
+		"population": 2230000,
+		"populationRank": 19,
+		"coastal": false,
+		"position": "north-west",
+		"hooks": {
+			"en": [
+				"From Roman Mamucium, probably \"breast-shaped hill\", plus the -chester that marks a Roman camp.",
+				"The first industrial city in the world, built on cotton, and called Cottonopolis.",
+				"The atom was first split here by Rutherford, and the first stored-program computer ran in the university in 1948."
+			],
+			"it": [
+				"Dal romano Mamucium, probabilmente \"collina a forma di seno\", più il -chester che indica un accampamento romano.",
+				"La prima città industriale del mondo, costruita sul cotone e soprannominata Cottonopolis.",
+				"Qui Rutherford scisse per primo l’atomo, e nel 1948 all’università girò il primo computer a programma memorizzato."
+			],
+			"de": [
+				"Vom römischen Mamucium, wahrscheinlich „brustförmiger Hügel“, plus dem -chester, das ein römisches Lager bezeichnet.",
+				"Die erste Industriestadt der Welt, auf Baumwolle gebaut und „Cottonopolis“ genannt.",
+				"Hier spaltete Rutherford erstmals das Atom, und der erste Computer mit gespeichertem Programm lief 1948 an der Universität."
+			]
+		}
+	},
+	"dublin": {
+		"kind": "city",
+		"population": 1059000,
+		"populationRank": 40,
+		"capitalOf": "country",
+		"coastal": true,
+		"position": "north-west",
+		"hooks": {
+			"en": [
+				"From Irish Dubh Linn, \"black pool\"; in Irish today it is mostly Baile Átha Cliath.",
+				"It began as a Viking settlement in 841.",
+				"The Book of Kells, an illuminated gospel of around 800, is kept at Trinity College."
+			],
+			"it": [
+				"Dall’irlandese Dubh Linn, \"stagno nero\"; oggi in irlandese si chiama per lo più Baile Átha Cliath.",
+				"Nacque come insediamento vichingo nell’841.",
+				"Il Libro di Kells, un vangelo miniato dell’800 circa, è custodito al Trinity College."
+			],
+			"de": [
+				"Vom irischen Dubh Linn, „schwarzer Teich“; auf Irisch heißt sie heute meist Baile Átha Cliath.",
+				"Sie begann 841 als Wikingersiedlung.",
+				"Das Book of Kells, ein illuminiertes Evangeliar von etwa 800, wird am Trinity College aufbewahrt."
+			]
+		}
+	},
+	"berlin": {
+		"kind": "city",
+		"population": 3406000,
+		"populationRank": 7,
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Not the bear: it is most likely Slavic berl-, a swamp — the bear on the coat of arms is a pun that came later and stuck.",
+				"An island in Brandenburg, and its own state; the two voted on merging in 1996 and said no.",
+				"It has more museums than rainy days a year, and the Wall ran 155 km through and around it for 28 years."
+			],
+			"it": [
+				"Non viene dall’orso: molto probabilmente è lo slavo berl-, \"palude\"; l’orso dello stemma è un gioco di parole venuto dopo, che ha attecchito.",
+				"Un’isola dentro il Brandeburgo, e un Land a sé; i due votarono sulla fusione nel 1996, e dissero no.",
+				"Ha più musei che giorni di pioggia all’anno, e per 28 anni il Muro l’ha attraversata e circondata per 155 km."
+			],
+			"de": [
+				"Nicht der Bär: Wahrscheinlich steckt slawisch berl- darin, „Sumpf“ – der Bär im Wappen ist ein Wortspiel, das erst später kam und blieb.",
+				"Eine Insel in Brandenburg und doch ein eigenes Land; 1996 stimmten beide über eine Fusion ab und sagten Nein.",
+				"Es hat mehr Museen, als das Jahr Regentage hat, und die Mauer verlief 28 Jahre lang auf 155 km durch und um die Stadt."
+			]
+		}
+	},
+	"birmingham": {
+		"kind": "city",
+		"population": 2285000,
+		"populationRank": 17,
+		"region": "West Midlands",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"\"The homestead of Beorma’s people\" — a personal name plus -ing and -ham.",
+				"It had more canal miles than Venice at its peak, built to move coal and iron.",
+				"The Lunar Society met here and included Boulton, Watt, Priestley and Darwin’s grandfather."
+			],
+			"it": [
+				"\"La fattoria della gente di Beorma\": un nome di persona più -ing e -ham.",
+				"Al suo apice aveva più chilometri di canali di Venezia, scavati per trasportare carbone e ferro.",
+				"Qui si riuniva la Lunar Society, di cui facevano parte Boulton, Watt, Priestley e il nonno di Darwin."
+			],
+			"de": [
+				"„Die Siedlung von Beormas Leuten“ – ein Personenname plus -ing und -ham.",
+				"Auf ihrem Höhepunkt hatte sie mehr Kanalkilometer als Venedig, gebaut, um Kohle und Eisen zu befördern.",
+				"Die Lunar Society traf sich hier und zählte Boulton, Watt, Priestley und Darwins Großvater zu ihren Mitgliedern."
+			]
+		}
+	},
+	"amsterdam": {
+		"kind": "city",
+		"population": 1031000,
+		"populationRank": 42,
+		"region": "Noord-Holland",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"\"Dam on the Amstel\" — a dam built about 1270, which is literally where the city and its name began.",
+				"It is built on millions of wooden piles driven into the marsh, and has 165 canals dug in the 1600s, a UNESCO site.",
+				"The Dutch East India Company, founded here in 1602, was the first company to issue tradable shares."
+			],
+			"it": [
+				"\"Diga sull’Amstel\": una diga costruita verso il 1270, ed è letteralmente lì che nacquero la città e il suo nome.",
+				"È costruita su milioni di pali di legno piantati nella palude e ha 165 canali scavati nel Seicento, patrimonio UNESCO.",
+				"La Compagnia olandese delle Indie orientali, fondata qui nel 1602, fu la prima società a emettere azioni negoziabili."
+			],
+			"de": [
+				"„Damm an der Amstel“ – ein um 1270 gebauter Damm, an dem die Stadt und ihr Name buchstäblich begannen.",
+				"Sie ist auf Millionen Holzpfählen im Sumpf erbaut und hat 165 im 17. Jahrhundert gegrabene Grachten, ein UNESCO-Welterbe.",
+				"Die 1602 hier gegründete Niederländische Ostindien-Kompanie war die erste Gesellschaft, die handelbare Aktien ausgab."
+			]
+		}
+	},
+	"warszawa": {
+		"kind": "city",
+		"population": 1707000,
+		"populationRank": 23,
+		"region": "Masovian",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"From a personal name, Warsz — the mermaid legend of Wars and Sawa is a later folk invention.",
+				"About 85% of the city was deliberately destroyed after the 1944 uprising and rebuilt from paintings and photographs.",
+				"That reconstruction is itself a UNESCO site, listed for the act of rebuilding rather than for the original."
+			],
+			"it": [
+				"Da un nome di persona, Warsz: la leggenda della sirena, di Wars e Sawa, è un’invenzione popolare successiva.",
+				"Circa l’85% della città fu distrutto deliberatamente dopo l’insurrezione del 1944 e ricostruito sulla base di dipinti e fotografie.",
+				"Quella ricostruzione è essa stessa patrimonio UNESCO, iscritta per l’atto del ricostruire e non per l’originale."
+			],
+			"de": [
+				"Von einem Personennamen, Warsz – die Meerjungfrauenlegende von Wars und Sawa ist eine spätere Volkserfindung.",
+				"Etwa 85 % der Stadt wurden nach dem Aufstand von 1944 absichtlich zerstört und nach Gemälden und Fotografien wieder aufgebaut.",
+				"Dieser Wiederaufbau ist selbst UNESCO-Welterbe, eingetragen für den Akt des Wiederaufbaus und nicht für das Original."
+			]
+		}
+	},
+	"den-haag": {
+		"kind": "city",
+		"population": 1406000,
+		"populationRank": 27,
+		"region": "Zuid-Holland",
+		"coastal": true,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"'s-Gravenhage, \"the count’s hedge\" — a hunting estate that became the seat of government.",
+				"It is the seat of parliament and the monarch but not the capital, which is a Dutch constitutional quirk.",
+				"The International Court of Justice sits here, which is why it is called the city of peace and justice."
+			],
+			"it": [
+				"’s-Gravenhage, \"la siepe del conte\": una tenuta di caccia diventata sede del governo.",
+				"È la sede del parlamento e del sovrano ma non la capitale: una stranezza della costituzione olandese.",
+				"Qui ha sede la Corte internazionale di giustizia, ed è per questo che la chiamano città della pace e della giustizia."
+			],
+			"de": [
+				"’s-Gravenhage, „die Hecke des Grafen“ – ein Jagdgut, das zum Regierungssitz wurde.",
+				"Sie ist Sitz von Parlament und Monarch, aber nicht die Hauptstadt, eine Eigenheit der niederländischen Verfassung.",
+				"Der Internationale Gerichtshof sitzt hier, weshalb sie die Stadt des Friedens und des Rechts genannt wird."
+			]
+		}
+	},
+	"odz": {
+		"kind": "city",
+		"population": 758000,
+		"populationRank": 48,
+		"region": "Lódz",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Łódź means \"boat\", and the coat of arms is one, though the city sits on no navigable river.",
+				"It grew from 800 people to 300,000 in a century on textiles, which is why it is laid out like Manchester.",
+				"Its Piotrkowska Street runs over 4 km, one of the longest commercial streets in Europe."
+			],
+			"it": [
+				"Łódź significa \"barca\", e lo stemma è proprio una barca, anche se la città non sorge su alcun fiume navigabile.",
+				"In un secolo passò da 800 a 300.000 abitanti grazie al tessile, ed è per questo che è disegnata come Manchester.",
+				"La sua via Piotrkowska corre per oltre 4 km: una delle vie commerciali più lunghe d’Europa."
+			],
+			"de": [
+				"Łódź heißt „Boot“, und das Wappen zeigt eins, obwohl die Stadt an keinem schiffbaren Fluss liegt.",
+				"Sie wuchs in einem Jahrhundert dank der Textilindustrie von 800 auf 300.000 Einwohner, weshalb sie wie Manchester angelegt ist.",
+				"Ihre Piotrkowska-Straße verläuft über 4 km, eine der längsten Geschäftsstraßen Europas."
+			]
+		}
+	},
+	"london": {
+		"kind": "city",
+		"population": 8567000,
+		"populationRank": 3,
+		"region": "Westminster",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"Londinium is pre-Roman and unexplained; the best guess is a Brittonic name about the unfordable river.",
+				"It was the largest city in the world from about 1825 to 1925, and about 300 languages are spoken in it.",
+				"Its Underground, opened 1863, was the first in the world, and the 1666 fire destroyed 13,200 houses."
+			],
+			"it": [
+				"Londinium è preromano e senza spiegazione; l’ipotesi migliore è un nome brittonico legato al fiume che non si può guadare.",
+				"Fu la città più grande del mondo all’incirca dal 1825 al 1925, e vi si parlano circa 300 lingue.",
+				"La sua metropolitana, aperta nel 1863, fu la prima del mondo, e l’incendio del 1666 distrusse 13.200 case."
+			],
+			"de": [
+				"Londinium ist vorrömisch und ungeklärt; die beste Vermutung ist ein britannischer Name, der sich auf den nicht durchwatbaren Fluss bezieht.",
+				"Von etwa 1825 bis 1925 war sie die größte Stadt der Welt, und in ihr werden etwa 300 Sprachen gesprochen.",
+				"Ihre 1863 eröffnete U-Bahn war die erste der Welt, und das Feuer von 1666 zerstörte 13.200 Häuser."
+			]
+		}
+	},
+	"brussels": {
+		"kind": "city",
+		"population": 1743000,
+		"populationRank": 22,
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"From Bruocsella, \"settlement in the marsh\".",
+				"The main institutions of the European Union and the headquarters of NATO are here.",
+				"The Manneken Pis, a fountain statue of a small boy, has more than a thousand costumes."
+			],
+			"it": [
+				"Da Bruocsella, \"insediamento nella palude\".",
+				"Qui hanno sede le principali istituzioni dell’Unione europea e il quartier generale della NATO.",
+				"Il Manneken Pis, la statua di una fontana a forma di bambino, ha più di mille costumi."
+			],
+			"de": [
+				"Von Bruocsella, „Siedlung im Sumpf“.",
+				"Die wichtigsten Institutionen der Europäischen Union und das Hauptquartier der NATO sind hier.",
+				"Das Manneken Pis, eine Brunnenfigur eines kleinen Jungen, besitzt mehr als tausend Kostüme."
+			]
+		}
+	},
+	"liege": {
+		"kind": "city",
+		"population": 749110,
+		"populationRank": 49,
+		"region": "Liege",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"Liège appears under the Latin name Leodium on historical city views.",
+				"Liège was the capital of a prince-bishopric founded in 980 that lasted for more than eight centuries.",
+				"Georges Simenon, the creator of Maigret, was born in Liège in 1903."
+			],
+			"it": [
+				"Liège compare con il nome latino Leodium nelle vedute storiche della città.",
+				"Liège fu la capitale di un principato vescovile fondato nel 980 e durato oltre otto secoli.",
+				"Georges Simenon, il creatore di Maigret, nacque a Liège nel 1903."
+			],
+			"de": [
+				"Liège erscheint auf historischen Stadtansichten unter dem lateinischen Namen Leodium.",
+				"Liège war die Hauptstadt eines 980 gegründeten Fürstbistums, das mehr als acht Jahrhunderte bestand.",
+				"Georges Simenon, der Schöpfer von Maigret, wurde 1903 in Liège geboren."
+			]
+		}
+	},
+	"kyiv": {
+		"kind": "city",
+		"population": 2709000,
+		"populationRank": 15,
+		"region": "Kiev",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "east",
+		"hooks": {
+			"en": [
+				"Named for Kyi, the eldest of three brothers who legend says founded the city with their sister Lybid.",
+				"The Kyivan Rus state here was the origin of both Ukraine and Russia, which is why the name carries the weight it does.",
+				"Its metro station Arsenalna is one of the deepest in the world at 105 m, dug through the cliffs above the Dnipro."
+			],
+			"it": [
+				"Prende il nome da Kyi, il maggiore di tre fratelli che secondo la leggenda fondarono la città insieme alla sorella Lybid.",
+				"Lo stato della Rus’ di Kyiv, nato qui, è all’origine sia dell’Ucraina sia della Russia: per questo il nome ha il peso che ha.",
+				"La sua stazione della metropolitana Arsenalna è una delle più profonde del mondo, a 105 m, scavata nelle alture sopra il Dnipro."
+			],
+			"de": [
+				"Nach Kyj benannt, dem ältesten von drei Brüdern, die der Legende nach die Stadt mit ihrer Schwester Lybid gründeten.",
+				"Der Staat der Kiewer Rus war hier der Ursprung sowohl der Ukraine als auch Russlands, weshalb der Name das Gewicht hat, das er hat.",
+				"Ihre Metrostation Arsenalna ist mit 105 m eine der tiefsten der Welt, durch die Klippen über dem Dnepr gegraben."
+			]
+		}
+	},
+	"katowice": {
+		"kind": "city",
+		"population": 2746000,
+		"populationRank": 14,
+		"region": "Silesian",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Probably from kat, a hangman, or from a personal name Kat.",
+				"It sits over a coalfield so intensively worked that whole districts were built for miners.",
+				"Its Spodek arena of 1971, shaped like a flying saucer, is a landmark of Polish modernism."
+			],
+			"it": [
+				"Probabilmente da kat, \"boia\", o da un nome di persona, Kat.",
+				"Sorge su un bacino carbonifero sfruttato così intensamente che interi quartieri furono costruiti per i minatori.",
+				"Lo Spodek, la sua arena del 1971 a forma di disco volante, è un simbolo del modernismo polacco."
+			],
+			"de": [
+				"Wahrscheinlich von kat, Henker, oder von einem Personennamen Kat.",
+				"Sie liegt über einem so intensiv ausgebeuteten Kohlerevier, dass ganze Stadtviertel für Bergleute gebaut wurden.",
+				"Ihre Spodek-Arena von 1971, geformt wie eine fliegende Untertasse, ist ein Wahrzeichen der polnischen Moderne."
+			]
+		}
+	},
+	"frankfurt": {
+		"kind": "city",
+		"population": 2895000,
+		"populationRank": 12,
+		"region": "Hessen",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"\"The ford of the Franks\" — a crossing of the Main used by the Frankish people.",
+				"Holy Roman Emperors were elected and later crowned here for six centuries.",
+				"Goethe was born in the city, and it now holds the European Central Bank and the world’s largest book fair."
+			],
+			"it": [
+				"\"Il guado dei Franchi\": un passaggio sul Meno usato dal popolo franco.",
+				"Per sei secoli qui furono eletti, e più tardi incoronati, gli imperatori del Sacro Romano Impero.",
+				"Goethe nacque in questa città, che oggi ospita la Banca centrale europea e la più grande fiera del libro del mondo."
+			],
+			"de": [
+				"„Furt der Franken“ – eine Mainüberquerung, die das Volk der Franken nutzte.",
+				"Römisch-deutsche Kaiser wurden hier sechs Jahrhunderte lang gewählt und später gekrönt.",
+				"Goethe wurde in der Stadt geboren, und heute sitzen hier die Europäische Zentralbank und die größte Buchmesse der Welt."
+			]
+		}
+	},
+	"prague": {
+		"kind": "city",
+		"population": 1162000,
+		"populationRank": 35,
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Praha probably comes from an old word for a threshold, or a ford across the Vltava.",
+				"Its castle is often called the largest ancient castle complex in the world.",
+				"Its astronomical clock, of 1410, is one of the oldest still working."
+			],
+			"it": [
+				"Praha viene probabilmente da un’antica parola per soglia, o per un guado della Moldava.",
+				"Il suo castello è spesso definito il più grande complesso di castelli antichi del mondo.",
+				"Il suo orologio astronomico, del 1410, è uno dei più antichi ancora in funzione."
+			],
+			"de": [
+				"Praha (Prag) kommt wahrscheinlich von einem alten Wort für eine Schwelle oder eine Furt durch die Moldau.",
+				"Ihre Burg wird oft die größte alte Burganlage der Welt genannt.",
+				"Ihre astronomische Uhr von 1410 ist eine der ältesten, die noch funktionieren."
+			]
+		}
+	},
+	"kharkiv": {
+		"kind": "city",
+		"population": 1461000,
+		"populationRank": 25,
+		"coastal": false,
+		"position": "east",
+		"hooks": {
+			"en": [
+				"Named for the river Kharkiv, which may itself come from a semi-legendary Cossack founder called Kharko.",
+				"It was the capital of Soviet Ukraine until 1934, which is why it has the constructivist Derzhprom, one of the first skyscrapers in Europe.",
+				"Its Freedom Square is one of the largest city squares in Europe, and the region borders Russia for 300 km."
+			],
+			"it": [
+				"Prende il nome dal fiume Charkiv, che a sua volta potrebbe venire da un fondatore cosacco semileggendario di nome Charko.",
+				"Fu la capitale dell’Ucraina sovietica fino al 1934, ed è per questo che ha il Derzhprom costruttivista, uno dei primi grattacieli d’Europa.",
+				"La sua piazza della Libertà è tra le più grandi d’Europa, e la regione confina con la Russia per 300 km."
+			],
+			"de": [
+				"Nach dem Fluss Charkiw benannt, der selbst vom halblegendären Kosakengründer Charko stammen könnte.",
+				"Sie war bis 1934 die Hauptstadt der Sowjetukraine, weshalb sie den konstruktivistischen Derschprom hat, eines der ersten Hochhäuser Europas.",
+				"Ihr Platz der Freiheit ist einer der größten Stadtplätze Europas, und die Region grenzt auf 300 km an Russland."
+			]
+		}
+	},
+	"paris": {
+		"kind": "city",
+		"population": 9904000,
+		"populationRank": 2,
+		"region": "Île-de-France",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"From the Parisii, the Gaulish tribe on the Île de la Cité; the Romans called it Lutetia.",
+				"The Eiffel Tower was built for the 1889 exposition and meant to be dismantled after twenty years.",
+				"Its catacombs hold the remains of about six million people, moved underground from overflowing cemeteries in 1786."
+			],
+			"it": [
+				"Dai Parisi, la tribù gallica dell’Île de la Cité; i Romani la chiamavano Lutetia.",
+				"La Torre Eiffel fu costruita per l’Esposizione del 1889 e doveva essere smontata dopo vent’anni.",
+				"Le sue catacombe custodiscono i resti di circa sei milioni di persone, trasferiti sottoterra nel 1786 da cimiteri ormai stracolmi."
+			],
+			"de": [
+				"Von den Parisii, dem gallischen Stamm auf der Île de la Cité; die Römer nannten ihre Siedlung Lutetia.",
+				"Der Eiffelturm wurde für die Weltausstellung 1889 gebaut und sollte nach zwanzig Jahren abgebaut werden.",
+				"Ihre Katakomben bergen die Gebeine von etwa sechs Millionen Menschen, die 1786 aus überfüllten Friedhöfen unter die Erde verlegt wurden."
+			]
+		}
+	},
+	"stuttgart": {
+		"kind": "city",
+		"population": 2944700,
+		"populationRank": 11,
+		"region": "Baden-Württemberg",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"From Stuotgarten, \"stud garden\" — a horse stud founded about 950, which is why a horse is on the city arms.",
+				"Mercedes and Porsche both build here, and Karl Benz’s successors made the city the birthplace of the car.",
+				"It sits in a bowl of vineyards, and vines grow inside the city limits."
+			],
+			"it": [
+				"Da Stuotgarten, \"giardino delle giumente\": un allevamento di cavalli fondato intorno al 950, ed è per questo che nello stemma della città c’è un cavallo.",
+				"Mercedes e Porsche producono entrambe qui, e i successori di Karl Benz hanno fatto della città la culla dell’automobile.",
+				"Sorge in una conca di vigneti, e le viti crescono anche dentro i confini comunali."
+			],
+			"de": [
+				"Von Stuotgarten, „Stutengarten“ – ein um 950 gegründetes Gestüt, weshalb ein Pferd im Stadtwappen steht.",
+				"Mercedes und Porsche bauen beide hier, und Karl Benz’ Nachfolger machten die Stadt zur Wiege des Autos.",
+				"Sie liegt in einem Kessel aus Weinbergen, und innerhalb der Stadtgrenzen wächst Wein."
+			]
+		}
+	},
+	"dnipro": {
+		"kind": "city",
+		"population": 1050000,
+		"populationRank": 41,
+		"region": "Dnipropetrovs'k",
+		"coastal": false,
+		"position": "east",
+		"hooks": {
+			"en": [
+				"Named for the river; the city dropped \"petrovsk\" in 2016, having been Dnipropetrovsk since 1926.",
+				"It was Katerynoslav first, \"Catherine’s glory\", founded by Potemkin for Catherine the Great.",
+				"Its Pivdenmash plant built Soviet ICBMs, and the city was closed to foreigners until 1987."
+			],
+			"it": [
+				"Prende il nome dal fiume; nel 2016 la città ha lasciato cadere \"petrovsk\", dopo essersi chiamata Dnipropetrovsk dal 1926.",
+				"In origine fu Katerynoslav, \"gloria di Caterina\", fondata da Potëmkin per Caterina la Grande.",
+				"Il suo stabilimento Pivdenmash costruiva i missili balistici intercontinentali sovietici, e la città fu chiusa agli stranieri fino al 1987."
+			],
+			"de": [
+				"Nach dem Fluss benannt; die Stadt strich 2016 „petrowsk“, nachdem sie seit 1926 Dnipropetrowsk geheißen hatte.",
+				"Sie hieß zuerst Katerynoslaw, „Katharinas Ruhm“, von Potjomkin für Katharina die Große gegründet.",
+				"Ihr Werk Piwdenmasch baute sowjetische Interkontinentalraketen, und die Stadt war bis 1987 für Ausländer gesperrt."
+			]
+		}
+	},
+	"wien": {
+		"kind": "city",
+		"population": 2400000,
+		"populationRank": 16,
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Named for the Wien river; the Romans had a camp here called Vindobona.",
+				"The Congress of Vienna, in 1814 and 1815, redrew the map of Europe after Napoleon.",
+				"Its coffee houses are on UNESCO’s list of intangible heritage."
+			],
+			"it": [
+				"Prende il nome dal fiume Wien; i Romani vi avevano un accampamento chiamato Vindobona.",
+				"Il Congresso di Vienna, nel 1814 e 1815, ridisegnò la carta d’Europa dopo Napoleone.",
+				"I suoi caffè sono nella lista UNESCO del patrimonio immateriale."
+			],
+			"de": [
+				"Benannt nach dem Fluss Wien; die Römer hatten hier ein Lager namens Vindobona.",
+				"Der Wiener Kongress von 1814 und 1815 zeichnete nach Napoleon die Landkarte Europas neu.",
+				"Ihre Kaffeehäuser stehen auf der UNESCO-Liste des immateriellen Kulturerbes."
+			]
+		}
+	},
+	"basel": {
+		"kind": "city",
+		"population": 830000,
+		"populationRank": 45,
+		"region": "Basel-Stadt",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"The Rhine turns north here, where Switzerland, France and Germany meet.",
+				"Its university, founded in 1460, is the oldest in Switzerland.",
+				"Art Basel, one of the world’s great art fairs, has been held here since 1970."
+			],
+			"it": [
+				"Qui il Reno piega verso nord, dove si incontrano Svizzera, Francia e Germania.",
+				"La sua università, fondata nel 1460, è la più antica della Svizzera.",
+				"Art Basel, una delle grandi fiere d’arte del mondo, si tiene qui dal 1970."
+			],
+			"de": [
+				"Hier biegt der Rhein nach Norden ab, wo die Schweiz, Frankreich und Deutschland zusammenstossen.",
+				"Ihre 1460 gegründete Universität ist die älteste der Schweiz.",
+				"Die Art Basel, eine der grossen Kunstmessen der Welt, findet hier seit 1970 statt."
+			]
+		}
+	},
+	"budapest": {
+		"kind": "city",
+		"population": 1679000,
+		"populationRank": 24,
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Buda, Pest and Óbuda united in 1873.",
+				"Its 1896 metro is continental Europe’s oldest electric underground.",
+				"Thermal springs feed the city’s historic baths."
+			],
+			"it": [
+				"Buda, Pest e Óbuda si unirono nel 1873.",
+				"La metropolitana del 1896 è la più antica linea sotterranea elettrica dell’Europa continentale.",
+				"Le sorgenti termali alimentano gli storici bagni della città."
+			],
+			"de": [
+				"Buda, Pest und Óbuda vereinigten sich 1873.",
+				"Die U-Bahn von 1896 ist die älteste elektrische Untergrundbahn Kontinentaleuropas.",
+				"Thermalquellen speisen die historischen Bäder."
+			]
+		}
+	},
+	"zurich": {
+		"kind": "city",
+		"population": 1108000,
+		"populationRank": 37,
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"Roman Turicum.",
+				"Huldrych Zwingli began the Swiss Reformation here in 1519.",
+				"The Dada movement was born at its Cabaret Voltaire in 1916."
+			],
+			"it": [
+				"La romana Turicum.",
+				"Qui Huldrych Zwingli avviò la Riforma svizzera nel 1519.",
+				"Il movimento dada nacque al suo Cabaret Voltaire nel 1916."
+			],
+			"de": [
+				"Das römische Turicum.",
+				"Huldrych Zwingli begann hier 1519 die Schweizer Reformation.",
+				"Die Dada-Bewegung entstand 1916 in ihrem Cabaret Voltaire."
+			]
+		}
+	},
+	"chisinau": {
+		"kind": "city",
+		"population": 688134,
+		"populationRank": 53,
+		"region": "Chisinau",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "east",
+		"hooks": {
+			"en": [
+				"The name is often read as \"new spring\", from old Romanian words, though that is uncertain.",
+				"The poet Alexander Pushkin lived here in exile from 1820 to 1823.",
+				"Most of it was rebuilt after an earthquake in 1940 and the Second World War."
+			],
+			"it": [
+				"Il nome si legge spesso come \"sorgente nuova\", da antiche parole romene, ma è incerto.",
+				"Il poeta Aleksandr Puškin visse qui in esilio dal 1820 al 1823.",
+				"Fu in gran parte ricostruita dopo un terremoto nel 1940 e la Seconda guerra mondiale."
+			],
+			"de": [
+				"Der Name wird oft als „neue Quelle“ gelesen, aus altrumänischen Wörtern, doch das ist ungewiss.",
+				"Der Dichter Alexander Puschkin lebte hier von 1820 bis 1823 im Exil.",
+				"Der größte Teil wurde nach einem Erdbeben 1940 und dem Zweiten Weltkrieg wieder aufgebaut."
+			]
+		}
+	},
+	"geneva": {
+		"kind": "city",
+		"population": 1240000,
+		"populationRank": 32,
+		"region": "Genève",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"The Red Cross was founded here in 1863.",
+				"At CERN, on its edge, the World Wide Web was invented in 1989.",
+				"John Calvin made it the heart of the Protestant Reformation in the 16th century."
+			],
+			"it": [
+				"Qui fu fondata la Croce Rossa, nel 1863.",
+				"Al CERN, alle sue porte, fu inventato il World Wide Web nel 1989.",
+				"Giovanni Calvino ne fece il cuore della Riforma protestante nel Cinquecento."
+			],
+			"de": [
+				"Das Rote Kreuz wurde hier 1863 gegründet.",
+				"Am CERN am Stadtrand wurde 1989 das World Wide Web erfunden.",
+				"Johannes Calvin machte sie im 16. Jahrhundert zum Herzen der protestantischen Reformation."
+			]
+		}
+	},
+	"zagreb": {
+		"kind": "city",
+		"population": 722526,
+		"populationRank": 51,
+		"region": "Grad Zagreb",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Where the name comes from is uncertain; a folk story reads it as \"behind the hill\".",
+				"It grew from two hill towns, Gradec and Kaptol, joined in 1850.",
+				"Its Museum of Broken Relationships shows objects left behind by ended loves."
+			],
+			"it": [
+				"Da dove venga il nome è incerto; un racconto popolare lo legge come \"dietro la collina\".",
+				"Nacque da due borghi in collina, Gradec e Kaptol, uniti nel 1850.",
+				"Il suo Museo delle relazioni interrotte espone oggetti rimasti da amori finiti."
+			],
+			"de": [
+				"Woher der Name kommt, ist ungewiss; eine Volkserzählung liest ihn als „hinter dem Hügel“.",
+				"Sie wuchs aus zwei Hügelstädten, Gradec und Kaptol, die 1850 vereinigt wurden.",
+				"Ihr Museum der zerbrochenen Beziehungen zeigt Gegenstände, die von zerbrochenen Liebesbeziehungen zurückblieben."
+			]
+		}
+	},
+	"lyon": {
+		"kind": "city",
+		"population": 1423000,
+		"populationRank": 26,
+		"region": "Rhône-Alpes",
+		"coastal": false,
+		"position": "west",
+		"hooks": {
+			"en": [
+				"From Lugdunum, \"the fortress of Lugus\", a Gaulish god — the same dunum as in London.",
+				"It was the capital of Roman Gaul and is the gastronomic capital of France by long consent.",
+				"The Lumière brothers made the first film here in 1895, and the city’s traboules, covered passages, were used by silk workers and later the Resistance."
+			],
+			"it": [
+				"Da Lugdunum, \"la fortezza di Lugus\", un dio gallico: lo stesso dunum che c’è nel nome di Londra.",
+				"Fu la capitale della Gallia romana ed è da tempo riconosciuta come la capitale gastronomica di Francia.",
+				"I fratelli Lumière vi girarono il primo film nel 1895, e le traboules della città, passaggi coperti, servirono ai setaioli e poi alla Resistenza."
+			],
+			"de": [
+				"Von Lugdunum, „die Festung des Lugus“, eines gallischen Gottes – dasselbe dunum wie in London.",
+				"Sie war die Hauptstadt des römischen Galliens und ist seit langem unbestritten die Hauptstadt der französischen Gastronomie.",
+				"Die Brüder Lumière drehten hier 1895 den ersten Film, und die Traboules der Stadt, überdachte Durchgänge, wurden von Seidenwebern und später von der Résistance genutzt."
+			]
+		}
+	},
+	"milano": {
+		"kind": "city",
+		"population": 2945000,
+		"populationRank": 10,
+		"region": "Lombardia",
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"From Mediolanum, \"in the middle of the plain\" — medio plus a Celtic word for a plain.",
+				"Leonardo painted the Last Supper here, on a wall that has been deteriorating since he finished it in 1498.",
+				"It is Italy’s financial capital and one of the world’s four fashion capitals, and its Duomo took nearly six centuries to build."
+			],
+			"it": [
+				"Da Mediolanum, \"in mezzo alla pianura\": medio più una parola celtica che significa pianura.",
+				"Qui Leonardo dipinse il Cenacolo, su un muro che si deteriora da quando lo finì, nel 1498.",
+				"È la capitale finanziaria d’Italia e una delle quattro capitali mondiali della moda, e per costruire il suo Duomo ci sono voluti quasi sei secoli."
+			],
+			"de": [
+				"Von Mediolanum, „mitten in der Ebene“ – medio plus ein keltisches Wort für eine Ebene.",
+				"Leonardo malte hier das Abendmahl, an einer Wand, die seit seiner Vollendung 1498 verfällt.",
+				"Es ist Italiens Finanzhauptstadt und eine der vier Modehauptstädte der Welt, und sein Dom brauchte fast sechs Jahrhunderte bis zur Fertigstellung."
+			]
+		}
+	},
+	"belgrade": {
+		"kind": "city",
+		"population": 1099000,
+		"populationRank": 38,
+		"region": "Grad Beograd",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"Beograd, \"white city\".",
+				"It was the capital of Yugoslavia for most of the 20th century.",
+				"Its Kalemegdan fortress looks down on the meeting of the Sava and the Danube."
+			],
+			"it": [
+				"Beograd, \"città bianca\".",
+				"Fu la capitale della Iugoslavia per gran parte del Novecento.",
+				"La sua fortezza del Kalemegdan domina la confluenza tra la Sava e il Danubio."
+			],
+			"de": [
+				"Beograd, „weiße Stadt“.",
+				"Sie war den größten Teil des 20. Jahrhunderts die Hauptstadt Jugoslawiens.",
+				"Ihre Festung Kalemegdan blickt auf den Zusammenfluss von Save und Donau hinab."
+			]
+		}
+	},
+	"bucharest": {
+		"kind": "city",
+		"population": 1942000,
+		"populationRank": 20,
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"By legend named for a shepherd called Bucur.",
+				"Between the wars it was called Little Paris.",
+				"Its Romanian Athenaeum, a concert hall of 1888, was paid for largely by a public collection."
+			],
+			"it": [
+				"Secondo la leggenda prende il nome da un pastore di nome Bucur.",
+				"Tra le due guerre era chiamata la piccola Parigi.",
+				"Il suo Ateneo romeno, una sala da concerti del 1888, fu pagato in gran parte con una colletta pubblica."
+			],
+			"de": [
+				"Der Legende nach geht ihr Name auf einen Hirten namens Bucur zurück.",
+				"Zwischen den Kriegen hieß sie „Klein-Paris“.",
+				"Ihr Rumänisches Athenäum, ein Konzertsaal von 1888, wurde größtenteils durch eine öffentliche Sammlung bezahlt."
+			]
+		}
+	},
+	"sarajevo": {
+		"kind": "city",
+		"population": 696731,
+		"populationRank": 52,
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"From Turkish saray, \"palace\", and ova, \"field\": the plain in front of the governor’s palace.",
+				"It hosted the Winter Olympics in 1984.",
+				"Its siege, from 1992 to 1996, was the longest of a capital city in modern war."
+			],
+			"it": [
+				"Dal turco saray, \"palazzo\", e ova, \"campo\": la piana davanti al palazzo del governatore.",
+				"Ospitò le Olimpiadi invernali del 1984.",
+				"Il suo assedio, dal 1992 al 1996, fu il più lungo subito da una capitale nella guerra moderna."
+			],
+			"de": [
+				"Vom türkischen saray, „Palast“, und ova, „Feld“: die Ebene vor dem Palast des Statthalters.",
+				"Sie richtete 1984 die Olympischen Winterspiele aus.",
+				"Ihre Belagerung von 1992 bis 1996 war die längste einer Hauptstadt im modernen Krieg."
+			]
+		}
+	},
+	"marseille": {
+		"kind": "city",
+		"population": 1400000,
+		"populationRank": 28,
+		"region": "Provence-Alpes-Côte-d'Azur",
+		"coastal": true,
+		"position": "south-west",
+		"hooks": {
+			"en": [
+				"From Greek Massalia, founded about 600 BC — the oldest city in France.",
+				"The Marseillaise was named for volunteers from the city who sang it marching to Paris in 1792.",
+				"Its Calanques are limestone inlets that form a national park within the city limits."
+			],
+			"it": [
+				"Dal greco Massalia, fondata intorno al 600 a.C.: la città più antica di Francia.",
+				"La Marsigliese prende il nome dai volontari della città che la cantavano marciando verso Parigi nel 1792.",
+				"Le sue Calanques sono insenature calcaree che formano un parco nazionale entro i confini comunali."
+			],
+			"de": [
+				"Vom griechischen Massalia, um 600 v. Chr. gegründet – die älteste Stadt Frankreichs.",
+				"Die Marseillaise wurde nach Freiwilligen aus der Stadt benannt, die sie 1792 auf dem Marsch nach Paris sangen.",
+				"Ihre Calanques sind Kalksteinbuchten, die innerhalb der Stadtgrenzen einen Nationalpark bilden."
+			]
+		}
+	},
+	"sofia": {
+		"kind": "city",
+		"population": 1185000,
+		"populationRank": 34,
+		"region": "Grad Sofiya",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"Named for its church of Saint Sophia, \"wisdom\"; the Romans called it Serdica.",
+				"It has been the capital since 1879.",
+				"The mountain of Vitosha rises right at its edge."
+			],
+			"it": [
+				"Prende il nome dalla chiesa di Santa Sofia, la \"sapienza\"; i Romani la chiamavano Serdica.",
+				"È la capitale dal 1879.",
+				"Il monte Vitoša si alza proprio ai suoi margini."
+			],
+			"de": [
+				"Nach ihrer Kirche der heiligen Sophia, der „Weisheit“, benannt; die Römer nannten sie Serdica.",
+				"Sie ist seit 1879 die Hauptstadt.",
+				"Das Vitosha-Gebirge erhebt sich unmittelbar an ihrem Rand."
+			]
+		}
+	},
+	"roma": {
+		"kind": "city",
+		"population": 3339000,
+		"populationRank": 8,
+		"region": "Lazio",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"Legend says Romulus; more likely from Etruscan Ruma, a family name, or from an old word for the river.",
+				"It was the largest city in the world for about five centuries and the first to reach a million people.",
+				"Its historic centre, the Vatican and the extraterritorial properties are jointly a UNESCO site, and the Pantheon’s dome is still the largest unreinforced concrete dome ever built."
+			],
+			"it": [
+				"La leggenda dice Romolo; più probabilmente viene dall’etrusco Ruma, nome di famiglia, o da un’antica parola per il fiume.",
+				"Fu la città più grande del mondo per circa cinque secoli e la prima a raggiungere il milione di abitanti.",
+				"Il centro storico, il Vaticano e le proprietà extraterritoriali sono insieme patrimonio UNESCO, e la cupola del Pantheon è ancora la più grande cupola in calcestruzzo non armato mai costruita."
+			],
+			"de": [
+				"Die Sage sagt Romulus; wahrscheinlicher kommt er vom etruskischen Ruma, einem Familiennamen, oder von einem alten Wort für den Fluss.",
+				"Es war etwa fünf Jahrhunderte lang die größte Stadt der Welt und die erste, die eine Million Einwohner erreichte.",
+				"Das historische Zentrum, der Vatikan und die exterritorialen Besitzungen bilden zusammen eine UNESCO-Stätte, und die Kuppel des Pantheons ist noch immer die größte unbewehrte Betonkuppel, die je gebaut wurde."
+			]
+		}
+	},
+	"braga": {
+		"kind": "city",
+		"population": 826833,
+		"populationRank": 47,
+		"coastal": false,
+		"position": "south-west",
+		"hooks": {
+			"en": [
+				"From the Bracari, a Celtic people; Rome made it Bracara Augusta and it became the religious capital of the country.",
+				"Its archbishops outranked Lisbon's for centuries, and the saying goes that Braga prays while Porto works.",
+				"Bom Jesus do Monte above the town climbs a baroque staircase of nearly six hundred steps, and a water-counterweight funicular from 1882 still hauls those who decline."
+			],
+			"it": [
+				"Prende il nome dai Bracari, un popolo celtico; Roma ne fece Bracara Augusta, e divenne la capitale religiosa del paese.",
+				"Per secoli i suoi arcivescovi ebbero la precedenza su quelli di Lisbona, e come dice il proverbio, Braga prega mentre Porto lavora.",
+				"Al Bom Jesus do Monte, sopra la città, si sale per una scalinata barocca di quasi seicento gradini, e chi vi rinuncia ci arriva ancora con una funicolare a contrappeso d’acqua del 1882."
+			],
+			"de": [
+				"Von den Bracari, einem keltischen Volk; Rom machte daraus Bracara Augusta, und sie wurde zur religiösen Hauptstadt des Landes.",
+				"Ihre Erzbischöfe standen jahrhundertelang im Rang über denen Lissabons, und man sagt, in Braga werde gebetet, während in Porto gearbeitet wird.",
+				"Bom Jesus do Monte über der Stadt steigt über eine barocke Treppe mit fast sechshundert Stufen hinauf, und eine Standseilbahn mit Wassergegengewicht von 1882 befördert noch immer jene, die darauf verzichten."
+			]
+		}
+	},
+	"barcelona": {
+		"kind": "city",
+		"population": 4920000,
+		"populationRank": 5,
+		"region": "Cataluña",
+		"coastal": true,
+		"position": "south-west",
+		"hooks": {
+			"en": [
+				"Possibly from the Barcid family — Hamilcar Barca, Hannibal’s father — or from an Iberian name.",
+				"The Sagrada Família has been under construction since 1882 and is still unfinished.",
+				"Gaudí’s work here forms seven UNESCO-listed buildings, and the 1992 Olympics reopened the city to its seafront."
+			],
+			"it": [
+				"Forse dai Barcidi, la famiglia di Amilcare Barca, padre di Annibale, oppure da un nome iberico.",
+				"La Sagrada Família è in costruzione dal 1882 e non è ancora finita.",
+				"Qui sette edifici di Gaudí sono patrimonio UNESCO, e le Olimpiadi del 1992 hanno restituito alla città il suo lungomare."
+			],
+			"de": [
+				"Möglicherweise von der Familie der Barkiden – Hamilkar Barkas, Hannibals Vater – oder von einem iberischen Namen.",
+				"An der Sagrada Família wird seit 1882 gebaut, und sie ist noch immer unvollendet.",
+				"Gaudís Werk hier bildet sieben UNESCO-Welterbe-Bauten, und die Olympischen Spiele 1992 öffneten die Stadt wieder zum Meer."
+			]
+		}
+	},
+	"tirana": {
+		"kind": "city",
+		"population": 895350,
+		"populationRank": 43,
+		"region": "Durrës",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"Where the name comes from is uncertain; it grew into a town after an Ottoman general, Sulejman Pasha, built a mosque and a bazaar here in 1614.",
+				"It has been the capital only since 1920.",
+				"From 2000 its mayor Edi Rama, a painter, had its grey communist blocks painted in bright colours."
+			],
+			"it": [
+				"Da dove venga il nome è incerto; divenne una città dopo che un generale ottomano, Sulejman Pascià, vi costruì una moschea e un bazar nel 1614.",
+				"È la capitale solo dal 1920.",
+				"Dal 2000 il suo sindaco Edi Rama, un pittore, fece dipingere a colori vivaci i grigi palazzi dell’epoca comunista."
+			],
+			"de": [
+				"Woher der Name kommt, ist ungewiss; sie wuchs zu einer Stadt, nachdem ein osmanischer General, Sulejman Pascha, hier 1614 eine Moschee und einen Basar baute.",
+				"Sie ist erst seit 1920 die Hauptstadt.",
+				"Ab 2000 ließ ihr Bürgermeister Edi Rama, ein Maler, ihre grauen kommunistischen Wohnblöcke in leuchtenden Farben anstreichen."
+			]
+		}
+	},
+	"porto": {
+		"kind": "city",
+		"population": 1337000,
+		"populationRank": 29,
+		"coastal": true,
+		"position": "south-west",
+		"hooks": {
+			"en": [
+				"From Portus Cale, the Roman harbour at the Douro mouth — the name of the town became the name of the country.",
+				"Port wine is named for it, though the wine is grown 100 km upriver and only aged in Vila Nova de Gaia across the water.",
+				"Its Luís I bridge was built in 1886 by a partner of Gustave Eiffel, and the Lello bookshop below it is claimed as an inspiration for Hogwarts."
+			],
+			"it": [
+				"Viene da Portus Cale, il porto romano alla foce del Douro: il nome della città è diventato quello del paese.",
+				"Il vino Porto prende il nome dalla città, anche se nasce 100 km più a monte e a Vila Nova de Gaia, sull’altra riva, viene solo messo a invecchiare.",
+				"Il suo ponte Luís I fu costruito nel 1886 da un socio di Gustave Eiffel, e la libreria Lello, più in basso, viene indicata come una delle ispirazioni di Hogwarts."
+			],
+			"de": [
+				"Von Portus Cale, dem römischen Hafen an der Douro-Mündung – der Name der Stadt wurde zum Namen des Landes.",
+				"Portwein ist nach ihr benannt, obwohl der Wein 100 km flussaufwärts angebaut und nur in Vila Nova de Gaia auf der anderen Seite des Wassers gereift wird.",
+				"Ihre Luís-I-Brücke wurde 1886 von einem Partner Gustave Eiffels gebaut, und die Buchhandlung Lello darunter gilt als Inspiration für Hogwarts."
+			]
+		}
+	},
+	"napoli": {
+		"kind": "city",
+		"population": 2250000,
+		"populationRank": 18,
+		"region": "Campania",
+		"coastal": true,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"From Greek Neapolis, \"new city\" — founded by Greeks around 600 BC, so the \"new\" city is 2,600 years old.",
+				"Vesuvius above it buried Pompeii and Herculaneum in 79 AD, and both are UNESCO sites.",
+				"Pizza was invented here, and Neapolitan pizza-making is on the UNESCO intangible heritage list."
+			],
+			"it": [
+				"Dal greco Neapolis, \"città nuova\": fondata dai Greci intorno al 600 a.C., la città \"nuova\" ha 2.600 anni.",
+				"Il Vesuvio, che la sovrasta, seppellì Pompei ed Ercolano nel 79 d.C., ed entrambe sono patrimonio UNESCO.",
+				"Qui è nata la pizza, e l’arte del pizzaiuolo napoletano è nella lista UNESCO del patrimonio immateriale."
+			],
+			"de": [
+				"Vom griechischen Neapolis, „Neustadt“ – um 600 v. Chr. von Griechen gegründet, sodass die „neue“ Stadt 2.600 Jahre alt ist.",
+				"Der Vesuv über ihr begrub 79 n. Chr. Pompeji und Herculaneum, und beide sind UNESCO-Stätten.",
+				"Die Pizza wurde hier erfunden, und die neapolitanische Pizzabäckerkunst steht auf der UNESCO-Liste des immateriellen Erbes."
+			]
+		}
+	},
+	"thessaloniki": {
+		"kind": "city",
+		"population": 828000,
+		"populationRank": 46,
+		"region": "Kentriki Makedonia",
+		"coastal": true,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"Named for Thessalonike, half-sister of Alexander the Great, by her husband Cassander around 315 BC.",
+				"Paul wrote two of his letters in the New Testament to its Christians.",
+				"Mustafa Kemal Atatürk was born here in 1881."
+			],
+			"it": [
+				"Prende il nome da Tessalonica, sorellastra di Alessandro Magno, per volere del marito Cassandro intorno al 315 a.C.",
+				"Paolo scrisse ai suoi cristiani due delle lettere del Nuovo Testamento.",
+				"Qui nacque Mustafa Kemal Atatürk, nel 1881."
+			],
+			"de": [
+				"Um 315 v. Chr. von ihrem Mann Kassander nach Thessalonike benannt, der Halbschwester Alexanders des Großen.",
+				"Paulus schrieb zwei seiner Briefe im Neuen Testament an ihre Christen.",
+				"Mustafa Kemal Atatürk wurde 1881 hier geboren."
+			]
+		}
+	},
+	"madrid": {
+		"kind": "city",
+		"population": 5567000,
+		"populationRank": 4,
+		"region": "Comunidad de Madrid",
+		"capitalOf": "country",
+		"coastal": false,
+		"position": "south-west",
+		"hooks": {
+			"en": [
+				"From Arabic al-Majrit, \"source of water\" — the Moorish fortress was named for its streams, and the Christians kept the name.",
+				"A provincial town until Philip II moved the court here in 1561, chosen largely for sitting in the middle of the country.",
+				"At 650 m it is the highest capital in Europe, and the Prado holds the finest collection of Spanish painting anywhere."
+			],
+			"it": [
+				"Dall’arabo al-Majrit, \"sorgente d’acqua\": la fortezza moresca prese il nome dai suoi ruscelli, e i cristiani lo mantennero.",
+				"Una città di provincia finché Filippo II non vi trasferì la corte nel 1561, scegliendola soprattutto perché stava al centro del paese.",
+				"A 650 m è la capitale più alta d’Europa, e il Prado custodisce la più bella collezione di pittura spagnola al mondo."
+			],
+			"de": [
+				"Vom arabischen al-Majrit, „Quelle des Wassers“ – die maurische Festung wurde nach ihren Bächen benannt, und die Christen behielten den Namen.",
+				"Eine Provinzstadt, bis Philipp II. 1561 den Hof hierher verlegte, vor allem weil sie in der Mitte des Landes liegt.",
+				"Mit 650 m ist sie die höchstgelegene Hauptstadt Europas, und der Prado besitzt die beste Sammlung spanischer Malerei überhaupt."
+			]
+		}
+	},
+	"lisboa": {
+		"kind": "city",
+		"population": 2812000,
+		"populationRank": 13,
+		"capitalOf": "country",
+		"coastal": true,
+		"position": "south-west",
+		"hooks": {
+			"en": [
+				"The oldest layer of all: probably Phoenician Alis Ubbo, \"safe harbour\", though the Romans preferred a legend about Ulysses founding it.",
+				"The 1755 earthquake, fire and tsunami killed tens of thousands and led to the first scientific study of an earthquake anywhere.",
+				"Its Belém tower and Jerónimos monastery were paid for with a 5% tax on the spices coming back from India."
+			],
+			"it": [
+				"Lo strato più antico di tutti: probabilmente il fenicio Alis Ubbo, \"porto sicuro\", anche se i Romani preferivano la leggenda che la voleva fondata da Ulisse.",
+				"Il terremoto, l’incendio e il maremoto del 1755 fecero decine di migliaia di morti e portarono al primo studio scientifico di un terremoto mai condotto al mondo.",
+				"La torre di Belém e il monastero dos Jerónimos furono pagati con una tassa del 5% sulle spezie che arrivavano dall’India."
+			],
+			"de": [
+				"Die älteste Schicht von allen: wahrscheinlich das phönizische Alis Ubbo, „sicherer Hafen“, auch wenn die Römer eine Legende bevorzugten, nach der Odysseus sie gegründet habe.",
+				"Das Erdbeben, der Brand und der Tsunami von 1755 töteten Zehntausende und führten zur ersten wissenschaftlichen Erdbebenstudie überhaupt.",
+				"Ihr Turm von Belém und das Hieronymuskloster wurden mit einer fünfprozentigen Steuer auf die aus Indien zurückkehrenden Gewürze bezahlt."
+			]
+		}
+	},
+	"athens": {
+		"kind": "city",
+		"population": 3242000,
+		"populationRank": 9,
+		"region": "Attiki",
+		"capitalOf": "country",
+		"coastal": true,
+		"position": "south",
+		"hooks": {
+			"en": [
+				"Named for the goddess Athena, who in the myth won the city from Poseidon with the gift of an olive tree.",
+				"The Parthenon was built on its Acropolis in the 440s and 430s BC.",
+				"It hosted the first modern Olympic Games, in 1896."
+			],
+			"it": [
+				"Prende il nome dalla dea Atena, che nel mito conquistò la città vincendo Poseidone con il dono di un olivo.",
+				"Il Partenone fu costruito sulla sua Acropoli tra il 440 e il 430 a.C. circa.",
+				"Ospitò i primi Giochi olimpici moderni, nel 1896."
+			],
+			"de": [
+				"Nach der Göttin Athene benannt, die der Sage nach die Stadt mit dem Geschenk eines Olivenbaums von Poseidon gewann.",
+				"Der Parthenon wurde in den 440er- und 430er-Jahren v. Chr. auf der Akropolis gebaut.",
+				"Sie richtete 1896 die ersten Olympischen Spiele der Neuzeit aus."
+			]
+		}
+	},
+	"sevilla": {
+		"kind": "city",
+		"population": 1212045,
+		"populationRank": 33,
+		"region": "Andalucía",
+		"coastal": false,
+		"position": "south-west",
+		"hooks": {
+			"en": [
+				"From Phoenician or Iberian Hisbaal, through Roman Hispalis and Arabic Ishbiliya.",
+				"It held a monopoly on trade with the Americas for two centuries, and Magellan’s expedition sailed from it.",
+				"Its cathedral is the largest Gothic church in the world and holds Columbus’s tomb."
+			],
+			"it": [
+				"Dal fenicio o iberico Hisbaal, attraverso la romana Hispalis e l’arabo Ishbiliya.",
+				"Per due secoli ebbe il monopolio del commercio con le Americhe, e da qui salpò la spedizione di Magellano.",
+				"La sua cattedrale è la più grande chiesa gotica del mondo e custodisce la tomba di Colombo."
+			],
+			"de": [
+				"Vom phönizischen oder iberischen Hisbaal, über das römische Hispalis und das arabische Ishbiliya.",
+				"Sie hatte zwei Jahrhunderte lang das Handelsmonopol mit Amerika, und Magellans Expedition segelte von ihr ab.",
+				"Ihre Kathedrale ist die größte gotische Kirche der Welt und birgt das Grab von Kolumbus."
+			]
+		}
+	}
+}

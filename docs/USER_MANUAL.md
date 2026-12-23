@@ -122,7 +122,7 @@ Geoclick is a game for learning geography: where a country's regions, states
 or provinces are, where its main towns and cities are, and where the countries
 and capitals of a continent are.
 
-- **221 maps across 81 countries and the six continents.** Most countries have
+- **237 maps across 81 countries and the six continents.** Most countries have
   two maps: its regions (called states, provinces, prefectures or districts,
   depending on the country) and its larger towns. Some also have finer, more
   detailed maps. See [The maps](#20-the-maps).
@@ -206,7 +206,7 @@ and a screen reader reads it:
 - **Map / List**, two icons side by side: the world map with its panel, or the
   list of every map. Your choice is kept;
 - **★ My maps**: your favourites and recent maps, on a page of their own, with
-  a number on the star saying how many there are (see
+  a number on the star showing how many maps you have marked as favourites (see
   [My maps](#14-my-maps-favourites-and-recent));
 - **EN**: the language (see [Languages](#16-languages));
 - **?** opens this manual. **Start the tutorial** is at the top;
@@ -221,8 +221,10 @@ when reporting a problem.
 ### Choosing a map on the world map
 
 - Tap a **continent**, or the sea near it, to enter it: the panel then lists
-  that continent's countries. Tap the sea nearest the continent you are in to
-  open its **Countries** map.
+  that continent's countries. The controls above the map let you return to
+  **World**, open the current continent's **Countries** map by pressing its
+  name, or switch views with **Other continents**. You can also tap the sea
+  near another continent to switch to its view.
 - Tap a **country's name** on the map to open its main map straight away, on
   Learn. A country with no map of its own tells you so.
 - In the panel, every row has a **map-type menu** on its right (Countries,
@@ -995,10 +997,12 @@ language; use its contents links to jump to a topic.
 
 ## 20. The maps
 
-221 maps across 81 countries and the six continents.
+237 maps across 81 countries and the six continents.
 
-- **Continents.** Each continent has a **Countries** map and a **Capitals** map.
-  Europe's cities also come in five parts (north, south, east, west and centre).
+- **Continents.** Each continent has **Countries**, **Capitals**, **Cities**, and
+  **Rivers**. **Cities** covers the entire continent. The optional regional city
+  maps appear under the detailed maps, including Europe's north, south, east,
+  west and centre.
 - **Countries.** 81 country groups have maps of their own:
   Algeria, Angola, Argentina, Australia, Austria, Bangladesh, Belgium, Bolivia,
   Brazil, Bulgaria, Canada, Chile, China, Colombia, Congo-Kinshasa, Costa Rica,

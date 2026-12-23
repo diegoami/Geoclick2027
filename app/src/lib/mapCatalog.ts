@@ -45,14 +45,19 @@ interface CountryGroup {
 // +page.svelte so this module can also answer "what's map X called" for the
 // breadcrumb.
 export const mapGroups: CountryGroup[] = [
-	// A continent is a group like a country (#39): its Countries and
-	// Capitals maps, and for Europe its five parts' cities, sorted with the
-	// countries by name.
+	// Continents have Countries, Capitals, Cities and Rivers, then regional detail.
 	{
 		country: 'Africa',
 		maps: [
 			{ id: 'africa-countries', labelKey: 'mapType.countries' },
-			{ id: 'africa-capitals', labelKey: 'mapType.capitals' }
+			{ id: 'africa-capitals', labelKey: 'mapType.capitals' },
+			{ id: 'africa-cities', labelKey: 'mapType.cities' },
+			{ id: 'africa-cities-north-west', labelKey: 'mapType.citiesNorthWest', advanced: true },
+			{
+				id: 'africa-cities-central-east-south',
+				labelKey: 'mapType.citiesCentralEastSouth',
+				advanced: true
+			}
 		]
 	},
 	{
@@ -80,7 +85,14 @@ export const mapGroups: CountryGroup[] = [
 		country: 'Asia',
 		maps: [
 			{ id: 'asia-countries', labelKey: 'mapType.countries' },
-			{ id: 'asia-capitals', labelKey: 'mapType.capitals' }
+			{ id: 'asia-capitals', labelKey: 'mapType.capitals' },
+			{ id: 'asia-cities', labelKey: 'mapType.cities' },
+			{ id: 'asia-cities-west-central', labelKey: 'mapType.citiesWestCentral', advanced: true },
+			{
+				id: 'asia-cities-south-east-southeast',
+				labelKey: 'mapType.citiesSouthEastSoutheast',
+				advanced: true
+			}
 		]
 	},
 	{
@@ -229,11 +241,12 @@ export const mapGroups: CountryGroup[] = [
 		maps: [
 			{ id: 'europe-countries', labelKey: 'mapType.countries' },
 			{ id: 'europe-capitals', labelKey: 'mapType.capitals' },
-			{ id: 'europe-cities-central', labelKey: 'mapType.citiesCentral' },
-			{ id: 'europe-cities-east', labelKey: 'mapType.citiesEast' },
-			{ id: 'europe-cities-north', labelKey: 'mapType.citiesNorth' },
-			{ id: 'europe-cities-south', labelKey: 'mapType.citiesSouth' },
-			{ id: 'europe-cities-west', labelKey: 'mapType.citiesWest' }
+			{ id: 'europe-cities', labelKey: 'mapType.cities' },
+			{ id: 'europe-cities-central', labelKey: 'mapType.citiesCentral', advanced: true },
+			{ id: 'europe-cities-east', labelKey: 'mapType.citiesEast', advanced: true },
+			{ id: 'europe-cities-north', labelKey: 'mapType.citiesNorth', advanced: true },
+			{ id: 'europe-cities-south', labelKey: 'mapType.citiesSouth', advanced: true },
+			{ id: 'europe-cities-west', labelKey: 'mapType.citiesWest', advanced: true }
 		]
 	},
 	{
@@ -614,7 +627,18 @@ export const mapGroups: CountryGroup[] = [
 		country: 'North America',
 		maps: [
 			{ id: 'north-america-countries', labelKey: 'mapType.countries' },
-			{ id: 'north-america-capitals', labelKey: 'mapType.capitals' }
+			{ id: 'north-america-capitals', labelKey: 'mapType.capitals' },
+			{ id: 'north-america-cities', labelKey: 'mapType.cities' },
+			{
+				id: 'north-america-cities-canada-usa',
+				labelKey: 'mapType.citiesCanadaUsa',
+				advanced: true
+			},
+			{
+				id: 'north-america-cities-mexico-central-caribbean',
+				labelKey: 'mapType.citiesMexicoCentralCaribbean',
+				advanced: true
+			}
 		]
 	},
 	{
@@ -628,7 +652,18 @@ export const mapGroups: CountryGroup[] = [
 		country: 'Oceania',
 		maps: [
 			{ id: 'oceania-countries', labelKey: 'mapType.countries' },
-			{ id: 'oceania-capitals', labelKey: 'mapType.capitals' }
+			{ id: 'oceania-capitals', labelKey: 'mapType.capitals' },
+			{ id: 'oceania-cities', labelKey: 'mapType.cities' },
+			{
+				id: 'oceania-cities-australia-new-zealand',
+				labelKey: 'mapType.citiesAustraliaNewZealand',
+				advanced: true
+			},
+			{
+				id: 'oceania-cities-pacific-islands',
+				labelKey: 'mapType.citiesPacificIslands',
+				advanced: true
+			}
 		]
 	},
 	{
@@ -757,7 +792,18 @@ export const mapGroups: CountryGroup[] = [
 		country: 'South America',
 		maps: [
 			{ id: 'south-america-countries', labelKey: 'mapType.countries' },
-			{ id: 'south-america-capitals', labelKey: 'mapType.capitals' }
+			{ id: 'south-america-capitals', labelKey: 'mapType.capitals' },
+			{ id: 'south-america-cities', labelKey: 'mapType.cities' },
+			{
+				id: 'south-america-cities-andes-north',
+				labelKey: 'mapType.citiesAndesNorth',
+				advanced: true
+			},
+			{
+				id: 'south-america-cities-brazil-southern-cone',
+				labelKey: 'mapType.citiesBrazilSouthernCone',
+				advanced: true
+			}
 		]
 	},
 	{

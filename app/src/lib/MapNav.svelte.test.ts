@@ -154,11 +154,7 @@ describe('MapNav sibling map buttons', () => {
 		expect(buttons.map((button) => button.dataset.mapId)).toEqual([
 			'europe-countries',
 			'europe-capitals',
-			'europe-cities-central',
-			'europe-cities-east',
-			'europe-cities-north',
-			'europe-cities-south',
-			'europe-cities-west',
+			'europe-cities',
 			'europe-rivers'
 		]);
 		expect(

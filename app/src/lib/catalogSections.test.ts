@@ -159,24 +159,27 @@ describe('country map order', () => {
 		]);
 	});
 
-	it("orders a continent's maps broad to specific: countries, capitals, any city splits, then rivers", () => {
+	it('lists four standard continent maps before regional city maps', () => {
 		for (const [continent, prefix] of [
 			['Africa', 'africa'],
 			['Asia', 'asia'],
+			['Europe', 'europe'],
 			['North America', 'north-america'],
 			['Oceania', 'oceania'],
 			['South America', 'south-america']
 		] as const) {
-			expect(idsFor(continent)).toEqual([
+			const { maps } = mapGroups.find((group) => group.country === continent)!;
+			expect(maps.filter((map) => !map.advanced).map((map) => map.id)).toEqual([
 				`${prefix}-countries`,
 				`${prefix}-capitals`,
+				`${prefix}-cities`,
 				`${prefix}-rivers`
 			]);
+			const regional = maps.slice(4);
+			expect(regional).toHaveLength(prefix === 'europe' ? 5 : 2);
+			expect(regional.every((map) => map.advanced && map.id.startsWith(`${prefix}-cities-`))).toBe(
+				true
+			);
 		}
-		const europe = idsFor('Europe');
-		expect(europe[0]).toBe('europe-countries');
-		expect(europe[1]).toBe('europe-capitals');
-		expect(europe.at(-1)).toBe('europe-rivers');
-		expect(europe.slice(2, -1).every((id) => id.startsWith('europe-cities-'))).toBe(true);
 	});
 });

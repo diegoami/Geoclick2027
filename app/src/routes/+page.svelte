@@ -12,7 +12,7 @@
 	import { resolve } from '$lib/appPaths';
 	import { suggestNext } from '$lib/suggestion';
 	import { withRowNameSearchAliases } from '$lib/catalogSections';
-	import { favouriteMaps, homeView, recentMaps, setHomeView } from '$lib/mapPrefs.svelte';
+	import { favouriteMaps, homeView, setHomeView } from '$lib/mapPrefs.svelte';
 	import { isNativeShell } from '$lib/platform';
 	import StartBar from '$lib/StartBar.svelte';
 	import TutorialNudge from '$lib/TutorialNudge.svelte';
@@ -69,7 +69,7 @@
 	let mounted = $state(false);
 	// Favourites and Recent, now on My maps (FT-82): the toolbar's icon
 	// counts the maps there, each once.
-	const myMapsCount = $derived(mounted ? new Set([...favouriteMaps(), ...recentMaps()]).size : 0);
+	const favouriteCount = $derived(mounted ? favouriteMaps().length : 0);
 	// The tutorial's first steps are on the map (FT-79), so it shows the map
 	// while one runs, without changing the player's choice.
 	const tutorialRuns = $derived(tutorialState().status !== 'idle');
@@ -120,7 +120,7 @@
 
 <svelte:head><title>Geoclick — Geography Map Quiz</title></svelte:head>
 
-<StartBar {showMap} switchDisabled={tutorialRuns} onView={setHomeView} {isApp} {myMapsCount} />
+<StartBar {showMap} switchDisabled={tutorialRuns} onView={setHomeView} {isApp} {favouriteCount} />
 
 <main>
 	{#if mounted && progressLoaded && !tutorialRuns && !hasPlayed}

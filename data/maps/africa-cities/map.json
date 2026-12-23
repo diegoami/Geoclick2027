@@ -1,0 +1,1171 @@
+{
+	"id": "africa-cities",
+	"name": "Africa — Cities",
+	"country": "Africa",
+	"attribution": "Natural Earth (public domain), https://www.naturalearthdata.com",
+	"placesSource": "data/places/africa-cities.geojson",
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "tunis",
+			"name": "Tunis",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Tunisia",
+			"names": {
+				"it": "Tunisi"
+			},
+			"centroid": [
+				10.1796781,
+				36.8027781
+			],
+			"bbox": [
+				10.1796781,
+				36.8027781,
+				10.1796781,
+				36.8027781
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "algiers",
+			"name": "Algiers",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Algeria",
+			"names": {
+				"it": "Algeri",
+				"de": "Algier"
+			},
+			"centroid": [
+				3.0486067,
+				36.7650107
+			],
+			"bbox": [
+				3.0486067,
+				36.7650107,
+				3.0486067,
+				36.7650107
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "oran",
+			"name": "Oran",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Algeria",
+			"names": {
+				"it": "Orano"
+			},
+			"centroid": [
+				-0.6219186,
+				35.7119483
+			],
+			"bbox": [
+				-0.6219186,
+				35.7119483,
+				-0.6219186,
+				35.7119483
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "fez",
+			"name": "Fez",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Morocco",
+			"names": {
+				"it": "Fès",
+				"de": "Fès"
+			},
+			"centroid": [
+				-5.0023231,
+				34.0565455
+			],
+			"bbox": [
+				-5.0023231,
+				34.0565455,
+				-5.0023231,
+				34.0565455
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "rabat",
+			"name": "Rabat",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Morocco",
+			"centroid": [
+				-6.8364082,
+				34.0253073
+			],
+			"bbox": [
+				-6.8364082,
+				34.0253073,
+				-6.8364082,
+				34.0253073
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "casablanca",
+			"name": "Casablanca",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Morocco",
+			"centroid": [
+				-7.6183133,
+				33.6019221
+			],
+			"bbox": [
+				-7.6183133,
+				33.6019221,
+				-7.6183133,
+				33.6019221
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "tripoli",
+			"name": "Tripoli",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Libya",
+			"names": {
+				"de": "Tripolis"
+			},
+			"centroid": [
+				13.1800118,
+				32.8925
+			],
+			"bbox": [
+				13.1800118,
+				32.8925,
+				13.1800118,
+				32.8925
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "banghazi",
+			"name": "Banghazi",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Libya",
+			"names": {
+				"en": "Benghazi",
+				"it": "Bengasi",
+				"de": "Bengasi"
+			},
+			"centroid": [
+				20.0647773,
+				32.1186793
+			],
+			"bbox": [
+				20.0647773,
+				32.1186793,
+				20.0647773,
+				32.1186793
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "marrakesh",
+			"name": "Marrakesh",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Morocco",
+			"names": {
+				"it": "Marrakech",
+				"de": "Marrakesch"
+			},
+			"centroid": [
+				-8.0019333,
+				31.631939
+			],
+			"bbox": [
+				-8.0019333,
+				31.631939,
+				-8.0019333,
+				31.631939
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "alexandria",
+			"name": "Alexandria",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Egypt",
+			"names": {
+				"it": "Alessandria d'Egitto"
+			},
+			"centroid": [
+				29.94805,
+				31.2019652
+			],
+			"bbox": [
+				29.94805,
+				31.2019652,
+				29.94805,
+				31.2019652
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "cairo",
+			"name": "Cairo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Egypt",
+			"names": {
+				"it": "Il Cairo",
+				"de": "Kairo"
+			},
+			"centroid": [
+				31.2480224,
+				30.0519062
+			],
+			"bbox": [
+				31.2480224,
+				30.0519062,
+				31.2480224,
+				30.0519062
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "nouakchott",
+			"name": "Nouakchott",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mauritania",
+			"centroid": [
+				-15.9753404,
+				18.086427
+			],
+			"bbox": [
+				-15.9753404,
+				18.086427,
+				-15.9753404,
+				18.086427
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "khartoum",
+			"name": "Khartoum",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Sudan",
+			"names": {
+				"it": "Khartum",
+				"de": "Khartum"
+			},
+			"centroid": [
+				32.5322334,
+				15.5900241
+			],
+			"bbox": [
+				32.5322334,
+				15.5900241,
+				32.5322334,
+				15.5900241
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "dakar",
+			"name": "Dakar",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Senegal",
+			"centroid": [
+				-17.475076,
+				14.7177776
+			],
+			"bbox": [
+				-17.475076,
+				14.7177776,
+				-17.475076,
+				14.7177776
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "niamey",
+			"name": "Niamey",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Niger",
+			"centroid": [
+				2.1147102,
+				13.5186518
+			],
+			"bbox": [
+				2.1147102,
+				13.5186518,
+				2.1147102,
+				13.5186518
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "bamako",
+			"name": "Bamako",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mali",
+			"centroid": [
+				-8.001985,
+				12.6519605
+			],
+			"bbox": [
+				-8.001985,
+				12.6519605,
+				-8.001985,
+				12.6519605
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "ouagadougou",
+			"name": "Ouagadougou",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Burkina Faso",
+			"centroid": [
+				-1.5266696,
+				12.3722618
+			],
+			"bbox": [
+				-1.5266696,
+				12.3722618,
+				-1.5266696,
+				12.3722618
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "n-djamena",
+			"name": "N'Djamena",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Chad",
+			"centroid": [
+				15.0472025,
+				12.1150424
+			],
+			"bbox": [
+				15.0472025,
+				12.1150424,
+				15.0472025,
+				12.1150424
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "kano",
+			"name": "Kano",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Nigeria",
+			"centroid": [
+				8.5180919,
+				12.0019227
+			],
+			"bbox": [
+				8.5180919,
+				12.0019227,
+				8.5180919,
+				12.0019227
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "djibouti",
+			"name": "Djibouti",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Djibouti",
+			"names": {
+				"it": "Gibuti",
+				"de": "Dschibuti"
+			},
+			"centroid": [
+				43.1480017,
+				11.5950145
+			],
+			"bbox": [
+				43.1480017,
+				11.5950145,
+				43.1480017,
+				11.5950145
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "conakry",
+			"name": "Conakry",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Guinea",
+			"centroid": [
+				-13.6821809,
+				9.5334687
+			],
+			"bbox": [
+				-13.6821809,
+				9.5334687,
+				-13.6821809,
+				9.5334687
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "abuja",
+			"name": "Abuja",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Nigeria",
+			"centroid": [
+				7.489505042885861,
+				9.054620406360845
+			],
+			"bbox": [
+				7.489505042885861,
+				9.054620406360845,
+				7.489505042885861,
+				9.054620406360845
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "addis-ababa",
+			"name": "Addis Ababa",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Ethiopia",
+			"names": {
+				"it": "Addis Abeba",
+				"de": "Addis Abeba"
+			},
+			"centroid": [
+				38.6980586,
+				9.0352562
+			],
+			"bbox": [
+				38.6980586,
+				9.0352562,
+				38.6980586,
+				9.0352562
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "freetown",
+			"name": "Freetown",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Sierra Leone",
+			"centroid": [
+				-13.2361616,
+				8.4719573
+			],
+			"bbox": [
+				-13.2361616,
+				8.4719573,
+				-13.2361616,
+				8.4719573
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "ibadan",
+			"name": "Ibadan",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Nigeria",
+			"centroid": [
+				3.9280362,
+				7.3819721
+			],
+			"bbox": [
+				3.9280362,
+				7.3819721,
+				3.9280362,
+				7.3819721
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "kumasi",
+			"name": "Kumasi",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Ghana",
+			"centroid": [
+				-1.6319603,
+				6.6919367
+			],
+			"bbox": [
+				-1.6319603,
+				6.6919367,
+				-1.6319603,
+				6.6919367
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "lagos",
+			"name": "Lagos",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Nigeria",
+			"centroid": [
+				3.3895852,
+				6.4452075
+			],
+			"bbox": [
+				3.3895852,
+				6.4452075,
+				3.3895852,
+				6.4452075
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "cotonou",
+			"name": "Cotonou",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Benin",
+			"centroid": [
+				2.404354790887952,
+				6.362980392242672
+			],
+			"bbox": [
+				2.404354790887952,
+				6.362980392242672,
+				2.404354790887952,
+				6.362980392242672
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "monrovia",
+			"name": "Monrovia",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Liberia",
+			"centroid": [
+				-10.7996604,
+				6.3145816
+			],
+			"bbox": [
+				-10.7996604,
+				6.3145816,
+				-10.7996604,
+				6.3145816
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "lome",
+			"name": "Lomé",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Togo",
+			"centroid": [
+				1.2208113,
+				6.1338829
+			],
+			"bbox": [
+				1.2208113,
+				6.1338829,
+				1.2208113,
+				6.1338829
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "accra",
+			"name": "Accra",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Ghana",
+			"centroid": [
+				-0.2186616,
+				5.5519805
+			],
+			"bbox": [
+				-0.2186616,
+				5.5519805,
+				-0.2186616,
+				5.5519805
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "abidjan",
+			"name": "Abidjan",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Ivory Coast",
+			"centroid": [
+				-4.020206835187587,
+				5.323126072244571
+			],
+			"bbox": [
+				-4.020206835187587,
+				5.323126072244571,
+				-4.020206835187587,
+				5.323126072244571
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "bangui",
+			"name": "Bangui",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Central African Republic",
+			"centroid": [
+				18.5582881,
+				4.3666443
+			],
+			"bbox": [
+				18.5582881,
+				4.3666443,
+				18.5582881,
+				4.3666443
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "douala",
+			"name": "Douala",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Cameroon",
+			"names": {
+				"de": "Duala"
+			},
+			"centroid": [
+				9.7080451,
+				4.0623556
+			],
+			"bbox": [
+				9.7080451,
+				4.0623556,
+				9.7080451,
+				4.0623556
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "yaounde",
+			"name": "Yaoundé",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Cameroon",
+			"centroid": [
+				11.5147049,
+				3.8686465
+			],
+			"bbox": [
+				11.5147049,
+				3.8686465,
+				11.5147049,
+				3.8686465
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "mogadishu",
+			"name": "Mogadishu",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Somalia",
+			"names": {
+				"it": "Mogadiscio",
+				"de": "Mogadischu"
+			},
+			"centroid": [
+				45.3647318,
+				2.0686272
+			],
+			"bbox": [
+				45.3647318,
+				2.0686272,
+				45.3647318,
+				2.0686272
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "kampala",
+			"name": "Kampala",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Uganda",
+			"centroid": [
+				32.5813777,
+				0.3186048
+			],
+			"bbox": [
+				32.5813777,
+				0.3186048,
+				32.5813777,
+				0.3186048
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "nairobi",
+			"name": "Nairobi",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Kenya",
+			"centroid": [
+				36.814711,
+				-1.2814009
+			],
+			"bbox": [
+				36.814711,
+				-1.2814009,
+				36.814711,
+				-1.2814009
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "kigali",
+			"name": "Kigali",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Rwanda",
+			"centroid": [
+				30.0585859,
+				-1.9516442
+			],
+			"bbox": [
+				30.0585859,
+				-1.9516442,
+				30.0585859,
+				-1.9516442
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "mombasa",
+			"name": "Mombasa",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Kenya",
+			"centroid": [
+				39.6879723,
+				-4.0380802
+			],
+			"bbox": [
+				39.6879723,
+				-4.0380802,
+				39.6879723,
+				-4.0380802
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "kinshasa",
+			"name": "Kinshasa",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Congo (Kinshasa)",
+			"centroid": [
+				15.313026,
+				-4.3277782
+			],
+			"bbox": [
+				15.313026,
+				-4.3277782,
+				15.313026,
+				-4.3277782
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "kananga",
+			"name": "Kananga",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Congo (Kinshasa)",
+			"centroid": [
+				22.3980716,
+				-5.8880964
+			],
+			"bbox": [
+				22.3980716,
+				-5.8880964,
+				22.3980716,
+				-5.8880964
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "mbuji-mayi",
+			"name": "Mbuji-Mayi",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Congo (Kinshasa)",
+			"centroid": [
+				23.59805,
+				-6.1480806
+			],
+			"bbox": [
+				23.59805,
+				-6.1480806,
+				23.59805,
+				-6.1480806
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "dar-es-salaam",
+			"name": "Dar es Salaam",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Tanzania",
+			"names": {
+				"de": "Daressalam"
+			},
+			"centroid": [
+				39.266396,
+				-6.7980667
+			],
+			"bbox": [
+				39.266396,
+				-6.7980667,
+				39.266396,
+				-6.7980667
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "luanda",
+			"name": "Luanda",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Angola",
+			"centroid": [
+				13.2324812,
+				-8.8363403
+			],
+			"bbox": [
+				13.2324812,
+				-8.8363403,
+				13.2324812,
+				-8.8363403
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "lubumbashi",
+			"name": "Lubumbashi",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Congo (Kinshasa)",
+			"centroid": [
+				27.4780716,
+				-11.6780789
+			],
+			"bbox": [
+				27.4780716,
+				-11.6780789,
+				27.4780716,
+				-11.6780789
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "huambo",
+			"name": "Huambo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Angola",
+			"centroid": [
+				15.7580635,
+				-12.7480395
+			],
+			"bbox": [
+				15.7580635,
+				-12.7480395,
+				15.7580635,
+				-12.7480395
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "lusaka",
+			"name": "Lusaka",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Zambia",
+			"centroid": [
+				28.2813817,
+				-15.4146984
+			],
+			"bbox": [
+				28.2813817,
+				-15.4146984,
+				28.2813817,
+				-15.4146984
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "harare",
+			"name": "Harare",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Zimbabwe",
+			"centroid": [
+				31.0427636,
+				-17.8158438
+			],
+			"bbox": [
+				31.0427636,
+				-17.8158438,
+				31.0427636,
+				-17.8158438
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "antananarivo",
+			"name": "Antananarivo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Madagascar",
+			"centroid": [
+				47.514678,
+				-18.9146915
+			],
+			"bbox": [
+				47.514678,
+				-18.9146915,
+				47.514678,
+				-18.9146915
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "pretoria",
+			"name": "Pretoria",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "South Africa",
+			"centroid": [
+				28.2274832,
+				-25.7049747
+			],
+			"bbox": [
+				28.2274832,
+				-25.7049747,
+				28.2274832,
+				-25.7049747
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "maputo",
+			"name": "Maputo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mozambique",
+			"centroid": [
+				32.5872171,
+				-25.9533316
+			],
+			"bbox": [
+				32.5872171,
+				-25.9533316,
+				32.5872171,
+				-25.9533316
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "johannesburg",
+			"name": "Johannesburg",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "South Africa",
+			"centroid": [
+				28.0280639,
+				-26.1680989
+			],
+			"bbox": [
+				28.0280639,
+				-26.1680989,
+				28.0280639,
+				-26.1680989
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "durban",
+			"name": "Durban",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "South Africa",
+			"centroid": [
+				31.01094366326237,
+				-29.86066234118211
+			],
+			"bbox": [
+				31.01094366326237,
+				-29.86066234118211,
+				31.01094366326237,
+				-29.86066234118211
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "cape-town",
+			"name": "Cape Town",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "South Africa",
+			"names": {
+				"it": "Città del Capo",
+				"de": "Kapstadt"
+			},
+			"centroid": [
+				18.4330423,
+				-33.9180651
+			],
+			"bbox": [
+				18.4330423,
+				-33.9180651,
+				18.4330423,
+				-33.9180651
+			],
+			"colorIndex": 1
+		}
+	],
+	"tourOrder": [
+		"tunis",
+		"algiers",
+		"oran",
+		"fez",
+		"rabat",
+		"casablanca",
+		"tripoli",
+		"banghazi",
+		"marrakesh",
+		"alexandria",
+		"cairo",
+		"nouakchott",
+		"khartoum",
+		"dakar",
+		"niamey",
+		"bamako",
+		"ouagadougou",
+		"n-djamena",
+		"kano",
+		"djibouti",
+		"conakry",
+		"abuja",
+		"addis-ababa",
+		"freetown",
+		"ibadan",
+		"kumasi",
+		"lagos",
+		"cotonou",
+		"monrovia",
+		"lome",
+		"accra",
+		"abidjan",
+		"bangui",
+		"douala",
+		"yaounde",
+		"mogadishu",
+		"kampala",
+		"nairobi",
+		"kigali",
+		"mombasa",
+		"kinshasa",
+		"kananga",
+		"mbuji-mayi",
+		"dar-es-salaam",
+		"luanda",
+		"lubumbashi",
+		"huambo",
+		"lusaka",
+		"harare",
+		"antananarivo",
+		"pretoria",
+		"maputo",
+		"johannesburg",
+		"durban",
+		"cape-town"
+	]
+}

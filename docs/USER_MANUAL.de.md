@@ -109,7 +109,7 @@ stoppt die Cloud-Synchronisierung; ausstehender Fortschritt bleibt lokal erhalte
 
 ## 1. Was ist Geoclick?
 
-Du lernst, wo Länder, Hauptstädte, Regionen und Städte liegen, indem du ihre Namen auf der Karte platzierst. Der Katalog umfasst **221 Karten in 81 Ländern und auf den sechs Kontinenten**. Jede Karte bietet Lernen, Übersicht, Quiz und Tour. Das Spiel merkt sich deinen Lernstand auf dem Gerät: Jede richtige Antwort beim ersten Versuch hebt einen Namen eine Stufe, jeder Fehler senkt ihn eine Stufe. Ein Konto brauchst du nicht. Oberfläche und geschriebene Ortsinformationen gibt es auf Englisch, Deutsch und Italienisch.
+Du lernst, wo Länder, Hauptstädte, Regionen und Städte liegen, indem du ihre Namen auf der Karte platzierst. Der Katalog umfasst **237 Karten in 81 Ländern und auf den sechs Kontinenten**. Jede Karte bietet Lernen, Übersicht, Quiz und Tour. Das Spiel merkt sich deinen Lernstand auf dem Gerät: Jede richtige Antwort beim ersten Versuch hebt einen Namen eine Stufe, jeder Fehler senkt ihn eine Stufe. Ein Konto brauchst du nicht. Oberfläche und geschriebene Ortsinformationen gibt es auf Englisch, Deutsch und Italienisch.
 
 Du kannst im Browser oder mit der Windows- beziehungsweise Android-App spielen. Ein Tutorial führt durch die wichtigsten Handgriffe und kann später wiederholt werden, ohne den wirklichen Lernstand zu verändern.
 
@@ -123,13 +123,13 @@ Unter Windows startest du das Installationsprogramm. Unter Android installierst 
 
 Auf der Startseite wählst du Kontinent, Land und Kartentyp. Eine Karte öffnet sich in **Lernen**. Die obere Leiste wechselt zu **Übersicht**, **Quiz** oder **Tour**. **Karten** führt zurück zum Katalog. Der Wechsel zwischen Ansichten setzt deinen Lernstand nicht zurück.
 
-Der Stern merkt eine Karte als Favorit vor. **Meine Karten** enthält Favoriten und zuletzt verwendete Karten. Die Informationsseite nennt Autor und Version und verlinkt dieses Handbuch. Der Zurück-Pfeil des Handbuchs und Esc führen zur Startseite.
+Der Stern merkt eine Karte als Favorit vor. **Meine Karten** enthält Favoriten und zuletzt verwendete Karten. Die Zahl am Stern zeigt, wie viele Karten du als Favoriten markiert hast. Die Informationsseite nennt Autor und Version und verlinkt dieses Handbuch. Der Zurück-Pfeil des Handbuchs und Esc führen zur Startseite.
 
 ## 4. Die Startseite
 
 ![Startseite mit Weltkarte und englischer Oberfläche](manual/home-map.jpg)
 
-Du kannst zwischen Weltkarte und Liste wählen. Auf der Weltkarte öffnest du zuerst einen Kontinent, dann ein Land. Länder mit eigenen Karten zeigen ihre verfügbaren Kartentypen in der Liste; andernfalls kannst du die Karten des Kontinents öffnen. Die Suche filtert Länder und Kontinente anhand der Namen in der gewählten Sprache.
+Du kannst zwischen Weltkarte und Liste wählen. Auf der Weltkarte öffnest du zuerst einen Kontinent, dann ein Land. Oben führt **Welt** zurück zur Weltkarte. Der Name des Kontinents öffnet seine Länderkarte. Unter **Andere Kontinente** wechselst du direkt zu einer anderen Kontinentansicht. Länder mit eigenen Karten zeigen ihre verfügbaren Kartentypen in der Liste; andernfalls kannst du die Karten des Kontinents öffnen. Die Suche filtert Länder und Kontinente anhand der Namen in der gewählten Sprache.
 
 ![Die Listenansicht](manual/home-list.jpg)
 
@@ -310,7 +310,7 @@ Das Löschen der Webseitendaten löscht den Lernstand dieses Browsers. Eine Dein
 
 ## 20. Der Kartenkatalog
 
-Die 221 Karten umfassen Länder und Hauptstädte der sechs Kontinente, nationale Verwaltungsgebiete, Städte und detaillierte Unterteilungen. Suche auf der Startseite nach einem Land; für feinere Unterteilungen aktiviere Detaillierte Karten anzeigen. Singapur verwendet Regionen und 55 Planungsgebiete. Sehr weit entfernte Überseegebiete werden weggelassen, wenn sie das Hauptgebiet zu stark verkleinern würden.
+Für jeden Kontinent gibt es die Standardkarten **Länder**, **Hauptstädte**, **Städte** und **Flüsse**. Die Städtekarte deckt den ganzen Kontinent ab. Regionale Städtekarten findest du bei den Detailkarten. Suche auf der Startseite nach einem Land; für feinere Unterteilungen aktiviere Detaillierte Karten anzeigen. Singapur verwendet Regionen und 55 Planungsgebiete. Sehr weit entfernte Überseegebiete werden weggelassen, wenn sie das Hauptgebiet zu stark verkleinern würden.
 
 Zu den Quellen gehören Natural Earth, Wikidata und offen nutzbare Verwaltungsregister oder Grenzdaten mit den jeweils angegebenen Lizenzen. Eine Städteauswahl ist keine vollständige Liste sämtlicher Siedlungen. Grenzen und statistische Angaben ändern sich; die verwendeten Quellen werden beim Kartenbau festgehalten.
 

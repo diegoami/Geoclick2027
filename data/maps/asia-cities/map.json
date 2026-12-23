@@ -1,0 +1,1285 @@
+{
+	"id": "asia-cities",
+	"name": "Asia — Cities",
+	"country": "Asia",
+	"attribution": "Natural Earth (public domain), https://www.naturalearthdata.com",
+	"placesSource": "data/places/asia-cities.geojson",
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "sapporo",
+			"name": "Sapporo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Japan",
+			"centroid": [
+				141.3380985,
+				43.0769251
+			],
+			"bbox": [
+				141.3380985,
+				43.0769251,
+				141.3380985,
+				43.0769251
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "tashkent",
+			"name": "Tashkent",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Uzbekistan",
+			"names": {
+				"de": "Taschkent"
+			},
+			"centroid": [
+				69.26882294266261,
+				41.30382822156198
+			],
+			"bbox": [
+				69.26882294266261,
+				41.30382822156198,
+				69.26882294266261,
+				41.30382822156198
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "istanbul",
+			"name": "İstanbul",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Turkey",
+			"names": {
+				"en": "Istanbul",
+				"it": "Istanbul",
+				"de": "Istanbul"
+			},
+			"centroid": [
+				28.97427681675554,
+				41.01760173507249
+			],
+			"bbox": [
+				28.97427681675554,
+				41.01760173507249,
+				28.97427681675554,
+				41.01760173507249
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "baku",
+			"name": "Baku",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Azerbaijan",
+			"centroid": [
+				49.8602713,
+				40.3972179
+			],
+			"bbox": [
+				49.8602713,
+				40.3972179,
+				49.8602713,
+				40.3972179
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "ankara",
+			"name": "Ankara",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Turkey",
+			"centroid": [
+				32.8624458,
+				39.9291844
+			],
+			"bbox": [
+				32.8624458,
+				39.9291844,
+				32.8624458,
+				39.9291844
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "beijing",
+			"name": "Beijing",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "China",
+			"names": {
+				"it": "Pechino",
+				"de": "Peking"
+			},
+			"centroid": [
+				116.39420089260611,
+				39.901720309862675
+			],
+			"bbox": [
+				116.39420089260611,
+				39.901720309862675,
+				116.39420089260611,
+				39.901720309862675
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "pyongyang",
+			"name": "Pyongyang",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "North Korea",
+			"names": {
+				"de": "Pjöngjang"
+			},
+			"centroid": [
+				125.7527449,
+				39.0213846
+			],
+			"bbox": [
+				125.7527449,
+				39.0213846,
+				125.7527449,
+				39.0213846
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "izmir",
+			"name": "İzmir",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Turkey",
+			"names": {
+				"it": "Smirne",
+				"de": "Izmir"
+			},
+			"centroid": [
+				27.1498482,
+				38.4380955
+			],
+			"bbox": [
+				27.1498482,
+				38.4380955,
+				27.1498482,
+				38.4380955
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "seoul",
+			"name": "Seoul",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "South Korea",
+			"names": {
+				"it": "Seul"
+			},
+			"centroid": [
+				126.9977851,
+				37.568295
+			],
+			"bbox": [
+				126.9977851,
+				37.568295,
+				126.9977851,
+				37.568295
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "mashhad",
+			"name": "Mashhad",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Iran",
+			"names": {
+				"de": "Maschhad"
+			},
+			"centroid": [
+				59.5680508,
+				36.2719658
+			],
+			"bbox": [
+				59.5680508,
+				36.2719658,
+				59.5680508,
+				36.2719658
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "aleppo",
+			"name": "Aleppo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Syria",
+			"centroid": [
+				37.1680744,
+				36.2319166
+			],
+			"bbox": [
+				37.1680744,
+				36.2319166,
+				37.1680744,
+				36.2319166
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "daegu",
+			"name": "Daegu",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "South Korea",
+			"names": {
+				"it": "Taegu"
+			},
+			"centroid": [
+				128.6050255,
+				35.8687346
+			],
+			"bbox": [
+				128.6050255,
+				35.8687346,
+				128.6050255,
+				35.8687346
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "tokyo",
+			"name": "Tokyo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Japan",
+			"names": {
+				"de": "Tokio"
+			},
+			"centroid": [
+				139.7494616,
+				35.6869628
+			],
+			"bbox": [
+				139.7494616,
+				35.6869628,
+				139.7494616,
+				35.6869628
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "tehran",
+			"name": "Tehran",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Iran",
+			"names": {
+				"it": "Teheran",
+				"de": "Teheran"
+			},
+			"centroid": [
+				51.4223982,
+				35.6738886
+			],
+			"bbox": [
+				51.4223982,
+				35.6738886,
+				51.4223982,
+				35.6738886
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "nagoya",
+			"name": "Nagoya",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Japan",
+			"centroid": [
+				136.9130456,
+				35.1569434
+			],
+			"bbox": [
+				136.9130456,
+				35.1569434,
+				136.9130456,
+				35.1569434
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "busan",
+			"name": "Busan",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "South Korea",
+			"names": {
+				"it": "Pusan"
+			},
+			"centroid": [
+				129.0081017,
+				35.0969988
+			],
+			"bbox": [
+				129.0081017,
+				35.0969988,
+				129.0081017,
+				35.0969988
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "saidu-sharif",
+			"name": "Saidu Sharif",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Pakistan",
+			"names": {
+				"it": "Saidu"
+			},
+			"centroid": [
+				72.3499918,
+				34.7500352
+			],
+			"bbox": [
+				72.3499918,
+				34.7500352,
+				72.3499918,
+				34.7500352
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "osaka",
+			"name": "Ōsaka",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Japan",
+			"names": {
+				"en": "Osaka",
+				"it": "Osaka"
+			},
+			"centroid": [
+				135.50375419006232,
+				34.691095244477914
+			],
+			"bbox": [
+				135.50375419006232,
+				34.691095244477914,
+				135.50375419006232,
+				34.691095244477914
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "kabul",
+			"name": "Kabul",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Afghanistan",
+			"centroid": [
+				69.1813142,
+				34.5186361
+			],
+			"bbox": [
+				69.1813142,
+				34.5186361,
+				69.1813142,
+				34.5186361
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "fukuoka",
+			"name": "Fukuoka",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Japan",
+			"centroid": [
+				130.4080679,
+				33.5969611
+			],
+			"bbox": [
+				130.4080679,
+				33.5969611,
+				130.4080679,
+				33.5969611
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "rawalpindi",
+			"name": "Rawalpindi",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Pakistan",
+			"centroid": [
+				73.06750207299349,
+				33.59100229452351
+			],
+			"bbox": [
+				73.06750207299349,
+				33.59100229452351,
+				73.06750207299349,
+				33.59100229452351
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "damascus",
+			"name": "Damascus",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Syria",
+			"names": {
+				"it": "Damasco",
+				"de": "Damaskus"
+			},
+			"centroid": [
+				36.29805,
+				33.5019799
+			],
+			"bbox": [
+				36.29805,
+				33.5019799,
+				36.29805,
+				33.5019799
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "baghdad",
+			"name": "Baghdad",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Iraq",
+			"names": {
+				"de": "Bagdad"
+			},
+			"centroid": [
+				44.3919229,
+				33.3405944
+			],
+			"bbox": [
+				44.3919229,
+				33.3405944,
+				44.3919229,
+				33.3405944
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "tel-aviv",
+			"name": "Tel Aviv",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Israel",
+			"names": {
+				"de": "Tel Aviv-Jaffa"
+			},
+			"centroid": [
+				34.7680659,
+				32.0819373
+			],
+			"bbox": [
+				34.7680659,
+				32.0819373,
+				34.7680659,
+				32.0819373
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "lahore",
+			"name": "Lahore",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Pakistan",
+			"centroid": [
+				74.3480789,
+				31.5619174
+			],
+			"bbox": [
+				74.3480789,
+				31.5619174,
+				74.3480789,
+				31.5619174
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "faisalabad",
+			"name": "Faisalabad",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Pakistan",
+			"centroid": [
+				73.1080513,
+				31.4119266
+			],
+			"bbox": [
+				73.1080513,
+				31.4119266,
+				73.1080513,
+				31.4119266
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "shanghai",
+			"name": "Shanghai",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "China",
+			"centroid": [
+				121.4345588,
+				31.2183983
+			],
+			"bbox": [
+				121.4345588,
+				31.2183983,
+				121.4345588,
+				31.2183983
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "wuhan",
+			"name": "Wuhan",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "China",
+			"centroid": [
+				114.2680712,
+				30.5819772
+			],
+			"bbox": [
+				114.2680712,
+				30.5819772,
+				114.2680712,
+				30.5819772
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "kuwait-city",
+			"name": "Kuwait City",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Kuwait",
+			"names": {
+				"it": "Al Kuwait",
+				"de": "Kuwait"
+			},
+			"centroid": [
+				47.9763553,
+				29.3716635
+			],
+			"bbox": [
+				47.9763553,
+				29.3716635,
+				47.9763553,
+				29.3716635
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "delhi",
+			"name": "Delhi",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "India",
+			"centroid": [
+				77.2280582,
+				28.6719388
+			],
+			"bbox": [
+				77.2280582,
+				28.6719388,
+				77.2280582,
+				28.6719388
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "dammam",
+			"name": "Dammam",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Saudi Arabia",
+			"centroid": [
+				50.0977245,
+				26.4301376
+			],
+			"bbox": [
+				50.0977245,
+				26.4301376,
+				50.0977245,
+				26.4301376
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "taipei",
+			"name": "Taipei",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Taiwan",
+			"names": {
+				"de": "Taipeh"
+			},
+			"centroid": [
+				121.5683333,
+				25.0358333
+			],
+			"bbox": [
+				121.5683333,
+				25.0358333,
+				121.5683333,
+				25.0358333
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "karachi",
+			"name": "Karachi",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Pakistan",
+			"names": {
+				"de": "Karatschi"
+			},
+			"centroid": [
+				66.9880631,
+				24.8719381
+			],
+			"bbox": [
+				66.9880631,
+				24.8719381,
+				66.9880631,
+				24.8719381
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "riyadh",
+			"name": "Riyadh",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Saudi Arabia",
+			"names": {
+				"it": "Riad",
+				"de": "Riad"
+			},
+			"centroid": [
+				46.720487024887696,
+				24.634497474837755
+			],
+			"bbox": [
+				46.720487024887696,
+				24.634497474837755,
+				46.720487024887696,
+				24.634497474837755
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "taichung",
+			"name": "Taichung",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Taiwan",
+			"centroid": [
+				120.681667,
+				24.1520775
+			],
+			"bbox": [
+				120.681667,
+				24.1520775,
+				120.681667,
+				24.1520775
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "dhaka",
+			"name": "Dhaka",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Bangladesh",
+			"names": {
+				"it": "Dacca"
+			},
+			"centroid": [
+				90.4066336,
+				23.7250056
+			],
+			"bbox": [
+				90.4066336,
+				23.7250056,
+				90.4066336,
+				23.7250056
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "guangzhou",
+			"name": "Guangzhou",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "China",
+			"names": {
+				"it": "Canton"
+			},
+			"centroid": [
+				113.26178516712943,
+				23.12472343296695
+			],
+			"bbox": [
+				113.26178516712943,
+				23.12472343296695,
+				113.26178516712943,
+				23.12472343296695
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "kaohsiung",
+			"name": "Kaohsiung",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Taiwan",
+			"centroid": [
+				120.2666019,
+				22.6333071
+			],
+			"bbox": [
+				120.2666019,
+				22.6333071,
+				120.2666019,
+				22.6333071
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "kolkata",
+			"name": "Kolkata",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "India",
+			"names": {
+				"it": "Calcutta",
+				"de": "Kalkutta"
+			},
+			"centroid": [
+				88.36912550443886,
+				22.569578883795778
+			],
+			"bbox": [
+				88.36912550443886,
+				22.569578883795778,
+				88.36912550443886,
+				22.569578883795778
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "shenzhen",
+			"name": "Shenzhen",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "China",
+			"centroid": [
+				114.06115351896277,
+				22.54809707412332
+			],
+			"bbox": [
+				114.06115351896277,
+				22.54809707412332,
+				114.06115351896277,
+				22.54809707412332
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "chattogram",
+			"name": "Chattogram",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Bangladesh",
+			"names": {
+				"it": "Chittagong",
+				"de": "Chittagong"
+			},
+			"centroid": [
+				91.7980215,
+				22.3319381
+			],
+			"bbox": [
+				91.7980215,
+				22.3319381,
+				91.7980215,
+				22.3319381
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "jeddah",
+			"name": "Jeddah",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Saudi Arabia",
+			"names": {
+				"it": "Gedda",
+				"de": "Dschidda"
+			},
+			"centroid": [
+				39.2172517,
+				21.5188353
+			],
+			"bbox": [
+				39.2172517,
+				21.5188353,
+				39.2172517,
+				21.5188353
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "ha-noi",
+			"name": "Hà Nội",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Vietnam",
+			"names": {
+				"en": "Hanoi",
+				"it": "Hanoi",
+				"de": "Hanoi"
+			},
+			"centroid": [
+				105.8480683,
+				21.0352731
+			],
+			"bbox": [
+				105.8480683,
+				21.0352731,
+				105.8480683,
+				21.0352731
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "hai-phong",
+			"name": "Hải Phòng",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Vietnam",
+			"names": {
+				"en": "Haiphong",
+				"it": "Haiphong"
+			},
+			"centroid": [
+				106.6781469,
+				20.8319522
+			],
+			"bbox": [
+				106.6781469,
+				20.8319522,
+				106.6781469,
+				20.8319522
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "mumbai",
+			"name": "Mumbai",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "India",
+			"centroid": [
+				72.8758393972653,
+				19.06840847529168
+			],
+			"bbox": [
+				72.8758393972653,
+				19.06840847529168,
+				72.8758393972653,
+				19.06840847529168
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "yangon",
+			"name": "Yangon",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Myanmar",
+			"names": {
+				"de": "Rangun"
+			},
+			"centroid": [
+				96.1647318,
+				16.7853
+			],
+			"bbox": [
+				96.1647318,
+				16.7853,
+				96.1647318,
+				16.7853
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "sanaa",
+			"name": "Sanaa",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Yemen",
+			"centroid": [
+				44.2046475,
+				15.3566792
+			],
+			"bbox": [
+				44.2046475,
+				15.3566792,
+				44.2046475,
+				15.3566792
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "manila",
+			"name": "Manila",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Philippines",
+			"centroid": [
+				120.9802713,
+				14.6061048
+			],
+			"bbox": [
+				120.9802713,
+				14.6061048,
+				120.9802713,
+				14.6061048
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "bangkok",
+			"name": "Bangkok",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Thailand",
+			"centroid": [
+				100.5146988,
+				13.7519451
+			],
+			"bbox": [
+				100.5146988,
+				13.7519451,
+				100.5146988,
+				13.7519451
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "chennai",
+			"name": "Chennai",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "India",
+			"centroid": [
+				80.2780529,
+				13.0919337
+			],
+			"bbox": [
+				80.2780529,
+				13.0919337,
+				80.2780529,
+				13.0919337
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "bengaluru",
+			"name": "Bengaluru",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "India",
+			"names": {
+				"it": "Bangalore"
+			},
+			"centroid": [
+				77.5580639,
+				12.971941
+			],
+			"bbox": [
+				77.5580639,
+				12.971941,
+				77.5580639,
+				12.971941
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "ho-chi-minh",
+			"name": "Hồ Chí Minh",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Vietnam",
+			"names": {
+				"en": "Ho Chi Minh City",
+				"it": "Ho Chi Minh",
+				"de": "Ho-Chi-Minh-Stadt"
+			},
+			"centroid": [
+				106.70298470218748,
+				10.762124565177512
+			],
+			"bbox": [
+				106.70298470218748,
+				10.762124565177512,
+				106.70298470218748,
+				10.762124565177512
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "george-town",
+			"name": "George Town",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Malaysia",
+			"centroid": [
+				100.3293679,
+				5.4136132
+			],
+			"bbox": [
+				100.3293679,
+				5.4136132,
+				100.3293679,
+				5.4136132
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "medan",
+			"name": "Medan",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Indonesia",
+			"centroid": [
+				98.6480944,
+				3.5819198
+			],
+			"bbox": [
+				98.6480944,
+				3.5819198,
+				98.6480944,
+				3.5819198
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "singapore",
+			"name": "Singapore",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Singapore",
+			"names": {
+				"de": "Singapur"
+			},
+			"centroid": [
+				103.8538748,
+				1.2949793
+			],
+			"bbox": [
+				103.8538748,
+				1.2949793,
+				103.8538748,
+				1.2949793
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "jakarta",
+			"name": "Jakarta",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Indonesia",
+			"names": {
+				"it": "Giacarta"
+			},
+			"centroid": [
+				106.8274918,
+				-6.1724718
+			],
+			"bbox": [
+				106.8274918,
+				-6.1724718,
+				106.8274918,
+				-6.1724718
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "bandung",
+			"name": "Bandung",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Indonesia",
+			"centroid": [
+				107.5680667,
+				-6.9480834
+			],
+			"bbox": [
+				107.5680667,
+				-6.9480834,
+				107.5680667,
+				-6.9480834
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "surabaya",
+			"name": "Surabaya",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Indonesia",
+			"centroid": [
+				112.7488874,
+				-7.24729
+			],
+			"bbox": [
+				112.7488874,
+				-7.24729,
+				112.7488874,
+				-7.24729
+			],
+			"colorIndex": 2
+		}
+	],
+	"tourOrder": [
+		"sapporo",
+		"tashkent",
+		"istanbul",
+		"baku",
+		"ankara",
+		"beijing",
+		"pyongyang",
+		"izmir",
+		"seoul",
+		"mashhad",
+		"aleppo",
+		"daegu",
+		"tokyo",
+		"tehran",
+		"nagoya",
+		"busan",
+		"saidu-sharif",
+		"osaka",
+		"kabul",
+		"fukuoka",
+		"rawalpindi",
+		"damascus",
+		"baghdad",
+		"tel-aviv",
+		"lahore",
+		"faisalabad",
+		"shanghai",
+		"wuhan",
+		"kuwait-city",
+		"delhi",
+		"dammam",
+		"taipei",
+		"karachi",
+		"riyadh",
+		"taichung",
+		"dhaka",
+		"guangzhou",
+		"kaohsiung",
+		"kolkata",
+		"shenzhen",
+		"chattogram",
+		"jeddah",
+		"ha-noi",
+		"hai-phong",
+		"mumbai",
+		"yangon",
+		"sanaa",
+		"manila",
+		"bangkok",
+		"chennai",
+		"bengaluru",
+		"ho-chi-minh",
+		"george-town",
+		"medan",
+		"singapore",
+		"jakarta",
+		"bandung",
+		"surabaya"
+	]
+}

@@ -935,6 +935,19 @@ of Oslo, not a town) were dropped; Brazzaville and Kinshasa, 9 km apart across
 the Congo, both stay as capitals. Fixups added to `build-points-map.ts`:
 Astana, Ngerulmud, Andorra la Vella, Plzeň, Panevėžys, Peja.
 
+### Continent-wide and regional city quizzes (v1.4.3, #426)
+
+Each continent's default map types are Countries, Capitals, Cities and Rivers. Cities spans the whole continent. Regional city quizzes are optional. Europe's five regional map IDs are unchanged, and the ten regional maps from #325 use the same detail controls.
+
+From a GIS checkout with Natural Earth sources prepared:
+
+```sh
+node --import tsx data/scripts/build-continent-city-maps.ts --map=europe-cities --preview
+node --import tsx data/scripts/build-continent-city-maps.ts --map=europe-cities
+```
+
+Run without `--map` to build all curated continent-wide and regional packages. The definitions and source supplements are in `data/curation/`. The generator reuses committed city source snapshots and writes the map, tiles and facts. Use `--refresh-sources` to rebuild snapshots from the source data. The Oceania Cities and Pacific Islands maps use wrapped bounds with canonical place coordinates.
+
 ### Names in each language (rebuilt 2026-09-26, FT-81, #71)
 
 The six Countries maps, the six Capitals maps, Europe's five city maps and

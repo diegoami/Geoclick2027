@@ -17,7 +17,7 @@
 		switchDisabled,
 		onView,
 		isApp,
-		myMapsCount
+		favouriteCount
 	}: {
 		showMap: boolean;
 		switchDisabled: boolean;
@@ -25,7 +25,7 @@
 		/** The Exit button is the apps' own: a web page cannot close its tab. */
 		isApp: boolean;
 		/** Favourites and Recent together, shown on the icon once there are any. */
-		myMapsCount: number;
+		favouriteCount: number;
 	} = $props();
 </script>
 
@@ -68,7 +68,7 @@
 		<a
 			class="gc-tool"
 			href={resolve('/my-maps')}
-			aria-label={myMapsCount > 0 ? `${t('home.myMaps')} (${myMapsCount})` : t('home.myMaps')}
+			aria-label={favouriteCount > 0 ? `${t('home.myMaps')} (${favouriteCount})` : t('home.myMaps')}
 			title={t('home.myMaps')}
 		>
 			<svg viewBox="0 0 24 24" aria-hidden="true"
@@ -76,7 +76,7 @@
 					d="M12 3.6l2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z"
 				/></svg
 			>
-			{#if myMapsCount > 0}<span class="gc-count" aria-hidden="true">{myMapsCount}</span>{/if}
+			{#if favouriteCount > 0}<span class="gc-count" aria-hidden="true">{favouriteCount}</span>{/if}
 		</a>
 		<LanguageSwitcher />
 		<AccountSyncStatus />
