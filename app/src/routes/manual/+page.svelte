@@ -3,6 +3,7 @@
 	import { asset } from '$lib/appPaths';
 	import { getLanguage, t } from '$lib/i18n.svelte';
 	import PageBar from '$lib/PageBar.svelte';
+	import { dispatch } from '$lib/tutorial.svelte';
 
 	let html = $state('');
 	let failed = $state(false);
@@ -40,6 +41,9 @@
 <PageBar title={t('about.manual')} />
 
 <main>
+	<button class="start-tutorial" type="button" onclick={() => dispatch({ type: 'start' })}>
+		{t('home.nudge.start')}
+	</button>
 	{#if failed}
 		<p class="note">{t('manual.loadFailed')}</p>
 	{:else}
@@ -62,6 +66,25 @@
 		font-family: system-ui, sans-serif;
 		color: var(--gc-text, #1c2b22);
 		line-height: 1.55;
+	}
+	.start-tutorial {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-bottom: 0.75rem;
+		padding: 0.4rem 1rem;
+		border: 1px solid var(--gc-accent, #b5691f);
+		border-radius: 0.5rem;
+		background: var(--gc-accent-soft, #fbf4ec);
+		color: var(--gc-text, #1c2b22);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.start-tutorial:hover,
+	.start-tutorial:focus-visible {
+		outline: 2px solid var(--gc-accent, #b5691f);
+		outline-offset: 2px;
 	}
 	.manual {
 		overflow-wrap: anywhere;

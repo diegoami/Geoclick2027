@@ -102,6 +102,7 @@ export function createMap(
 	style: StyleSpecification
 ): { map: maplibregl.Map; terrain: TerrainLayer | undefined } {
 	ensurePmtilesProtocol();
+	container.classList.toggle('geoclick-river-map', !!mapDef.riverLines);
 	const map = new maplibregl.Map({
 		container,
 		locale: mapControlLocale(),
@@ -198,7 +199,11 @@ export function createMap(
 	const towns = mapDef.targets.filter((t) => t.type === 'city').map((t) => t.centroid);
 	map.once(
 		'remove',
-		enableLabelCollision(map, container, { project, dots: () => towns.map(project) })
+		enableLabelCollision(map, container, {
+			project,
+			dots: () => towns.map(project),
+			riverCourses: mapDef.riverLines?.flatMap((river) => river.geometry.coordinates)
+		})
 	);
 
 	if (import.meta.env.DEV && typeof window !== 'undefined') {

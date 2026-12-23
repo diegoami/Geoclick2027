@@ -81,6 +81,9 @@ const ROOM_CAP_PX = 12;
 const REACH_WEIGHT = 2;
 /** A spot over another town's dot is taken only when there is no clean one. */
 const DOT_COST = 100;
+/** Keep labels outside the stroke of the river, with a little breathing room. */
+const RIVER_CLEARANCE_PX = 6;
+const RIVER_LABEL_OFFSETS_PX = [12, 24, 36];
 /** What a spot costs if it lies entirely off the map. */
 const OFFSCREEN_COST = 30;
 /** What each step down the view's order of spots costs: a tie-break. */
@@ -130,6 +133,7 @@ export interface PlacementContext {
 	gap?: number;
 	/** Every town's dot, named or not: a name should not cover one. */
 	dots?: Dot[];
+	coversRiver?: (rect: LabelRect) => boolean;
 	/** The map's own rectangle: a name off its edge can't be read. */
 	bounds?: LabelRect;
 	/**
@@ -177,12 +181,42 @@ function outsideShare(rect: LabelRect, bounds: LabelRect): number {
 }
 
 /** What a free spot is worth: the sum the top of this file explains. */
+/** Tests a course against the label plus clearance around the visible stroke. */
+export function courseThrough(rect: LabelRect, courses: Dot[][]): boolean {
+	const left = rect.left - RIVER_CLEARANCE_PX;
+	const right = rect.right + RIVER_CLEARANCE_PX;
+	const top = rect.top - RIVER_CLEARANCE_PX;
+	const bottom = rect.bottom + RIVER_CLEARANCE_PX;
+	for (const course of courses) {
+		for (let i = 1; i < course.length; i++) {
+			const a = course[i - 1];
+			const b = course[i];
+			if (
+				Math.max(a.x, b.x) < left ||
+				Math.min(a.x, b.x) > right ||
+				Math.max(a.y, b.y) < top ||
+				Math.min(a.y, b.y) > bottom
+			)
+				continue;
+			// With overlapping axis bounds, a segment misses only if all four
+			// corners lie strictly on the same side of its supporting line.
+			const dx = b.x - a.x;
+			const dy = b.y - a.y;
+			const side = (x: number, y: number) => dx * (y - a.y) - dy * (x - a.x);
+			const near = side(dy < 0 ? left : right, dx < 0 ? bottom : top);
+			const far = side(dy < 0 ? right : left, dx < 0 ? top : bottom);
+			if (near <= 0 && far >= 0) return true;
+		}
+	}
+	return false;
+}
+
 function scoreOf(
 	candidate: LabelCandidate,
 	rank: number,
 	current: number | undefined,
 	kept: LabelRect[],
-	{ dots = [], bounds }: PlacementContext
+	{ dots = [], bounds, coversRiver }: PlacementContext
 ): number {
 	const { rect, offset } = candidate;
 	// The place the label names: where it would sit with no offset at all.
@@ -211,6 +245,7 @@ function scoreOf(
 		room -
 		REACH_WEIGHT * pointDistance(rect, x, y) -
 		covered * DOT_COST -
+		(coversRiver?.(rect) ? DOT_COST : 0) -
 		(bounds ? outsideShare(rect, bounds) * OFFSCREEN_COST : 0) -
 		rank * RANK_COST +
 		(rank === current ? STAY_BONUS : 0)
@@ -339,7 +374,7 @@ function candidatesFor(
 	anchor: { x: number; y: number },
 	width: number,
 	height: number,
-	beside: number | undefined
+	sideOffsets: number[]
 ): LabelCandidate[] {
 	const at = (dx: number, dy: number): LabelCandidate => ({
 		offset: [dx, dy],
@@ -350,26 +385,27 @@ function candidatesFor(
 			bottom: anchor.y + dy + height / 2
 		}
 	});
-	if (beside !== undefined) {
-		// Beside the dot: the four sides in reading order, then the four
-		// corners, right-hand ones first. A corner's nearest point keeps the
-		// same distance from the dot as a side's does.
-		const x = beside + width / 2;
-		const y = beside + height / 2;
-		const d = beside * Math.SQRT1_2;
-		const cx = d + width / 2;
-		const cy = d + height / 2;
-		return [
-			at(x, 0),
-			at(-x, 0),
-			at(0, -y),
-			at(0, y),
-			at(cx, -cy),
-			at(cx, cy),
-			at(-cx, -cy),
-			at(-cx, cy)
-		];
-	}
+	if (sideOffsets.length)
+		return sideOffsets.flatMap((beside) => {
+			// Beside the anchor: the four sides in reading order, then the four
+			// corners, right-hand ones first. A corner's nearest point keeps the
+			// same distance from the dot as a side's does.
+			const x = beside + width / 2;
+			const y = beside + height / 2;
+			const d = beside * Math.SQRT1_2;
+			const cx = d + width / 2;
+			const cy = d + height / 2;
+			return [
+				at(x, 0),
+				at(-x, 0),
+				at(0, -y),
+				at(0, y),
+				at(cx, -cy),
+				at(cx, cy),
+				at(-cx, -cy),
+				at(-cx, cy)
+			];
+		});
 	// On the place itself, or one line off it if that is taken. Any further
 	// and the name would start to look like it belongs to the neighbour.
 	const line = height + GAP_PX;
@@ -379,7 +415,8 @@ function candidatesFor(
 /** The labels of one map container, as the collision pass sees them. */
 function readLabels(
 	popups: HTMLElement[],
-	placeOf: (label: MovableLabel) => Dot | undefined
+	placeOf: (label: MovableLabel) => Dot | undefined,
+	riverMap: boolean
 ): (LabelPlacement & { registered?: RegisteredLabel })[] {
 	return popups.map((popup) => {
 		const registered = registry.get(popup);
@@ -405,7 +442,16 @@ function readLabels(
 			// its place.
 			priority: magnified ? Infinity : Number.isFinite(priority) ? priority : 0,
 			candidates: registered
-				? candidatesFor(anchor, width, height, registered.beside)
+				? candidatesFor(
+						anchor,
+						width,
+						height,
+						riverMap && popup.classList.contains('geoclick-region-name')
+							? RIVER_LABEL_OFFSETS_PX
+							: registered.beside === undefined
+								? []
+								: [registered.beside]
+					)
 				: [{ offset: [0, 0] as [number, number], rect }],
 			current: registered?.current,
 			registered
@@ -422,6 +468,7 @@ export interface CollisionGeometry {
 	dots?: () => Dot[];
 	/** Where a place is on screen, so a label's anchor needn't come from the DOM. */
 	project?: (lngLat: [number, number]) => Dot;
+	riverCourses?: number[][][];
 }
 
 /** Everything that can move, add or resize a label, coalesced into one pass. */
@@ -439,7 +486,7 @@ type CollisionMap = {
 export function enableLabelCollision(
 	map: CollisionMap,
 	container: HTMLElement,
-	{ dots = () => [], project }: CollisionGeometry = {}
+	{ dots = () => [], project, riverCourses }: CollisionGeometry = {}
 ): () => void {
 	let frame = 0;
 	// Between a 'move' and its 'moveend'. Only then does a name get the stay
@@ -461,15 +508,23 @@ export function enableLabelCollision(
 			top: r.top + bounds.top,
 			bottom: r.bottom + bounds.top
 		}));
-		const labels = readLabels(popups, (label) => {
-			const place = project && label.getLngLat?.();
-			return place ? onPage(project([place.lng, place.lat])) : undefined;
-		});
+		const labels = readLabels(
+			popups,
+			(label) => {
+				const place = project && label.getLngLat?.();
+				return place ? onPage(project([place.lng, place.lat])) : undefined;
+			},
+			!!riverCourses
+		);
+		const courses =
+			project &&
+			riverCourses?.map((course) => course.map(([lng, lat]) => onPage(project([lng, lat]))));
 		if (!moving) for (const label of labels) label.current = undefined;
 		const placements = choosePlacements(labels, {
 			bounds,
 			dots: dots().map(onPage),
-			obstacles
+			obstacles,
+			coversRiver: courses ? (rect) => courseThrough(rect, courses) : undefined
 		});
 		popups.forEach((popup, index) => {
 			const { visible, offset, index: chosen } = placements[index];

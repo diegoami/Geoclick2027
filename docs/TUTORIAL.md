@@ -299,12 +299,10 @@ Touch:
 
 ### Starting
 
-- **Tutorial button:** on the home page, in the header next to the language
-  switcher; on every map screen, in the map bar next to the language
-  switcher. The tab row is already full at phone width (FT-13), so it's not
-  a sixth tab. Label: "Tutorial".
-- Starting from a map screen goes to the home page first and shows the
-  intro.
+- **Start the tutorial** is at the top of the manual, which opens via the
+  home toolbar question mark. Map screens also have a **Tutorial** button
+  in Settings.
+- Starting from the manual or a map screen opens the intro on the home page.
 - Pressing the button while a tutorial is running brings back the current
   card (it's the same as Resume when paused).
 
@@ -438,7 +436,7 @@ this at FT-09's review, 2026-09-14.
 
 | Anchor | Element | Notes |
 |---|---|---|
-| `tutorial-button` | the Tutorial button | the start screen's toolbar (an icon, FT-82) and MapNav (the pill) |
+| `tutorial-button` | the Tutorial button | MapNav Settings |
 | `picker-europe` (any `picker-<continent>`) | a continent's name on the start screen's world map | a MapLibre marker, set by WorldPicker |
 | `picker-italy` | a ring over Italy on the Europe view | only while a tutorial runs; `pointer-events: none` |
 | `home-map-card` | the row whose list holds `italy-regions`, in the map's panel or the list | not the Favourites/Recent copies |

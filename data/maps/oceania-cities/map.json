@@ -1,0 +1,597 @@
+{
+	"id": "oceania-cities",
+	"name": "Oceania — Cities",
+	"country": "Oceania",
+	"wrapLongitude": true,
+	"attribution": "Natural Earth (public domain), https://www.naturalearthdata.com; Yaren coordinates: Wikidata (CC0), https://www.wikidata.org/wiki/Q31026; Yaren district population: Nauru 2021 census, https://stats.gov.nr/",
+	"placesSource": "data/places/oceania-cities.geojson",
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "koror",
+			"name": "Koror",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Palau",
+			"centroid": [
+				134.4695009,
+				7.3452264
+			],
+			"bbox": [
+				134.4695009,
+				7.3452264,
+				134.4695009,
+				7.3452264
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "majuro",
+			"name": "Majuro",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Marshall Islands",
+			"centroid": [
+				171.3800002,
+				7.1030043
+			],
+			"bbox": [
+				171.3800002,
+				7.1030043,
+				171.3800002,
+				7.1030043
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "palikir",
+			"name": "Palikir",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Federated States of Micronesia",
+			"centroid": [
+				158.1499743,
+				6.9166437
+			],
+			"bbox": [
+				158.1499743,
+				6.9166437,
+				158.1499743,
+				6.9166437
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "tarawa",
+			"name": "Tarawa",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Kiribati",
+			"centroid": [
+				173.0175708,
+				1.3381875
+			],
+			"bbox": [
+				173.0175708,
+				1.3381875,
+				173.0175708,
+				1.3381875
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "yaren",
+			"name": "Yaren",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Nauru",
+			"centroid": [
+				166.920867,
+				-0.5477
+			],
+			"bbox": [
+				166.920867,
+				-0.5477,
+				166.920867,
+				-0.5477
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "lae",
+			"name": "Lae",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Papua New Guinea",
+			"centroid": [
+				146.9900354,
+				-6.7329883
+			],
+			"bbox": [
+				146.9900354,
+				-6.7329883,
+				146.9900354,
+				-6.7329883
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "funafuti",
+			"name": "Funafuti",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Tuvalu",
+			"centroid": [
+				179.2166471,
+				-8.516652
+			],
+			"bbox": [
+				179.2166471,
+				-8.516652,
+				179.2166471,
+				-8.516652
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "honiara",
+			"name": "Honiara",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Solomon Islands",
+			"centroid": [
+				159.9497657,
+				-9.4379943
+			],
+			"bbox": [
+				159.9497657,
+				-9.4379943,
+				159.9497657,
+				-9.4379943
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "port-moresby",
+			"name": "Port Moresby",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Papua New Guinea",
+			"centroid": [
+				147.1925036,
+				-9.4647078
+			],
+			"bbox": [
+				147.1925036,
+				-9.4647078,
+				147.1925036,
+				-9.4647078
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "apia",
+			"name": "Apia",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Samoa",
+			"centroid": [
+				-171.76859897688345,
+				-13.835714958212938
+			],
+			"bbox": [
+				-171.76859897688345,
+				-13.835714958212938,
+				-171.76859897688345,
+				-13.835714958212938
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "lautoka",
+			"name": "Lautoka",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Fiji",
+			"centroid": [
+				177.4666247,
+				-17.6160966
+			],
+			"bbox": [
+				177.4666247,
+				-17.6160966,
+				177.4666247,
+				-17.6160966
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "port-vila",
+			"name": "Port Vila",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Vanuatu",
+			"centroid": [
+				168.3166406,
+				-17.7333504
+			],
+			"bbox": [
+				168.3166406,
+				-17.7333504,
+				168.3166406,
+				-17.7333504
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "suva",
+			"name": "Suva",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Fiji",
+			"centroid": [
+				178.4417073,
+				-18.1330159
+			],
+			"bbox": [
+				178.4417073,
+				-18.1330159,
+				178.4417073,
+				-18.1330159
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "nuku-alofa",
+			"name": "Nuku'alofa",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Tonga",
+			"names": {
+				"it": "Nukuʻalofa",
+				"de": "Nukuʻalofa"
+			},
+			"centroid": [
+				-175.2205645,
+				-21.1385124
+			],
+			"bbox": [
+				-175.2205645,
+				-21.1385124,
+				-175.2205645,
+				-21.1385124
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "brisbane",
+			"name": "Brisbane",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Australia",
+			"centroid": [
+				153.0331469,
+				-27.453085
+			],
+			"bbox": [
+				153.0331469,
+				-27.453085,
+				153.0331469,
+				-27.453085
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "gold-coast",
+			"name": "Gold Coast",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Australia",
+			"centroid": [
+				153.4482458,
+				-28.0815043
+			],
+			"bbox": [
+				153.4482458,
+				-28.0815043,
+				153.4482458,
+				-28.0815043
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "perth",
+			"name": "Perth",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Australia",
+			"centroid": [
+				115.8380529,
+				-31.9530688
+			],
+			"bbox": [
+				115.8380529,
+				-31.9530688,
+				115.8380529,
+				-31.9530688
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "newcastle",
+			"name": "Newcastle",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Australia",
+			"centroid": [
+				151.77024927411264,
+				-32.929507722655686
+			],
+			"bbox": [
+				151.77024927411264,
+				-32.929507722655686,
+				151.77024927411264,
+				-32.929507722655686
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "sydney",
+			"name": "Sydney",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Australia",
+			"centroid": [
+				151.2125477744749,
+				-33.87137339218338
+			],
+			"bbox": [
+				151.2125477744749,
+				-33.87137339218338,
+				151.2125477744749,
+				-33.87137339218338
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "adelaide",
+			"name": "Adelaide",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Australia",
+			"centroid": [
+				138.598059,
+				-34.9330419
+			],
+			"bbox": [
+				138.598059,
+				-34.9330419,
+				138.598059,
+				-34.9330419
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "canberra",
+			"name": "Canberra",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Australia",
+			"centroid": [
+				149.1290262,
+				-35.2830285
+			],
+			"bbox": [
+				149.1290262,
+				-35.2830285,
+				149.1290262,
+				-35.2830285
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "auckland",
+			"name": "Auckland",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "New Zealand",
+			"centroid": [
+				174.763027,
+				-36.8480549
+			],
+			"bbox": [
+				174.763027,
+				-36.8480549,
+				174.763027,
+				-36.8480549
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "tauranga",
+			"name": "Tauranga",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "New Zealand",
+			"centroid": [
+				176.1536294,
+				-37.6964164
+			],
+			"bbox": [
+				176.1536294,
+				-37.6964164,
+				176.1536294,
+				-37.6964164
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "hamilton",
+			"name": "Hamilton",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "New Zealand",
+			"centroid": [
+				175.2895781,
+				-37.7782694
+			],
+			"bbox": [
+				175.2895781,
+				-37.7782694,
+				175.2895781,
+				-37.7782694
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "melbourne",
+			"name": "Melbourne",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Australia",
+			"centroid": [
+				144.9730704,
+				-37.8180855
+			],
+			"bbox": [
+				144.9730704,
+				-37.8180855,
+				144.9730704,
+				-37.8180855
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "palmerston-north",
+			"name": "Palmerston North",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "New Zealand",
+			"centroid": [
+				175.6072108,
+				-40.352691
+			],
+			"bbox": [
+				175.6072108,
+				-40.352691,
+				175.6072108,
+				-40.352691
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "wellington",
+			"name": "Wellington",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "New Zealand",
+			"centroid": [
+				174.77720094690068,
+				-41.2920679923151
+			],
+			"bbox": [
+				174.77720094690068,
+				-41.2920679923151,
+				174.77720094690068,
+				-41.2920679923151
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "christchurch",
+			"name": "Christchurch",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "New Zealand",
+			"centroid": [
+				172.6300232,
+				-43.5350216
+			],
+			"bbox": [
+				172.6300232,
+				-43.5350216,
+				172.6300232,
+				-43.5350216
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "dunedin",
+			"name": "Dunedin",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "New Zealand",
+			"centroid": [
+				170.4910157,
+				-45.8854231
+			],
+			"bbox": [
+				170.4910157,
+				-45.8854231,
+				170.4910157,
+				-45.8854231
+			],
+			"colorIndex": 1
+		}
+	],
+	"tourOrder": [
+		"koror",
+		"majuro",
+		"palikir",
+		"tarawa",
+		"yaren",
+		"lae",
+		"funafuti",
+		"honiara",
+		"port-moresby",
+		"apia",
+		"lautoka",
+		"port-vila",
+		"suva",
+		"nuku-alofa",
+		"brisbane",
+		"gold-coast",
+		"perth",
+		"newcastle",
+		"sydney",
+		"adelaide",
+		"canberra",
+		"auckland",
+		"tauranga",
+		"hamilton",
+		"melbourne",
+		"palmerston-north",
+		"wellington",
+		"christchurch",
+		"dunedin"
+	]
+}

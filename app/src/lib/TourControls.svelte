@@ -73,7 +73,7 @@
 		class="control-button"
 		aria-label={t('tour.next')}
 		title={t('tour.next')}
-		disabled={finished}
+		disabled={finished || (!playing && stepIndex + 1 >= stepCount)}
 		onclick={onadvance}
 	>
 		<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

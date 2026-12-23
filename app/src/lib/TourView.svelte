@@ -44,7 +44,8 @@
 	let tour = $state<Tour | undefined>(undefined);
 	let error = $state<string | undefined>(undefined);
 	let stepIndex = $state(0);
-	let playing = $state(false);
+	let playing = $state(true);
+	let mapReady = false;
 	let finished = $state(false);
 	let speed = $state(1);
 
@@ -86,6 +87,10 @@
 	}
 
 	function showStep(index: number) {
+		if (!mapReady) {
+			stepIndex = index;
+			return;
+		}
 		if (!map || !mapDef || !tour) return;
 		const step = tour.steps[index];
 		if (!step) return;
@@ -150,11 +155,18 @@
 		scheduleAdvance(step.dwellMs);
 	}
 
+	function cancelAdvance() {
+		clearTimeout(advanceTimer);
+		advanceTimer = undefined;
+	}
+
 	function scheduleAdvance(dwellMs: number) {
-		if (advanceTimer) clearTimeout(advanceTimer);
-		if (playing) {
-			advanceTimer = setTimeout(() => advance(), dwellMs / speed);
-		}
+		cancelAdvance();
+		if (!playing || !mapReady) return;
+		advanceTimer = setTimeout(() => {
+			advanceTimer = undefined;
+			if (playing) advance();
+		}, dwellMs / speed);
 	}
 
 	function setSpeed(newSpeed: number) {
@@ -171,6 +183,8 @@
 	function advance() {
 		if (!tour) return;
 		if (stepIndex + 1 >= tour.steps.length) {
+			if (!playing) return;
+			cancelAdvance();
 			finished = true;
 			playing = false;
 			return;
@@ -190,7 +204,7 @@
 		}
 		playing = !playing;
 		if (playing) showStep(stepIndex);
-		else if (advanceTimer) clearTimeout(advanceTimer);
+		else cancelAdvance();
 	}
 
 	// Show or hide the Terrain layer as the preference changes (FT-33). An
@@ -233,8 +247,8 @@
 				stretched = new StretchedNames(map);
 			map.once('load', () => {
 				if (cancelled) return;
-				playing = true;
-				showStep(0);
+				mapReady = true;
+				if (!finished) showStep(stepIndex);
 			});
 		})().catch((e) => {
 			error = e instanceof Error ? e.message : String(e);
@@ -264,7 +278,7 @@
 	});
 
 	onDestroy(() => {
-		if (advanceTimer) clearTimeout(advanceTimer);
+		cancelAdvance();
 		popup?.remove();
 		stretched?.destroy();
 		map?.remove();

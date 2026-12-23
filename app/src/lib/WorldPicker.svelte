@@ -456,13 +456,11 @@
 						tutorialCountryChosen(id);
 						return;
 					}
-					// An ocean click selects the nearest continent view when it is
-					// outside the current continent; otherwise open that continent's map.
+					// An ocean click can select a nearby continent view.
 					if (!e.lngLat) return;
 					const nearestContinent = continentAt(e.lngLat.lng, e.lngLat.lat);
 					if (!nearestContinent) return;
 					if (view === 'world' || nearestContinent !== view) chooseContinent(nearestContinent);
-					else openContinentMap(view);
 				});
 				map.on('mouseenter', 'countries-fill', () => {
 					if (map) map.getCanvas().style.cursor = 'pointer';
@@ -584,11 +582,27 @@
 			<div class="map" bind:this={container}></div>
 		</ChartMapShell>
 		{#if view !== 'world'}
-			<div class="where">
-				<button type="button" class="world" onclick={() => setPickerView('world')}>
+			<div class="where" role="group" aria-label={t('picker.continents')}>
+				<button type="button" onclick={() => setPickerView('world')}>
 					← {t('picker.world')}
 				</button>
-				<span class="continent">{continentName(view)}</span>
+				<button type="button" class="continent" onclick={() => openContinentMap(view)}>
+					{continentName(view)}
+				</button>
+				<select
+					aria-label={t('picker.otherContinents')}
+					value=""
+					onchange={(event) => {
+						const select = event.currentTarget;
+						if (select.value) chooseContinent(select.value);
+						select.value = '';
+					}}
+				>
+					<option value="" disabled>{t('picker.otherContinents')}</option>
+					{#each picker?.continents.filter((continent) => continent.id !== view) ?? [] as continent (continent.id)}
+						<option value={continent.id}>{continentName(continent.id)}</option>
+					{/each}
+				</select>
 			</div>
 		{/if}
 	</div>
@@ -673,12 +687,20 @@
 		position: absolute;
 		top: 0.6rem;
 		left: 0.6rem;
+		right: 0.6rem;
 		z-index: 2;
 		display: flex;
+		flex-wrap: wrap;
+		pointer-events: none;
 		align-items: center;
 		gap: 0.5rem;
 	}
-	.world {
+	.where button,
+	.where select {
+		pointer-events: auto;
+		max-width: 100%;
+		min-height: 44px;
+		color: var(--gc-text, #3f3a30);
 		font: inherit;
 		font-size: 0.9rem;
 		padding: 0.35rem 0.75rem;
@@ -686,14 +708,6 @@
 		border: 1px solid var(--gc-border, rgba(17, 24, 21, 0.2));
 		background: var(--gc-surface, rgba(255, 255, 255, 0.95));
 		cursor: pointer;
-	}
-	.continent {
-		font-family: Georgia, 'Times New Roman', serif;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--gc-text, #3f3a30);
-		text-shadow: 0 0 3px var(--gc-halo, #fff);
 	}
 	:global(.picker-continent) {
 		font-family: Georgia, 'Times New Roman', serif;

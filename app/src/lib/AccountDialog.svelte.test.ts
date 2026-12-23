@@ -58,7 +58,7 @@ describe('visible account entry and independent dialog', () => {
 			switchDisabled: false,
 			onView: () => {},
 			isApp: false,
-			myMapsCount: 0
+			favouriteCount: 0
 		});
 		const map = await render(MapNav, { mapId: 'italy-regions', mapName: 'Italy', active: 'quiz' });
 		const page = await render(PageBar, { title: 'About' });

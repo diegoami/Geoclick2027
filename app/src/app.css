@@ -245,6 +245,19 @@
 		0 0 2px var(--gc-halo, rgba(255, 255, 255, 0.9)),
 		0 0 3px var(--gc-halo, rgba(255, 255, 255, 0.8));
 }
+/* Rivers use stronger ink and a small halo; placement prefers clear space beside the course. */
+.geoclick-river-map
+	:is(.geoclick-retention, .geoclick-solved-popup, .geoclick-popup).geoclick-region-name
+	.maplibregl-popup-content {
+	color: var(--gc-river-ink, #103f68);
+	font-weight: 700;
+	text-shadow:
+		0 0 2px var(--gc-halo, #fff),
+		0 0 4px var(--gc-halo, #fff);
+}
+html[data-scheme='contrast'] .geoclick-river-map {
+	--gc-river-ink: #fff;
+}
 .geoclick-retention.geoclick-region-name.retention-asked .maplibregl-popup-content {
 	background: none;
 	color: var(--gc-map-asked, rgb(150, 85, 20));

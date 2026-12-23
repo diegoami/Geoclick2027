@@ -122,7 +122,7 @@ Geoclick is a game for learning geography: where a country's regions, states
 or provinces are, where its main towns and cities are, and where the countries
 and capitals of a continent are.
 
-- **221 maps across 81 countries and the six continents.** Most countries have
+- **237 maps across 81 countries and the six continents.** Most countries have
   two maps: its regions (called states, provinces, prefectures or districts,
   depending on the country) and its larger towns. Some also have finer, more
   detailed maps. See [The maps](#20-the-maps).
@@ -185,7 +185,7 @@ The Android app fills the phone screen, under the phone's own status bar:
   between **Learn**, **Overview**, **Quiz** and **Tour** for that map, or goes
   back to the start screen (**Maps**).
 - **My maps** (your favourites and recent maps) and **About** open from the
-  start screen's toolbar; the **user manual** opens from About.
+  start screen's toolbar; the **user manual** opens via **?** or from About.
 - The **tutorial** can be started from the start screen or from any map screen,
   and it takes you through the main screens in turn.
 
@@ -206,10 +206,10 @@ and a screen reader reads it:
 - **Map / List**, two icons side by side: the world map with its panel, or the
   list of every map. Your choice is kept;
 - **★ My maps**: your favourites and recent maps, on a page of their own, with
-  a number on the star saying how many there are (see
+  a number on the star showing how many maps you have marked as favourites (see
   [My maps](#14-my-maps-favourites-and-recent));
 - **EN**: the language (see [Languages](#16-languages));
-- **?**: starts the [tutorial](#15-the-tutorial);
+- **?** opens this manual. **Start the tutorial** is at the top;
 - **ⓘ About**: what Geoclick is, the version, the credits, the link to this
   manual, and in the web version the link to download the apps;
 - **Exit**: closes the app, in the Windows and Android apps only.
@@ -221,8 +221,10 @@ when reporting a problem.
 ### Choosing a map on the world map
 
 - Tap a **continent**, or the sea near it, to enter it: the panel then lists
-  that continent's countries. Tap the sea nearest the continent you are in to
-  open its **Countries** map.
+  that continent's countries. The controls above the map let you return to
+  **World**, open the current continent's **Countries** map by pressing its
+  name, or switch views with **Other continents**. You can also tap the sea
+  near another continent to switch to its view.
 - Tap a **country's name** on the map to open its main map straight away, on
   Learn. A country with no map of its own tells you so.
 - In the panel, every row has a **map-type menu** on its right (Countries,
@@ -693,6 +695,8 @@ back one stop, the play/pause button starts or stops the tour (when the tour is
 over it becomes a circular arrow that replays it from the beginning), and the
 right arrow skips to the next stop. Previous and next are disabled at the
 beginning and end. Each icon has an accessible name (and a tooltip on hover).
+While paused, use the arrows to visit stops manually. The tour stays paused until you press **Play**.
+
 When the tour is over, a **Try the quiz** button appears next to the replay
 button and opens the map's quiz.
 
@@ -803,7 +807,8 @@ is paused, that map behaves normally and records your progress.
 
 ### Starting it
 
-- the **Tutorial** button (or the **?** in the start screen's toolbar); or
+- **Start the tutorial** at the top of the manual, which opens via **?**;
+- the **Tutorial** button in map Settings; or
 - **Start the tutorial** on the first-visit box.
 
 It opens with a welcome card:
@@ -994,10 +999,12 @@ language; use its contents links to jump to a topic.
 
 ## 20. The maps
 
-221 maps across 81 countries and the six continents.
+237 maps across 81 countries and the six continents.
 
-- **Continents.** Each continent has a **Countries** map and a **Capitals** map.
-  Europe's cities also come in five parts (north, south, east, west and centre).
+- **Continents.** Each continent has **Countries**, **Capitals**, **Cities**, and
+  **Rivers**. **Cities** covers the entire continent. The optional regional city
+  maps appear under the detailed maps, including Europe's north, south, east,
+  west and centre.
 - **Countries.** 81 country groups have maps of their own:
   Algeria, Angola, Argentina, Australia, Austria, Bangladesh, Belgium, Bolivia,
   Brazil, Bulgaria, Canada, Chile, China, Colombia, Congo-Kinshasa, Costa Rica,
@@ -1114,7 +1121,7 @@ browser or app, device, and a screenshot when reporting it through the
 | Study a missed answer | Revise on the results panel |
 | Hide / restore map controls | Eye button on the right |
 | End the tutorial | Exit tutorial or Escape |
-| Open help | Maps → About → User manual |
+| Open help | Maps → ? |
 
 ## 22. Glossary
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { areaShares, chooseVisible, choosePlacements } from './labelCollision';
+import { areaShares, chooseVisible, choosePlacements, courseThrough } from './labelCollision';
 import type { Target } from './mapDefinition';
 
 const rect = (left: number, top: number, width = 60, height = 18) => ({
@@ -187,6 +187,30 @@ describe('choosePlacements, best fit (FT-63)', () => {
 		const placements = choosePlacements([neighbour(4), { priority: 1, candidates: [right, left] }]);
 		// The right-hand spot was free, but 4 px from the next name.
 		expect(placements[1]).toMatchObject({ visible: true, index: 1 });
+	});
+
+	it('takes a clear spot beside a river segment without hiding the name', () => {
+		const courses = [
+			[
+				{ x: 100, y: 100 },
+				{ x: 250, y: 100 }
+			]
+		];
+		const layout = choosePlacements([{ priority: Infinity, candidates: [right, left] }], {
+			coversRiver: (rect) => courseThrough(rect, courses)
+		});
+		expect(layout[0]).toMatchObject({ visible: true, index: 1 });
+	});
+
+	it('distinguishes a diagonal course from its bounding box', () => {
+		const courses = [
+			[
+				{ x: 0, y: 0 },
+				{ x: 200, y: 200 }
+			]
+		];
+		expect(courseThrough(spot(0, 0).rect, courses)).toBe(true);
+		expect(courseThrough(spot(0, -70).rect, courses)).toBe(false);
 	});
 
 	it("keeps a name off another town's dot", () => {

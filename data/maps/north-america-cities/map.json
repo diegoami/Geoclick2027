@@ -1,0 +1,1018 @@
+{
+	"id": "north-america-cities",
+	"name": "North America — Cities",
+	"country": "North America",
+	"attribution": "Natural Earth (public domain), https://www.naturalearthdata.com",
+	"placesSource": "data/places/north-america-cities.geojson",
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "edmonton",
+			"name": "Edmonton",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"centroid": [
+				-113.5019278,
+				53.5519705
+			],
+			"bbox": [
+				-113.5019278,
+				53.5519705,
+				-113.5019278,
+				53.5519705
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "calgary",
+			"name": "Calgary",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"centroid": [
+				-114.0819441,
+				51.0849376
+			],
+			"bbox": [
+				-114.0819441,
+				51.0849376,
+				-114.0819441,
+				51.0849376
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "winnipeg",
+			"name": "Winnipeg",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"centroid": [
+				-97.1659919,
+				49.8829875
+			],
+			"bbox": [
+				-97.1659919,
+				49.8829875,
+				-97.1659919,
+				49.8829875
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "vancouver",
+			"name": "Vancouver",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"centroid": [
+				-123.1235901,
+				49.2753624
+			],
+			"bbox": [
+				-123.1235901,
+				49.2753624,
+				-123.1235901,
+				49.2753624
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "quebec",
+			"name": "Québec",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"names": {
+				"en": "Quebec City"
+			},
+			"centroid": [
+				-71.2456102,
+				46.8399691
+			],
+			"bbox": [
+				-71.2456102,
+				46.8399691,
+				-71.2456102,
+				46.8399691
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "montreal",
+			"name": "Montréal",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"names": {
+				"en": "Montreal",
+				"de": "Montreal"
+			},
+			"centroid": [
+				-73.5852428,
+				45.5019451
+			],
+			"bbox": [
+				-73.5852428,
+				45.5019451,
+				-73.5852428,
+				45.5019451
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "ottawa",
+			"name": "Ottawa",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"centroid": [
+				-75.7019612,
+				45.4186427
+			],
+			"bbox": [
+				-75.7019612,
+				45.4186427,
+				-75.7019612,
+				45.4186427
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "toronto",
+			"name": "Toronto",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"centroid": [
+				-79.38945855491194,
+				43.66464454743429
+			],
+			"bbox": [
+				-79.38945855491194,
+				43.66464454743429,
+				-79.38945855491194,
+				43.66464454743429
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "kitchener",
+			"name": "Kitchener",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Canada",
+			"centroid": [
+				-80.5000066,
+				43.4499951
+			],
+			"bbox": [
+				-80.5000066,
+				43.4499951,
+				-80.5000066,
+				43.4499951
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "boston",
+			"name": "Boston",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"centroid": [
+				-71.0719595,
+				42.331906
+			],
+			"bbox": [
+				-71.0719595,
+				42.331906,
+				-71.0719595,
+				42.331906
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "chicago",
+			"name": "Chicago",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"centroid": [
+				-87.63523655322338,
+				41.847961283364114
+			],
+			"bbox": [
+				-87.63523655322338,
+				41.847961283364114,
+				-87.63523655322338,
+				41.847961283364114
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "new-york",
+			"name": "New York",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"names": {
+				"en": "New York City",
+				"de": "New York City"
+			},
+			"centroid": [
+				-73.99571754361698,
+				40.72156174972766
+			],
+			"bbox": [
+				-73.99571754361698,
+				40.72156174972766,
+				-73.99571754361698,
+				40.72156174972766
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "philadelphia",
+			"name": "Philadelphia",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"names": {
+				"it": "Filadelfia"
+			},
+			"centroid": [
+				-75.1798412402816,
+				39.94594243742075
+			],
+			"bbox": [
+				-75.1798412402816,
+				39.94594243742075,
+				-75.1798412402816,
+				39.94594243742075
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "los-angeles",
+			"name": "Los Angeles",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"centroid": [
+				-118.23198647223317,
+				34.049219260337075
+			],
+			"bbox": [
+				-118.23198647223317,
+				34.049219260337075,
+				-118.23198647223317,
+				34.049219260337075
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "atlanta",
+			"name": "Atlanta",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"centroid": [
+				-84.36764186571386,
+				33.73945728378348
+			],
+			"bbox": [
+				-84.36764186571386,
+				33.73945728378348,
+				-84.36764186571386,
+				33.73945728378348
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "dallas",
+			"name": "Dallas",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"centroid": [
+				-96.79468722529398,
+				32.771958135439206
+			],
+			"bbox": [
+				-96.79468722529398,
+				32.771958135439206,
+				-96.79468722529398,
+				32.771958135439206
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "ciudad-juarez",
+			"name": "Ciudad Juárez",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"centroid": [
+				-106.4919939,
+				31.6923229
+			],
+			"bbox": [
+				-106.4919939,
+				31.6923229,
+				-106.4919939,
+				31.6923229
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "houston",
+			"name": "Houston",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"centroid": [
+				-95.34843625672217,
+				29.741272831862542
+			],
+			"bbox": [
+				-95.34843625672217,
+				29.741272831862542,
+				-95.34843625672217,
+				29.741272831862542
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "miami",
+			"name": "Miami",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "United States of America",
+			"centroid": [
+				-80.2260519,
+				25.7895566
+			],
+			"bbox": [
+				-80.2260519,
+				25.7895566,
+				-80.2260519,
+				25.7895566
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "monterrey",
+			"name": "Monterrey",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"centroid": [
+				-100.3319306,
+				25.671941
+			],
+			"bbox": [
+				-100.3319306,
+				25.671941,
+				-100.3319306,
+				25.671941
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "torreon",
+			"name": "Torreón",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"centroid": [
+				-103.4219487,
+				25.5719988
+			],
+			"bbox": [
+				-103.4219487,
+				25.5719988,
+				-103.4219487,
+				25.5719988
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "nassau",
+			"name": "Nassau",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "The Bahamas",
+			"centroid": [
+				-77.3500438,
+				25.0833901
+			],
+			"bbox": [
+				-77.3500438,
+				25.0833901,
+				-77.3500438,
+				25.0833901
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "havana",
+			"name": "Havana",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Cuba",
+			"names": {
+				"it": "L'Avana",
+				"de": "Havanna"
+			},
+			"centroid": [
+				-82.366128,
+				23.1339047
+			],
+			"bbox": [
+				-82.366128,
+				23.1339047,
+				-82.366128,
+				23.1339047
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "santa-clara",
+			"name": "Santa Clara",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Cuba",
+			"centroid": [
+				-79.9666541,
+				22.4000139
+			],
+			"bbox": [
+				-79.9666541,
+				22.4000139,
+				-79.9666541,
+				22.4000139
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "san-luis-potosi",
+			"name": "San Luis Potosí",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"centroid": [
+				-101.0019414,
+				22.1719221
+			],
+			"bbox": [
+				-101.0019414,
+				22.1719221,
+				-101.0019414,
+				22.1719221
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "camaguey",
+			"name": "Camagüey",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Cuba",
+			"centroid": [
+				-77.9169342,
+				21.3808254
+			],
+			"bbox": [
+				-77.9169342,
+				21.3808254,
+				-77.9169342,
+				21.3808254
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "leon",
+			"name": "León",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"names": {
+				"en": "León de Los Aldama"
+			},
+			"centroid": [
+				-101.7019762,
+				21.1519327
+			],
+			"bbox": [
+				-101.7019762,
+				21.1519327,
+				-101.7019762,
+				21.1519327
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "merida",
+			"name": "Mérida",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"centroid": [
+				-89.6185794,
+				20.9685847
+			],
+			"bbox": [
+				-89.6185794,
+				20.9685847,
+				-89.6185794,
+				20.9685847
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "holguin",
+			"name": "Holguín",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Cuba",
+			"centroid": [
+				-76.2630559,
+				20.887238
+			],
+			"bbox": [
+				-76.2630559,
+				20.887238,
+				-76.2630559,
+				20.887238
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "guadalajara",
+			"name": "Guadalajara",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"centroid": [
+				-103.3319801,
+				20.671962
+			],
+			"bbox": [
+				-103.3319801,
+				20.671962,
+				-103.3319801,
+				20.671962
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "guantanamo",
+			"name": "Guantánamo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Cuba",
+			"centroid": [
+				-75.2061436,
+				20.1452936
+			],
+			"bbox": [
+				-75.2061436,
+				20.1452936,
+				-75.2061436,
+				20.1452936
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "santiago-de-cuba",
+			"name": "Santiago de Cuba",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Cuba",
+			"names": {
+				"it": "Santiago di Cuba"
+			},
+			"centroid": [
+				-75.8213257,
+				20.0250167
+			],
+			"bbox": [
+				-75.8213257,
+				20.0250167,
+				-75.8213257,
+				20.0250167
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "cap-haitien",
+			"name": "Cap-Haïtien",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Haiti",
+			"centroid": [
+				-72.212516,
+				19.7592224
+			],
+			"bbox": [
+				-72.212516,
+				19.7592224,
+				-72.212516,
+				19.7592224
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "santiago",
+			"name": "Santiago",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Dominican Republic",
+			"names": {
+				"en": "Santiago de los Caballeros",
+				"it": "Santiago de los Caballeros",
+				"de": "Santiago de los Caballeros"
+			},
+			"centroid": [
+				-70.6700122,
+				19.50001
+			],
+			"bbox": [
+				-70.6700122,
+				19.50001,
+				-70.6700122,
+				19.50001
+			],
+			"colorIndex": 1
+		},
+		{
+			"id": "ciudad-de-mexico",
+			"name": "Ciudad de México",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"names": {
+				"en": "Mexico City",
+				"it": "Città del Messico",
+				"de": "Mexiko-Stadt"
+			},
+			"centroid": [
+				-99.1329341,
+				19.4443883
+			],
+			"bbox": [
+				-99.1329341,
+				19.4443883,
+				-99.1329341,
+				19.4443883
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "puebla",
+			"name": "Puebla",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Mexico",
+			"names": {
+				"en": "Puebla City",
+				"it": "Puebla de Zaragoza"
+			},
+			"centroid": [
+				-98.20373725542488,
+				19.032593839016364
+			],
+			"bbox": [
+				-98.20373725542488,
+				19.032593839016364,
+				-98.20373725542488,
+				19.032593839016364
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "port-au-prince",
+			"name": "Port-au-Prince",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Haiti",
+			"centroid": [
+				-72.3379804,
+				18.5429705
+			],
+			"bbox": [
+				-72.3379804,
+				18.5429705,
+				-72.3379804,
+				18.5429705
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "santo-domingo",
+			"name": "Santo Domingo",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Dominican Republic",
+			"centroid": [
+				-69.92974231579055,
+				18.470745058048376
+			],
+			"bbox": [
+				-69.92974231579055,
+				18.470745058048376,
+				-69.92974231579055,
+				18.470745058048376
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "kingston",
+			"name": "Kingston",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Jamaica",
+			"centroid": [
+				-76.7674337,
+				17.9770766
+			],
+			"bbox": [
+				-76.7674337,
+				17.9770766,
+				-76.7674337,
+				17.9770766
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "san-pedro-sula",
+			"name": "San Pedro Sula",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Honduras",
+			"centroid": [
+				-88.0299862,
+				15.5000216
+			],
+			"bbox": [
+				-88.0299862,
+				15.5000216,
+				-88.0299862,
+				15.5000216
+			],
+			"colorIndex": 4
+		},
+		{
+			"id": "quetzaltenango",
+			"name": "Quetzaltenango",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Guatemala",
+			"centroid": [
+				-91.5200057,
+				14.8299591
+			],
+			"bbox": [
+				-91.5200057,
+				14.8299591,
+				-91.5200057,
+				14.8299591
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "guatemala-city",
+			"name": "Guatemala City",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Guatemala",
+			"names": {
+				"it": "Città del Guatemala",
+				"de": "Guatemala-Stadt"
+			},
+			"centroid": [
+				-90.5289114,
+				14.6230805
+			],
+			"bbox": [
+				-90.5289114,
+				14.6230805,
+				-90.5289114,
+				14.6230805
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "tegucigalpa",
+			"name": "Tegucigalpa",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Honduras",
+			"centroid": [
+				-87.2194752,
+				14.1039908
+			],
+			"bbox": [
+				-87.2194752,
+				14.1039908,
+				-87.2194752,
+				14.1039908
+			],
+			"colorIndex": 5
+		},
+		{
+			"id": "san-salvador",
+			"name": "San Salvador",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "El Salvador",
+			"centroid": [
+				-89.2155758045276,
+				13.703280259193864
+			],
+			"bbox": [
+				-89.2155758045276,
+				13.703280259193864,
+				-89.2155758045276,
+				13.703280259193864
+			],
+			"colorIndex": 3
+		},
+		{
+			"id": "managua",
+			"name": "Managua",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Nicaragua",
+			"centroid": [
+				-86.2704375,
+				12.1549624
+			],
+			"bbox": [
+				-86.2704375,
+				12.1549624,
+				-86.2704375,
+				12.1549624
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "port-of-spain",
+			"name": "Port-of-Spain",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Trinidad and Tobago",
+			"centroid": [
+				-61.5170309,
+				10.6519971
+			],
+			"bbox": [
+				-61.5170309,
+				10.6519971,
+				-61.5170309,
+				10.6519971
+			],
+			"colorIndex": 2
+		},
+		{
+			"id": "san-jose",
+			"name": "San José",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Costa Rica",
+			"centroid": [
+				-84.07881396964633,
+				9.930370727948475
+			],
+			"bbox": [
+				-84.07881396964633,
+				9.930370727948475,
+				-84.07881396964633,
+				9.930370727948475
+			],
+			"colorIndex": 0
+		},
+		{
+			"id": "panama-city",
+			"name": "Panama City",
+			"type": "city",
+			"tier": 1,
+			"aliases": [],
+			"country": "Panama",
+			"names": {
+				"it": "Panama",
+				"de": "Panama-Stadt"
+			},
+			"centroid": [
+				-79.534983,
+				8.969963
+			],
+			"bbox": [
+				-79.534983,
+				8.969963,
+				-79.534983,
+				8.969963
+			],
+			"colorIndex": 1
+		}
+	],
+	"tourOrder": [
+		"edmonton",
+		"calgary",
+		"winnipeg",
+		"vancouver",
+		"quebec",
+		"montreal",
+		"ottawa",
+		"toronto",
+		"kitchener",
+		"boston",
+		"chicago",
+		"new-york",
+		"philadelphia",
+		"los-angeles",
+		"atlanta",
+		"dallas",
+		"ciudad-juarez",
+		"houston",
+		"miami",
+		"monterrey",
+		"torreon",
+		"nassau",
+		"havana",
+		"santa-clara",
+		"san-luis-potosi",
+		"camaguey",
+		"leon",
+		"merida",
+		"holguin",
+		"guadalajara",
+		"guantanamo",
+		"santiago-de-cuba",
+		"cap-haitien",
+		"santiago",
+		"ciudad-de-mexico",
+		"puebla",
+		"port-au-prince",
+		"santo-domingo",
+		"kingston",
+		"san-pedro-sula",
+		"quetzaltenango",
+		"guatemala-city",
+		"tegucigalpa",
+		"san-salvador",
+		"managua",
+		"port-of-spain",
+		"san-jose",
+		"panama-city"
+	]
+}

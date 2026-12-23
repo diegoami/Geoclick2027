@@ -400,7 +400,37 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 		expect(gotoMock).not.toHaveBeenCalled();
 	});
 
-	it('ocean clicks switch to a nearer continent view or open the current continent map', async () => {
+	it('opens the current continent map and lets the player switch continent or return to World', async () => {
+		setPickerView('europe');
+		const screen = await render(WorldPicker, {
+			groups: [
+				{
+					country: 'Europe',
+					pickerId: 'europe',
+					maps: [{ id: 'europe-countries', label: 'Countries' }]
+				}
+			],
+			masteries: {},
+			targetCount: () => 0
+		});
+		await expect.poll(() => fake.state.load !== undefined).toBe(true);
+		fake.state.load!();
+		const navigation = screen.getByRole('group', { name: 'Continents', exact: true });
+		const current = navigation.getByRole('button', { name: 'Europe', exact: true });
+		await current.click();
+		expect(gotoMock).toHaveBeenLastCalledWith('/map/europe-countries');
+		gotoMock.mockClear();
+		const other = navigation.getByRole('combobox', { name: 'Other continents' });
+		await other.selectOptions('north-america');
+		await expect
+			.element(screen.getByRole('button', { name: 'North America', exact: true }))
+			.toBeVisible();
+		expect(gotoMock).not.toHaveBeenCalled();
+		await screen.getByRole('button', { name: /World/ }).click();
+		await expect.element(other).not.toBeInTheDocument();
+	});
+
+	it('ocean clicks switch continent views without opening the continent map', async () => {
 		setPickerView('world');
 		await render(WorldPicker, {
 			groups: [
@@ -448,7 +478,7 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 			lngLat: { lng: 0, lat: 40 },
 			originalEvent: { target: { closest: () => null } }
 		});
-		expect(gotoMock).toHaveBeenCalledWith('/map/europe-countries');
+		expect(gotoMock).not.toHaveBeenCalled();
 	});
 
 	it('switches continent and reveals the tapped country when clicking across continents', async () => {
