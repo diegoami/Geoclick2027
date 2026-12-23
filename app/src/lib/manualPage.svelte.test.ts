@@ -5,6 +5,7 @@ import About from '../routes/about/+page.svelte';
 import '../app.css';
 import '../appearance.css';
 import { setLanguage } from './i18n.svelte';
+import { dispatch, tutorialRouteChanged, tutorialState } from './tutorial.svelte';
 vi.mock('$app/paths', () => ({ asset: (path: string) => path, resolve: (path: string) => path }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 afterEach(() => {
@@ -12,6 +13,20 @@ afterEach(() => {
 	setLanguage('en');
 });
 describe('the localized offline manual', () => {
+	it('starts the tutorial from the manual', async () => {
+		tutorialRouteChanged('/manual');
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('<h1>Manual</h1>'))
+		);
+		try {
+			const screen = await render(Manual);
+			await screen.getByRole('button', { name: 'Start the tutorial' }).click();
+			expect(tutorialState().status).toBe('running');
+		} finally {
+			dispatch({ type: 'skip' });
+		}
+	});
 	it.each(['en', 'de', 'it'] as const)(
 		'keeps headings, links and code within the page at 300%%: %s',
 		async (language) => {

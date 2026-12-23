@@ -26,7 +26,7 @@ Con **Gioca con le regioni italiane** inizi subito. Se cambi tipo di mappa manti
    **Tour** quando vuoi che il gioco ti presenti i luoghi uno alla volta.
 
 Preferisci un’introduzione guidata? Premi **?** nella schermata iniziale e poi
-**Inizia**. Il tutorial usa l’Italia e mantiene l’esercitazione separata dai
+**Inizia il tutorial** in cima al manuale. Il tutorial usa l’Italia e mantiene l’esercitazione separata dai
 tuoi progressi reali.
 
 ## Indice

@@ -185,7 +185,7 @@ The Android app fills the phone screen, under the phone's own status bar:
   between **Learn**, **Overview**, **Quiz** and **Tour** for that map, or goes
   back to the start screen (**Maps**).
 - **My maps** (your favourites and recent maps) and **About** open from the
-  start screen's toolbar; the **user manual** opens from About.
+  start screen's toolbar; the **user manual** opens via **?** or from About.
 - The **tutorial** can be started from the start screen or from any map screen,
   and it takes you through the main screens in turn.
 
@@ -209,7 +209,7 @@ and a screen reader reads it:
   a number on the star saying how many there are (see
   [My maps](#14-my-maps-favourites-and-recent));
 - **EN**: the language (see [Languages](#16-languages));
-- **?**: starts the [tutorial](#15-the-tutorial);
+- **?** opens this manual. **Start the tutorial** is at the top;
 - **ⓘ About**: what Geoclick is, the version, the credits, the link to this
   manual, and in the web version the link to download the apps;
 - **Exit**: closes the app, in the Windows and Android apps only.
@@ -803,7 +803,8 @@ is paused, that map behaves normally and records your progress.
 
 ### Starting it
 
-- the **Tutorial** button (or the **?** in the start screen's toolbar); or
+- **Start the tutorial** at the top of the manual, which opens via **?**;
+- the **Tutorial** button in map Settings; or
 - **Start the tutorial** on the first-visit box.
 
 It opens with a welcome card:
@@ -1114,7 +1115,7 @@ browser or app, device, and a screenshot when reporting it through the
 | Study a missed answer | Revise on the results panel |
 | Hide / restore map controls | Eye button on the right |
 | End the tutorial | Exit tutorial or Escape |
-| Open help | Maps → About → User manual |
+| Open help | Maps → ? |
 
 ## 22. Glossary
 

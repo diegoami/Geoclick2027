@@ -27,7 +27,7 @@ Mit **Italien spielen — Regionen** geht es direkt los. Beim Kartenwechsel im s
    liegt. Die **Tour** stellt dir die Orte jederzeit einzeln vor.
 
 Du möchtest eine geführte Einführung? Drücke auf der Startseite **?** und dann
-**Los geht's**. Das Tutorial verwendet Italien und hält seine Übung von deinem
+**Tutorial starten** oben im Handbuch. Das Tutorial verwendet Italien und hält seine Übung von deinem
 echten Lernstand getrennt.
 
 ## Inhalt

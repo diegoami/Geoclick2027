@@ -11,7 +11,6 @@
 	import { t } from './i18n.svelte';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import { exitApp } from './platform';
-	import TutorialButton from './TutorialButton.svelte';
 
 	let {
 		showMap,
@@ -82,7 +81,18 @@
 		<LanguageSwitcher />
 		<AccountSyncStatus />
 		<AppearanceButton />
-		<TutorialButton icon />
+		<a
+			class="gc-tool"
+			href={resolve('/manual')}
+			aria-label={t('about.manual')}
+			title={t('about.manual')}
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true"
+				><circle cx="12" cy="12" r="8.5" /><path
+					d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 1.5-1 1.5v.4"
+				/><path d="M12 16.6v.4" /></svg
+			>
+		</a>
 		<a
 			class="gc-tool"
 			href={resolve('/about')}
