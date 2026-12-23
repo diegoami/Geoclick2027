@@ -5,6 +5,14 @@ day-to-day build log and [`DECISIONS.md`](DECISIONS.md) for the reasoning
 behind product/design choices — this file is the release-facing summary,
 one entry per tagged version on `main`.
 
+## v1.4.2 — Clearer names on irregular regions
+
+**More regions show their names directly on the map.**
+
+For players:
+
+- In Overview, 73 more regions now show their names along the map. When a label cannot curve through the whole region, it can follow the largest part with room for the name. On China — Provinces, Hebei now reads across its southern part (#407, #408).
+
 ## v1.4.1 — 2026-12-20 — Two fixes for Rivers maps
 
 **On a Rivers map, a river's name answers a tap, and "Pick the name" keeps to names still to be found.**
