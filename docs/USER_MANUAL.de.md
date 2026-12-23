@@ -10,7 +10,7 @@ Mit **Italien spielen — Regionen** geht es direkt los. Beim Kartenwechsel im s
 
 1. Öffne Geoclick und wechsle zur Liste. Suche nach **Dänemark** und wähle seine
    Karte **Regionen**: fünf Regionen sind ein überschaubarer erster Durchgang.
-2. Die Karte öffnet sich in **Gewusst**. Ohne Quizantworten gibt es dort noch
+2. Die Karte öffnet sich in **Lernen**. Ohne Quizantworten gibt es dort noch
    keine verdienten Namen. Öffne **Übersicht**, um die fünf Namen zu lernen,
    und zoome kleine Beschriftungen heran.
 3. Öffne **Quiz** und lasse **Auf Karte finden** ausgewählt. Klicke oder tippe
@@ -21,9 +21,9 @@ Mit **Italien spielen — Regionen** geht es direkt los. Beim Kartenwechsel im s
    einmal pro Runde abgefragt.
 5. Beende alle fünf Namen, um **Fertig!** und dein Ergebnis zu sehen. Schließe
    die Anzeige mit **×**, wähle dann die vorgeschlagene Karte oder öffne
-   **Gewusst**, um deinen Fortschritt anzusehen.
+   **Lernen**, um deinen Fortschritt anzusehen.
 6. Komme für weitere Runden zurück. Drei richtige Antworten in verschiedenen
-   Runden machen einen neuen Namen zu **Gewusst**, wenn kein Fehler dazwischen
+   Runden machen einen neuen Namen zur höchsten Stufe, wenn kein Fehler dazwischen
    liegt. Die **Tour** stellt dir die Orte jederzeit einzeln vor.
 
 Du möchtest eine geführte Einführung? Drücke auf der Startseite **?** und dann
@@ -38,7 +38,7 @@ echten Lernstand getrennt.
 3. [Die Ansichten im Zusammenhang](#3-die-ansichten-im-zusammenhang)
 4. [Die Startseite](#4-die-startseite)
 5. [Bedienelemente auf der Karte](#5-bedienelemente-auf-der-karte)
-6. [Gewusst](#6-gewusst)
+6. [Lernen](#6-lernen)
 7. [Übersicht](#7-übersicht)
 8. [Quiz](#8-quiz)
 9. [Wann ein Ort als gewusst zählt](#9-wann-ein-ort-als-gewusst-zählt)
@@ -109,7 +109,7 @@ stoppt die Cloud-Synchronisierung; ausstehender Fortschritt bleibt lokal erhalte
 
 ## 1. Was ist Geoclick?
 
-Du lernst, wo Länder, Hauptstädte, Regionen und Städte liegen, indem du ihre Namen auf der Karte platzierst. Der Katalog umfasst **221 Karten in 81 Ländern und auf den sechs Kontinenten**. Jede Karte bietet Gewusst, Übersicht, Quiz und Tour. Das Spiel merkt sich deinen Lernstand auf dem Gerät: Jede richtige Antwort beim ersten Versuch hebt einen Namen eine Stufe, jeder Fehler senkt ihn eine Stufe. Ein Konto brauchst du nicht. Oberfläche und geschriebene Ortsinformationen gibt es auf Englisch, Deutsch und Italienisch.
+Du lernst, wo Länder, Hauptstädte, Regionen und Städte liegen, indem du ihre Namen auf der Karte platzierst. Der Katalog umfasst **221 Karten in 81 Ländern und auf den sechs Kontinenten**. Jede Karte bietet Lernen, Übersicht, Quiz und Tour. Das Spiel merkt sich deinen Lernstand auf dem Gerät: Jede richtige Antwort beim ersten Versuch hebt einen Namen eine Stufe, jeder Fehler senkt ihn eine Stufe. Ein Konto brauchst du nicht. Oberfläche und geschriebene Ortsinformationen gibt es auf Englisch, Deutsch und Italienisch.
 
 Du kannst im Browser oder mit der Windows- beziehungsweise Android-App spielen. Ein Tutorial führt durch die wichtigsten Handgriffe und kann später wiederholt werden, ohne den wirklichen Lernstand zu verändern.
 
@@ -121,7 +121,7 @@ Unter Windows startest du das Installationsprogramm. Unter Android installierst 
 
 ## 3. Die Ansichten im Zusammenhang
 
-Auf der Startseite wählst du Kontinent, Land und Kartentyp. Eine Karte öffnet sich in **Gewusst**. Die obere Leiste wechselt zu **Übersicht**, **Quiz** oder **Tour**. **Karten** führt zurück zum Katalog. Der Wechsel zwischen Ansichten setzt deinen Lernstand nicht zurück.
+Auf der Startseite wählst du Kontinent, Land und Kartentyp. Eine Karte öffnet sich in **Lernen**. Die obere Leiste wechselt zu **Übersicht**, **Quiz** oder **Tour**. **Karten** führt zurück zum Katalog. Der Wechsel zwischen Ansichten setzt deinen Lernstand nicht zurück.
 
 Der Stern merkt eine Karte als Favorit vor. **Meine Karten** enthält Favoriten und zuletzt verwendete Karten. Die Informationsseite nennt Autor und Version und verlinkt dieses Handbuch. Der Zurück-Pfeil des Handbuchs und Esc führen zur Startseite.
 
@@ -146,7 +146,7 @@ Nach einem Quiz schlägt die Zeile über der Karte oder Liste eine Karte vor, di
 | Schaltfläche | Wirkung |
 |---|---|
 | **Karten** | Zurück zur Startseite |
-| **Gewusst** | Gelernte und selbst gewählte Namen |
+| **Lernen** | Gelernte und selbst gewählte Namen |
 | **Übersicht** | Die Namen zum Nachschlagen |
 | **Quiz** | Eine Runde beginnen oder fortsetzen |
 | **Tour** | Orte automatisch kennenlernen |
@@ -160,19 +160,15 @@ Die Zeile darunter wechselt zwischen den Karten desselben Landes oder Kontinents
 
 Rechts ändern **+** und **−** den Zoom. Der Kompass richtet die Karte wieder nach Norden aus. Zoomen geht auch mit Mausrad oder zwei Fingern; Ziehen verschiebt die Karte. Ein weiterer Knopf unter den Navigationsknöpfen blendet die Leisten aus oder wieder ein. Das Sprachmenü wechselt die Sprache. Über den Informationsknopf der Karte bleiben Quellenangaben und Lizenzen zugänglich.
 
-## 6. Gewusst
+## 6. Lernen
 
-![Namen mit unterschiedlichen Lernständen](manual/known.jpg)
+Hier kannst du Namen auf der Karte lernen. Tippe auf einen Ort, um seinen
+Namen und, falls vorhanden, seine Ortskarte zu öffnen. Ein weiterer Tipp
+blendet den Namen aus. Du kannst mehrere Namen zugleich anzeigen.
 
-Hier entsteht deine persönliche Karte. Die Stärke eines Namens folgt seiner Stufe (siehe Abschnitt 9): **Gewusst** ist die oberste Stufe, **Fast** eine darunter, **Einmal** zwei darunter. Ein Name ohne Stufe wird nicht automatisch angezeigt.
-
-Klicke oder tippe auf einen Ort, um seinen Namen hinzuzufügen; noch einmal nimmt ihn wieder weg. Du kannst mehrere Namen gleichzeitig wählen. **Gewählt** unterscheidet solche Namen von denen, die du im Quiz verdient hast. **Zurücksetzen** entfernt die vorübergehenden Auswahlen und zeigt wieder den erworbenen Lernstand. Es löscht keine erreichten Stufen. Die Auswahlen gelten für die laufende Sitzung.
-
-Wenn Informationen verfügbar sind, öffnet die Auswahl auch eine Ortskarte mit Wissenswertem. Auf einer Städtekarte tippst du auf den Punkt. Das erneute Ausblenden des Namens schließt die Ortskarte. In dieser Ansicht gibt es keine Bewertung. Alle Namen auf Gewusst, auch Städtenamen, erscheinen ohne Unterstreichung.
-
-Eine nie gespielte Karte bleibt ohne Hinweisfenster frei. Wähle **Übersicht** zum Lernen oder **Quiz** zum Spielen.
-
-Sobald du auf der Karte etwas erreicht hast, steht in der Legende auch **Fortschritt zurücksetzen**. Ein Dialog fragt nach: „Deinen Fortschritt auf Italy — Regionen zurücksetzen?“. **Abbrechen** ändert nichts; **Ja, zurücksetzen** macht alle Namen dieser Karte wieder unbekannt und löscht auch die gewählten Namen, eine halb gespielte Runde, die Bestzeit sowie gespeicherte Verwechslungen und Stufenverluste. Deine anderen Karten, deine Favoriten und dein letztes Ergebnis bleiben. Das ist etwas anderes als **Zurücksetzen** in der Legende, das nur die gewählten Namen entfernt.
+**Ausblenden** entfernt alle sichtbaren Namen von dieser Karte für die
+laufende Sitzung. Dein gespeicherter Fortschritt bleibt erhalten. Tippe auf
+einen Ort, um seinen Namen wieder zu sehen.
 
 ## 7. Übersicht
 
@@ -223,9 +219,9 @@ Du kannst in die Übersicht schauen und zum Quiz zurückkehren, ohne die laufend
 
 ## 9. Wann ein Ort als gewusst zählt
 
-Jeder Ort hat eine **Stufe**: keine, Einmal, Fast oder Gewusst. Jede richtige Antwort beim ersten Versuch hebt sie um eine Stufe; ein Fehler oder eine gezeigte Lösung senkt sie um eine Stufe, von Gewusst über Fast und Einmal bis zu keiner. Gewusst ist ein Ort nach drei Stufen nach oben, grob gesagt also, wenn du ihn dreimal öfter richtig als falsch platziert hast. Ein Ort kommt in jeder Runde einmal vor; die Stufen entstehen also über mehrere Runden. Die Zeit allein senkt keine Stufe.
+Jeder Ort hat eine **Stufe**: keine, Einmal, Fast oder Lernen. Jede richtige Antwort beim ersten Versuch hebt sie um eine Stufe; ein Fehler oder eine gezeigte Lösung senkt sie um eine Stufe, von Lernen über Fast und Einmal bis zu keiner. Lernen ist ein Ort nach drei Stufen nach oben, grob gesagt also, wenn du ihn dreimal öfter richtig als falsch platziert hast. Ein Ort kommt in jeder Runde einmal vor; die Stufen entstehen also über mehrere Runden. Die Zeit allein senkt keine Stufe.
 
-Nachschlagen, Informationen lesen und Namen in Gewusst auswählen machen einen Ort nicht von selbst gewusst. Deine Gesamtzahl kann sinken, wenn du einen bereits gelernten Ort falsch platzierst; eine richtige Antwort in einer späteren Runde macht ihn wieder gewusst. Lernstände früherer Versionen gelten weiter. Die Anzeige folgt deinem im Spiel gezeigten Wissen.
+Nachschlagen, Informationen lesen und Namen in Lernen auswählen machen einen Ort nicht von selbst gewusst. Deine Gesamtzahl kann sinken, wenn du einen bereits gelernten Ort falsch platzierst; eine richtige Antwort in einer späteren Runde macht ihn wieder gewusst. Lernstände früherer Versionen gelten weiter. Die Anzeige folgt deinem im Spiel gezeigten Wissen.
 
 ## 10. Tour
 
@@ -275,7 +271,7 @@ Die Übung beginnt direkt im Italien-Quiz mit fünf Schritten (Zeilen 9–13). P
 | 2 | Italien auswählen |
 | 3 | Regionen in der italienischen Zeile öffnen |
 | 4 | Zoomen oder die Karte verschieben |
-| 5 | In Gewusst den Namen einer Region hinzufügen |
+| 5 | In Lernen den Namen einer Region hinzufügen |
 | 6 | Gelände ein- oder ausschalten |
 | 7 | Übersicht öffnen |
 | 8 | Quiz öffnen |
@@ -298,7 +294,7 @@ Das Sprachmenü bietet English, Deutsch und Italiano. Die Wahl betrifft Oberflä
 
 Tippen wählt Länder und Orte aus. Mit einem Finger verschiebst du die Karte, mit zwei Fingern zoomst du. Beginne einen Quiz-Zug direkt auf einem Namen in der Ablage; Ziehen auf der freien Karte bewegt stattdessen die Karte. Beim Ziehen schwebt der Name über dem Finger, und die orange umrandete Nadel darunter markiert den Punkt, der zählt. Du kannst einen Namen auch antippen und dann seinen Ort antippen. Die Höhe der Ablage lässt sich anpassen. Zoome kleine Ziele bei Bedarf heran. Ein Tipp auf einen Namen in der Übersicht vergrößert ihn; ein weiterer Tipp oder ein Tipp daneben verkleinert ihn.
 
-Androids Zurück-Taste führt von Quiz, Übersicht oder Tour zuerst zu **Gewusst** und von dort zur Startseite. Auf der Startseite steigt sie zunächst aus einer tieferen geografischen Ansicht zur Welt auf; wenn nichts mehr geschlossen werden muss, kann sie die App verlassen. Native Apps haben zusätzlich einen Beenden-Knopf. In der Android-App gibt das Telefon bei einer richtigen Antwort einen leichten Tipp, bei einer falschen ein doppeltes Brummen, außer wenn es auf reduzierte Bewegung eingestellt ist. Ein Wechsel der Geräteausrichtung erfordert keinen Neustart der Quizrunde.
+Androids Zurück-Taste führt von Quiz, Übersicht oder Tour zuerst zur höchsten Stufe und von dort zur Startseite. Auf der Startseite steigt sie zunächst aus einer tieferen geografischen Ansicht zur Welt auf; wenn nichts mehr geschlossen werden muss, kann sie die App verlassen. Native Apps haben zusätzlich einen Beenden-Knopf. In der Android-App gibt das Telefon bei einer richtigen Antwort einen leichten Tipp, bei einer falschen ein doppeltes Brummen, außer wenn es auf reduzierte Bewegung eingestellt ist. Ein Wechsel der Geräteausrichtung erfordert keinen Neustart der Quizrunde.
 
 ## 18. Windows und Android
 
@@ -320,11 +316,10 @@ Zu den Quellen gehören Natural Earth, Wikidata und offen nutzbare Verwaltungsre
 
 ## 21. Häufige Fragen
 
-**Warum sehe ich einen Namen nicht?** Zoome hinein: Beschriftungen ohne genügend Platz werden ausgeblendet. In Gewusst bleiben ungelernte Namen verborgen, bis du sie selbst auswählst.
+**Warum sehe ich einen Namen nicht?** Zoome hinein: Beschriftungen ohne genügend Platz werden ausgeblendet. In Lernen bleiben ungelernte Namen verborgen, bis du sie selbst auswählst.
 
-**Warum sinkt die Zahl gewusster Orte?** Eine falsche Antwort senkt den betroffenen Ort um eine Stufe, von Gewusst auf Fast. Eine richtige Antwort in einer späteren Runde macht ihn wieder gewusst.
+**Warum sinkt die Zahl gewusster Orte?** Eine falsche Antwort senkt den betroffenen Ort um eine Stufe, von Lernen auf Fast. Eine richtige Antwort in einer späteren Runde macht ihn wieder gewusst.
 
-**Wie fange ich eine Karte neu an?** In Gewusst über **Fortschritt zurücksetzen** in der Legende, bestätigt mit **Ja, zurücksetzen**. Das betrifft nur diese Karte.
 
 **Warum bietet das Quiz nur einen Namen an?** Du kennst mindestens 85% der Karte. Das Quiz zeigt dann weniger Hinweise gleichzeitig.
 
@@ -342,12 +337,12 @@ Zu den Quellen gehören Natural Earth, Wikidata und offen nutzbare Verwaltungsre
 |---|---|
 | Ort oder Ziel | Region, Stadt, Hauptstadt oder Land, das du erkennen sollst |
 | Karte | Eine Auswahl mit eigenem Lernstand |
-| Stufe | Wie gut du einen Ort weißt: keine, Einmal, Fast, Gewusst; eine Stufe hoch je richtiger erster Antwort, eine herunter je Fehler |
-| Gewusst | Die oberste Stufe, drei Stufen über keiner |
+| Stufe | Wie gut du einen Ort weißt: keine, Einmal, Fast, Lernen; eine Stufe hoch je richtiger erster Antwort, eine herunter je Fehler |
+| Lernen | Die oberste Stufe, drei Stufen über keiner |
 | Übungsrunde | Eine Runde nur mit den noch nicht gewussten Namen |
 | Gemeistert | Eine Karte, deren Namen du alle weißt; ihre Runden werden gestoppt |
 | Ablage | Unterer Bereich mit den zu ziehenden Namen |
-| Gewählt | Vorübergehend selbst eingeblendeter Name in Gewusst |
+| Gewählt | Vorübergehend selbst eingeblendeter Name in Lernen |
 | Übersicht | Lernansicht ohne Bewertung |
 | Gelände | Zusätzliche geografische Darstellung hinter den Lerngebieten |
 | Detailkarte | Eine feinere Unterteilung oder dichtere Auswahl hinter dem entsprechenden Häkchen |

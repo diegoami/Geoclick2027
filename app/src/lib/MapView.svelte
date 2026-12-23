@@ -16,13 +16,7 @@
 	import { targetName } from './targetName';
 	import { createProgressRepository } from './progressRepository';
 	import { tapOverride, visibleTier } from './shownNames';
-	import {
-		studyQueue,
-		clearNameOverrides,
-		hasNameOverrides,
-		nameOverride,
-		setNameOverride
-	} from './mapPrefs.svelte';
+	import { studyQueue, hideMapLabels, nameOverride, setNameOverride } from './mapPrefs.svelte';
 	import { tutorialExploreReveal } from './tutorial.svelte';
 	import { DOT_CLEARANCE_PX, FOCUSED_CLASS, areaShares, registerLabel } from './labelCollision';
 	import FactCard from './FactCard.svelte';
@@ -30,7 +24,6 @@
 	import { fetchFacts, placeFacts, type Facts } from './facts';
 	import { StretchedNames } from './stretchedNames';
 	import { publishBottomOverlay } from './mapBottomOverlay';
-	import { forgetRound } from './quizRound';
 
 	import { resolve } from './appPaths';
 	let { mapId }: { mapId: string } = $props();
@@ -71,17 +64,8 @@
 	const shownPopups = new Map<string, maplibregl.Popup>();
 	/** Clean streak per target, read once when the view opens. */
 	let streaks = $state<Record<string, number>>({});
-	/** Whether anything is drawn, i.e. whether the legend has work to do. */
+	/** Whether anything is drawn, i.e. whether Clear is available. */
 	let anyShown = $state(false);
-	/** Whether any name has an earned level, i.e. whether there is anything to reset. */
-	const anyEarned = $derived(Object.values(streaks).some((level) => level > 0));
-	const mapTitle = $derived(mapDisplayName(mapId) ?? mapDef?.name ?? mapId);
-
-	// "Reset progress" (#256): a dialog of the app's own, not window.confirm,
-	// which would block the WebView and every test driving it.
-	let resetDialog = $state<HTMLDialogElement>();
-	let resetOutcome = $state<'done' | 'failed' | undefined>(undefined);
-	let resetOutcomeTimer: ReturnType<typeof setTimeout> | undefined;
 
 	// How the strengths rank when two names want the same spot (FT-23): a
 	// name you know beats one you half know, and one you asked for outright
@@ -154,17 +138,9 @@
 		for (const [id, popup] of shownPopups) markFocused(popup, id === focused);
 	});
 
-	/**
-	 * Whether this map has any choice worth undoing. Read reactively so the
-	 * button appears on the first tap and goes again when it is used.
-	 */
-	const showsClear = $derived(hasNameOverrides(mapId));
-
-	// The legend sits in the bottom-left corner and lifts the credit line
-	// above it, as the Quiz's tray does (mapBottomOverlay.ts).
-	let legendEl = $state<HTMLDivElement>();
+	let clearButton = $state<HTMLButtonElement>();
 	$effect(() => {
-		if (legendEl) return publishBottomOverlay(legendEl);
+		if (clearButton) return publishBottomOverlay(clearButton);
 	});
 
 	function markFocused(popup: maplibregl.Popup, focused: boolean) {
@@ -188,12 +164,19 @@
 		return target ? targetName(target) : asked?.name;
 	});
 
-	/** Back to plain: the map shows what is known and nothing else. */
-	function clearChosen() {
-		if (studyQueue.mapId === mapId) studyQueue.ids = [];
-		clearNameOverrides(mapId);
-		if (mapDef) redrawNames(mapDef);
+	/** Hide the displayed labels for this session without writing progress. */
+	function clearLabels() {
+		if (studyQueue.mapId === mapId) {
+			studyQueue.ids = [];
+			studyIndex = 0;
+		}
+		hideMapLabels(mapId, shownPopups.keys());
+		if (selectedFeatureId !== undefined) {
+			map?.setFeatureState(targetFeature(mapId, selectedFeatureId), { highlighted: false });
+			selectedFeatureId = undefined;
+		}
 		asked = undefined;
+		if (mapDef) redrawNames(mapDef);
 	}
 
 	/** Reads what the player has earned, then draws the map. */
@@ -210,32 +193,6 @@
 			if (mapDef) void loadStreaks(mapDef).catch(() => undefined);
 		});
 	});
-
-	/**
-	 * Forgets what this map has earned (#256), and everything that could bring
-	 * it back: the chosen names and a round left half-played. The last score
-	 * stays. Only a reset that was saved is reported as done.
-	 */
-	async function resetProgress() {
-		resetDialog?.close();
-		let outcome: 'done' | 'failed' = 'done';
-		try {
-			const repository = await createProgressRepository();
-			await repository.resetKnown(mapId);
-			forgetRound(mapId);
-			if (studyQueue.mapId === mapId) studyQueue.ids = [];
-			clearNameOverrides(mapId);
-			streaks = {};
-			asked = undefined;
-			if (mapDef) redrawNames(mapDef);
-		} catch (e) {
-			console.error('Could not reset progress for this map:', e);
-			outcome = 'failed';
-		}
-		resetOutcome = outcome;
-		clearTimeout(resetOutcomeTimer);
-		resetOutcomeTimer = setTimeout(() => (resetOutcome = undefined), 6000);
-	}
 
 	// Show or hide the Terrain layer as the preference changes (FT-33). An
 	// $effect rather than a call from the button: the button has no idea
@@ -265,7 +222,7 @@
 			({ map, terrain } = createMap(container, loadedMapDef, style));
 			stretched = new StretchedNames(map);
 			loadStreaks(loadedMapDef).catch((e) =>
-				console.error('Failed to read progress for the Known map:', e)
+				console.error('Failed to read progress for the Learn map:', e)
 			);
 			fetchFacts(mapId).then((loaded) => {
 				if (!cancelled) facts = loaded;
@@ -346,7 +303,6 @@
 	});
 
 	onDestroy(() => {
-		clearTimeout(resetOutcomeTimer);
 		stretched?.destroy();
 		for (const p of shownPopups.values()) p.remove();
 		shownPopups.clear();
@@ -372,7 +328,7 @@
 				>×</button
 			>
 		</div>
-	{:else if mapDef && !anyShown && !showsClear}
+	{:else if mapDef && !anyShown}
 		<div class="prompt">
 			{t('known.first')} · <a href={resolve('/map/[mapId]/quiz', { mapId })}>{t('nav.quiz')} →</a>
 		</div>
@@ -387,55 +343,17 @@
 			onclose={() => (asked = undefined)}
 		/>
 	{/if}
-	<!-- What the strengths mean, and a way back to plain (FT-39). The Clear
-	     button only appears once there is something to clear. -->
-	{#if anyShown || showsClear}
-		<div class="legend" bind:this={legendEl}>
-			{#if anyShown}
-				<span class="swatch retention-asked">{t('known.chosen')}</span>
-				<span class="swatch retention-known">{t('retention.known')}</span>
-				<span class="swatch retention-nearly">{t('retention.nearly')}</span>
-				<span class="swatch retention-seen">{t('retention.seen')}</span>
-			{/if}
-			{#if showsClear}
-				<button type="button" class="clear-btn" data-testid="clear-names" onclick={clearChosen}>
-					{t('known.clear')}
-				</button>
-			{/if}
-			{#if anyEarned}
-				<button
-					type="button"
-					class="clear-btn"
-					data-testid="reset-progress"
-					onclick={() => resetDialog?.showModal()}
-				>
-					{t('known.reset')}
-				</button>
-			{/if}
-		</div>
+	{#if anyShown}
+		<button
+			type="button"
+			class="clear-btn"
+			bind:this={clearButton}
+			data-testid="clear-names"
+			onclick={clearLabels}
+		>
+			{t('known.clear')}
+		</button>
 	{/if}
-	{#if resetOutcome}
-		<p class="reset-outcome" role="status" data-testid="reset-outcome">
-			{resetOutcome === 'done' ? t('known.resetDone', { map: mapTitle }) : t('known.resetFailed')}
-		</p>
-	{/if}
-	<dialog class="reset-dialog" bind:this={resetDialog} aria-labelledby="reset-title">
-		<h2 id="reset-title">{t('known.resetTitle', { map: mapTitle })}</h2>
-		<p>{t('known.resetBody')}</p>
-		<div class="reset-actions">
-			<button type="button" class="clear-btn" onclick={() => resetDialog?.close()}>
-				{t('known.resetCancel')}
-			</button>
-			<button
-				type="button"
-				class="reset-confirm"
-				data-testid="reset-confirm"
-				onclick={resetProgress}
-			>
-				{t('known.resetConfirm')}
-			</button>
-		</div>
-	</dialog>
 </div>
 
 <style>
@@ -473,45 +391,12 @@
 		font-family: system-ui, sans-serif;
 		color: var(--gc-danger, #a33);
 	}
-	/* What the three label strengths mean (FT-22). Bottom-left, clear of the
-	   map bar, the zoom buttons and the version badge. */
-	.legend {
+	.clear-btn {
 		position: absolute;
 		left: 0.75rem;
 		bottom: 0.75rem;
 		z-index: 1;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-		max-width: calc(100% - 1.5rem);
-		padding: 0.4rem 0.5rem;
-		background: var(--gc-surface, rgba(255, 255, 255, 0.92));
-		border: 1px solid var(--gc-border, rgba(17, 24, 21, 0.1));
-		border-radius: 0.6rem;
-		font-family: system-ui, sans-serif;
-	}
-	.swatch {
-		padding: 1px 6px;
-		border-radius: 5px;
-		background: var(--gc-label-bg, rgba(31, 61, 42, 0.65));
-		color: var(--gc-on-strong, #ffffff);
-		font-size: 0.8125rem;
-		font-weight: 600;
-		white-space: nowrap;
-	}
-	/* The same steps the labels themselves use, in app.css. */
-	.swatch.retention-asked {
-		background: var(--gc-accent, rgba(181, 105, 31, 0.9));
-	}
-	.swatch.retention-nearly {
-		font-size: 0.75rem;
-		opacity: 0.72;
-	}
-	/* Back to plain (FT-39). Sits in the legend because that is where the
-	   map explains itself, and it only renders when there is something to
-	   undo. */
-	.clear-btn {
-		padding: 1px 8px;
+		padding: 0.35rem 0.6rem;
 		border: 1px solid var(--gc-accent, rgba(181, 105, 31, 0.45));
 		border-radius: 5px;
 		background: var(--gc-surface, #ffffff);
@@ -528,65 +413,5 @@
 	.clear-btn:focus-visible {
 		outline: 2px solid var(--gc-accent, #b5691f);
 		outline-offset: 1px;
-	}
-	.swatch.retention-seen {
-		font-size: 0.7rem;
-		opacity: 0.62;
-	}
-	.reset-actions {
-		display: flex;
-		gap: 0.5rem;
-	}
-	/* What a reset did, under the map bar for a few seconds. */
-	.reset-outcome {
-		position: absolute;
-		top: 6.5rem;
-		left: 50%;
-		z-index: 3;
-		transform: translateX(-50%);
-		margin: 0;
-		padding: 0.4rem 0.8rem;
-		border-radius: 0.6rem;
-		background: var(--gc-label-bg, #1f3d2a);
-		color: var(--gc-on-strong, #ffffff);
-		font-family: system-ui, sans-serif;
-		font-size: 0.875rem;
-	}
-	.reset-dialog {
-		max-width: min(26rem, calc(100% - 2rem));
-		padding: 1rem 1.2rem;
-		border: none;
-		border-radius: 0.8rem;
-		color: var(--gc-text, #1f3d2a);
-		font-family: system-ui, sans-serif;
-	}
-	.reset-dialog::backdrop {
-		background: var(--gc-hover, rgba(17, 24, 21, 0.45));
-	}
-	.reset-dialog h2 {
-		margin: 0 0 0.5rem;
-		font-size: 1.05rem;
-	}
-	.reset-dialog p {
-		margin: 0 0 1rem;
-		font-size: 0.9rem;
-		line-height: 1.4;
-	}
-	.reset-actions {
-		justify-content: flex-end;
-	}
-	.reset-confirm {
-		padding: 4px 12px;
-		border: none;
-		border-radius: 5px;
-		background: var(--gc-danger-strong, #c0392b);
-		color: var(--gc-on-strong, #ffffff);
-		font-family: inherit;
-		font-weight: 600;
-		cursor: pointer;
-	}
-	.reset-confirm:focus-visible {
-		outline: 2px solid var(--gc-danger-strong, #c0392b);
-		outline-offset: 2px;
 	}
 </style>

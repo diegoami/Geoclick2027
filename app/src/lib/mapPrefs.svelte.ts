@@ -378,6 +378,13 @@ export function setNameOverride(mapId: string, targetId: string, value: NameOver
 	overrides = { ...overrides, [overrideKey(mapId, targetId)]: value };
 }
 
+/** Hides the labels displayed on one map, keeping other maps' choices. */
+export function hideMapLabels(mapId: string, targetIds: Iterable<string>): void {
+	const next = { ...overrides };
+	for (const id of targetIds) next[overrideKey(mapId, id)] = 'hidden';
+	overrides = next;
+}
+
 /** Forgets every choice on one map, so it goes back to showing what is known. */
 export function clearNameOverrides(mapId: string): void {
 	const prefix = `${mapId}/`;

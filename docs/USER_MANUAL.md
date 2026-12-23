@@ -23,16 +23,16 @@ Choose **Play Italy — Regions** to start immediately. Switching map type keeps
 
 1. Open Geoclick and choose **List**. Search for **Denmark** and choose its
    **Regions** map: five regions make a manageable first round.
-2. The map opens on **Known**. With no quiz answers yet, it has no earned names.
+2. The map opens on **Learn**. With no quiz answers yet, it has no earned names.
    Choose **Overview** to study the five names. Zoom in when a label is small.
 3. Choose **Quiz** and leave **Find on map** selected. Click or tap a name in
    the tray, then its region. You can also drag the name onto the region.
 4. A correct answer stays green. A mistake shows the right location in brown;
    read it, then continue with the next name. Each name gets one answer per round.
 5. Finish all five names to see **Done!** and your score. Close the panel with
-   **×**, then try the suggested map or choose **Known** to see what you earned.
+   **×**, then try the suggested map or choose **Learn** to see what you earned.
 6. Return for more rounds. Three correct answers across rounds take a new name
-   to **Known** if you make no intervening mistakes. Use **Tour** whenever you
+   to the highest level if you make no intervening mistakes. Use **Tour** whenever you
    want the game to introduce the places one at a time.
 
 Prefer a guided introduction? Press **?** on the start screen and then
@@ -47,7 +47,7 @@ real progress.
 3. [How the screens fit together](#3-how-the-screens-fit-together)
 4. [The start screen](#4-the-start-screen)
 5. [Map screens: what they have in common](#5-map-screens-what-they-have-in-common)
-6. [Known: the map you build](#6-known-the-map-you-build)
+6. [Learn: the map you build](#6-learn-the-map-you-build)
 7. [Overview: see every name](#7-overview-see-every-name)
 8. [Quiz: drag the names onto the map](#8-quiz-drag-the-names-onto-the-map)
 9. [What counts as known](#9-what-counts-as-known)
@@ -127,7 +127,7 @@ and capitals of a continent are.
   depending on the country) and its larger towns. Some also have finer, more
   detailed maps. See [The maps](#20-the-maps).
 - **Four ways to use each map:**
-  - **Known:** the map you build. Names you have placed right in the quiz are
+  - **Learn:** the map you build. Names you have placed right in the quiz are
     written on it as strongly as you know them, and you can tap any place to
     add its name and read a fact about it;
   - **Overview:** the whole map with the names written on it, to look at and
@@ -180,9 +180,9 @@ The Android app fills the phone screen, under the phone's own status bar:
 ## 3. How the screens fit together
 
 - The **start screen** is where you choose a map: a world map and a list.
-- Choosing a map opens it on **Known**.
+- Choosing a map opens it on **Learn**.
 - On every map screen, a row of buttons at the top (the *map bar*) switches
-  between **Known**, **Overview**, **Quiz** and **Tour** for that map, or goes
+  between **Learn**, **Overview**, **Quiz** and **Tour** for that map, or goes
   back to the start screen (**Maps**).
 - **My maps** (your favourites and recent maps) and **About** open from the
   start screen's toolbar; the **user manual** opens from About.
@@ -224,7 +224,7 @@ when reporting a problem.
   that continent's countries. Tap the sea nearest the continent you are in to
   open its **Countries** map.
 - Tap a **country's name** on the map to open its main map straight away, on
-  Known. A country with no map of its own tells you so.
+  Learn. A country with no map of its own tells you so.
 - In the panel, every row has a **map-type menu** on its right (Countries,
   Capitals, Regions, Towns…). Choosing a type opens that map at once; tapping
   the country's name opens the one the menu shows. The menu remembers the last
@@ -301,15 +301,15 @@ the standard ones, in the menu and in the type row.
 
 **Hide the buttons** also hides the version/build badge. **Show the buttons** restores both; the restore control stays available. The version badge is also visible in About.
 
-Every map screen (Known, Overview, Quiz and Tour) has the same frame around
-the map. Here it is on Known, for Italy — Regions:
+Every map screen (Learn, Overview, Quiz and Tour) has the same frame around
+the map. Here it is on Learn, for Italy — Regions:
 
 ![A map screen: the map bar, the type row, the zoom buttons](manual/known.jpg)
 
 **Top left, the map bar:**
 
 - **‹ Maps**: back to the start screen.
-- **Known**, **Overview**, **Quiz**, **Tour**: the four modes of this map, each
+- **Learn**, **Overview**, **Quiz**, **Tour**: the four modes of this map, each
   with a small icon (a compass, an eye, a tick in a circle, a play triangle).
   The current one is filled orange with white text; the others are white with
   orange text.
@@ -390,69 +390,27 @@ A drag or pinch can start anywhere, including on a name written on the map.
 
 ### Colours
 
-On Known, Quiz and Tour, regions are painted in soft pinks, blues, purples,
+On Learn, Quiz and Tour, regions are painted in soft pinks, blues, purples,
 oranges and greys, chosen so that neighbouring regions never share a colour. On
 the Overview every region is the same green, because none of them is hidden
 from you there. In the quiz, green means *placed*.
 
-## 6. Known: the map you build
+## 6. Learn: the map you build
 
-A map opens here. It shows the names you have earned, and the ones you choose:
+A map opens in **Learn**. Tap any place to show its name and open its fact
+card when information is available. Tap the place again to hide its name.
+On a towns map, tap the town's dot. You can show several names at once.
 
-![Known: some names strong, some lighter, some faint](manual/known.jpg)
-
-A name is written on the map for either of two reasons:
-
-- **You have placed it right in the quiz** at least once. It is drawn as
-  strongly as you know it, by its *level* (see
-  [What counts as known](#9-what-counts-as-known)):
-
-| How the name looks | What it means |
-|---|---|
-| **Known**, solid | the top level: placed right on the first try three times more than you have missed it, roughly |
-| **Nearly**, lighter | one step below |
-| **Seen once**, faint | two steps below |
-
-- **You tapped it.** It is then drawn as **Chosen**.
-
-A small legend in the bottom-left corner names the four styles. A name with no
-level is left off until you tap its place.
-
-**Tap a place to put its name on the map; tap it again to take it off.** Tapping
-a place whose name is already shown hides it, so you decide which names are in
-front of you. Choosing a second place does not remove the first. A **Clear**
-button appears in the legend while you have made choices, and puts the map back
-to what you have earned. Your choices last for the sitting: when the app is
-reopened, the map shows what you know and nothing else.
-
-Putting a name on the map also opens the place's **fact card**, with its name and
-something about it (if there is anything to show; taking a name off closes the card):
+Names you placed correctly in a quiz can also appear automatically. Select
+**Clear** to hide all the labels on this map. Your choices apply for the
+current session. Clear keeps your saved progress, and you can tap any place
+again to reveal its name.
 
 ![Tapping Sicilia puts its name on the map and opens its fact card](manual/known-fact.jpg)
 
-Because a mistake takes a name down a step, this map is an honest picture of
-what you actually know. Nothing here is scored. On a towns map, tap a town's dot. All names on Known,
-including towns, are plain text without underlines.
+Choose **Overview** to study all the names or **Quiz** to start playing.
 
-**A map you have never played** starts clear, without an empty-progress popup.
-Choose **Overview** to study the names or **Quiz** to start playing.
-
-![A new map with no earned names and no introduction popup](manual/known-empty.jpg)
-
-### Starting a map over
-
-When you have earned anything on the map, the legend also has a **Reset
-progress** button. It asks first, in a dialog: "Reset your progress on Italy —
-Regions?". **Cancel** leaves everything as it was; **Reset** sends every name
-of this map back to unknown. It also clears the names you tapped, a round you
-left half played, the map's best time, and its remembered mix-ups and slipped
-names. Your other maps, your favourites and the map's last score stay as they
-are.
-
-![Reset progress asks for confirmation before erasing the map’s earned levels](manual/reset-progress.jpg)
-
-Do not confuse it with **Clear**, which only takes off the names you chose by
-tapping and changes nothing you have earned.
+![A new map before any labels have been revealed](manual/known-empty.jpg)
 
 ## 7. Overview: see every name
 
@@ -624,7 +582,7 @@ When the last name is placed, a panel appears over the map with your score:
 
 For example, if you put **Syddanmark** on **Midtjylland**, the result lists
 Syddanmark under **To work on** and records the pair under **Mixed up**.
-Choose **Revise** to open Known with the missed name already chosen.
+Choose **Revise** to open Learn with the missed name already chosen.
 Looking at it helps you study; the next quiz answer is what changes its level.
 
 ### Every round is the whole map
@@ -694,8 +652,8 @@ nothing up to known. It moves one step at a time:
 
 | What happened in the quiz | The place's level |
 |---|---|
-| **Right on the first try** | one step up: nothing → Seen once → Nearly → Known |
-| **Shown after a mistake** | one step down: Known → Nearly → Seen once → nothing |
+| **Right on the first try** | one step up: nothing → Seen once → Nearly → known |
+| **Shown after a mistake** | one step down: known → Nearly → Seen once → nothing |
 | **Never played** | nothing |
 
 A place counts as **known** at the top level, three steps up. Roughly, that
@@ -705,7 +663,7 @@ back. That one number drives everything you see:
 
 - the bar on the map's card in [My maps](#14-my-maps-favourites-and-recent);
 - the colours of the world map on the start screen;
-- the Known map, where a known name is written at full strength, a nearly known
+- the Learn map, where a known name is written at full strength, a nearly known
   one more lightly, and one seen once faintly;
 - how many names the quiz offers at a time.
 
@@ -713,8 +671,7 @@ Because a mistake takes a name down only one step, one slip on a name you know
 well makes it "nearly" known, and the next right answer makes it known again.
 A name you keep missing goes down step by step until it has no level at all.
 Progress from earlier versions keeps working: a name that was known is still
-known. To start a map over, use **Reset progress** on Known (see
-[Starting a map over](#starting-a-map-over)).
+known.
 
 Underneath, Geoclick also keeps a review date for each place (the *spaced
 repetition* idea that flashcard apps such as Anki use). Nothing in the app shows
@@ -783,14 +740,14 @@ may explain that its derivation is uncertain.
 
 A **fact card** opens at the bottom of the screen:
 
-- when you **tap a place** in Known or the Overview;
+- when you **tap a place** in Learn or the Overview;
 - when you choose **Read fact** after a wrong answer;
 - at every **stop of the tour**, where there is something to show.
 
 The card shows the name's origin, another sentence about the place, and a line
 worked out from the map: for a region, its biggest city; for a town, the region it
 is in and its rank by population on that map. The origin stays the same; the other
-sentence changes from visit to visit. In Known, the Overview and the Quiz, **×**
+sentence changes from visit to visit. In Learn, the Overview and the Quiz, **×**
 closes the card; on the tour it changes by itself at each stop.
 
 ## 13. Terrain
@@ -873,16 +830,16 @@ Start opens five practice steps in Italy (rows 9–13 in the reference table). P
 | 1 | start screen, the world map | "Every map starts from the world. Choose **Europe**." | the map opens Europe |
 | 2 | start screen, Europe | "Now click **Italy** on the map. Its row in the list lights up." | you click Italy |
 | 3 | start screen, Europe | "Tap **Italy** to open Regions." | you open Italy — Regions |
-| 4 | the Known map | "Zoom with the mouse wheel or the **+** and **−** buttons, and drag the map to move around. Try it now." | you zoom or move the map |
-| 5 | the Known map | "This is **Known**, the map you build. Click a region to put its name on the map — it stays there. Click it again to take it off, so you choose which names to study." | you click a region and its name lands on the map |
-| 6 | the Known map | "**Terrain** adds geographic detail behind the map, including rivers, mountain ranges and the sea overlay. The land and sea remain distinct when Terrain is off. Press **Terrain** to hide or show this extra detail." | you press **Terrain**, either direction |
-| 7 | the Known map, then overview | "Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows place names. Open it and zoom in to see more." | you open the Overview |
+| 4 | the Learn map | "Zoom with the mouse wheel or the **+** and **−** buttons, and drag the map to move around. Try it now." | you zoom or move the map |
+| 5 | the Learn map | "This is **Learn**, the map you build. Click a region to put its name on the map — it stays there. Click it again to take it off, so you choose which names to study." | you click a region and its name lands on the map |
+| 6 | the Learn map | "**Terrain** adds geographic detail behind the map, including rivers, mountain ranges and the sea overlay. The land and sea remain distinct when Terrain is off. Press **Terrain** to hide or show this extra detail." | you press **Terrain**, either direction |
+| 7 | the Learn map, then overview | "Names you place right in the quiz appear here on their own, as strongly as you know them. New to a map? **Overview** shows place names. Open it and zoom in to see more." | you open the Overview |
 | 8 | overview | "Ready for a quiz? Open the **Quiz**." | you open the Quiz |
 | 9 | quiz | "Click or tap a name in the tray, then its region; you can also drag it there. Try **Sicilia**: the big island off the toe of the boot." | you place any name correctly |
 | 10 | quiz | "Now get one wrong on purpose: place **any** name on a region it does not belong to — **Sardegna** on the mainland, say. The region you choose flashes red, and the name is shown where it really belongs." | you make a wrong answer |
 | 11 | quiz | "Not sure where a region is? Look it up in the **overview**." | you open the Overview |
 | 12 | overview | "Found Sardegna? Go back to the **Quiz**." | you open the Quiz |
-| 13 | quiz | "The regions you placed are still marked. Place a name right three times and it counts as known; a mistake takes it back one step — **Known** shows how far you have got." | you choose real play or more controls |
+| 13 | quiz | "The names you placed are on the map. Use **Learn** to look them over or tap any place to reveal its name." | you choose real play or more controls |
 | 14 | quiz | "Last one: the **Tour** flies you to each region in turn and shows its name. Open it." | you open the Tour |
 
 The first three optional controls steps show the map even if you chose the list; the list comes
@@ -947,7 +904,7 @@ screen. The start screen, with the toolbar and the map above its panel:
 On map screens, the buttons of the map bar are stacked icon over label and share
 the width of the screen:
 
-![Known on a phone](manual/phone-known.jpg)
+![Learn on a phone](manual/phone-known.jpg)
 
 The quiz tray starts at up to about a third of the screen, and scrolls:
 
@@ -974,8 +931,8 @@ double buzz when it is wrong, unless the phone is set to reduce motion. The
 In the Android app, the phone's back button goes **up one level** rather than back
 through every screen you've visited:
 
-- from a map's Quiz, Overview or Tour, back to that map's Known screen;
-- from a map's Known screen, back to the start screen;
+- from a map's Quiz, Overview or Tour, back to that map's Learn screen;
+- from a map's Learn screen, back to the start screen;
 - from the start screen, it first goes from a continent back up to the world,
   and from the world it closes the app.
 
@@ -1075,9 +1032,8 @@ language; use its contents links to jump to a topic.
 
 ## 21. Questions and answers
 
-**Can I lose my progress?** Only by clearing the browser's data for the site,
-by removing the app together with its data, or by pressing **Reset progress**
-on a map's Known screen (which asks first, and resets only that map). There's no
+**Can I lose my progress?** Only by clearing the browser's data for the site or
+removing the app together with its data. There's no
 way to lose it by playing: the tutorial doesn't touch it, and a round you leave
 changes only the names you actually placed.
 
@@ -1085,10 +1041,6 @@ changes only the names you actually placed.
 one step, to "nearly" known. One right answer in a later round makes it known
 again. Time alone never lowers it. See
 [What counts as known](#9-what-counts-as-known).
-
-**How do I start a map over?** On its Known screen, press **Reset progress** in
-the legend and confirm with **Reset**. **Clear** is different: it only takes
-off the names you tapped.
 
 **Can I practise only the names I don't know yet?** Yes: press **Practise (6)** (the number is yours) before your first answer, or on the score
 panel. See [Every round is the whole map](#every-round-is-the-whole-map).
@@ -1153,7 +1105,7 @@ browser or app, device, and a screenshot when reporting it through the
 
 | Action | Control |
 |---|---|
-| Switch map mode | Known, Overview, Quiz or Tour in the map bar |
+| Switch map mode | Learn, Overview, Quiz or Tour in the map bar |
 | Move / zoom | Drag the map / wheel, pinch, or + and − |
 | Answer in Find on map | Drag a tray name to its place, or tap the name and then its place |
 | Cancel a selected name | Tap it again, tap empty tray space, or Escape |
@@ -1170,7 +1122,7 @@ browser or app, device, and a screenshot when reporting it through the
 |---|---|
 | **Map** | One set of places to learn, for example Italy — Regions. |
 | **Place** / **target** | One region, state, province, town or country on a map. |
-| **Known** | The map you build: each name earned in the quiz drawn as strongly as you know it, plus the names you tap. |
+| **Learn** | The map you build: each name earned in the quiz drawn as strongly as you know it, plus the names you tap. |
 | **Overview** | The map with its names shown, as many as fit without overlapping (a town's name sits beside its dot); zoom in for the rest. |
 | **Quiz** | The game: drag or tap each name from the tray onto the map (**Find on map**), or name the place that lights up (**Pick the name**). |
 | **Tour** | The automatic flight from place to place. |
@@ -1178,8 +1130,8 @@ browser or app, device, and a screenshot when reporting it through the
 | **Slip** | One name in the tray. |
 | **Placed** | Dropped on the right place (green). |
 | **Shown** | Placed for you after a mistake (gold-brown); takes the name down one level. |
-| **Level** | How well you know a name: nothing, Seen once, Nearly or Known. One step up for each right first try, one step down for each mistake. |
-| **Known (place)** | A place at the top level, three steps up. |
+| **Level** | How well you know a name: nothing, Seen once, Nearly or known. One step up for each right first try, one step down for each mistake. |
+| **Known place** | A place at the top level, three steps up. |
 | **Mastered** | A map whose every name is known; its rounds are timed. |
 | **Mix-up** | A name you dropped on another name's place; the two come into the tray together until you know both. |
 | **Round** | One playing of a map's quiz: every name, from blank to done. |
