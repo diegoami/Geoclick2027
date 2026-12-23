@@ -4,7 +4,7 @@ Geoclick è un gioco di geografia di Diego Amicabile. Questo manuale descrive **
 
 Le immagini condivise con il manuale inglese mostrano l’interfaccia in inglese e progressi di esempio. I nomi dei pulsanti nel testo seguono invece l’interfaccia italiana. Le immagini delle finestre Windows e Android provengono da versioni precedenti; le funzioni descritte sono quelle attuali.
 
-Con **Gioca con le regioni italiane** inizi subito. Se cambi tipo di mappa mantieni la stessa attività. Tocca un punto lungo il fiume e ingrandisci la mappa vicino alle confluenze. In **Scegli il nome** segui la linea del punto interrogativo. Dopo un errore puoi confrontare i due nomi. Alla fine puoi vedere i livelli guadagnati, rigiocare o ripassare gli errori uno alla volta.
+Con **Gioca con le regioni italiane** inizi subito. Se cambi tipo di mappa mantieni la stessa attività. Tocca un punto lungo il fiume e ingrandisci la mappa vicino alle confluenze. In **Scegli il nome** segui la linea del punto interrogativo. Dopo un errore puoi confrontare i due nomi. Alla fine puoi vedere i livelli guadagnati, scegliere la prossima prova o ripassare gli errori uno alla volta.
 
 ## I primi cinque minuti
 
@@ -19,7 +19,7 @@ Con **Gioca con le regioni italiane** inizi subito. Se cambi tipo di mappa manti
    giusta; leggila e continua con il nome successivo. Ogni nome viene chiesto
    una volta per prova.
 5. Completa tutti e cinque i nomi per vedere **Fatto!** e il punteggio. Chiudi
-   il pannello con **×**, poi scegli **Gioca ancora**, oppure apri
+   il pannello con **×**, poi scegli l’altra modalità o la carta suggerita, oppure apri
    **Conoscenza** per vedere che cosa hai guadagnato.
 6. Torna per altre prove. Tre risposte corrette in prove diverse portano un
    nuovo nome al livello **Sai**, se non ci sono errori nel frattempo. Usa il
@@ -205,9 +205,9 @@ La prova comprende tutti i nomi della mappa. Il numero presentato contemporaneam
 
 Il vassoio si riempie progressivamente. Trascina la maniglia grigia verso l’alto o il basso per regolarne l’altezza; da tastiera raggiungila con Tab e usa le frecce. Se i nomi non entrano, puoi scorrere il vassoio. La mappa viene inizialmente adattata allo spazio disponibile sopra di esso.
 
-Alla fine compare **Fatto!** con le risposte corrette al primo tentativo, il risultato della prova precedente («L’ultima volta: 14 su 20.»), gli errori totali, gli eventuali nomi mostrati e la conoscenza raggiunta, con «Scesi di un gradino: 2» quando serve. Solo una risposta giusta al primo rilascio conta nel primo conteggio. Seguono gli elenchi **Imparati ora**, **Da ripassare** e **Confusi** («Molise messo su Abruzzo»); premendo un nome si apre la sua scheda, e gli elenchi lunghi finiscono con «+ altri 4». **Studia questi** apre Conoscenza con i nomi da ripassare segnati come **Scelto**. La X del pannello chiude il risultato; **Gioca ancora** avvia una nuova prova.
+Alla fine compare **Fatto!** con le risposte corrette al primo tentativo, il risultato della prova precedente («L’ultima volta: 14 su 20.»), gli errori totali, gli eventuali nomi mostrati e la conoscenza raggiunta, con «Scesi di un gradino: 2» quando serve. Solo una risposta giusta al primo rilascio conta nel primo conteggio. Seguono gli elenchi **Imparati ora**, **Da ripassare** e **Confusi** («Molise messo su Abruzzo»); premendo un nome si apre la sua scheda, e gli elenchi lunghi finiscono con «+ altri 4». **Studia questi** apre Conoscenza con i nomi da ripassare segnati come **Scelto**. Scegli l’altra modalità per una nuova prova sulla stessa carta oppure la carta suggerita per una prova diversa. La X chiude il risultato e lascia disponibili entrambe le possibilità.
 
-Di norma una prova ripercorre l’intera mappa. Quando conosci alcuni nomi ma non tutti, **Esercitati sui 6 non ancora imparati** offre una prova più breve: accanto alla barra dei comandi del quiz (solo prima della prima risposta), nel pannello del risultato e accanto a **Gioca ancora**. I nomi che sai partono già collocati e vengono chiesti solo gli altri; la barra dei comandi del quiz comincia con «Esercizio ·». Il punteggio funziona come sempre.
+Di norma una prova ripercorre l’intera mappa. Quando conosci alcuni nomi ma non tutti, **Esercitati sui 6 non ancora imparati** offre una prova più breve: accanto alla barra dei comandi del quiz (solo prima della prima risposta), nel pannello del risultato e accanto alle opzioni per la prossima prova. I nomi che sai partono già collocati e vengono chiesti solo gli altri; la barra dei comandi del quiz comincia con «Esercizio ·». Il punteggio funziona come sempre.
 
 Quando conosci tutti i nomi di una mappa, le prove sono cronometrate. Conta solo il tempo passato nel quiz e durante il gioco non si vede alcun orologio. Il pannello mostra per esempio «Tempo: 1:42» e **Nuovo record!** quando una prova senza errori batte il tuo record; dopo una prova con errori dice «Solo un giro senza errori vale come record.»
 

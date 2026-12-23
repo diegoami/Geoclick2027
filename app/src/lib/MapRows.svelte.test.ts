@@ -81,16 +81,14 @@ describe('MapRows (FT-84)', () => {
 
 		const germany = document.querySelector<HTMLSelectElement>('#maps-germany-states')!;
 		const europe = document.querySelector<HTMLSelectElement>('#maps-europe-countries')!;
-		expect([...germany.options].map((option) => option.value)).toEqual([
-			'germany-states',
-			'germany-districts'
-		]);
-		expect([...europe.options].map((option) => option.value)).toEqual([
-			'europe-countries',
-			'europe-capitals'
-		]);
-		expect(germany.value).toBe('germany-states');
-		expect(europe.value).toBe('europe-countries');
+		expect(
+			[...germany.options].filter((option) => !option.hidden).map((option) => option.value)
+		).toEqual(['germany-states', 'germany-districts']);
+		expect(
+			[...europe.options].filter((option) => !option.hidden).map((option) => option.value)
+		).toEqual(['europe-countries', 'europe-capitals']);
+		expect(germany.selectedOptions[0]?.text).toBe('States');
+		expect(europe.selectedOptions[0]?.text).toBe('Countries');
 	});
 
 	it('opens the selected first map when the country or continent button is pressed', async () => {
@@ -110,7 +108,7 @@ describe('MapRows (FT-84)', () => {
 		});
 
 		const italy = document.querySelector<HTMLSelectElement>('#maps-italy-regions')!;
-		expect(italy.value).toBe('italy-regions');
+		expect(italy.selectedOptions[0]?.text).toBe('Regions');
 		document.querySelector<HTMLButtonElement>('.name')!.click();
 		expect(gotoMock).toHaveBeenCalledWith('/map/italy-regions');
 	});
@@ -140,12 +138,19 @@ describe('MapRows (FT-84)', () => {
 		italy.dispatchEvent(new Event('input', { bubbles: true }));
 		expect(gotoMock).not.toHaveBeenCalled();
 		italy.dispatchEvent(new Event('change', { bubbles: true }));
-		expect(italy.value).toBe('italy-provinces');
+		expect(italy.value).toBe('');
 		expect(gotoMock).toHaveBeenCalledTimes(1);
 		expect(gotoMock).toHaveBeenCalledWith('/map/italy-provinces');
 		expect(JSON.parse(localStorage.getItem(MAP_TYPE_SELECTIONS_KEY)!)).toEqual({
 			italy: 'italy-provinces'
 		});
+
+		// The control returns to a disabled display option, so choosing the
+		// remembered map is another real change even though the label matches.
+		await expect.poll(() => italy.selectedOptions[0]?.text).toBe('Provinces');
+		italy.value = 'italy-provinces';
+		italy.dispatchEvent(new Event('change', { bubbles: true }));
+		expect(gotoMock).toHaveBeenCalledTimes(2);
 
 		gotoMock.mockClear();
 		document.querySelector<HTMLButtonElement>('.name')!.click();
@@ -241,9 +246,9 @@ describe('MapRows (FT-84)', () => {
 			masteries: {},
 			targetCount: () => 0
 		});
-		expect(document.querySelector<HTMLSelectElement>('#maps-italy-regions')!.value).toBe(
-			'italy-provinces'
-		);
+		expect(
+			document.querySelector<HTMLSelectElement>('#maps-italy-regions')!.selectedOptions[0]?.text
+		).toBe('Provinces');
 	});
 
 	it('falls back to the first listed map when a search filters the remembered one out', async () => {
@@ -258,13 +263,13 @@ describe('MapRows (FT-84)', () => {
 			targetCount: () => 0
 		});
 		const { rerender } = await render(MapRows, props(maps));
-		expect(document.querySelector<HTMLSelectElement>('#maps-italy-regions')!.value).toBe(
-			'italy-regions'
-		);
+		expect(
+			document.querySelector<HTMLSelectElement>('#maps-italy-regions')!.selectedOptions[0]?.text
+		).toBe('Regions');
 		// The search box narrows the list after the page has loaded.
 		await rerender(props([maps[1]]));
 		const select = document.querySelector<HTMLSelectElement>('#maps-italy-towns-100k')!;
-		expect(select.value).toBe('italy-towns-100k');
+		expect(select.value).toBe('');
 		expect(select.selectedOptions[0]?.text).toBe('Towns');
 	});
 });
@@ -288,7 +293,9 @@ describe('MapRows: advanced maps (v0.17)', () => {
 			masteries: {},
 			targetCount: () => 0
 		});
-		const options = [...document.querySelectorAll<HTMLOptionElement>('select option')];
+		const options = [
+			...document.querySelectorAll<HTMLOptionElement>('select option:not([hidden])')
+		];
 		expect(options.map((o) => o.textContent?.trim())).toEqual([
 			'States',
 			'Towns',
@@ -337,7 +344,9 @@ describe('MapRows: a detailed map the player has opened (v0.17)', () => {
 			masteries: {},
 			targetCount: () => 0
 		});
-		const options = [...document.querySelectorAll<HTMLOptionElement>('select option')];
+		const options = [
+			...document.querySelectorAll<HTMLOptionElement>('select option:not([hidden])')
+		];
 		expect(options.map((o) => o.textContent?.trim())).toEqual([
 			'States',
 			'Towns',

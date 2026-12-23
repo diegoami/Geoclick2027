@@ -260,6 +260,7 @@ export type TranslationKey =
 	| 'quiz.namesAtATime.one'
 	| 'quiz.namesAtATime.other'
 	| 'quiz.playAgain'
+	| 'quiz.tryMap'
 	| 'quiz.lastTime'
 	| 'quiz.newlyKnown'
 	| 'quiz.slipped'
@@ -577,6 +578,7 @@ const en: Dictionary = {
 	'quiz.namesAtATime.one': 'one name at a time',
 	'quiz.namesAtATime.other': '{count} names at a time',
 	'quiz.playAgain': 'Play again',
+	'quiz.tryMap': 'Try {map}',
 	'quiz.lastTime': 'Last time: {perfect} / {total}.',
 	'quiz.newlyKnown': 'Newly known',
 	'quiz.slipped': 'Slipped a level: {count}',
@@ -914,6 +916,7 @@ const de: Dictionary = {
 	'quiz.namesAtATime.one': 'ein Name auf einmal',
 	'quiz.namesAtATime.other': '{count} Namen auf einmal',
 	'quiz.playAgain': 'Nochmal spielen',
+	'quiz.tryMap': '{map} spielen',
 	'quiz.lastTime': 'Letztes Mal: {perfect} von {total}.',
 	'quiz.newlyKnown': 'Neu gewusst',
 	'quiz.slipped': 'Eine Stufe verloren: {count}',
@@ -1255,6 +1258,7 @@ const it: Dictionary = {
 	'quiz.namesAtATime.one': 'un nome alla volta',
 	'quiz.namesAtATime.other': '{count} nomi alla volta',
 	'quiz.playAgain': 'Gioca ancora',
+	'quiz.tryMap': 'Prova {map}',
 	'quiz.lastTime': 'L’ultima volta: {perfect} su {total}.',
 	'quiz.newlyKnown': 'Imparati ora',
 	'quiz.slipped': 'Scesi di un gradino: {count}',
