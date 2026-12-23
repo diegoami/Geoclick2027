@@ -361,7 +361,7 @@ function dropLegacyOverrides(): void {
 
 dropLegacyOverrides();
 
-/** The names "Study these" picked after a round (FT-39), as the review list on their map. */
+/** The missed names selected by Revise after a round (FT-39), as the review list on their map. */
 export const studyQueue = $state<{ mapId: string; ids: string[] }>({ mapId: '', ids: [] });
 /** Every override this session, keyed `<mapId>/<targetId>`. */
 let overrides = $state<Record<string, NameOverride>>({});
