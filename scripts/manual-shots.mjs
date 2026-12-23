@@ -193,9 +193,6 @@ try {
 		await p.getByTestId('practise').click();
 		await sleep(1200);
 	});
-	await shot('reset-progress', { path: '/map/italy-regions' }, async (p) => {
-		await p.getByTestId('reset-progress').click();
-	});
 	await shot('known-empty', { path: '/map/italy-regions', seed: { progress: false } }, null);
 	await shot('about', { path: '/about' }, null);
 

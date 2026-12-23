@@ -203,7 +203,7 @@ La prova comprende tutti i nomi della mappa. Il numero presentato contemporaneam
 
 Il vassoio si riempie progressivamente. Trascina la maniglia grigia verso l’alto o il basso per regolarne l’altezza; da tastiera raggiungila con Tab e usa le frecce. Se i nomi non entrano, puoi scorrere il vassoio. La mappa viene inizialmente adattata allo spazio disponibile sopra di esso.
 
-Alla fine **Fatto!** mostra le risposte corrette al primo tentativo, il risultato della prova precedente e gli errori. In **Da ripassare** e **Confusi** puoi aprire le schede dei luoghi. **Riprova** avvia una nuova prova sulla stessa carta. **Ripassa** apre i nomi sbagliati o, dopo una prova senza errori, la Panoramica. La carta suggerita apre un nuovo quiz. La X chiude il risultato e lascia disponibili le azioni.
+Alla fine **Fatto!** mostra le risposte corrette al primo tentativo, il risultato della prova precedente e gli errori. In **Da ripassare** e **Confusi** puoi aprire le schede dei luoghi. **Riprova** avvia una prova completa sulla stessa carta. **Ripassa** apre i nomi sbagliati o, dopo una prova senza errori, la Panoramica. La carta suggerita apre un nuovo quiz. La X chiude il risultato e lascia disponibili le azioni.
 
 Di norma una prova ripercorre l’intera mappa. Quando conosci alcuni nomi ma non tutti, **Esercitati (6)** offre una prova più breve: accanto alla barra dei comandi del quiz (solo prima della prima risposta), nel pannello del risultato e accanto al suggerimento per la prossima carta. I nomi che sai partono già collocati e vengono chiesti solo gli altri; la barra dei comandi del quiz comincia con «Esercizio ·». Il punteggio funziona come sempre.
 

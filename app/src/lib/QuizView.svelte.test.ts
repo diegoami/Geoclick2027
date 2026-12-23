@@ -691,6 +691,14 @@ describe('QuizView (FT-59)', () => {
 			'Practice'
 		);
 		await expect.element(practise).not.toBeInTheDocument();
+
+		await finish();
+		await expect.element(screen.getByRole('button', { name: 'Practise (4)' })).toBeVisible();
+		await screen.getByRole('button', { name: 'Retry' }).click();
+		await expect.poll(placedNames).toEqual([]);
+		expect(
+			screen.container.querySelector('[data-testid="quiz-controls"]')?.textContent
+		).not.toContain('Practice');
 	});
 	it('times a round on a fully known map and keeps a clean best (#267)', async () => {
 		const today = todayLocalDate();

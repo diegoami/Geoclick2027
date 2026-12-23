@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import MapView from './MapView.svelte';
 import { riverView } from './riverViews.fixture';
-import { clearNameOverrides } from './mapPrefs.svelte';
+import { clearNameOverrides, nameOverride } from './mapPrefs.svelte';
 import { setLanguage } from './i18n.svelte';
 import { rate } from '@geoclick/srs';
 import { createInMemoryProgressRepository } from './progressRepository';
@@ -94,6 +94,7 @@ it('clears displayed labels without changing earned progress', async () => {
 	await expect.poll(names).toEqual([]);
 	expect(card()).toBe('');
 	expect(await repository.getCardStates(riverView.mapId)).toEqual([alpha]);
+	expect(nameOverride(riverView.mapId, 'river-gamma')).toBeUndefined();
 	expect(screen.getByRole('link', { name: 'Learn' })).toBeVisible();
 
 	riverView.click(300, 300);
