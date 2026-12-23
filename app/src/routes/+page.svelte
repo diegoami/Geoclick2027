@@ -8,9 +8,9 @@
 	import { loadHomeProgress, type Mastery } from '$lib/homeProgress';
 	import { countMaps, filterGroups } from '$lib/mapSearch';
 	import { t } from '$lib/i18n.svelte';
-	import { isAdvancedMap, mapDisplayName, mapGroups, mapTypeLabel } from '$lib/mapCatalog';
+	import { mapDisplayName, mapGroups, mapTypeLabel } from '$lib/mapCatalog';
 	import { resolve } from '$lib/appPaths';
-	import { suggestNext, type Suggestion } from '$lib/suggestion';
+	import { suggestNext } from '$lib/suggestion';
 	import { withRowNameSearchAliases } from '$lib/catalogSections';
 	import { favouriteMaps, homeView, recentMaps, setHomeView } from '$lib/mapPrefs.svelte';
 	import { isNativeShell } from '$lib/platform';
@@ -37,19 +37,14 @@
 	// start, not a map at 0.
 	let masteries = $state<Record<string, Mastery | undefined>>({});
 	// What to play next (#263): read from the recent maps once progress is in.
-	let suggestion = $state<Suggestion | undefined>(undefined);
+	let suggestion = $state<string | undefined>(undefined);
+	let hasPlayed = $state(false);
 	// Set once saved progress has been read, or could not be opened. Until
 	// then there is no telling a first-time player from a returning one, so
 	// the "how to start" line below waits (#378): shown on mount, it appeared
 	// to every returning player until the suggestion replaced it, and the
 	// page under it jumped back up.
 	let progressLoaded = $state(false);
-	/** The other main maps of a map's country, for "Next: ..." */
-	function siblingsOf(mapId: string): string[] {
-		const group = mapGroups.find((g) => g.maps.some((m) => m.id === mapId));
-		return (group?.maps ?? []).map((m) => m.id).filter((id) => id !== mapId && !isAdvancedMap(id));
-	}
-
 	// What the player has typed into the search box (FT-31). Sixty maps in
 	// twenty-eight countries is too long a list to scroll through for one of
 	// them. Not persisted: a search is about this moment, not a setting.
@@ -112,16 +107,9 @@
 			);
 			if (stale) return;
 			masteries = progress.masteries;
-			const recent = recentMaps();
-			const slipped: Record<string, number | undefined> = {};
-			for (const id of recent) {
-				slipped[id] = await repository
-					.getMapRecords(id)
-					.then((r) => r.slipped)
-					.catch(() => undefined);
-			}
-			if (stale) return;
-			suggestion = suggestNext({ recent, masteries, slipped, siblingsOf });
+			hasPlayed =
+				Object.values(progress.summaries).some(Boolean) || Object.values(masteries).some(Boolean);
+			suggestion = suggestNext(progress);
 			progressLoaded = true;
 		})();
 		return () => {
@@ -135,7 +123,7 @@
 <StartBar {showMap} switchDisabled={tutorialRuns} onView={setHomeView} {isApp} {myMapsCount} />
 
 <main>
-	{#if mounted && progressLoaded && !tutorialRuns && !suggestion}
+	{#if mounted && progressLoaded && !tutorialRuns && !hasPlayed}
 		<div class="first">
 			<span>{t('home.first')}</span><a
 				href={resolve('/map/[mapId]/quiz', { mapId: 'italy-regions' })}>{t('home.play')} →</a
@@ -150,23 +138,10 @@
 
 	<!-- One suggestion of what to play next, when there is one (#263). -->
 	{#if suggestion && !tutorialRuns}
-		{@const name = mapDisplayName(suggestion.mapId) ?? suggestion.mapId}
+		{@const name = mapDisplayName(suggestion) ?? suggestion}
 		<p class="suggestion" data-testid="suggestion">
-			<a href={resolve('/map/[mapId]/quiz', { mapId: suggestion.mapId })}>
-				{#if suggestion.kind === 'continue'}
-					{t('home.suggestContinue', {
-						map: name,
-						known: suggestion.known,
-						total: suggestion.total
-					})}
-				{:else if suggestion.kind === 'slipped'}
-					{t('home.suggestSlipped', { map: name, count: suggestion.slipped })}
-				{:else}
-					{t('home.suggestNext', {
-						map: name,
-						from: mapDisplayName(suggestion.from) ?? suggestion.from
-					})}
-				{/if}
+			<a href={resolve('/map/[mapId]/quiz', { mapId: suggestion })}>
+				{t('quiz.tryMap', { map: name })}
 				→
 			</a>
 		</p>

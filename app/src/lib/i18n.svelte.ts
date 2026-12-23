@@ -97,7 +97,6 @@ export type TranslationKey =
 	| 'picker.continents'
 	| 'picker.label'
 	| 'picker.world'
-	| 'picker.namesKnown'
 	| 'picker.complete'
 	| 'picker.close'
 	| 'picker.noMaps'
@@ -181,9 +180,6 @@ export type TranslationKey =
 	| 'home.nameCount'
 	| 'home.mastered'
 	| 'home.bestTime'
-	| 'home.suggestContinue'
-	| 'home.suggestSlipped'
-	| 'home.suggestNext'
 	| 'home.mistakeCount.one'
 	| 'home.mistakeCount.other'
 	| 'mapType.planningAreas'
@@ -410,7 +406,6 @@ const en: Dictionary = {
 	'picker.continents': 'Continents',
 	'picker.label': 'World map: choose a continent, then a country',
 	'picker.world': 'World',
-	'picker.namesKnown': '{known} / {total} names known',
 	'picker.complete': 'complete',
 	'picker.close': 'Close',
 	'picker.noMaps': 'No maps of {country} yet: these are {continent}’s.',
@@ -497,9 +492,6 @@ const en: Dictionary = {
 	'home.nameCount': '{count} names',
 	'home.mastered': 'Mastered',
 	'home.bestTime': 'best {time}',
-	'home.suggestContinue': 'Continue {map} — {known} / {total} known',
-	'home.suggestSlipped': 'Play {map} again — {count} slipped a level last time',
-	'home.suggestNext': 'Next: {map} — you know all of {from}',
 	'home.mistakeCount.one': '({count} mistake)',
 	'home.mistakeCount.other': '({count} mistakes)',
 
@@ -745,7 +737,6 @@ const de: Dictionary = {
 	'picker.continents': 'Kontinente',
 	'picker.label': 'Weltkarte: wähle einen Kontinent, dann ein Land',
 	'picker.world': 'Welt',
-	'picker.namesKnown': '{known} / {total} Namen gewusst',
 	'picker.complete': 'vollständig',
 	'picker.close': 'Schließen',
 	'picker.noMaps': 'Noch keine Karten von {country}: hier die von {continent}.',
@@ -832,9 +823,6 @@ const de: Dictionary = {
 	'home.nameCount': '{count} Namen',
 	'home.mastered': 'Gemeistert',
 	'home.bestTime': 'Bestzeit {time}',
-	'home.suggestContinue': 'Weiter mit {map} — {known} / {total} gewusst',
-	'home.suggestSlipped': '{map} nochmal spielen — letztes Mal {count} eine Stufe verloren',
-	'home.suggestNext': 'Als Nächstes: {map} — {from} kannst du ganz',
 	'home.mistakeCount.one': '({count} Fehler)',
 	'home.mistakeCount.other': '({count} Fehler)',
 
@@ -1087,7 +1075,6 @@ const it: Dictionary = {
 	'picker.continents': 'Continenti',
 	'picker.label': 'Mappa del mondo: scegli un continente, poi un paese',
 	'picker.world': 'Mondo',
-	'picker.namesKnown': 'Sai {known} / {total} nomi',
 	'picker.complete': 'completa',
 	'picker.close': 'Chiudi',
 	'picker.noMaps': 'Ancora nessuna mappa di {country}: ecco quelle dell’{continent}.',
@@ -1174,9 +1161,6 @@ const it: Dictionary = {
 	'home.nameCount': '{count} nomi',
 	'home.mastered': 'Padroneggiata',
 	'home.bestTime': 'record {time}',
-	'home.suggestContinue': 'Continua {map} — sai {known} / {total}',
-	'home.suggestSlipped': 'Rigioca {map} — l’ultima volta {count} sono scesi di un gradino',
-	'home.suggestNext': 'Prossima: {map} — conosci tutta {from}',
 	'home.mistakeCount.one': '({count} errore)',
 	'home.mistakeCount.other': '({count} errori)',
 

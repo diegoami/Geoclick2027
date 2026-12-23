@@ -41,18 +41,17 @@ export function continentGroups<G extends Grouped>(groups: G[]): G[] {
 	return CONTINENT_IDS.flatMap((id) => groups.filter((g) => pickerIdOf(g) === id));
 }
 
-/** Suggest a different standard map, starting with the map's own group. */
-export function nextQuizMap(mapId: string): string | undefined {
+/** Standard quiz choices, with other maps from the same area first. */
+export function quizMapCandidates(mapId: string): string[] {
 	const currentGroup = mapGroups.find((group) => group.maps.some((map) => map.id === mapId));
-	const eligible = (map: { id: string; advanced?: boolean }) => !map.advanced && map.id !== mapId;
-	const related = currentGroup?.maps.find(eligible);
-	if (related) return related.id;
-
 	const continent = currentGroup && continentOf(currentGroup);
-	const nearby = continent
-		? mapGroups.filter((group) => continentOf(group) === continent).flatMap((group) => group.maps)
-		: [];
-	return (nearby.find(eligible) ?? mapGroups.flatMap((group) => group.maps).find(eligible))?.id;
+	const rank = (group: (typeof mapGroups)[number]) =>
+		group === currentGroup ? 0 : continent && continentOf(group) === continent ? 1 : 2;
+	return [...mapGroups]
+		.sort((a, b) => rank(a) - rank(b))
+		.flatMap((group) => group.maps)
+		.filter((map) => !map.advanced && map.id !== mapId)
+		.map((map) => map.id);
 }
 
 /** A continent's country groups, by name. */

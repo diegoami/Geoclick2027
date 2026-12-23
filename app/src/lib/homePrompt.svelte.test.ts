@@ -82,15 +82,23 @@ it("keeps the first-timer prompt off a returning player's screen until progress 
 	let known: CardState | undefined;
 	for (const date of ['2026-12-16', '2026-12-17', '2026-12-18']) known = rate(known, 'good', date);
 	await repository.saveCardState('denmark-regions', { ...known!, targetId });
+	await repository.saveLastSessionSummary('denmark-regions', {
+		perfect: 1,
+		total: 1,
+		totalErrors: 0,
+		completedAt: '2026-12-18T12:00:00Z'
+	});
 	recordVisit('denmark-regions');
 
 	const screen = await open();
-	// One unfinished round is saved: the player is coming back, not starting.
+	// A completed quiz is saved: the player is coming back, not starting.
 	expect(await repository.getCardStates('denmark-regions')).toHaveLength(1);
 	expect(firstPrompt()).toBeNull();
 
 	held.release();
-	await expect.element(screen.getByTestId('suggestion')).toHaveTextContent(/Continue Denmark/);
+	await expect
+		.element(screen.getByTestId('suggestion').getByRole('link', { name: /Try Denmark — Towns/ }))
+		.toHaveAttribute('href', '/map/denmark-towns-50k/quiz');
 	expect(firstPrompt()).toBeNull();
 });
 
