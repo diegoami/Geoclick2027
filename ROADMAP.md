@@ -35,6 +35,8 @@ Check items off as they land; update "Status" as iterations complete.
 
 **Next quiz choices and map picker ([#410](https://github.com/diegoami/Geoclick2027/issues/410)):** a finished quiz offers the other mode on the same map and a quiz on a related map. In the main picker, choosing a map type opens it even when its label is already displayed.
 
+**Version badge ([#331](https://github.com/diegoami/Geoclick2027/pull/331)):** follows Hide/Show buttons on maps and stays visible in About.
+
 ### Earlier iteration record
 
 - **Done**: architecture proposal (`ARCHITECTURE.md`); Iteration 0 (repo &

@@ -84,5 +84,5 @@
 {/key}
 <AppearanceSettings />
 {#if page.route.id === '/'}<AccountDialog />{/if}
-{#if page.route.id !== '/'}<VersionBadge />{/if}
+{#if page.route.id !== '/'}<VersionBadge onMap={!!page.params.mapId} />{/if}
 <TutorialOverlay />
