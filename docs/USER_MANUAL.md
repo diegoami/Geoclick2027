@@ -17,7 +17,7 @@ screens (see [Getting Geoclick](#2-getting-geoclick)); the two pictures of the
 app windows in that section are older. The progress shown in the screenshots
 (how much of each map is known, favourites and so on) is made-up example data.
 
-Choose **Play Italy — Regions** to start immediately. Switching map type keeps your activity. On a **Rivers** map, tap anywhere along a river and zoom in near junctions. In **Pick the name**, follow the line from the question mark. After a miss, compare both names and choose **Read fact** for more. At the end, check levels gained, play again or step through missed names with **Study these**.
+Choose **Play Italy — Regions** to start immediately. Switching map type keeps your activity. On a **Rivers** map, tap anywhere along a river and zoom in near junctions. In **Pick the name**, follow the line from the question mark. After a miss, compare both names and choose **Read fact** for more. At the end, check levels gained, choose your next quiz or step through missed names with **Study these**.
 
 ## Your first five minutes
 
@@ -30,7 +30,7 @@ Choose **Play Italy — Regions** to start immediately. Switching map type keeps
 4. A correct answer stays green. A mistake shows the right location in brown;
    read it, then continue with the next name. Each name gets one answer per round.
 5. Finish all five names to see **Done!** and your score. Close the panel with
-   **×**, then choose **Play again**, or choose **Known** to see what you earned.
+   **×**, then choose the other quiz mode, try the suggested map, or choose **Known** to see what you earned.
 6. Return for more rounds. Three correct answers across rounds take a new name
    to **Known** if you make no intervening mistakes. Use **Tour** whenever you
    want the game to introduce the places one at a time.
@@ -625,9 +625,10 @@ When the last name is placed, a panel appears over the map with your score:
   **Chosen**, so you can look at them before the next round.
 - **Practise the 6 not yet known** starts a practice round (see
   [Every round is the whole map](#every-round-is-the-whole-map)).
-- **×**, top-right, closes the panel so you can look at the finished map. To
-  play a new round on that map, choose **Play again** on the map. The map bar's
-  **Maps** button returns to the start screen.
+- Choose the other quiz mode for a fresh round on the same map, or choose
+  **Try** with the suggested map's name to quiz on that map.
+- **×**, top-right, closes the panel so you can look at the finished map. The
+  next quiz choices stay available. **Maps** returns to the start screen.
 
 ![A completed round with a mistake: To work on, Mixed up and Study these](manual/quiz-review.jpg)
 
@@ -643,8 +644,8 @@ well you know each name as you go.
 
 When you know some of a map's names but not all of them, a **Practise the 6 not
 yet known** button offers a shorter round. It appears beside the quiz-mode controls
-(only before your first answer of a round), on the score panel, and next to
-**Play again**. In a practice round the names you know start out already placed
+(only before your first answer of a round), on the score panel, and alongside
+the next quiz choices after closing the panel. In a practice round the names you know start out already placed
 on the map, and only the others are asked. The visible quiz controls then show
 "Practice ·". Answers count exactly as in a full round: practice can raise or lower the
 levels of the names it asks. It is a shorter scored round, rather than an

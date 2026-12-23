@@ -3,6 +3,7 @@
 	// names it made known, the ones to work on, and how it compares with the
 	// last round. QuizView works the numbers out (roundReport.ts); this only
 	// shows them.
+	import type { Snippet } from 'svelte';
 	import { t, tPlural } from './i18n.svelte';
 	import { capped, formatDuration } from './roundReport';
 	import type { SessionSummary } from './progressRepository';
@@ -21,7 +22,7 @@
 		slippedCount,
 		onclose,
 		onfact,
-		onagain,
+		nextQuizzes,
 		onstudy,
 		practiseCount,
 		onpractise,
@@ -42,8 +43,8 @@
 		onclose: () => void;
 		/** Opens a name's fact card. */
 		onfact: (id: string) => void;
+		nextQuizzes: Snippet;
 		/** Opens Known with the names to work on chosen. */
-		onagain?: () => void;
 		onstudy: () => void;
 		/** Names a practice round would ask for (#265); 0 offers none. */
 		practiseCount: number;
@@ -133,23 +134,19 @@
 			{#if mixed.more > 0}<span class="more">{t('quiz.more', { count: mixed.more })}</span>{/if}
 		</div>
 	{/if}
-	{#if onagain || toWorkOn.length > 0 || practiseCount > 0}
-		<div class="actions">
-			{#if onagain}<button type="button" class="action" onclick={onagain}
-					>{t('quiz.playAgain')}</button
-				>{/if}
-			{#if toWorkOn.length > 0}
-				<button type="button" class="action" data-testid="study-these" onclick={onstudy}>
-					{t('quiz.studyThese')}
-				</button>
-			{/if}
-			{#if practiseCount > 0}
-				<button type="button" class="action" data-testid="practise-panel" onclick={onpractise}>
-					{t('quiz.practise', { count: practiseCount })}
-				</button>
-			{/if}
-		</div>
-	{/if}
+	<div class="actions">
+		{@render nextQuizzes()}
+		{#if toWorkOn.length > 0}
+			<button type="button" class="action" data-testid="study-these" onclick={onstudy}>
+				{t('quiz.studyThese')}
+			</button>
+		{/if}
+		{#if practiseCount > 0}
+			<button type="button" class="action" data-testid="practise-panel" onclick={onpractise}>
+				{t('quiz.practise', { count: practiseCount })}
+			</button>
+		{/if}
+	</div>
 </div>
 
 <style>

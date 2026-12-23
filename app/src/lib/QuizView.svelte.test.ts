@@ -536,11 +536,19 @@ describe('QuizView (FT-59)', () => {
 		await new Promise((r) => setTimeout(r, 100));
 		expect(saveSummary).toHaveBeenCalledTimes(1);
 
-		// Closing leaves the solved map visible; Again is then available on
-		// the map and starts a fresh round.
+		const otherMap = screen.getByRole('link', { name: 'Try Africa — Countries' });
+		await expect.element(otherMap).toHaveAttribute('href', '/map/africa-countries/quiz');
+		await expect
+			.element(screen.getByRole('button', { name: 'Pick the name', exact: true }).last())
+			.toBeVisible();
+
+		// Closing leaves both next-quiz choices on the finished map.
 		await screen.getByRole('button', { name: 'Close and view the map' }).click();
 		expect(screen.container.querySelector('.score-panel')).toBeNull();
-		await screen.getByRole('button', { name: 'Play again' }).click();
+		await expect.element(otherMap).toBeVisible();
+		await screen.getByRole('button', { name: 'Pick the name', exact: true }).last().click();
+		await expect.element(screen.getByTestId('mode-name')).toHaveAttribute('aria-pressed', 'true');
+		await screen.getByTestId('mode-place').click();
 		await expect.poll(() => slipNames().length).toBe(10);
 		expect(document.querySelectorAll('.geoclick-stretched text')).toHaveLength(0);
 		expect(screen.container.querySelector('.map-again')).toBeNull();

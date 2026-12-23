@@ -19,6 +19,7 @@
 	import { getLanguage, t, tPlural } from './i18n.svelte';
 	import { targetName } from './targetName';
 	import { mapDisplayName } from './mapCatalog';
+	import { nextQuizMap } from './catalogSections';
 	import { tutorialDrop, tutorialQuizComplete, tutorialState } from './tutorial.svelte';
 	import { tutorialSlipIds } from './tutorialMachine';
 	import { TUTORIAL_MAP_ID } from './tutorialSandbox.svelte';
@@ -233,7 +234,7 @@
 	}
 
 	/** Switches the quiz's direction; the round starts again in the new one. */
-	function switchMode(next: 'place' | 'name') {
+	function switchMode(next: 'place' | 'name', practiceRound = practice) {
 		if (next === mode || !mapDef) return;
 		mode = next;
 		setQuizMode(next);
@@ -241,7 +242,7 @@
 		asking = undefined;
 		showAsked();
 		clearAllVisuals();
-		startRound(practice);
+		startRound(practiceRound);
 	}
 
 	/** The map's level from the clean streaks of its targets; a target with no
@@ -420,6 +421,8 @@
 	const solvedTiers = new Map<string, 'known' | 'seen'>();
 
 	let complete = $derived(session ? isSessionComplete(session) : false);
+	const otherMode = $derived(mode === 'place' ? 'name' : 'place');
+	const suggestedMap = $derived(complete && !inTutorialMap() ? nextQuizMap(mapId) : undefined);
 	let score = $derived(session ? scoreSession(session) : undefined);
 
 	// Not reactive state - just a guard so a completed session's score is
@@ -1136,7 +1139,7 @@
 		}
 	}
 
-	/** The score panel's "Play again": the same map again, from a blank slate. */
+	/** Replay remains available while the tutorial teaches the placement mode. */
 	function playAgain() {
 		clearAllVisuals();
 		startRound();
@@ -1327,7 +1330,7 @@
 				slippedCount={change?.slipped.length ?? 0}
 				onclose={() => (scorePanelDismissed = true)}
 				onfact={showFact}
-				onagain={playAgain}
+				{nextQuizzes}
 				onstudy={studyMissed}
 				practiseCount={canPractise ? practiseCount : 0}
 				time={timeResult}
@@ -1341,12 +1344,29 @@
 	{/if}
 	{#if complete && scorePanelDismissed}
 		<div class="map-again" style="bottom: calc({trayHeightPx ?? trayMinPx}px + 1rem)">
-			<button onclick={playAgain}>{t('quiz.playAgain')}</button>
+			{@render nextQuizzes()}
 			{#if canPractise}
 				<button onclick={practise}>{t('quiz.practise', { count: practiseCount })}</button>
 			{/if}
 		</div>
 	{/if}
+
+	{#snippet nextQuizzes()}
+		{#if inTutorialMap()}
+			<button type="button" class="next-quiz-action" onclick={playAgain}
+				>{t('quiz.playAgain')}</button
+			>
+		{:else}
+			<button type="button" class="next-quiz-action" onclick={() => switchMode(otherMode, false)}>
+				{t(otherMode === 'place' ? 'quiz.modePlace' : 'quiz.modeName')}
+			</button>
+			{#if suggestedMap}
+				<a class="next-quiz-action" href={resolve('/map/[mapId]/quiz', { mapId: suggestedMap })}>
+					{t('quiz.tryMap', { map: mapDisplayName(suggestedMap) ?? suggestedMap })}
+				</a>
+			{/if}
+		{/if}
+	{/snippet}
 
 	<ChartMapShell>
 		<div class="container" data-tutorial="quiz-progress" bind:this={container}></div>
@@ -1644,6 +1664,7 @@
 			transform: translateX(-4px);
 		}
 	}
+	.next-quiz-action,
 	.map-again button {
 		font-family: inherit;
 		font-size: 0.9rem;

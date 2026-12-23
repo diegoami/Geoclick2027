@@ -33,6 +33,8 @@ Check items off as they land; update "Status" as iterations complete.
 
 **v1.4.0 is released** (2026-12-19): [Rivers as a standard map type #360](https://github.com/diegoami/Geoclick2027/issues/360), 52 maps with 603 targets and offline fact cards in English, German and Italian, with the clearer first round of #363–#373: practice starts with placement, activity follows map changes, a miss names both places, and the phone layout, river marker and study labels support touch play. [Release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.4.0), [milestone #377](https://github.com/diegoami/Geoclick2027/issues/377). Left open by the two: #383, a stale MAPS.md sentence on Terrain's default; #372, Tiber and Adda near the Po on a physical phone, since simulated touch does not establish thumb precision; and the owner's call on whether the start screen's "Pick a map" line is for players with nothing to suggest (#378). Complete the deferred first-time-player pilot #347 when participants are available. Firebase (#311/#313/#332), new maps, gameplay balancing, native features and cosmetic redesign remain deferred. The Supabase branch remains paused. Milestones #339, #355, #377 and #397 record the v1.3.0, v1.3.1, v1.4.0 and v1.4.1 reviews and installer evidence; historical candidate packages are not release artifacts.
 
+**Next quiz choices and map picker ([#410](https://github.com/diegoami/Geoclick2027/issues/410)):** a finished quiz offers the other mode on the same map and a quiz on a related map. In the main picker, choosing a map type opens it even when its label is already displayed.
+
 ### Earlier iteration record
 
 - **Done**: architecture proposal (`ARCHITECTURE.md`); Iteration 0 (repo &
