@@ -101,7 +101,7 @@
 
 	const continentName = (id: string) => t(`continent.${id}` as TranslationKey);
 
-	// Counts and gold outlines show learning progress; no learning state is
+	// Gold outlines show learning progress; no learning state is
 	// allowed to replace an available country's continent fill (owner, #296).
 	const progress = $derived(
 		worldProgress(
@@ -583,12 +583,6 @@
 		<ChartMapShell>
 			<div class="map" bind:this={container}></div>
 		</ChartMapShell>
-		{#if progress.byGroup.size > 0}
-			<!-- The legend explains completion outlines. -->
-			<div class="progress-legend">
-				<span class="complete-key"><span aria-hidden="true"></span>{t('picker.complete')}</span>
-			</div>
-		{/if}
 		{#if view !== 'world'}
 			<div class="where">
 				<button type="button" class="world" onclick={() => setPickerView('world')}>
@@ -635,36 +629,6 @@
 		overflow: hidden;
 		border: 1px solid var(--gc-border, rgba(17, 24, 21, 0.12));
 		background: #cfe2ea;
-	}
-	.progress-legend {
-		position: absolute;
-		left: 0.5rem;
-		bottom: 0.5rem;
-		z-index: 1;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.4rem;
-		max-width: calc(100% - 1rem);
-		padding: 0.25rem 0.5rem;
-		border-radius: 0.5rem;
-		background: var(--gc-surface, rgba(255, 255, 255, 0.9));
-		color: var(--gc-text, #1f3d2a);
-		font-family: system-ui, sans-serif;
-		font-size: 0.75rem;
-		font-weight: 600;
-	}
-	.complete-key {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-	}
-	.complete-key span {
-		width: 0.7rem;
-		height: 0.6rem;
-		border: 2px solid #d9a21b;
-		border-radius: 2px;
-		box-sizing: border-box;
 	}
 	.panel {
 		width: 22rem;
