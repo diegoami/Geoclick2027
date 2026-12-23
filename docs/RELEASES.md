@@ -349,8 +349,53 @@ There is no CI (FEATURE_PLAN.md, decision 2).
    draw**; launching isn't enough. v0.3.0's desktop installers opened
    every map empty, and only the APK had been tried. To see errors inside
    the Windows app, use ONBOARDING.md's WebView2 remote-debugging recipe.
-   The Windows installers aren't code-signed, so SmartScreen shows
-   "unknown publisher". That's expected.
+    The Windows installers aren't code-signed, so SmartScreen shows
+    "unknown publisher". That's expected.
+
+    **The checks before the tag, as they were run for v1.4.0 and v1.4.1.**
+    `scripts/release-checks/` holds the Playwright scripts they used. Run them
+    from the repository root after `npm ci`; they write their screenshots to
+    `rendered/`, which is git-ignored.
+
+    - `serve-range.mjs <directory> <port> <log>`: a static server with `Range`
+      support, for the HTML5 ZIP extracted into a nested directory. Ask for
+      `Range: bytes=0-99` and expect `206`.
+    - `geoclick-check.mjs`: opens Italy — Rivers through the start screen,
+      answers in both directions, makes one deliberate miss, reads the fact
+      card in EN, DE and IT and finishes the round. `--url=<base>` starts a
+      browser; `--cdp=http://127.0.0.1:9333` attaches to the desktop app
+      started with WebView2's remote debugging (ONBOARDING.md). `--version`
+      and `--build` say what the badge must read. One of its lines, "deals 10
+      names", fails by design when the quiz opens in "Pick the name".
+    - `tap-grid.mjs`, `known-probe.mjs`, `nameit-probe.mjs` and
+      `overview-probe.mjs`: the two fixes of v1.4.1, a tap on a river's name
+      and names on the map left out of "Pick the name", and the same taps on
+      other maps for comparison.
+    - `manual-check.mjs <base>`: the manual's pictures in the three languages.
+      `android-rivers.mjs <screenshot> app/static/rivers/italy.json` reads a
+      phone screenshot and says where each river's course is.
+    - `ls-snapshot.mjs --cdp=<url> dump|restore <file>`: saves the desktop
+      app's stored settings and puts them back.
+
+    **On the owner's own desktop** the check answers quizzes in the owner's
+    profile, so save first and put back afterwards. The progress database is
+    `%APPDATA%\com.geoclick.desktop\geoclick.db`: copy it with the app closed;
+    when the check is over, close the app, delete the `-wal` and `-shm` files
+    it left and copy the saved file back. The stored settings are the app's
+    localStorage (`ls-snapshot.mjs`). Installing the setup with `/S` replaces
+    the installed app, so say so when handing back.
+
+    **On the emulator** (`Medium_Phone`, headless): `-no-window -gpu
+    swiftshader_indirect` draws the maps, and the first paint takes about ten
+    seconds. `adb install -r` updates in place. Airplane mode on (`adb shell
+    cmd connectivity airplane-mode enable`) shows that the fact cards are
+    bundled. The page's DOM is not reachable there: drive with `adb shell
+    input tap` and a screenshot after each.
+
+    **A build from the tag can stop once in the NSIS step** (`deflateToFile:
+    deflate() failed (input/output error [-4])`), as v1.4.1's did. Delete the
+    setup left in `desktop/src-tauri/target/release/bundle/nsis/` and run the
+    script again.
 3. **Publish: the product owner's OK first.** It is standing for a release
    the owner has already asked for ("nobody apart me is downloading it
    anyway"); the notes still say plainly what was not verified. Publishing is public
