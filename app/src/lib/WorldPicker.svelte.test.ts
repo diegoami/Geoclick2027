@@ -240,9 +240,7 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 			expect(fake.state.featureStates.belarus?.hasMaps).toBe(false);
 			const current = fake.state.paintProperties['countries-fill:fill-color'] ?? initial;
 			expect(current).toEqual(initial);
-			expect(screen.container.querySelector('.progress-legend')?.textContent?.trim()).toBe(
-				'complete'
-			);
+			expect(screen.container.querySelector('.progress-legend')).toBeNull();
 		}
 		const complete = fake.state.mapOptions!.style!.layers.find(
 			(layer) => layer.id === 'countries-complete'
