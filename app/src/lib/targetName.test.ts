@@ -7,18 +7,21 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { DEFAULT_MAPS_DIR, listMapIds } from '../../../data/scripts/build-map-index';
 import { countryNames, otherNames, townNames } from '../../../data/scripts/multiCountry';
 import { setLanguage } from './i18n.svelte';
+import { CONTINENT_IDS as CONTINENTS, isContinentGroup } from './catalogSections';
+import { mapGroups } from './mapCatalog';
 import type { MapDefinition } from './mapDefinition';
 import { targetName } from './targetName';
 
 const readMap = (id: string): MapDefinition =>
 	JSON.parse(readFileSync(path.join(DEFAULT_MAPS_DIR, id, 'map.json'), 'utf-8'));
 
-const CONTINENTS = ['europe', 'africa', 'asia', 'north-america', 'south-america', 'oceania'];
-const EUROPE_PARTS = ['west', 'central', 'east', 'north', 'south'];
-// The maps of several countries: the only ones whose places change name.
+// Continent maps can label places in each language.
 const NAMED_MAPS = new Set([
-	...CONTINENTS.flatMap((c) => [`${c}-countries`, `${c}-capitals`]),
-	...EUROPE_PARTS.map((p) => `europe-cities-${p}`),
+	...mapGroups
+		.filter(isContinentGroup)
+		.flatMap((group) =>
+			group.maps.filter((map) => map.labelKey !== 'mapType.rivers').map((map) => map.id)
+		),
 	// Their label drops the "powiat " their name keeps for the tiles (#182).
 	...['east', 'north', 'south', 'southeast', 'west'].map((p) => `poland-counties-${p}`)
 ]);

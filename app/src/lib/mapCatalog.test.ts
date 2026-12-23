@@ -2,6 +2,7 @@
 // divisions and slices come after a country's standard maps, whole-nation
 // maps before maps of a part of the country.
 import { describe, expect, it } from 'vitest';
+import { isContinentGroup } from './catalogSections';
 import { mapGroups, mapTypeLabel } from './mapCatalog';
 
 describe('the catalog order', () => {
@@ -32,10 +33,10 @@ describe('the catalog order', () => {
 		}
 	});
 
-	it('flags exactly the small divisions and the towns slices', () => {
-		const advanced = mapGroups.flatMap((group) =>
-			group.maps.filter((map) => map.advanced).map((map) => map.id)
-		);
+	it('flags exactly the small national divisions and towns slices', () => {
+		const advanced = mapGroups
+			.filter((group) => !isContinentGroup(group))
+			.flatMap((group) => group.maps.filter((map) => map.advanced).map((map) => map.id));
 		expect(advanced.sort()).toEqual(
 			[
 				'france-departments',
