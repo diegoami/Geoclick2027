@@ -108,9 +108,6 @@ export type TranslationKey =
 	| 'continent.oceania'
 	| 'nav.overview'
 	| 'nav.explore'
-	| 'retention.known'
-	| 'retention.nearly'
-	| 'retention.seen'
 	| 'nav.quiz'
 	| 'mapType.rivers'
 	| 'nav.tour'
@@ -145,14 +142,6 @@ export type TranslationKey =
 	| 'fact.and'
 	| 'fact.close'
 	| 'known.clear'
-	| 'known.chosen'
-	| 'known.reset'
-	| 'known.resetTitle'
-	| 'known.resetBody'
-	| 'known.resetConfirm'
-	| 'known.resetCancel'
-	| 'known.resetDone'
-	| 'known.resetFailed'
 	| 'known.emptyTitle'
 	| 'known.emptyBody'
 	| 'known.dismissEmpty'
@@ -412,10 +401,7 @@ const en: Dictionary = {
 	'continent.south-america': 'South America',
 	'continent.oceania': 'Oceania',
 	'nav.overview': 'Overview',
-	'nav.explore': 'Known',
-	'retention.known': 'Known',
-	'retention.nearly': 'Nearly',
-	'retention.seen': 'Seen once',
+	'nav.explore': 'Learn',
 	'nav.quiz': 'Quiz',
 	'mapType.rivers': 'Rivers',
 	'nav.tour': 'Tour',
@@ -450,15 +436,6 @@ const en: Dictionary = {
 	'fact.and': 'and',
 	'fact.close': 'Close',
 	'known.clear': 'Clear',
-	'known.chosen': 'Chosen',
-	'known.reset': 'Reset progress',
-	'known.resetTitle': 'Reset your progress on {map}?',
-	'known.resetBody':
-		'Every name on this map goes back to unknown. Your other maps, your favourites and your last score stay as they are.',
-	'known.resetConfirm': 'Reset',
-	'known.resetCancel': 'Cancel',
-	'known.resetDone': 'Your progress on {map} is reset.',
-	'known.resetFailed': 'The reset did not finish. Try again.',
 	'known.emptyTitle': 'Nothing known yet',
 	'known.dismissEmpty': 'Close this notice',
 	'known.emptyBody':
@@ -618,9 +595,9 @@ const en: Dictionary = {
 	'tutorial.step2.touch':
 		'Pinch to zoom, or use the **+** and **−** buttons, and drag with one finger to move around. Try it now.',
 	'tutorial.step3':
-		'This is **Known**, the map you build. Click a region to put its name on the map — it stays there. Click it again to take it off, so you choose which names to study.',
+		'This is **Learn**, the map you build. Click a region to put its name on the map — it stays there. Click it again to take it off, so you choose which names to study.',
 	'tutorial.step3.touch':
-		'This is **Known**, the map you build. Tap a region to put its name on the map — it stays there. Tap it again to take it off, so you choose which names to study.',
+		'This is **Learn**, the map you build. Tap a region to put its name on the map — it stays there. Tap it again to take it off, so you choose which names to study.',
 	'tutorial.terrain':
 		'**Terrain** adds geographic detail behind the map, including rivers, mountain ranges and the sea overlay. The land and sea remain distinct when Terrain is off. Press **Terrain** to hide or show this extra detail.',
 	'tutorial.terrain.touch':
@@ -637,7 +614,7 @@ const en: Dictionary = {
 	'tutorial.step8': 'Not sure where a region is? Look it up in the **overview**.',
 	'tutorial.step9': 'Found Sardegna? Go back to the **Quiz**.',
 	'tutorial.step10':
-		'The regions you placed are still marked. Place a name right three times and it counts as known; a mistake takes it back one step — **Known** shows how far you have got.',
+		'The names you placed are on the map. Use **Learn** to look them over or tap any place to reveal its name.',
 	'tutorial.step11':
 		'Last one: the **Tour** flies you to each region in turn and shows its name. Open it.'
 };
@@ -739,10 +716,7 @@ const de: Dictionary = {
 	'continent.south-america': 'Südamerika',
 	'continent.oceania': 'Ozeanien',
 	'nav.overview': 'Übersicht',
-	'nav.explore': 'Gewusst',
-	'retention.known': 'Gewusst',
-	'retention.nearly': 'Fast',
-	'retention.seen': 'Einmal',
+	'nav.explore': 'Lernen',
 	'nav.quiz': 'Quiz',
 	'mapType.rivers': 'Flüsse',
 	'nav.tour': 'Tour',
@@ -776,16 +750,7 @@ const de: Dictionary = {
 	'fact.borders': 'Grenzt an {names}.',
 	'fact.and': 'und',
 	'fact.close': 'Schließen',
-	'known.clear': 'Zurücksetzen',
-	'known.chosen': 'Gewählt',
-	'known.reset': 'Fortschritt zurücksetzen',
-	'known.resetTitle': 'Deinen Fortschritt auf {map} zurücksetzen?',
-	'known.resetBody':
-		'Alle Namen dieser Karte gelten wieder als unbekannt. Deine anderen Karten, deine Favoriten und dein letztes Ergebnis bleiben, wie sie sind.',
-	'known.resetConfirm': 'Ja, zurücksetzen',
-	'known.resetCancel': 'Abbrechen',
-	'known.resetDone': 'Dein Fortschritt auf {map} ist zurückgesetzt.',
-	'known.resetFailed': 'Das Zurücksetzen hat nicht geklappt. Versuch es noch einmal.',
+	'known.clear': 'Ausblenden',
 	'known.emptyTitle': 'Noch nichts gewusst',
 	'known.dismissEmpty': 'Hinweis schließen',
 	'known.emptyBody':
@@ -949,9 +914,9 @@ const de: Dictionary = {
 	'tutorial.step2.touch':
 		'Zoome mit zwei Fingern oder den Tasten **+** und **−**, und verschiebe die Karte mit einem Finger. Probier es aus.',
 	'tutorial.step3':
-		'Das ist **Gewusst**, deine eigene Karte. Klicke auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal klicken nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst.',
+		'Das ist **Lernen**, deine eigene Karte. Klicke auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal klicken nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst.',
 	'tutorial.step3.touch':
-		'Das ist **Gewusst**, deine eigene Karte. Tippe auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal tippen nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst.',
+		'Das ist **Lernen**, deine eigene Karte. Tippe auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal tippen nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst.',
 	'tutorial.terrain':
 		'**Gelände** ergänzt geografische Details hinter der Karte, darunter Flüsse, Gebirge und die Meeresdarstellung. Land und Meer bleiben auch ohne Gelände unterscheidbar. Drücke auf **Gelände**, um diese Details ein- oder auszublenden.',
 	'tutorial.terrain.touch':
@@ -968,7 +933,7 @@ const de: Dictionary = {
 	'tutorial.step8': 'Nicht sicher, wo eine Region liegt? Schau in der **Übersicht** nach.',
 	'tutorial.step9': 'Sardegna gefunden? Dann zurück zum **Quiz**.',
 	'tutorial.step10':
-		'Deine platzierten Regionen sind noch markiert. Dreimal richtig, und ein Name gilt als gewusst; ein Fehler setzt ihn eine Stufe zurück — **Gewusst** zeigt, wie weit du bist.',
+		'Die Namen, die du platziert hast, stehen auf der Karte. Schau sie dir unter **Lernen** an oder tippe auf einen Ort, um seinen Namen zu zeigen.',
 	'tutorial.step11':
 		'Zum Schluss die **Tour**: Sie fliegt dich nacheinander zu jeder Region und zeigt ihren Namen. Öffne sie.'
 };
@@ -1072,10 +1037,7 @@ const it: Dictionary = {
 	'continent.south-america': 'America del Sud',
 	'continent.oceania': 'Oceania',
 	'nav.overview': 'Panoramica',
-	'nav.explore': 'Conoscenza',
-	'retention.known': 'Sai',
-	'retention.nearly': 'Quasi',
-	'retention.seen': 'Una volta',
+	'nav.explore': 'Impara',
 	'nav.quiz': 'Quiz',
 	'mapType.rivers': 'Fiumi',
 	'nav.tour': 'Tour',
@@ -1109,16 +1071,7 @@ const it: Dictionary = {
 	'fact.borders': 'Confina con {names}.',
 	'fact.and': 'e',
 	'fact.close': 'Chiudi',
-	'known.clear': 'Azzera',
-	'known.chosen': 'Scelto',
-	'known.reset': 'Azzera i progressi',
-	'known.resetTitle': 'Azzerare i tuoi progressi su {map}?',
-	'known.resetBody':
-		"Tutti i nomi di questa mappa tornano sconosciuti. Le altre mappe, i preferiti e l'ultimo punteggio restano come sono.",
-	'known.resetConfirm': 'Sì, azzera',
-	'known.resetCancel': 'Annulla',
-	'known.resetDone': 'I tuoi progressi su {map} sono stati azzerati.',
-	'known.resetFailed': "L'azzeramento non è riuscito. Riprova.",
+	'known.clear': 'Nascondi',
 	'known.emptyTitle': 'Ancora niente di imparato',
 	'known.dismissEmpty': 'Chiudi questo avviso',
 	'known.emptyBody':
@@ -1282,9 +1235,9 @@ const it: Dictionary = {
 	'tutorial.step2.touch':
 		'Usa due dita o i pulsanti **+** e **−** per lo zoom, e trascina la mappa con un dito per spostarti. Prova ora.',
 	'tutorial.step3':
-		'Questa è **Conoscenza**, la mappa che costruisci tu. Clicca una regione per mettere il suo nome sulla mappa: resta lì. Cliccala di nuovo per toglierlo — scegli tu quali nomi studiare.',
+		'Questa è **Impara**, la mappa che costruisci tu. Clicca una regione per mettere il suo nome sulla mappa: resta lì. Cliccala di nuovo per toglierlo — scegli tu quali nomi studiare.',
 	'tutorial.step3.touch':
-		'Questa è **Conoscenza**, la mappa che costruisci tu. Tocca una regione per mettere il suo nome sulla mappa: resta lì. Toccala di nuovo per toglierlo — scegli tu quali nomi studiare.',
+		'Questa è **Impara**, la mappa che costruisci tu. Tocca una regione per mettere il suo nome sulla mappa: resta lì. Toccala di nuovo per toglierlo — scegli tu quali nomi studiare.',
 	'tutorial.terrain':
 		'**Rilievo** aggiunge dettagli geografici dietro la mappa, tra cui fiumi, catene montuose e la rappresentazione del mare. Terra e mare restano distinti anche quando Rilievo è disattivato. Premi **Rilievo** per nascondere o mostrare questi dettagli.',
 	'tutorial.terrain.touch':
@@ -1301,7 +1254,7 @@ const it: Dictionary = {
 	'tutorial.step8': "Non sai dov'è una regione? Controlla nella **panoramica**.",
 	'tutorial.step9': 'Trovata la Sardegna? Torna al **Quiz**.',
 	'tutorial.step10':
-		'Le regioni che hai posizionato restano segnate. Tre volte giusto e un nome conta come imparato; un errore lo fa scendere di un gradino — **Conoscenza** mostra a che punto sei.',
+		'I nomi che hai collocato sono sulla mappa. Rivedili in **Impara** o tocca un luogo per mostrarne il nome.',
 	'tutorial.step11':
 		"Per finire, il **Tour**: ti porta da una regione all'altra e ne mostra il nome. Aprilo."
 };

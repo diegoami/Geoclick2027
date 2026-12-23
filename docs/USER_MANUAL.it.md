@@ -10,7 +10,7 @@ Con **Gioca con le regioni italiane** inizi subito. Se cambi tipo di mappa manti
 
 1. Apri Geoclick e passa all’elenco. Cerca **Danimarca** e scegli la sua mappa
    **Regioni**: cinque regioni sono una prima prova facile da gestire.
-2. La mappa si apre in **Conoscenza**. Senza risposte al quiz non ci sono ancora
+2. La mappa si apre in **Impara**. Senza risposte al quiz non ci sono ancora
    nomi guadagnati. Apri **Panoramica** per studiare i cinque nomi e ingrandisci
    le etichette piccole.
 3. Apri **Quiz** e lascia selezionato **Trova sulla mappa**. Tocca o clicca un
@@ -20,7 +20,7 @@ Con **Gioca con le regioni italiane** inizi subito. Se cambi tipo di mappa manti
    una volta per prova.
 5. Completa tutti e cinque i nomi per vedere **Fatto!** e il punteggio. Chiudi
    il pannello con **×**, poi scegli la carta suggerita oppure apri
-   **Conoscenza** per vedere che cosa hai guadagnato.
+   **Impara** per vedere che cosa hai guadagnato.
 6. Torna per altre prove. Tre risposte corrette in prove diverse portano un
    nuovo nome al livello **Sai**, se non ci sono errori nel frattempo. Usa il
    **Tour** quando vuoi che il gioco ti presenti i luoghi uno alla volta.
@@ -37,7 +37,7 @@ tuoi progressi reali.
 3. [Come sono organizzate le schermate](#3-come-sono-organizzate-le-schermate)
 4. [La schermata iniziale](#4-la-schermata-iniziale)
 5. [I comandi delle mappe](#5-i-comandi-delle-mappe)
-6. [Conoscenza](#6-conoscenza)
+6. [Impara](#6-impara)
 7. [Panoramica](#7-panoramica)
 8. [Quiz](#8-quiz)
 9. [Quando conosci un luogo](#9-quando-conosci-un-luogo)
@@ -107,7 +107,7 @@ la sincronizzazione cloud si arresta; i progressi in attesa restano sul disposit
 
 ## 1. Che cos’è Geoclick
 
-Impari dove si trovano paesi, capitali, regioni e città, trascinando i loro nomi sulla mappa. Il catalogo comprende **221 mappe in 81 paesi e nei sei continenti**. Ogni mappa offre Conoscenza, Panoramica, Quiz e Tour. L’applicazione ricorda i risultati sul dispositivo, senza account: ogni risposta giusta al primo tentativo fa salire un nome di un gradino, ogni errore lo fa scendere di uno. Pulsanti e curiosità sono disponibili in inglese, tedesco e italiano.
+Impari dove si trovano paesi, capitali, regioni e città, trascinando i loro nomi sulla mappa. Il catalogo comprende **221 mappe in 81 paesi e nei sei continenti**. Ogni mappa offre Impara, Panoramica, Quiz e Tour. L’applicazione ricorda i risultati sul dispositivo, senza account: ogni risposta giusta al primo tentativo fa salire un nome di un gradino, ogni errore lo fa scendere di uno. Pulsanti e curiosità sono disponibili in inglese, tedesco e italiano.
 
 Puoi usare il browser oppure le applicazioni per Windows e Android. Il tutorial iniziale presenta i comandi; puoi ripeterlo in seguito senza modificare i tuoi progressi reali.
 
@@ -119,7 +119,7 @@ Su Windows esegui il programma di installazione. Su Android installa il file APK
 
 ## 3. Come sono organizzate le schermate
 
-Dalla schermata iniziale scegli continente, paese e tipo di mappa. La mappa si apre in **Conoscenza**. La barra superiore permette di passare a **Panoramica**, **Quiz** e **Tour**. **Mappe** riporta al catalogo. Cambiare schermata non azzera la conoscenza acquisita.
+Dalla schermata iniziale scegli continente, paese e tipo di mappa. La mappa si apre in **Impara**. La barra superiore permette di passare a **Panoramica**, **Quiz** e **Tour**. **Mappe** riporta al catalogo. Cambiare schermata non azzera la conoscenza acquisita.
 
 La stella conserva una mappa fra i preferiti. **Le mie mappe** raccoglie preferiti e mappe recenti. La pagina Informazioni contiene autore, versione, collegamenti e accesso al Manuale. La freccia indietro del Manuale e il tasto Esc riportano alla schermata iniziale.
 
@@ -144,7 +144,7 @@ Dopo un quiz, una riga sopra la mappa o l’elenco suggerisce una carta che non 
 | Comando | Effetto |
 |---|---|
 | **Mappe** | Torna alla schermata iniziale |
-| **Conoscenza** | Mostra i nomi imparati e quelli scelti da te |
+| **Impara** | Mostra i nomi imparati e quelli scelti da te |
 | **Panoramica** | Mostra i nomi per studiare |
 | **Quiz** | Avvia o riprende il gioco su quella mappa |
 | **Tour** | Presenta automaticamente i luoghi |
@@ -158,19 +158,15 @@ La riga sotto la barra cambia fra le mappe dello stesso paese o continente. La s
 
 A destra, **+** e **−** cambiano lo zoom; la bussola riporta l’orientamento verso nord. La rotella del mouse o un gesto con due dita ingrandiscono la mappa; trascinandola la sposti. Il pulsante sotto i comandi di navigazione nasconde o ripristina le barre, per lasciare più spazio alla mappa. Il menu della lingua cambia l’interfaccia. Il pulsante informativo della mappa apre i crediti e le licenze delle fonti.
 
-## 6. Conoscenza
+## 6. Impara
 
-![Nomi conosciuti e nomi ancora da imparare](manual/known.jpg)
+Qui puoi ripassare i nomi sulla mappa. Tocca un luogo per mostrarne il nome
+e, se disponibile, aprire la scheda. Toccalo di nuovo per nascondere il nome.
+Puoi mostrare più nomi insieme.
 
-Qui costruisci la tua mappa. I nomi compaiono con evidenza diversa secondo il loro gradino (vedi la sezione 9): **Sai** è il gradino più alto, **Quasi** quello sotto, **Una volta** due gradini sotto. I luoghi senza alcun gradino non sono etichettati automaticamente.
-
-Tocca o clicca un luogo per aggiungere il suo nome; ripeti per nasconderlo. Puoi scegliere più nomi insieme. Lo stile **Scelto** distingue queste scelte dai risultati del quiz. **Azzera** elimina le scelte temporanee e ripristina la visualizzazione dei nomi guadagnati: non cancella i gradini guadagnati. Le scelte durano per la sessione.
-
-Scegliere un luogo apre anche la sua scheda, quando ci sono informazioni disponibili. Nelle mappe delle città tocchi il punto. Nascondere di nuovo il nome chiude la scheda. Questa schermata non assegna punteggi. In Conoscenza anche i nomi delle città sono senza sottolineatura.
-
-Una mappa mai giocata resta libera, senza avvisi sui progressi vuoti. Scegli **Panoramica** per studiare o **Quiz** per giocare.
-
-Quando hai guadagnato qualcosa sulla mappa, la legenda contiene anche **Azzera i progressi**. Una finestra chiede conferma: «Azzerare i tuoi progressi su Italy — Regioni?». **Annulla** lascia tutto com’è; **Sì, azzera** riporta ogni nome di questa mappa a sconosciuto e cancella anche i nomi scelti, una prova lasciata a metà, il record di tempo e le confusioni e perdite di gradino ricordate. Le altre mappe, i preferiti e l’ultimo punteggio restano. Il pulsante **Azzera** della legenda, invece, toglie soltanto i nomi scelti.
+**Nascondi** toglie dalla carta tutti i nomi visibili per la sessione
+corrente. I progressi salvati restano disponibili. Tocca un luogo per vedere
+di nuovo il suo nome.
 
 ## 7. Panoramica
 
@@ -223,7 +219,7 @@ Puoi consultare Panoramica e tornare al Quiz senza perdere la prova in corso. Le
 
 Ogni luogo ha un **gradino**: nessuno, Una volta, Quasi o Sai. Ogni risposta corretta al primo tentativo lo fa salire di un gradino; un errore o un nome mostrato lo fa scendere di uno, da Sai a Quasi, a Una volta, a nessuno. Un luogo è conosciuto dopo tre gradini in su: in pratica, quando l’hai collocato bene circa tre volte più di quante l’hai sbagliato. Ogni luogo compare una volta per prova, quindi i gradini si salgono attraverso più prove. Il tempo, da solo, non fa scendere nessun gradino.
 
-Osservare Panoramica, leggere una curiosità o aggiungere un nome in Conoscenza non lo rende automaticamente conosciuto. Il totale può diminuire quando sbagli un luogo già imparato; una risposta giusta in una prova successiva lo riporta a conosciuto. I progressi delle versioni precedenti restano validi. La mappa segue la conoscenza dimostrata nel gioco.
+Osservare Panoramica, leggere una curiosità o aggiungere un nome in Impara non lo rende automaticamente conosciuto. Il totale può diminuire quando sbagli un luogo già imparato; una risposta giusta in una prova successiva lo riporta a conosciuto. I progressi delle versioni precedenti restano validi. La mappa segue la conoscenza dimostrata nel gioco.
 
 ## 10. Tour
 
@@ -273,7 +269,7 @@ Il tutorial inizia con cinque passi nel quiz italiano (righe 9–13). Posiziona 
 | 2 | Seleziona Italia |
 | 3 | Apri Regioni nella riga italiana |
 | 4 | Prova lo zoom o sposta la mappa |
-| 5 | Aggiungi il nome di una regione in Conoscenza |
+| 5 | Aggiungi il nome di una regione in Impara |
 | 6 | Attiva o disattiva Rilievo |
 | 7 | Apri Panoramica |
 | 8 | Apri Quiz |
@@ -296,7 +292,7 @@ Dal menu della lingua scegli English, Deutsch o Italiano. La scelta cambia pulsa
 
 Tocca per scegliere un paese o un luogo; trascina con un dito per spostare la mappa; usa due dita per ingrandire o ridurre. Nel Quiz inizia il trascinamento sul nome del vassoio: trascinare una zona libera sposta invece la mappa. Mentre trascini, il nome resta sopra il dito e lo spillo cerchiato d’arancione sotto di esso segna il punto che conta. Puoi anche toccare un nome e poi il suo posto. Puoi regolare l’altezza del vassoio e ingrandire i bersagli piccoli. Toccare un’etichetta in Panoramica la ingrandisce; toccare altrove la riduce.
 
-Il pulsante Indietro di Android porta da Quiz, Panoramica o Tour prima a **Conoscenza** e da lì alla schermata iniziale. Dalla schermata iniziale, se è aperta una vista geografica più profonda, risale prima verso il mondo; quando non c’è più un livello da chiudere può uscire dall’applicazione. Il comando Esci è disponibile nelle applicazioni native. Nell’applicazione Android il telefono dà un leggero tocco a una risposta giusta e una doppia vibrazione a una sbagliata, a meno che sia impostato per ridurre il movimento. Ruotare il dispositivo non richiede ricominciare la prova.
+Il pulsante Indietro di Android porta da Quiz, Panoramica o Tour prima a **Impara** e da lì alla schermata iniziale. Dalla schermata iniziale, se è aperta una vista geografica più profonda, risale prima verso il mondo; quando non c’è più un livello da chiudere può uscire dall’applicazione. Il comando Esci è disponibile nelle applicazioni native. Nell’applicazione Android il telefono dà un leggero tocco a una risposta giusta e una doppia vibrazione a una sbagliata, a meno che sia impostato per ridurre il movimento. Ruotare il dispositivo non richiede ricominciare la prova.
 
 ## 18. Le applicazioni Windows e Android
 
@@ -318,11 +314,10 @@ Le fonti includono Natural Earth, Wikidata e registri o confini aperti con le ri
 
 ## 21. Domande frequenti
 
-**Perché un nome non si vede?** Aumenta lo zoom: le etichette vengono nascoste quando non hanno spazio. In Conoscenza, i nomi non ancora imparati restano nascosti finché non li scegli.
+**Perché un nome non si vede?** Aumenta lo zoom: le etichette vengono nascoste quando non hanno spazio. In Impara, i nomi non ancora imparati restano nascosti finché non li scegli.
 
 **Perché il totale conosciuto diminuisce?** Un errore fa scendere quel luogo di un gradino, da Sai a Quasi. Una risposta giusta in una prova successiva lo riporta a conosciuto.
 
-**Come ricomincio una mappa da capo?** In Conoscenza premi **Azzera i progressi** nella legenda e conferma con **Sì, azzera**. Riguarda solo quella mappa.
 
 **Perché vedo solo un nome da trascinare?** Conosci almeno l’85% della mappa: il Quiz limita gli indizi offerti contemporaneamente.
 
@@ -345,7 +340,7 @@ Le fonti includono Natural Earth, Wikidata e registri o confini aperti con le ri
 | Esercizio | Prova che chiede solo i nomi non ancora imparati |
 | Padroneggiata | Mappa di cui sai tutti i nomi; le sue prove sono cronometrate |
 | Vassoio | Area inferiore con i nomi da trascinare |
-| Scelto | Nome aggiunto temporaneamente in Conoscenza |
+| Scelto | Nome aggiunto temporaneamente in Impara |
 | Panoramica | Modalità di consultazione senza punteggio |
 | Rilievo | Dettagli geografici aggiuntivi sullo sfondo |
 | Mappa dettagliata | Suddivisione o selezione più fitta, visibile tramite la relativa casella |
