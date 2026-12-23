@@ -7,7 +7,7 @@
 // data/maps/index.json, so the prerendered list is grouped too.
 import picker from '../../../data/maps/world-picker/picker.json';
 import { getLanguage, t, type Language, type TranslationKey } from './i18n.svelte';
-import { pickerIdOf } from './mapCatalog';
+import { mapGroups, pickerIdOf } from './mapCatalog';
 
 /** The continents, in the picker's order (Europe first). */
 export const CONTINENT_IDS: string[] = picker.continents.map((c) => c.id);
@@ -39,6 +39,19 @@ export function continentOf(group: Grouped): string | undefined {
 /** The six continents' own groups, in the picker's order. */
 export function continentGroups<G extends Grouped>(groups: G[]): G[] {
 	return CONTINENT_IDS.flatMap((id) => groups.filter((g) => pickerIdOf(g) === id));
+}
+
+/** Standard quiz choices, with other maps from the same area first. */
+export function quizMapCandidates(mapId: string): string[] {
+	const currentGroup = mapGroups.find((group) => group.maps.some((map) => map.id === mapId));
+	const continent = currentGroup && continentOf(currentGroup);
+	const rank = (group: (typeof mapGroups)[number]) =>
+		group === currentGroup ? 0 : continent && continentOf(group) === continent ? 1 : 2;
+	return [...mapGroups]
+		.sort((a, b) => rank(a) - rank(b))
+		.flatMap((group) => group.maps)
+		.filter((map) => !map.advanced && map.id !== mapId)
+		.map((map) => map.id);
 }
 
 /** A continent's country groups, by name. */

@@ -536,11 +536,20 @@ describe('QuizView (FT-59)', () => {
 		await new Promise((r) => setTimeout(r, 100));
 		expect(saveSummary).toHaveBeenCalledTimes(1);
 
-		// Closing leaves the solved map visible; Again is then available on
-		// the map and starts a fresh round.
+		const otherMap = screen.getByRole('link', { name: 'Try Africa — Countries' });
+		await expect.element(otherMap).toHaveAttribute('href', '/map/africa-countries/quiz');
+		await expect
+			.element(screen.getByRole('link', { name: 'Revise' }))
+			.toHaveAttribute('href', `/map/${MAP_ID}/overview`);
+		expect(screen.container.querySelector('.score-panel')?.textContent).not.toMatch(
+			/known|levels gained|slipped a level/i
+		);
+
+		// Closing leaves the new map suggestion on the finished map.
 		await screen.getByRole('button', { name: 'Close and view the map' }).click();
 		expect(screen.container.querySelector('.score-panel')).toBeNull();
-		await screen.getByRole('button', { name: 'Play again' }).click();
+		await expect.element(otherMap).toBeVisible();
+		await screen.getByRole('button', { name: 'Retry' }).click();
 		await expect.poll(() => slipNames().length).toBe(10);
 		expect(document.querySelectorAll('.geoclick-stretched text')).toHaveLength(0);
 		expect(screen.container.querySelector('.map-again')).toBeNull();
@@ -656,7 +665,7 @@ describe('QuizView (FT-59)', () => {
 		const toWorkOn = screen.container.querySelector('[data-testid="to-work-on"]');
 		expect(toWorkOn?.textContent).toContain(wrong);
 		expect(toWorkOn?.textContent).not.toContain(right);
-		await expect.element(screen.getByRole('button', { name: 'Study these' })).toBeVisible();
+		await expect.element(screen.getByRole('button', { name: 'Revise' })).toBeVisible();
 		expect(screen.container.querySelector('[data-testid="confusions"]')?.textContent).toContain(
 			`${wrong} placed on ${right}`
 		);
@@ -672,7 +681,7 @@ describe('QuizView (FT-59)', () => {
 		}
 		const screen = await render(QuizView, { mapId: MAP_ID });
 		await screen.getByText('Settings', { exact: true }).click();
-		const practise = screen.getByRole('button', { name: 'Practise the 4 not yet known' });
+		const practise = screen.getByRole('button', { name: 'Practise (4)' });
 		await practise.click();
 		// 12 of 16 known is level 2: the four left are dealt three at a time.
 		await expect.poll(() => slipNames().length).toBe(3);

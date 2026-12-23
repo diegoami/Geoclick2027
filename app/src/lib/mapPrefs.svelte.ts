@@ -361,7 +361,7 @@ function dropLegacyOverrides(): void {
 
 dropLegacyOverrides();
 
-/** The names "Study these" picked after a round (FT-39), as the review list on their map. */
+/** The missed names selected by Revise after a round (FT-39), as the review list on their map. */
 export const studyQueue = $state<{ mapId: string; ids: string[] }>({ mapId: '', ids: [] });
 /** Every override this session, keyed `<mapId>/<targetId>`. */
 let overrides = $state<Record<string, NameOverride>>({});
@@ -376,6 +376,13 @@ export function nameOverride(mapId: string, targetId: string): NameOverride | un
 /** Records a tap: the name is now shown, or now hidden. */
 export function setNameOverride(mapId: string, targetId: string, value: NameOverride): void {
 	overrides = { ...overrides, [overrideKey(mapId, targetId)]: value };
+}
+
+/** Hides the labels displayed on one map, keeping other maps' choices. */
+export function hideMapLabels(mapId: string, targetIds: Iterable<string>): void {
+	const next = { ...overrides };
+	for (const id of targetIds) next[overrideKey(mapId, id)] = 'hidden';
+	overrides = next;
 }
 
 /** Forgets every choice on one map, so it goes back to showing what is known. */

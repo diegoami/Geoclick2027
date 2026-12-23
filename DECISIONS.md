@@ -985,6 +985,11 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   "All caught up!", "Next review in N days" and the "Up to date!" screen -
   and with that screen, the empty-chip glitch the v0.5.0 review found
   (F13).
+  *Amended by [#410](https://github.com/diegoami/Geoclick2027/issues/410):*
+  the result and the start screen encourage exploration by suggesting an
+  unplayed map, preferring a related standard map. The result suggestion
+  remains available after closing the score panel. The world picker no
+  longer shows a catalogue-wide known count.
 
 ## Data & maps
 

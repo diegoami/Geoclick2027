@@ -3,6 +3,7 @@
 	// names it made known, the ones to work on, and how it compares with the
 	// last round. QuizView works the numbers out (roundReport.ts); this only
 	// shows them.
+	import type { Snippet } from 'svelte';
 	import { t, tPlural } from './i18n.svelte';
 	import { capped, formatDuration } from './roundReport';
 	import type { SessionSummary } from './progressRepository';
@@ -14,15 +15,11 @@
 		total,
 		totalErrors,
 		revealedCount,
-		knownLine,
 		lastTime,
-		newlyKnown,
 		toWorkOn,
-		slippedCount,
 		onclose,
 		onfact,
-		onagain,
-		onstudy,
+		nextQuizzes,
 		practiseCount,
 		onpractise,
 		time,
@@ -32,19 +29,13 @@
 		total: number;
 		totalErrors: number;
 		revealedCount: number;
-		/** "14 / 20 known", plus the hand size when it applies. */
-		knownLine: string | undefined;
 		/** The round before this one, if there was one. */
 		lastTime: SessionSummary | undefined;
-		newlyKnown: Named[];
 		toWorkOn: Named[];
-		slippedCount: number;
 		onclose: () => void;
 		/** Opens a name's fact card. */
 		onfact: (id: string) => void;
-		/** Opens Known with the names to work on chosen. */
-		onagain?: () => void;
-		onstudy: () => void;
+		nextQuizzes: Snippet;
 		/** Names a practice round would ask for (#265); 0 offers none. */
 		practiseCount: number;
 		onpractise: () => void;
@@ -56,7 +47,6 @@
 
 	const mixed = $derived(capped(confusions));
 
-	const known = $derived(capped(newlyKnown));
 	const work = $derived(capped(toWorkOn));
 </script>
 
@@ -90,30 +80,11 @@
 			{/if}
 		</p>
 		{#if !time.clean}
-			<p class="known-note">{t('quiz.bestNeedsClean')}</p>
+			<p class="time-note">{t('quiz.bestNeedsClean')}</p>
 		{/if}
 	{/if}
 	{#if revealedCount > 0}
 		<p class="revealed-note">{t('quiz.revealedNote', { count: revealedCount })}</p>
-	{/if}
-	<!-- What the round left behind (FT-26). The map list shows a bar
-	     (FT-65); this panel keeps the number, because it records what
-	     this round left behind rather than the map's standing. -->
-	{#if knownLine}
-		<p class="known-note">
-			{knownLine}{#if slippedCount > 0}
-				· {t('quiz.slipped', { count: slippedCount })}{/if}
-		</p>
-	{/if}
-	{#if newlyKnown.length > 0}
-		<div class="names" data-testid="newly-known">
-			<h3>{t('quiz.newlyKnown')}</h3>
-			{#each known.shown as item (item.id)}
-				<button type="button" class="name known" onclick={() => onfact(item.id)}>{item.name}</button
-				>
-			{/each}
-			{#if known.more > 0}<span class="more">{t('quiz.more', { count: known.more })}</span>{/if}
-		</div>
 	{/if}
 	{#if toWorkOn.length > 0}
 		<div class="names" data-testid="to-work-on">
@@ -133,23 +104,14 @@
 			{#if mixed.more > 0}<span class="more">{t('quiz.more', { count: mixed.more })}</span>{/if}
 		</div>
 	{/if}
-	{#if onagain || toWorkOn.length > 0 || practiseCount > 0}
-		<div class="actions">
-			{#if onagain}<button type="button" class="action" onclick={onagain}
-					>{t('quiz.playAgain')}</button
-				>{/if}
-			{#if toWorkOn.length > 0}
-				<button type="button" class="action" data-testid="study-these" onclick={onstudy}>
-					{t('quiz.studyThese')}
-				</button>
-			{/if}
-			{#if practiseCount > 0}
-				<button type="button" class="action" data-testid="practise-panel" onclick={onpractise}>
-					{t('quiz.practise', { count: practiseCount })}
-				</button>
-			{/if}
-		</div>
-	{/if}
+	<div class="actions">
+		{@render nextQuizzes()}
+		{#if practiseCount > 0}
+			<button type="button" class="action" data-testid="practise-panel" onclick={onpractise}>
+				{t('quiz.practise', { count: practiseCount })}
+			</button>
+		{/if}
+	</div>
 </div>
 
 <style>
@@ -218,7 +180,7 @@
 		font-size: 0.85rem;
 		color: var(--gc-warning, #8a6d3b);
 	}
-	.known-note {
+	.time-note {
 		font-size: 0.85rem;
 		opacity: 0.7;
 	}
@@ -242,11 +204,6 @@
 		font-size: 0.8125rem;
 		font-weight: 600;
 		cursor: pointer;
-	}
-	.name.known {
-		border-color: var(--gc-border, rgba(90, 156, 111, 0.5));
-		background: var(--gc-success-soft, #eef6f0);
-		color: var(--gc-success, #2f6b45);
 	}
 	.pair {
 		font-size: 0.8125rem;

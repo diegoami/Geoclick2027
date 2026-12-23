@@ -1,12 +1,20 @@
+<script lang="ts">
+	import { mapNavHidden } from './mapPrefs.svelte';
+	import { tutorialState } from './tutorial.svelte';
+
+	let { onMap = false }: { onMap?: boolean } = $props();
+	const hidden = $derived(onMap && mapNavHidden() && tutorialState().status === 'idle');
+</script>
+
 <!--
-  Shown on every route via +layout.svelte, per the product owner's request
+  Shown via +layout.svelte. On map routes it follows Hide/Show buttons (#315).
   (2026-09-13) that the release version/build be prominent in the app, not
   buried in a settings screen nobody opens. __APP_VERSION__/__BUILD_SHA__
   are injected at build time by vite.config.ts from the root package.json
   (kept in sync across all three shells by scripts/sync-version.mjs) and
   `git rev-parse --short HEAD`.
 -->
-<div class="version-badge" title="Geoclick v{__APP_VERSION__}, build {__BUILD_SHA__}">
+<div class="version-badge" {hidden} title="Geoclick v{__APP_VERSION__}, build {__BUILD_SHA__}">
 	v{__APP_VERSION__} · {__BUILD_SHA__}
 </div>
 

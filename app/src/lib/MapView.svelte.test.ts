@@ -1,10 +1,13 @@
 // #393: in Known too, a tap on a name means the river it names. On a Rivers
 // map the collision pass moves the names off their courses, so a tap on a
 // name used to reach whatever course ran there, or nothing.
-import { expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import MapView from './MapView.svelte';
 import { riverView } from './riverViews.fixture';
+import { clearNameOverrides } from './mapPrefs.svelte';
+import { setLanguage } from './i18n.svelte';
+import { rate } from '@geoclick/srs';
 import { createInMemoryProgressRepository } from './progressRepository';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(), afterNavigate: vi.fn() }));
@@ -28,7 +31,7 @@ vi.mock('./progressRepository', async (importOriginal) => {
 	const actual = await importOriginal<typeof import('./progressRepository')>();
 	return {
 		...actual,
-		createProgressRepository: async () => createInMemoryProgressRepository()
+		createProgressRepository: async () => repository
 	};
 });
 vi.mock('./facts', async (importOriginal) => {
@@ -48,6 +51,16 @@ vi.mock('./labelCollision', async (importOriginal) => ({
 	registerLabel: () => {}
 }));
 
+let repository = createInMemoryProgressRepository();
+
+beforeEach(() => {
+	riverView.handlers = {};
+	riverView.loaded = false;
+	setLanguage('en');
+	repository = createInMemoryProgressRepository();
+	clearNameOverrides(riverView.mapId);
+});
+
 const card = () => document.querySelector('[data-testid="fact-card"]')?.textContent ?? '';
 const names = () =>
 	[...document.querySelectorAll('.maplibregl-popup-content')].map((e) => e.textContent);
@@ -66,4 +79,23 @@ it("answers a tap on a river's name with that river, not with the course under t
 	// and a tap that puts a name away opens no card.
 	await expect.poll(names).toEqual([]);
 	expect(card()).toBe('');
+});
+
+it('clears displayed labels without changing earned progress', async () => {
+	const alpha = { ...rate(undefined, 'good', '2026-12-23'), targetId: 'river-alpha' };
+	await repository.saveCardState(riverView.mapId, alpha);
+	const screen = await render(MapView, { mapId: riverView.mapId });
+	await expect.poll(names).toEqual(['Alpha']);
+
+	riverView.click(300, 520);
+	await expect.poll(names).toEqual(['Alpha', 'Gamma']);
+
+	await screen.getByRole('button', { name: 'Clear', exact: true }).click();
+	await expect.poll(names).toEqual([]);
+	expect(card()).toBe('');
+	expect(await repository.getCardStates(riverView.mapId)).toEqual([alpha]);
+	expect(screen.getByRole('link', { name: 'Learn' })).toBeVisible();
+
+	riverView.click(300, 300);
+	await expect.poll(names).toEqual(['Alpha']);
 });

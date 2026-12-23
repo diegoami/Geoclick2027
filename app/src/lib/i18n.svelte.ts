@@ -97,7 +97,6 @@ export type TranslationKey =
 	| 'picker.continents'
 	| 'picker.label'
 	| 'picker.world'
-	| 'picker.namesKnown'
 	| 'picker.complete'
 	| 'picker.close'
 	| 'picker.noMaps'
@@ -109,9 +108,6 @@ export type TranslationKey =
 	| 'continent.oceania'
 	| 'nav.overview'
 	| 'nav.explore'
-	| 'retention.known'
-	| 'retention.nearly'
-	| 'retention.seen'
 	| 'nav.quiz'
 	| 'mapType.rivers'
 	| 'nav.tour'
@@ -146,14 +142,6 @@ export type TranslationKey =
 	| 'fact.and'
 	| 'fact.close'
 	| 'known.clear'
-	| 'known.chosen'
-	| 'known.reset'
-	| 'known.resetTitle'
-	| 'known.resetBody'
-	| 'known.resetConfirm'
-	| 'known.resetCancel'
-	| 'known.resetDone'
-	| 'known.resetFailed'
 	| 'known.emptyTitle'
 	| 'known.emptyBody'
 	| 'known.dismissEmpty'
@@ -181,9 +169,6 @@ export type TranslationKey =
 	| 'home.nameCount'
 	| 'home.mastered'
 	| 'home.bestTime'
-	| 'home.suggestContinue'
-	| 'home.suggestSlipped'
-	| 'home.suggestNext'
 	| 'home.mistakeCount.one'
 	| 'home.mistakeCount.other'
 	| 'mapType.planningAreas'
@@ -242,7 +227,6 @@ export type TranslationKey =
 	| 'known.first'
 	| 'quiz.choose'
 	| 'quiz.find'
-	| 'quiz.gains'
 	| 'study.next'
 	| 'quiz.hit'
 	| 'quiz.miss'
@@ -251,7 +235,6 @@ export type TranslationKey =
 	| 'home.country'
 	| 'overview.zoom'
 	| 'tutorial.controls'
-	| 'quiz.known'
 	| 'quiz.done'
 	| 'quiz.scoreLineRest'
 	| 'quiz.totalMistakes.one'
@@ -259,13 +242,12 @@ export type TranslationKey =
 	| 'quiz.revealedNote'
 	| 'quiz.namesAtATime.one'
 	| 'quiz.namesAtATime.other'
-	| 'quiz.playAgain'
+	| 'quiz.retry'
+	| 'quiz.tryMap'
 	| 'quiz.lastTime'
-	| 'quiz.newlyKnown'
-	| 'quiz.slipped'
 	| 'quiz.toWorkOn'
 	| 'quiz.more'
-	| 'quiz.studyThese'
+	| 'quiz.revise'
 	| 'quiz.practise'
 	| 'quiz.practiceLabel'
 	| 'quiz.time'
@@ -409,7 +391,6 @@ const en: Dictionary = {
 	'picker.continents': 'Continents',
 	'picker.label': 'World map: choose a continent, then a country',
 	'picker.world': 'World',
-	'picker.namesKnown': '{known} / {total} names known',
 	'picker.complete': 'complete',
 	'picker.close': 'Close',
 	'picker.noMaps': 'No maps of {country} yet: these are {continent}’s.',
@@ -420,10 +401,7 @@ const en: Dictionary = {
 	'continent.south-america': 'South America',
 	'continent.oceania': 'Oceania',
 	'nav.overview': 'Overview',
-	'nav.explore': 'Known',
-	'retention.known': 'Known',
-	'retention.nearly': 'Nearly',
-	'retention.seen': 'Seen once',
+	'nav.explore': 'Learn',
 	'nav.quiz': 'Quiz',
 	'mapType.rivers': 'Rivers',
 	'nav.tour': 'Tour',
@@ -458,15 +436,6 @@ const en: Dictionary = {
 	'fact.and': 'and',
 	'fact.close': 'Close',
 	'known.clear': 'Clear',
-	'known.chosen': 'Chosen',
-	'known.reset': 'Reset progress',
-	'known.resetTitle': 'Reset your progress on {map}?',
-	'known.resetBody':
-		'Every name on this map goes back to unknown. Your other maps, your favourites and your last score stay as they are.',
-	'known.resetConfirm': 'Reset',
-	'known.resetCancel': 'Cancel',
-	'known.resetDone': 'Your progress on {map} is reset.',
-	'known.resetFailed': 'The reset did not finish. Try again.',
 	'known.emptyTitle': 'Nothing known yet',
 	'known.dismissEmpty': 'Close this notice',
 	'known.emptyBody':
@@ -496,9 +465,6 @@ const en: Dictionary = {
 	'home.nameCount': '{count} names',
 	'home.mastered': 'Mastered',
 	'home.bestTime': 'best {time}',
-	'home.suggestContinue': 'Continue {map} — {known} / {total} known',
-	'home.suggestSlipped': 'Play {map} again — {count} slipped a level last time',
-	'home.suggestNext': 'Next: {map} — you know all of {from}',
 	'home.mistakeCount.one': '({count} mistake)',
 	'home.mistakeCount.other': '({count} mistakes)',
 
@@ -559,7 +525,6 @@ const en: Dictionary = {
 	'known.first': 'Tap the map to reveal a name',
 	'quiz.choose': 'Choose a name below',
 	'quiz.find': 'Tap {name} on the map',
-	'quiz.gains': 'Levels gained: {count}. Level 3 means known. A miss costs one level.',
 	'study.next': 'Next',
 	'quiz.hit': 'Correct · {placed} / {total}',
 	'quiz.miss': 'Your answer: {guess}. Correct answer: {right}.',
@@ -568,7 +533,6 @@ const en: Dictionary = {
 	'home.country': 'Choose a country',
 	'overview.zoom': 'Zoom in for more names. Tap to focus.',
 	'tutorial.controls': 'Explore controls',
-	'quiz.known': '{known} / {total} known',
 	'quiz.done': 'Done!',
 	'quiz.scoreLineRest': '/ {total} placed correctly on the first try.',
 	'quiz.totalMistakes.one': '{count} total mistake.',
@@ -576,14 +540,13 @@ const en: Dictionary = {
 	'quiz.revealedNote': '{count} shown after a mistake.',
 	'quiz.namesAtATime.one': 'one name at a time',
 	'quiz.namesAtATime.other': '{count} names at a time',
-	'quiz.playAgain': 'Play again',
+	'quiz.retry': 'Retry',
+	'quiz.tryMap': 'Try {map}',
 	'quiz.lastTime': 'Last time: {perfect} / {total}.',
-	'quiz.newlyKnown': 'Newly known',
-	'quiz.slipped': 'Slipped a level: {count}',
 	'quiz.toWorkOn': 'To work on',
 	'quiz.more': '+{count} more',
-	'quiz.studyThese': 'Study these',
-	'quiz.practise': 'Practise the {count} not yet known',
+	'quiz.revise': 'Revise',
+	'quiz.practise': 'Practise ({count})',
 	'quiz.practiceLabel': 'Practice',
 	'quiz.time': 'Time: {time}',
 	'quiz.newBest': 'New best!',
@@ -632,9 +595,9 @@ const en: Dictionary = {
 	'tutorial.step2.touch':
 		'Pinch to zoom, or use the **+** and **−** buttons, and drag with one finger to move around. Try it now.',
 	'tutorial.step3':
-		'This is **Known**, the map you build. Click a region to put its name on the map — it stays there. Click it again to take it off, so you choose which names to study.',
+		'This is **Learn**, the map you build. Click a region to put its name on the map — it stays there. Click it again to take it off, so you choose which names to study.',
 	'tutorial.step3.touch':
-		'This is **Known**, the map you build. Tap a region to put its name on the map — it stays there. Tap it again to take it off, so you choose which names to study.',
+		'This is **Learn**, the map you build. Tap a region to put its name on the map — it stays there. Tap it again to take it off, so you choose which names to study.',
 	'tutorial.terrain':
 		'**Terrain** adds geographic detail behind the map, including rivers, mountain ranges and the sea overlay. The land and sea remain distinct when Terrain is off. Press **Terrain** to hide or show this extra detail.',
 	'tutorial.terrain.touch':
@@ -651,7 +614,7 @@ const en: Dictionary = {
 	'tutorial.step8': 'Not sure where a region is? Look it up in the **overview**.',
 	'tutorial.step9': 'Found Sardegna? Go back to the **Quiz**.',
 	'tutorial.step10':
-		'The regions you placed are still marked. Place a name right three times and it counts as known; a mistake takes it back one step — **Known** shows how far you have got.',
+		'The names you placed are on the map. Use **Learn** to look them over or tap any place to reveal its name.',
 	'tutorial.step11':
 		'Last one: the **Tour** flies you to each region in turn and shows its name. Open it.'
 };
@@ -743,7 +706,6 @@ const de: Dictionary = {
 	'picker.continents': 'Kontinente',
 	'picker.label': 'Weltkarte: wähle einen Kontinent, dann ein Land',
 	'picker.world': 'Welt',
-	'picker.namesKnown': '{known} / {total} Namen gewusst',
 	'picker.complete': 'vollständig',
 	'picker.close': 'Schließen',
 	'picker.noMaps': 'Noch keine Karten von {country}: hier die von {continent}.',
@@ -754,10 +716,7 @@ const de: Dictionary = {
 	'continent.south-america': 'Südamerika',
 	'continent.oceania': 'Ozeanien',
 	'nav.overview': 'Übersicht',
-	'nav.explore': 'Gewusst',
-	'retention.known': 'Gewusst',
-	'retention.nearly': 'Fast',
-	'retention.seen': 'Einmal',
+	'nav.explore': 'Lernen',
 	'nav.quiz': 'Quiz',
 	'mapType.rivers': 'Flüsse',
 	'nav.tour': 'Tour',
@@ -791,16 +750,7 @@ const de: Dictionary = {
 	'fact.borders': 'Grenzt an {names}.',
 	'fact.and': 'und',
 	'fact.close': 'Schließen',
-	'known.clear': 'Zurücksetzen',
-	'known.chosen': 'Gewählt',
-	'known.reset': 'Fortschritt zurücksetzen',
-	'known.resetTitle': 'Deinen Fortschritt auf {map} zurücksetzen?',
-	'known.resetBody':
-		'Alle Namen dieser Karte gelten wieder als unbekannt. Deine anderen Karten, deine Favoriten und dein letztes Ergebnis bleiben, wie sie sind.',
-	'known.resetConfirm': 'Ja, zurücksetzen',
-	'known.resetCancel': 'Abbrechen',
-	'known.resetDone': 'Dein Fortschritt auf {map} ist zurückgesetzt.',
-	'known.resetFailed': 'Das Zurücksetzen hat nicht geklappt. Versuch es noch einmal.',
+	'known.clear': 'Ausblenden',
 	'known.emptyTitle': 'Noch nichts gewusst',
 	'known.dismissEmpty': 'Hinweis schließen',
 	'known.emptyBody':
@@ -830,9 +780,6 @@ const de: Dictionary = {
 	'home.nameCount': '{count} Namen',
 	'home.mastered': 'Gemeistert',
 	'home.bestTime': 'Bestzeit {time}',
-	'home.suggestContinue': 'Weiter mit {map} — {known} / {total} gewusst',
-	'home.suggestSlipped': '{map} nochmal spielen — letztes Mal {count} eine Stufe verloren',
-	'home.suggestNext': 'Als Nächstes: {map} — {from} kannst du ganz',
 	'home.mistakeCount.one': '({count} Fehler)',
 	'home.mistakeCount.other': '({count} Fehler)',
 
@@ -895,8 +842,6 @@ const de: Dictionary = {
 	'known.first': 'Tippe auf die Karte, um einen Namen zu sehen',
 	'quiz.choose': 'Wähle unten einen Namen',
 	'quiz.find': 'Tippe auf {name} auf der Karte',
-	'quiz.gains':
-		'Gewonnene Stufen: {count}. Ab Stufe 3 gilt ein Name als gewusst. Ein Fehler kostet eine Stufe.',
 	'study.next': 'Weiter',
 	'quiz.hit': 'Richtig · {placed} / {total}',
 	'quiz.miss': 'Deine Antwort: {guess}. Richtig: {right}.',
@@ -905,7 +850,6 @@ const de: Dictionary = {
 	'home.country': 'Land auswählen',
 	'overview.zoom': 'Für mehr Namen heranzoomen. Zum Hervorheben antippen.',
 	'tutorial.controls': 'Bedienung erkunden',
-	'quiz.known': '{known} / {total} gewusst',
 	'quiz.done': 'Fertig!',
 	'quiz.scoreLineRest': 'von {total} beim ersten Versuch richtig platziert.',
 	'quiz.totalMistakes.one': '{count} Fehler insgesamt.',
@@ -913,14 +857,13 @@ const de: Dictionary = {
 	'quiz.revealedNote': '{count} nach einem Fehler gezeigt.',
 	'quiz.namesAtATime.one': 'ein Name auf einmal',
 	'quiz.namesAtATime.other': '{count} Namen auf einmal',
-	'quiz.playAgain': 'Nochmal spielen',
+	'quiz.retry': 'Wiederholen',
+	'quiz.tryMap': '{map} spielen',
 	'quiz.lastTime': 'Letztes Mal: {perfect} von {total}.',
-	'quiz.newlyKnown': 'Neu gewusst',
-	'quiz.slipped': 'Eine Stufe verloren: {count}',
 	'quiz.toWorkOn': 'Zum Üben',
 	'quiz.more': '+{count} weitere',
-	'quiz.studyThese': 'Diese lernen',
-	'quiz.practise': 'Die {count} noch nicht gewussten üben',
+	'quiz.revise': 'Nachschlagen',
+	'quiz.practise': 'Üben ({count})',
 	'quiz.practiceLabel': 'Übung',
 	'quiz.time': 'Zeit: {time}',
 	'quiz.newBest': 'Neue Bestzeit!',
@@ -971,9 +914,9 @@ const de: Dictionary = {
 	'tutorial.step2.touch':
 		'Zoome mit zwei Fingern oder den Tasten **+** und **−**, und verschiebe die Karte mit einem Finger. Probier es aus.',
 	'tutorial.step3':
-		'Das ist **Gewusst**, deine eigene Karte. Klicke auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal klicken nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst.',
+		'Das ist **Lernen**, deine eigene Karte. Klicke auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal klicken nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst.',
 	'tutorial.step3.touch':
-		'Das ist **Gewusst**, deine eigene Karte. Tippe auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal tippen nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst.',
+		'Das ist **Lernen**, deine eigene Karte. Tippe auf eine Region, um ihren Namen daraufzusetzen — er bleibt dort stehen. Noch einmal tippen nimmt ihn wieder weg: So wählst du selbst, welche Namen du lernen willst.',
 	'tutorial.terrain':
 		'**Gelände** ergänzt geografische Details hinter der Karte, darunter Flüsse, Gebirge und die Meeresdarstellung. Land und Meer bleiben auch ohne Gelände unterscheidbar. Drücke auf **Gelände**, um diese Details ein- oder auszublenden.',
 	'tutorial.terrain.touch':
@@ -990,7 +933,7 @@ const de: Dictionary = {
 	'tutorial.step8': 'Nicht sicher, wo eine Region liegt? Schau in der **Übersicht** nach.',
 	'tutorial.step9': 'Sardegna gefunden? Dann zurück zum **Quiz**.',
 	'tutorial.step10':
-		'Deine platzierten Regionen sind noch markiert. Dreimal richtig, und ein Name gilt als gewusst; ein Fehler setzt ihn eine Stufe zurück — **Gewusst** zeigt, wie weit du bist.',
+		'Die Namen, die du platziert hast, stehen auf der Karte. Schau sie dir unter **Lernen** an oder tippe auf einen Ort, um seinen Namen zu zeigen.',
 	'tutorial.step11':
 		'Zum Schluss die **Tour**: Sie fliegt dich nacheinander zu jeder Region und zeigt ihren Namen. Öffne sie.'
 };
@@ -1084,7 +1027,6 @@ const it: Dictionary = {
 	'picker.continents': 'Continenti',
 	'picker.label': 'Mappa del mondo: scegli un continente, poi un paese',
 	'picker.world': 'Mondo',
-	'picker.namesKnown': 'Sai {known} / {total} nomi',
 	'picker.complete': 'completa',
 	'picker.close': 'Chiudi',
 	'picker.noMaps': 'Ancora nessuna mappa di {country}: ecco quelle dell’{continent}.',
@@ -1095,10 +1037,7 @@ const it: Dictionary = {
 	'continent.south-america': 'America del Sud',
 	'continent.oceania': 'Oceania',
 	'nav.overview': 'Panoramica',
-	'nav.explore': 'Conoscenza',
-	'retention.known': 'Sai',
-	'retention.nearly': 'Quasi',
-	'retention.seen': 'Una volta',
+	'nav.explore': 'Impara',
 	'nav.quiz': 'Quiz',
 	'mapType.rivers': 'Fiumi',
 	'nav.tour': 'Tour',
@@ -1132,16 +1071,7 @@ const it: Dictionary = {
 	'fact.borders': 'Confina con {names}.',
 	'fact.and': 'e',
 	'fact.close': 'Chiudi',
-	'known.clear': 'Azzera',
-	'known.chosen': 'Scelto',
-	'known.reset': 'Azzera i progressi',
-	'known.resetTitle': 'Azzerare i tuoi progressi su {map}?',
-	'known.resetBody':
-		"Tutti i nomi di questa mappa tornano sconosciuti. Le altre mappe, i preferiti e l'ultimo punteggio restano come sono.",
-	'known.resetConfirm': 'Sì, azzera',
-	'known.resetCancel': 'Annulla',
-	'known.resetDone': 'I tuoi progressi su {map} sono stati azzerati.',
-	'known.resetFailed': "L'azzeramento non è riuscito. Riprova.",
+	'known.clear': 'Nascondi',
 	'known.emptyTitle': 'Ancora niente di imparato',
 	'known.dismissEmpty': 'Chiudi questo avviso',
 	'known.emptyBody':
@@ -1171,9 +1101,6 @@ const it: Dictionary = {
 	'home.nameCount': '{count} nomi',
 	'home.mastered': 'Padroneggiata',
 	'home.bestTime': 'record {time}',
-	'home.suggestContinue': 'Continua {map} — sai {known} / {total}',
-	'home.suggestSlipped': 'Rigioca {map} — l’ultima volta {count} sono scesi di un gradino',
-	'home.suggestNext': 'Prossima: {map} — conosci tutta {from}',
 	'home.mistakeCount.one': '({count} errore)',
 	'home.mistakeCount.other': '({count} errori)',
 
@@ -1236,8 +1163,6 @@ const it: Dictionary = {
 	'known.first': 'Tocca la mappa per vedere un nome',
 	'quiz.choose': 'Scegli un nome qui sotto',
 	'quiz.find': 'Tocca {name} sulla mappa',
-	'quiz.gains':
-		'Livelli guadagnati: {count}. Al livello 3 conosci il nome. Un errore costa un livello.',
 	'study.next': 'Avanti',
 	'quiz.hit': 'Giusto · {placed} / {total}',
 	'quiz.miss': 'Hai scelto {guess}. Risposta corretta: {right}.',
@@ -1246,7 +1171,6 @@ const it: Dictionary = {
 	'home.country': 'Scegli un paese',
 	'overview.zoom': 'Ingrandisci per vedere altri nomi. Tocca per evidenziare.',
 	'tutorial.controls': 'Esplora i comandi',
-	'quiz.known': 'Sai {known} / {total}',
 	'quiz.done': 'Fatto!',
 	'quiz.scoreLineRest': 'su {total} posizionati correttamente al primo tentativo.',
 	'quiz.totalMistakes.one': '{count} errore in totale.',
@@ -1254,14 +1178,13 @@ const it: Dictionary = {
 	'quiz.revealedNote': '{count} mostrati dopo un errore.',
 	'quiz.namesAtATime.one': 'un nome alla volta',
 	'quiz.namesAtATime.other': '{count} nomi alla volta',
-	'quiz.playAgain': 'Gioca ancora',
+	'quiz.retry': 'Riprova',
+	'quiz.tryMap': 'Prova {map}',
 	'quiz.lastTime': 'L’ultima volta: {perfect} su {total}.',
-	'quiz.newlyKnown': 'Imparati ora',
-	'quiz.slipped': 'Scesi di un gradino: {count}',
 	'quiz.toWorkOn': 'Da ripassare',
 	'quiz.more': '+ altri {count}',
-	'quiz.studyThese': 'Studia questi',
-	'quiz.practise': 'Esercitati sui {count} non ancora imparati',
+	'quiz.revise': 'Ripassa',
+	'quiz.practise': 'Esercitati ({count})',
 	'quiz.practiceLabel': 'Esercizio',
 	'quiz.time': 'Tempo: {time}',
 	'quiz.newBest': 'Nuovo record!',
@@ -1312,9 +1235,9 @@ const it: Dictionary = {
 	'tutorial.step2.touch':
 		'Usa due dita o i pulsanti **+** e **−** per lo zoom, e trascina la mappa con un dito per spostarti. Prova ora.',
 	'tutorial.step3':
-		'Questa è **Conoscenza**, la mappa che costruisci tu. Clicca una regione per mettere il suo nome sulla mappa: resta lì. Cliccala di nuovo per toglierlo — scegli tu quali nomi studiare.',
+		'Questa è **Impara**, la mappa che costruisci tu. Clicca una regione per mettere il suo nome sulla mappa: resta lì. Cliccala di nuovo per toglierlo — scegli tu quali nomi studiare.',
 	'tutorial.step3.touch':
-		'Questa è **Conoscenza**, la mappa che costruisci tu. Tocca una regione per mettere il suo nome sulla mappa: resta lì. Toccala di nuovo per toglierlo — scegli tu quali nomi studiare.',
+		'Questa è **Impara**, la mappa che costruisci tu. Tocca una regione per mettere il suo nome sulla mappa: resta lì. Toccala di nuovo per toglierlo — scegli tu quali nomi studiare.',
 	'tutorial.terrain':
 		'**Rilievo** aggiunge dettagli geografici dietro la mappa, tra cui fiumi, catene montuose e la rappresentazione del mare. Terra e mare restano distinti anche quando Rilievo è disattivato. Premi **Rilievo** per nascondere o mostrare questi dettagli.',
 	'tutorial.terrain.touch':
@@ -1331,7 +1254,7 @@ const it: Dictionary = {
 	'tutorial.step8': "Non sai dov'è una regione? Controlla nella **panoramica**.",
 	'tutorial.step9': 'Trovata la Sardegna? Torna al **Quiz**.',
 	'tutorial.step10':
-		'Le regioni che hai posizionato restano segnate. Tre volte giusto e un nome conta come imparato; un errore lo fa scendere di un gradino — **Conoscenza** mostra a che punto sei.',
+		'I nomi che hai collocato sono sulla mappa. Rivedili in **Impara** o tocca un luogo per mostrarne il nome.',
 	'tutorial.step11':
 		"Per finire, il **Tour**: ti porta da una regione all'altra e ne mostra il nome. Aprilo."
 };

@@ -584,12 +584,8 @@
 			<div class="map" bind:this={container}></div>
 		</ChartMapShell>
 		{#if progress.byGroup.size > 0}
-			<!-- Progress stays in counts and completion outlines, separate from fills. -->
-			<div class="progress-legend" data-testid="world-progress">
-				{t('picker.namesKnown', {
-					known: progress.known.toLocaleString(getLanguage()),
-					total: progress.total.toLocaleString(getLanguage())
-				})}
+			<!-- The legend explains completion outlines. -->
+			<div class="progress-legend">
 				<span class="complete-key"><span aria-hidden="true"></span>{t('picker.complete')}</span>
 			</div>
 		{/if}

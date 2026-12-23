@@ -5,6 +5,17 @@ day-to-day build log and [`DECISIONS.md`](DECISIONS.md) for the reasoning
 behind product/design choices — this file is the release-facing summary,
 one entry per tagged version on `main`.
 
+## v1.4.2 — Clearer names on irregular regions
+
+**More regions show their names directly on the map.**
+
+For players:
+
+- Learn is the map view for revealing and studying names. Clear hides its labels for the session while keeping saved progress.
+- After a quiz, choose Retry, Revise or Try a new map. The result focuses on your score and mistakes instead of the learning-level tally. The start screen also suggests unplayed maps and removes the world-wide known count.
+- Pick any map type from a country or continent row to open it immediately, even when its label is already displayed.
+- In Overview, 73 more regions now show their names along the map. When a label cannot curve through the whole region, it can follow the largest part with room for the name. On China — Provinces, Hebei now reads across its southern part (#407, #408).
+
 ## v1.4.1 — 2026-12-20 — Two fixes for Rivers maps
 
 **On a Rivers map, a river's name answers a tap, and "Pick the name" keeps to names still to be found.**

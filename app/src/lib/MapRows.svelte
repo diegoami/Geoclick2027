@@ -138,14 +138,22 @@
 			{/if}
 			<select
 				id={selectId}
-				value={selectedMap(group)}
+				value=""
 				aria-label={t('home.mapTypeFor', { name: nameOf(group) })}
 				onpointerdown={(e) => openSingleMapOnPointer(group, e)}
 				onkeydown={(e) => openSingleMapOnKey(group, e)}
 				onchange={(e) => {
-					chooseMapType(group, e.currentTarget.value);
+					const select = e.currentTarget;
+					const mapId = select.value;
+					select.value = '';
+					if (mapId) chooseMapType(group, mapId);
 				}}
 			>
+				<!-- The closed control shows the remembered label. Each real choice
+				     still changes the value, including choosing that same map again. -->
+				<option value="" disabled hidden
+					>{group.maps.find((map) => map.id === selectedMap(group))?.label}</option
+				>
 				<!-- Standard maps first, and the detailed ones the player has opened; the
 				     rest of the detailed maps after a line (v0.17). -->
 				{#each group.maps.filter((m) => !isDetailed(m)) as map (map.id)}
