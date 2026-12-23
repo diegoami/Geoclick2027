@@ -229,7 +229,7 @@ Nachschlagen, Informationen lesen und Namen in Lernen auswählen machen einen Or
 
 Die Tour startet von selbst und besucht die Orte ungefähr von Norden nach Süden. Sie hebt jeden Ort hervor und zeigt Namen und verfügbare Informationen. Sie ändert keine Punktzahlen oder Stufen.
 
-Die Pfeile springen zum vorherigen oder nächsten Ort. Wiedergabe und Pause starten oder stoppen den Ablauf. Am Ende beginnt der kreisförmige Pfeil wieder von vorn. Ein Zähler wie „3 / 20“ bezeichnet den aktuellen Halt. Am Ende erscheint neben dem Wiederholen-Knopf **Zum Quiz**, das das Quiz der Karte öffnet. Das Tempo bietet 0,5×, 0,75×, 1×, 1,5×, 2× und 3×. Normalerweise beginnt eine Tour mit 0,75×; auf sehr großen Karten wird das Starttempo so angepasst, dass sie nicht unnötig lange dauert. Du kannst weiterhin selbst zoomen und die Karte verschieben.
+Die Pfeile springen zum vorherigen oder nächsten Ort. Wiedergabe und Pause starten oder stoppen den Ablauf. Mit den Pfeilen kannst du in der Pause Orte wechseln. Die Tour läuft erst weiter, wenn du **Abspielen** drückst. Am Ende beginnt der kreisförmige Pfeil wieder von vorn. Ein Zähler wie „3 / 20“ bezeichnet den aktuellen Halt. Am Ende erscheint neben dem Wiederholen-Knopf **Zum Quiz**, das das Quiz der Karte öffnet. Das Tempo bietet 0,5×, 0,75×, 1×, 1,5×, 2× und 3×. Normalerweise beginnt eine Tour mit 0,75×; auf sehr großen Karten wird das Starttempo so angepasst, dass sie nicht unnötig lange dauert. Du kannst weiterhin selbst zoomen und die Karte verschieben.
 
 ## 11. Städtekarten
 

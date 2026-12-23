@@ -695,6 +695,8 @@ back one stop, the play/pause button starts or stops the tour (when the tour is
 over it becomes a circular arrow that replays it from the beginning), and the
 right arrow skips to the next stop. Previous and next are disabled at the
 beginning and end. Each icon has an accessible name (and a tooltip on hover).
+While paused, use the arrows to visit stops manually. The tour stays paused until you press **Play**.
+
 When the tour is over, a **Try the quiz** button appears next to the replay
 button and opens the map's quiz.
 

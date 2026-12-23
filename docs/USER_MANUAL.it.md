@@ -225,7 +225,7 @@ Osservare Panoramica, leggere una curiosità o aggiungere un nome in Impara non 
 
 ![Il tour con i comandi inferiori](manual/tour.jpg)
 
-Il Tour parte automaticamente e visita i luoghi in ordine approssimativo da nord a sud. Evidenzia ogni luogo e presenta nome e informazioni disponibili. Non modifica i punteggi.
+Il Tour parte automaticamente e visita i luoghi in ordine approssimativo da nord a sud. Quando è in pausa, puoi usare le frecce per visitare altre tappe. Il tour riprende quando premi **Riproduci**. Evidenzia ogni luogo e presenta nome e informazioni disponibili. Non modifica i punteggi.
 
 Le frecce vanno al luogo precedente o successivo; pausa e riproduzione fermano e riprendono la visita. Alla fine, la freccia circolare ricomincia il percorso. Il contatore, per esempio «3 / 20», indica la tappa corrente. Alla fine, accanto al pulsante per ricominciare compare **Prova il quiz**, che apre il quiz della mappa. Il menu offre 0,5×, 0,75×, 1×, 1,5×, 2× e 3×. Il valore iniziale è normalmente 0,75×; sulle mappe grandi viene adattato per evitare visite troppo lunghe. Puoi comunque spostare e ingrandire la mappa.
 
