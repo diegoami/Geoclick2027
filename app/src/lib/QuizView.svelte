@@ -16,7 +16,7 @@
 	import { choiceCount, choicesFor } from './nameIt';
 	import { quizMode, setQuizMode } from './mapPrefs.svelte';
 	import MapNav from './MapNav.svelte';
-	import { getLanguage, t, tPlural } from './i18n.svelte';
+	import { getLanguage, t } from './i18n.svelte';
 	import { targetName } from './targetName';
 	import { mapDisplayName } from './mapCatalog';
 	import { suggestAfterQuiz } from './suggestion';
@@ -27,7 +27,7 @@
 	import { createRoundId, forgetRound, rememberRound, roundInProgress } from './quizRound';
 	import FactCard from './FactCard.svelte';
 	import ScorePanel from './ScorePanel.svelte';
-	import { isNewBest, isTimedRound, roundChange, type RoundChange } from './roundReport';
+	import { isNewBest, isTimedRound, roundChange } from './roundReport';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$lib/appPaths';
 	import { quizNames } from './terrainLayer';
@@ -42,7 +42,7 @@
 		type QuizSession
 	} from '@geoclick/quiz-engine';
 	import { overallExtent, type MapDefinition } from './mapDefinition';
-	import { handSize, knownCount, mapLevel, refillHand, type Level } from './difficulty';
+	import { handSize, mapLevel, refillHand, type Level } from './difficulty';
 	import { publishBottomOverlay } from './mapBottomOverlay';
 	import {
 		loadPlayableCardStates,
@@ -442,23 +442,12 @@
 	let summarySaved = false;
 	let roundId = '';
 
-	// How much of the map is known once the round is over (FT-26). The score
-	// panel's copy stays written text while the map card's became a bar
-	// (FT-65): the two record different things - what this round left behind,
-	// against a map's standing. Undefined until a round ends.
-	let knownAfterRound = $state<number | undefined>(undefined);
 	// Lets the score panel be dismissed to see the finished map underneath
 	// (it's a centered overlay with no other way to look past it) without
 	// forcing a replay. Reset whenever a new session starts, so the next
 	// completion shows the panel again.
 	let scorePanelDismissed = $state(false);
-	// How many names rose a level this round (#259), for the score panel.
-	let gains = $state(0);
-	// What the round changed (#259): every target's earned level as the round
-	// started, and the difference once it is over. Plain, like
-	// cardStatesByTargetId: only read when a round ends.
 	let levelsAtStart = new Map<string, number>();
-	let change = $state<RoundChange | undefined>(undefined);
 	// The round before this one, read once on mount and then replaced by each
 	// round as it ends; `panelLastTime` is what the open panel compares with.
 	let lastTime: SessionSummary | undefined;
@@ -494,7 +483,7 @@
 		);
 	}
 
-	/** The names this round could not place, for the panel and "Study these". */
+	/** The names this round could not place, for the panel and Revise. */
 	const toWorkOn = $derived(
 		session
 			? session.items
@@ -510,7 +499,7 @@
 		told = { id: targetId, name: target.name, ...placeFacts(mapId, targetId, facts[targetId]) };
 	}
 
-	/** "Study these": Known, with the names to work on chosen (FT-39's taps). */
+	/** Revisits the missed names on the study map (FT-39). */
 	function studyMissed() {
 		studyQueue.mapId = mapId;
 		studyQueue.ids = toWorkOn.map((i) => i.id);
@@ -555,25 +544,18 @@
 			told = undefined;
 			setHover(undefined);
 
-			// What the round did to the map: how many names are known now, and
-			// whether that moved the tray to a smaller hand (FT-21).
+			let slipped = 0;
 			if (mapDef) {
-				knownAfterRound = knownCount(
-					mapDef.targets.map((t) => cardStatesByTargetId.get(t.id)?.cleanStreak ?? 0)
-				);
 				const levels = currentLevels(mapDef);
-				gains = [...levels].filter(([id, n]) => n > (levelsAtStart.get(id) ?? 0)).length;
-				change = roundChange(
-					mapDef.targets.map((t) => t.id),
+				slipped = roundChange(
+					mapDef.targets.map((target) => target.id),
 					levelsAtStart,
 					levels
-				);
-				// A pair whose names are both known now has been told apart, and
-				// the start screen hears how many names slipped (#263).
+				).slipped.length;
 				saveRecords({
 					...records,
 					confusions: forgetLearned(records.confusions ?? [], levels),
-					slipped: change.slipped.length
+					slipped
 				});
 				refreshLevel(mapDef);
 			}
@@ -581,7 +563,7 @@
 				?.round({
 					roundId,
 					summary,
-					slipped: change?.slipped.length ?? 0,
+					slipped,
 					...(completedMs !== undefined ? { timedMs: completedMs } : {})
 				})
 				.catch((e) => {
@@ -1042,7 +1024,7 @@
 
 	function clearAllVisuals() {
 		// Before 'load' there are no visuals to clear, and setFeatureState
-		// would throw - and "Play again", the only way in, can't be reached
+		// would throw before a new round can be started
 		// before a round has been played on a loaded map anyway.
 		if (!mapDef || !map || !styleLoaded) return;
 		for (const target of mapDef.targets) {
@@ -1069,8 +1051,6 @@
 	// is taken from the streaks the last round wrote.
 	function startRound(practiceRound = false) {
 		if (!mapDef || !map) return;
-		knownAfterRound = undefined;
-		change = undefined;
 		scorePanelDismissed = false;
 		summarySaved = false;
 		forgetRound(mapId);
@@ -1106,8 +1086,6 @@
 		)
 			return false;
 		roundId = round.roundId ?? createRoundId();
-		knownAfterRound = undefined;
-		change = undefined;
 		scorePanelDismissed = false;
 		summarySaved = false;
 		levelsAtStart = round.levelsAtStart
@@ -1149,10 +1127,10 @@
 		}
 	}
 
-	/** Replay remains available while the tutorial teaches the placement mode. */
-	function playAgain() {
+	/** Starts a fresh round in the current mode. */
+	function retry() {
 		clearAllVisuals();
-		startRound();
+		startRound(practice);
 	}
 
 	/** "Practise the N not yet known" (#265), from the quiz or its score panel. */
@@ -1326,22 +1304,11 @@
 				total={score.total}
 				totalErrors={score.totalErrors}
 				revealedCount={toWorkOn.length}
-				knownLine={knownAfterRound !== undefined && mapDef
-					? t('quiz.known', { known: knownAfterRound, total: mapDef.targets.length }) +
-						' · ' +
-						t('quiz.gains', { count: gains }) +
-						(level > 0
-							? ` · ${tPlural('quiz.namesAtATime', handSize(level), { count: handSize(level) })}`
-							: '')
-					: undefined}
 				lastTime={panelLastTime}
-				newlyKnown={(change?.newlyKnown ?? []).map((id) => ({ id, name: shownName(id, id) }))}
 				{toWorkOn}
-				slippedCount={change?.slipped.length ?? 0}
 				onclose={() => (scorePanelDismissed = true)}
 				onfact={showFact}
 				{nextQuizzes}
-				onstudy={studyMissed}
 				practiseCount={canPractise ? practiseCount : 0}
 				time={timeResult}
 				confusions={roundConfusions.map((c) => ({
@@ -1362,14 +1329,22 @@
 	{/if}
 
 	{#snippet nextQuizzes()}
-		{#if inTutorialMap()}
-			<button type="button" class="next-quiz-action" onclick={playAgain}
-				>{t('quiz.playAgain')}</button
-			>
-		{:else if suggestedMap}
-			<a class="next-quiz-action" href={resolve('/map/[mapId]/quiz', { mapId: suggestedMap })}>
-				{t('quiz.tryMap', { map: mapDisplayName(suggestedMap) ?? suggestedMap })}
-			</a>
+		<button type="button" class="next-quiz-action" onclick={retry}>{t('quiz.retry')}</button>
+		{#if !inTutorialMap()}
+			{#if toWorkOn.length > 0}
+				<button type="button" class="next-quiz-action" onclick={studyMissed}>
+					{t('quiz.revise')}
+				</button>
+			{:else}
+				<a class="next-quiz-action" href={resolve('/map/[mapId]/overview', { mapId })}>
+					{t('quiz.revise')}
+				</a>
+			{/if}
+			{#if suggestedMap}
+				<a class="next-quiz-action" href={resolve('/map/[mapId]/quiz', { mapId: suggestedMap })}>
+					{t('quiz.tryMap', { map: mapDisplayName(suggestedMap) ?? suggestedMap })}
+				</a>
+			{/if}
 		{/if}
 	{/snippet}
 

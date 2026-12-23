@@ -17,7 +17,7 @@ screens (see [Getting Geoclick](#2-getting-geoclick)); the two pictures of the
 app windows in that section are older. The progress shown in the screenshots
 (how much of each map is known, favourites and so on) is made-up example data.
 
-Choose **Play Italy — Regions** to start immediately. Switching map type keeps your activity. On a **Rivers** map, tap anywhere along a river and zoom in near junctions. In **Pick the name**, follow the line from the question mark. After a miss, compare both names and choose **Read fact** for more. At the end, check levels gained, choose your next quiz or step through missed names with **Study these**.
+Choose **Play Italy — Regions** to start immediately. Switching map type keeps your activity. On a **Rivers** map, tap anywhere along a river and zoom in near junctions. In **Pick the name**, follow the line from the question mark. After a miss, compare both names and choose **Read fact** for more. At the end, check your score, retry or revise the map, or try a new one.
 
 ## Your first five minutes
 
@@ -248,16 +248,9 @@ Once you have played, the world map shows how far you have got:
 
 ### What to play next
 
-One line above the map (or the list) suggests a map to play, for example:
-
-- "Continue Italy — Regions — 14 / 20 known": a map you have started;
-- "Play Italy — Regions again — 3 slipped a level last time": a map where your
-  last round lost ground;
-- "Next: Italy — Towns — you know all of Italy — Regions": the next map of a
-  country whose map you know completely.
-
-Press the line to open that map's quiz. It is hidden when there is nothing to
-suggest, and during the tutorial.
+After a quiz, the line above the map or list suggests a map you have yet to
+play. Select the suggestion to open its quiz. It is hidden during the tutorial
+and when there are no new maps to suggest.
 
 ### The list
 
@@ -362,7 +355,7 @@ The quiz-mode buttons remain outside Settings, directly under the map selector.
   [Appearance and text size](#appearance-and-text-size)).
 - **On the quiz only**, the visible **Find on map / Pick the name** pair chooses
   how the quiz asks (see [Pick the name](#pick-the-name)). Before your first answer,
-  **Practise the N not yet known** may appear beside it (see
+  **Practise (N)** may appear beside it (see
   [Every round is the whole map](#every-round-is-the-whole-map)).
   These gameplay controls are outside Settings. There is no instruction or
   running placed/named counter line.
@@ -611,30 +604,27 @@ When the last name is placed, a panel appears over the map with your score:
 - **"2 total mistakes."** All wrong drops together.
 - **"2 shown after a mistake."** Only when some names had to be shown.
 - **"Time: 1:42"**, on a timed round only (see [Best time](#best-time)).
-- **"14 / 20 known"** (with "· 3 names at a time" when it applies): where the
-  round leaves you. "· Slipped a level: 2" is added when a mistake took names
-  down a step.
-- **Newly known**: the names this round made known.
 - **To work on**: the names you got wrong.
 - **Mixed up**: each wrong drop as a pair, for example "Molise placed on
   Abruzzo".
 
   Press a name in these lists to open its fact card. A long list ends with
   "+4 more".
-- **Study these** opens Known with the names to work on written on the map as
-  **Chosen**, so you can look at them before the next round.
-- **Practise the 6 not yet known** starts a practice round (see
+- **Retry** starts a fresh round on the same map in the current quiz mode.
+- **Revise** opens the missed names for study. After a clean round it opens the
+  map's Overview.
+- **Practise (6)** starts a practice round (see
   [Every round is the whole map](#every-round-is-the-whole-map)).
 - Choose **Try** with the suggested map's name to quiz on a map you haven't
   played yet.
 - **×**, top-right, closes the panel so you can look at the finished map. The
-  suggested map stays available. **Maps** returns to the start screen.
+  result actions stay available. **Maps** returns to the start screen.
 
-![A completed round with a mistake: To work on, Mixed up and Study these](manual/quiz-review.jpg)
+![A completed round with a mistake, showing names to work on and mixed-up pairs](manual/quiz-review.jpg)
 
 For example, if you put **Syddanmark** on **Midtjylland**, the result lists
 Syddanmark under **To work on** and records the pair under **Mixed up**.
-Choose **Study these** to open Known with the missed name already chosen.
+Choose **Revise** to open Known with the missed name already chosen.
 Looking at it helps you study; the next quiz answer is what changes its level.
 
 ### Every round is the whole map
@@ -642,8 +632,7 @@ Looking at it helps you study; the next quiz answer is what changes its level.
 A quiz normally asks for every name on the map, and Geoclick keeps track of how
 well you know each name as you go.
 
-When you know some of a map's names but not all of them, a **Practise the 6 not
-yet known** button offers a shorter round. It appears beside the quiz-mode controls
+When you know some of a map's names but not all of them, a **Practise (6)** button offers a shorter round. It appears beside the quiz-mode controls
 (only before your first answer of a round), on the score panel, and alongside
 the next-map suggestion after closing the panel. In a practice round the names you know start out already placed
 on the map, and only the others are asked. The visible quiz controls then show
@@ -1101,8 +1090,7 @@ again. Time alone never lowers it. See
 the legend and confirm with **Reset**. **Clear** is different: it only takes
 off the names you tapped.
 
-**Can I practise only the names I don't know yet?** Yes: press **Practise the 6
-not yet known** (the number is yours) before your first answer, or on the score
+**Can I practise only the names I don't know yet?** Yes: press **Practise (6)** (the number is yours) before your first answer, or on the score
 panel. See [Every round is the whole map](#every-round-is-the-whole-map).
 
 **The tray only offered me three names. Why?** Because you know most of that map.
@@ -1171,7 +1159,7 @@ browser or app, device, and a screenshot when reporting it through the
 | Cancel a selected name | Tap it again, tap empty tray space, or Escape |
 | Answer in Pick the name | Tap an answer or press its number, 1–6 |
 | Resize the name tray | Drag its handle; with keyboard focus on the handle, use the arrow keys |
-| Study a missed answer | Study these on the results panel |
+| Study a missed answer | Revise on the results panel |
 | Hide / restore map controls | Eye button on the right |
 | End the tutorial | Exit tutorial or Escape |
 | Open help | Maps → About → User manual |

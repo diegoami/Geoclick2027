@@ -238,7 +238,6 @@ export type TranslationKey =
 	| 'known.first'
 	| 'quiz.choose'
 	| 'quiz.find'
-	| 'quiz.gains'
 	| 'study.next'
 	| 'quiz.hit'
 	| 'quiz.miss'
@@ -247,7 +246,6 @@ export type TranslationKey =
 	| 'home.country'
 	| 'overview.zoom'
 	| 'tutorial.controls'
-	| 'quiz.known'
 	| 'quiz.done'
 	| 'quiz.scoreLineRest'
 	| 'quiz.totalMistakes.one'
@@ -255,14 +253,12 @@ export type TranslationKey =
 	| 'quiz.revealedNote'
 	| 'quiz.namesAtATime.one'
 	| 'quiz.namesAtATime.other'
-	| 'quiz.playAgain'
+	| 'quiz.retry'
 	| 'quiz.tryMap'
 	| 'quiz.lastTime'
-	| 'quiz.newlyKnown'
-	| 'quiz.slipped'
 	| 'quiz.toWorkOn'
 	| 'quiz.more'
-	| 'quiz.studyThese'
+	| 'quiz.revise'
 	| 'quiz.practise'
 	| 'quiz.practiceLabel'
 	| 'quiz.time'
@@ -552,7 +548,6 @@ const en: Dictionary = {
 	'known.first': 'Tap the map to reveal a name',
 	'quiz.choose': 'Choose a name below',
 	'quiz.find': 'Tap {name} on the map',
-	'quiz.gains': 'Levels gained: {count}. Level 3 means known. A miss costs one level.',
 	'study.next': 'Next',
 	'quiz.hit': 'Correct · {placed} / {total}',
 	'quiz.miss': 'Your answer: {guess}. Correct answer: {right}.',
@@ -561,7 +556,6 @@ const en: Dictionary = {
 	'home.country': 'Choose a country',
 	'overview.zoom': 'Zoom in for more names. Tap to focus.',
 	'tutorial.controls': 'Explore controls',
-	'quiz.known': '{known} / {total} known',
 	'quiz.done': 'Done!',
 	'quiz.scoreLineRest': '/ {total} placed correctly on the first try.',
 	'quiz.totalMistakes.one': '{count} total mistake.',
@@ -569,15 +563,13 @@ const en: Dictionary = {
 	'quiz.revealedNote': '{count} shown after a mistake.',
 	'quiz.namesAtATime.one': 'one name at a time',
 	'quiz.namesAtATime.other': '{count} names at a time',
-	'quiz.playAgain': 'Play again',
+	'quiz.retry': 'Retry',
 	'quiz.tryMap': 'Try {map}',
 	'quiz.lastTime': 'Last time: {perfect} / {total}.',
-	'quiz.newlyKnown': 'Newly known',
-	'quiz.slipped': 'Slipped a level: {count}',
 	'quiz.toWorkOn': 'To work on',
 	'quiz.more': '+{count} more',
-	'quiz.studyThese': 'Study these',
-	'quiz.practise': 'Practise the {count} not yet known',
+	'quiz.revise': 'Revise',
+	'quiz.practise': 'Practise ({count})',
 	'quiz.practiceLabel': 'Practice',
 	'quiz.time': 'Time: {time}',
 	'quiz.newBest': 'New best!',
@@ -885,8 +877,6 @@ const de: Dictionary = {
 	'known.first': 'Tippe auf die Karte, um einen Namen zu sehen',
 	'quiz.choose': 'Wähle unten einen Namen',
 	'quiz.find': 'Tippe auf {name} auf der Karte',
-	'quiz.gains':
-		'Gewonnene Stufen: {count}. Ab Stufe 3 gilt ein Name als gewusst. Ein Fehler kostet eine Stufe.',
 	'study.next': 'Weiter',
 	'quiz.hit': 'Richtig · {placed} / {total}',
 	'quiz.miss': 'Deine Antwort: {guess}. Richtig: {right}.',
@@ -895,7 +885,6 @@ const de: Dictionary = {
 	'home.country': 'Land auswählen',
 	'overview.zoom': 'Für mehr Namen heranzoomen. Zum Hervorheben antippen.',
 	'tutorial.controls': 'Bedienung erkunden',
-	'quiz.known': '{known} / {total} gewusst',
 	'quiz.done': 'Fertig!',
 	'quiz.scoreLineRest': 'von {total} beim ersten Versuch richtig platziert.',
 	'quiz.totalMistakes.one': '{count} Fehler insgesamt.',
@@ -903,15 +892,13 @@ const de: Dictionary = {
 	'quiz.revealedNote': '{count} nach einem Fehler gezeigt.',
 	'quiz.namesAtATime.one': 'ein Name auf einmal',
 	'quiz.namesAtATime.other': '{count} Namen auf einmal',
-	'quiz.playAgain': 'Nochmal spielen',
+	'quiz.retry': 'Wiederholen',
 	'quiz.tryMap': '{map} spielen',
 	'quiz.lastTime': 'Letztes Mal: {perfect} von {total}.',
-	'quiz.newlyKnown': 'Neu gewusst',
-	'quiz.slipped': 'Eine Stufe verloren: {count}',
 	'quiz.toWorkOn': 'Zum Üben',
 	'quiz.more': '+{count} weitere',
-	'quiz.studyThese': 'Diese lernen',
-	'quiz.practise': 'Die {count} noch nicht gewussten üben',
+	'quiz.revise': 'Nachschlagen',
+	'quiz.practise': 'Üben ({count})',
 	'quiz.practiceLabel': 'Übung',
 	'quiz.time': 'Zeit: {time}',
 	'quiz.newBest': 'Neue Bestzeit!',
@@ -1223,8 +1210,6 @@ const it: Dictionary = {
 	'known.first': 'Tocca la mappa per vedere un nome',
 	'quiz.choose': 'Scegli un nome qui sotto',
 	'quiz.find': 'Tocca {name} sulla mappa',
-	'quiz.gains':
-		'Livelli guadagnati: {count}. Al livello 3 conosci il nome. Un errore costa un livello.',
 	'study.next': 'Avanti',
 	'quiz.hit': 'Giusto · {placed} / {total}',
 	'quiz.miss': 'Hai scelto {guess}. Risposta corretta: {right}.',
@@ -1233,7 +1218,6 @@ const it: Dictionary = {
 	'home.country': 'Scegli un paese',
 	'overview.zoom': 'Ingrandisci per vedere altri nomi. Tocca per evidenziare.',
 	'tutorial.controls': 'Esplora i comandi',
-	'quiz.known': 'Sai {known} / {total}',
 	'quiz.done': 'Fatto!',
 	'quiz.scoreLineRest': 'su {total} posizionati correttamente al primo tentativo.',
 	'quiz.totalMistakes.one': '{count} errore in totale.',
@@ -1241,15 +1225,13 @@ const it: Dictionary = {
 	'quiz.revealedNote': '{count} mostrati dopo un errore.',
 	'quiz.namesAtATime.one': 'un nome alla volta',
 	'quiz.namesAtATime.other': '{count} nomi alla volta',
-	'quiz.playAgain': 'Gioca ancora',
+	'quiz.retry': 'Riprova',
 	'quiz.tryMap': 'Prova {map}',
 	'quiz.lastTime': 'L’ultima volta: {perfect} su {total}.',
-	'quiz.newlyKnown': 'Imparati ora',
-	'quiz.slipped': 'Scesi di un gradino: {count}',
 	'quiz.toWorkOn': 'Da ripassare',
 	'quiz.more': '+ altri {count}',
-	'quiz.studyThese': 'Studia questi',
-	'quiz.practise': 'Esercitati sui {count} non ancora imparati',
+	'quiz.revise': 'Ripassa',
+	'quiz.practise': 'Esercitati ({count})',
 	'quiz.practiceLabel': 'Esercizio',
 	'quiz.time': 'Tempo: {time}',
 	'quiz.newBest': 'Nuovo record!',
