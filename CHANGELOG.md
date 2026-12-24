@@ -5,6 +5,18 @@ day-to-day build log and [`DECISIONS.md`](DECISIONS.md) for the reasoning
 behind product/design choices — this file is the release-facing summary,
 one entry per tagged version on `main`.
 
+## v1.4.3 — Continent city quizzes and clearer help
+
+**Every continent now offers a standard Cities quiz alongside Countries, Capitals and Rivers, and the question mark opens straight into the manual's tutorial.**
+
+For players:
+
+- Every continent offers Countries, Capitals, Cities and Rivers, in that order. The six standard Cities maps cover 55, 58, 55, 48, 29 and 45 targets for Africa, Asia, Europe, North America, Oceania and South America. Europe's five existing regional city maps and ten new regional maps stay available as optional extras (#426, #427).
+- The continent view has World, a button for the current continent's Countries map, and an Other continents selector, so the map canvas can switch geographic views without first opening a continent's Countries map.
+- The star badge on My maps counts favourites correctly again.
+- The question mark on the start screen opens the offline manual with Start the tutorial prominent at the top. The English, German and Italian manuals describe the changes.
+- Tours stay paused through map loading, arrow navigation, speed changes and reaching the last stop. River names use deeper ink and prefer space beside the course, with fallback positions in dense sections.
+
 ## v1.4.2 — Clearer names on irregular regions
 
 **More regions show their names directly on the map.**
