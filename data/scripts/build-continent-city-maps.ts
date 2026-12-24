@@ -49,20 +49,6 @@ for (const definition of definitions.filter((row) => !wanted || row.id === wante
 		const filter = definition.countries
 			.map((country) => `'${country.replaceAll("'", "''")}'`)
 			.join(',');
-		const json = execFileSync(
-			'ogr2ogr',
-			[
-				'-f',
-				'GeoJSON',
-				'/vsistdout/',
-				'-where',
-				`ADM0NAME IN (${filter}) AND FEATURECLA = 'Admin-0 capital' AND POP_MAX > ${definition.minPopulation}`,
-				'-select',
-				'NAME,ADM0NAME',
-				'data/source/ne_10m_populated_places/ne_10m_populated_places.shp'
-			],
-			{ cwd: REPO_ROOT, encoding: 'utf8' }
-		);
 		const supplement = JSON.parse(
 			readFileSync(path.join(REPO_ROOT, 'data/curation/continent-city-supplements.json'), 'utf8')
 		) as {
@@ -142,10 +128,15 @@ for (const definition of definitions.filter((row) => !wanted || row.id === wante
 			candidates.features.push(...snapshot.features);
 			extraCredits.push(snapshot.attribution ?? 'Wikidata (CC0), https://www.wikidata.org');
 		}
+		// Derived after capitalOverrides and sourceOverrides are applied, so a
+		// corrected capital (ADM0CAP flipped by an override) is retained and a
+		// demoted one is not (#430).
+		const retainedCapitals = candidates.features
+			.filter((feature) => Number(feature.properties.ADM0CAP) === 1)
+			.map((feature) => String(feature.properties.NAME))
+			.filter((name) => !definition.exclude?.includes(name));
 		const metadata = {
-			retainedCapitals: (JSON.parse(json).features as { properties: { NAME: string } }[])
-				.map((feature) => feature.properties.NAME)
-				.filter((name) => !definition.exclude?.includes(name)),
+			retainedCapitals,
 			...candidates,
 			attribution:
 				'Natural Earth (public domain), https://www.naturalearthdata.com; ' +
@@ -157,9 +148,7 @@ for (const definition of definitions.filter((row) => !wanted || row.id === wante
 			supplements: 'data/curation/continent-city-supplements.json'
 		};
 		writeFileSync(path.join(REPO_ROOT, source), JSON.stringify(metadata) + '\n');
-		capitals = (JSON.parse(json).features as { properties: { NAME: string } }[])
-			.map((feature) => feature.properties.NAME)
-			.filter((name) => !definition.exclude?.includes(name));
+		capitals = retainedCapitals;
 	}
 	const args = [
 		'--import',
