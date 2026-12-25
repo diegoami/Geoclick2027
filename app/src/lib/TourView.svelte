@@ -3,6 +3,7 @@
 	import * as maplibregl from 'maplibre-gl';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import { fetchMapDefAndStyle, createMap } from './geoclickMap';
+	import { longitudeNear } from '@geoclick/quiz-engine';
 	import { targetFeature } from './riverMaps';
 	import type { TerrainLayer } from './terrainLayer';
 	import { followTerrainLanguage } from './terrainLanguage.svelte';
@@ -113,8 +114,9 @@
 		// a spot half-covered by the bar.
 		const padding = mapFitPadding(container, { top: STOP_MARGIN_PX, bottom: STOP_MARGIN_PX });
 		if (target.type === 'city') {
+			const [lng, lat] = target.centroid;
 			map.flyTo({
-				center: target.centroid,
+				center: [mapDef.wrapLongitude ? longitudeNear(lng, map.getCenter().lng) : lng, lat],
 				zoom: POINT_TOUR_ZOOM,
 				padding,
 				duration: flightDuration

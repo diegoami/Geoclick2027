@@ -214,8 +214,10 @@
 				button.textContent = continentName(continent.id);
 				button.dataset.tutorial = `picker-${continent.id}`;
 				button.addEventListener('click', () => chooseContinent(continent.id));
+				const marker = document.createElement('div');
+				marker.append(button);
 				labels.push(
-					new maplibregl.Marker({ element: button })
+					new maplibregl.Marker({ element: marker })
 						.setLngLat([(west + east) / 2, (south + north) / 2])
 						.addTo(map)
 				);
@@ -299,8 +301,8 @@
 	// A continent's name sits on the middle of its box, which on a phone can
 	// put North America's or Oceania's past the map's edge, or over Europe's
 	// (#79). Once the map settles, each name is nudged back inside, and below
-	// any name before it that it would cover - with `translate`, which adds to
-	// the transform MapLibre places the marker with.
+	// any name before it that it would cover. Positioning the marker and
+	// translating the button are independent of the button hover animation.
 	function keepContinentsInside() {
 		if (!map || view !== 'world') return;
 		const bounds = container.getBoundingClientRect();
@@ -734,7 +736,7 @@
 		cursor: pointer;
 	}
 	:global(.picker-continent:is(:hover, :focus-visible)) {
-		transform: scale(1.12);
+		scale: 1.12;
 	}
 	@media (max-width: 48rem) {
 		/* Smaller continent names, so all six fit a phone's world view. */
@@ -746,7 +748,7 @@
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		:global(.picker-continent) {
-			transition: transform 120ms ease-out;
+			transition: scale 120ms ease-out;
 		}
 	}
 	/* Only an anchor for the tutorial's spotlight (FT-79): nothing to see or click. */
