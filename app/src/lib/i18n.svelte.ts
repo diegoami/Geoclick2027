@@ -234,7 +234,6 @@ export type TranslationKey =
 	| 'quiz.closeAriaLabel'
 	| 'home.first'
 	| 'home.play'
-	| 'known.first'
 	| 'quiz.choose'
 	| 'quiz.find'
 	| 'study.next'
@@ -542,7 +541,6 @@ const en: Dictionary = {
 	'quiz.closeAriaLabel': 'Close and view the map',
 	'home.first': 'Pick a map. Choose a name, then tap where it belongs.',
 	'home.play': 'Play Italy — Regions',
-	'known.first': 'Tap the map to reveal a name',
 	'quiz.choose': 'Choose a name below',
 	'quiz.find': 'Tap {name} on the map',
 	'study.next': 'Next',
@@ -869,7 +867,6 @@ const de: Dictionary = {
 	'quiz.closeAriaLabel': 'Schließen und Karte ansehen',
 	'home.first': 'Wähle eine Karte und einen Namen. Tippe dann auf den passenden Ort.',
 	'home.play': 'Italien spielen — Regionen',
-	'known.first': 'Tippe auf die Karte, um einen Namen zu sehen',
 	'quiz.choose': 'Wähle unten einen Namen',
 	'quiz.find': 'Tippe auf {name} auf der Karte',
 	'study.next': 'Weiter',
@@ -1200,7 +1197,6 @@ const it: Dictionary = {
 	'quiz.closeAriaLabel': 'Chiudi e guarda la mappa',
 	'home.first': 'Scegli una mappa e un nome, poi tocca il posto giusto.',
 	'home.play': 'Gioca con le regioni italiane',
-	'known.first': 'Tocca la mappa per vedere un nome',
 	'quiz.choose': 'Scegli un nome qui sotto',
 	'quiz.find': 'Tocca {name} sulla mappa',
 	'study.next': 'Avanti',
