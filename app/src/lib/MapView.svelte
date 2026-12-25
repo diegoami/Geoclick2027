@@ -25,7 +25,6 @@
 	import { StretchedNames } from './stretchedNames';
 	import { publishBottomOverlay } from './mapBottomOverlay';
 
-	import { resolve } from './appPaths';
 	let { mapId }: { mapId: string } = $props();
 
 	let container: HTMLDivElement;
@@ -328,10 +327,6 @@
 				>×</button
 			>
 		</div>
-	{:else if mapDef && !anyShown}
-		<div class="prompt">
-			{t('known.first')} · <a href={resolve('/map/[mapId]/quiz', { mapId })}>{t('nav.quiz')} →</a>
-		</div>
 	{/if}
 	{#if asked}
 		<FactCard
@@ -371,7 +366,6 @@
 		padding: 0.45rem;
 		text-align: center;
 	}
-	.prompt a,
 	.prompt button {
 		color: var(--gc-accent, #914e18);
 		font-weight: bold;

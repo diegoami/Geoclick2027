@@ -586,9 +586,6 @@
 				<button type="button" onclick={() => setPickerView('world')}>
 					← {t('picker.world')}
 				</button>
-				<button type="button" class="continent" onclick={() => openContinentMap(view)}>
-					{continentName(view)}
-				</button>
 				<select
 					aria-label={t('picker.otherContinents')}
 					value=""
@@ -603,6 +600,13 @@
 						<option value={continent.id}>{continentName(continent.id)}</option>
 					{/each}
 				</select>
+				<button
+					type="button"
+					class="continent picker-continent"
+					onclick={() => openContinentMap(view)}
+				>
+					{continentName(view)}
+				</button>
 			</div>
 		{/if}
 	</div>
@@ -656,12 +660,6 @@
 	}
 	/* On a phone the panel goes under the map, and scrolls with the page. */
 	@media (max-width: 48rem) {
-		/* Smaller continent names, so all six fit a phone's world view. */
-		:global(.picker-continent) {
-			font-size: 0.65rem;
-			letter-spacing: 0.06em;
-			padding: 0.15rem 0.45rem;
-		}
 		.picker {
 			flex-direction: column;
 			height: auto;
@@ -690,24 +688,37 @@
 		right: 0.6rem;
 		z-index: 2;
 		display: flex;
-		flex-wrap: wrap;
+		justify-content: space-between;
 		pointer-events: none;
 		align-items: center;
 		gap: 0.5rem;
 	}
-	.where button,
+	.where button:not(.continent),
 	.where select {
 		pointer-events: auto;
 		max-width: 100%;
-		min-height: 44px;
+		min-height: 2rem;
 		color: var(--gc-text, #3f3a30);
 		font: inherit;
-		font-size: 0.9rem;
-		padding: 0.35rem 0.75rem;
-		border-radius: 999px;
+		font-size: 0.8rem;
+		padding: 0.25rem 0.55rem;
+		border-radius: 0;
 		border: 1px solid var(--gc-border, rgba(17, 24, 21, 0.2));
 		background: var(--gc-surface, rgba(255, 255, 255, 0.95));
 		cursor: pointer;
+	}
+	.where button:not(.continent):hover,
+	.where select:hover {
+		background: var(--gc-bg, #f3efe6);
+	}
+	.continent {
+		position: absolute;
+		top: 2.6rem;
+		pointer-events: auto;
+		left: 50%;
+		translate: -50% 0;
+		z-index: 2;
+		white-space: nowrap;
 	}
 	:global(.picker-continent) {
 		font-family: Georgia, 'Times New Roman', serif;
@@ -715,12 +726,28 @@
 		font-weight: 700;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		color: var(--gc-text, #3f3a30);
-		background: var(--gc-surface, rgba(255, 255, 255, 0.75));
-		border: 1px solid var(--gc-border, rgba(17, 24, 21, 0.15));
+		color: #fff;
+		background: #000;
+		border: 1px solid #fff;
 		border-radius: 999px;
 		padding: 0.25rem 0.7rem;
 		cursor: pointer;
+	}
+	:global(.picker-continent:is(:hover, :focus-visible)) {
+		transform: scale(1.12);
+	}
+	@media (max-width: 48rem) {
+		/* Smaller continent names, so all six fit a phone's world view. */
+		:global(.picker-continent:not(.continent)) {
+			font-size: 0.65rem;
+			letter-spacing: 0.06em;
+			padding: 0.15rem 0.45rem;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.picker-continent) {
+			transition: transform 120ms ease-out;
+		}
 	}
 	/* Only an anchor for the tutorial's spotlight (FT-79): nothing to see or click. */
 	:global(.picker-tutorial-spot) {
