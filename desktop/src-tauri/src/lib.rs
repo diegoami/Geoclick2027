@@ -1,5 +1,6 @@
 mod windows_account;
 use tauri::Manager;
+use tauri_plugin_opener::OpenerExt;
 use tauri_plugin_sql::{Migration, MigrationKind};
 
 // Progress persistence schema - mirrors app/src/lib/progressRepository.ts's
@@ -69,6 +70,20 @@ fn migrations() -> Vec<Migration> {
   }]
 }
 
+#[tauri::command]
+fn open_about_link(app: tauri::AppHandle, destination: &str) -> Result<(), String> {
+  let url = match destination {
+    "play" => "https://diegoami.github.io/Geoclick2027/",
+    "source" => "https://github.com/diegoami/Geoclick2027",
+    "releases" => "https://github.com/diegoami/Geoclick2027/releases",
+    _ => return Err("Unknown About link".into()),
+  };
+  app
+    .opener()
+    .open_url(url, None::<&str>)
+    .map_err(|error| error.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
@@ -77,6 +92,7 @@ pub fn run() {
     }))
     .plugin(tauri_plugin_opener::init())
     .invoke_handler(tauri::generate_handler![
+      open_about_link,
       windows_account::windows_account_configuration,
       windows_account::windows_account_begin,
       windows_account::windows_account_login,
