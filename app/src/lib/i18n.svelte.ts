@@ -90,6 +90,7 @@ export type TranslationKey =
 	| 'about.sourceLink'
 	| 'about.releasesLink'
 	| 'about.manual'
+	| 'about.linkError'
 	| 'manual.loadFailed'
 	| 'home.viewLabel'
 	| 'home.viewMap'
@@ -393,6 +394,7 @@ const en: Dictionary = {
 	'about.sourceLink': 'Source code',
 	'about.releasesLink': 'Releases',
 	'about.manual': 'User manual',
+	'about.linkError': 'The link could not be opened in your browser.',
 	'manual.loadFailed': 'The manual could not be loaded.',
 	'home.viewLabel': 'Show the maps as',
 	'home.viewMap': 'Map',
@@ -717,6 +719,7 @@ const de: Dictionary = {
 	'about.sourceLink': 'Quellcode',
 	'about.releasesLink': 'Veröffentlichungen',
 	'about.manual': 'Handbuch',
+	'about.linkError': 'Der Link konnte im Browser nicht geöffnet werden.',
 	'manual.loadFailed': 'Das Handbuch konnte nicht geladen werden.',
 	'home.viewLabel': 'Karten zeigen als',
 	'home.viewMap': 'Karte',
@@ -1047,6 +1050,7 @@ const it: Dictionary = {
 	'about.sourceLink': 'Codice sorgente',
 	'about.releasesLink': 'Versioni',
 	'about.manual': 'Manuale',
+	'about.linkError': 'Impossibile aprire il link nel browser.',
 	'manual.loadFailed': 'Impossibile caricare il manuale.',
 	'home.viewLabel': 'Mostra le mappe come',
 	'home.viewMap': 'Mappa',
