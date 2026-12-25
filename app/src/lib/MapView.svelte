@@ -4,6 +4,7 @@
 	import * as maplibregl from 'maplibre-gl';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import { fetchMapDefAndStyle, createMap } from './geoclickMap';
+	import { longitudeNear } from '@geoclick/quiz-engine';
 	import { isRiverMap, targetFeature } from './riverMaps';
 	import { HIT_LAYERS, hitLayersOf, namedAt, pagePoint } from './nameTap';
 	import type { TerrainLayer } from './terrainLayer';
@@ -41,7 +42,12 @@
 	const current = $derived(mapDef?.targets.find((t) => t.id === review[studyIndex]));
 	function nextMiss() {
 		studyIndex = (studyIndex + 1) % review.length;
-		if (current) map?.easeTo({ center: current.centroid });
+		if (current && map) {
+			const [lng, lat] = current.centroid;
+			map.easeTo({
+				center: [mapDef?.wrapLongitude ? longitudeNear(lng, map.getCenter().lng) : lng, lat]
+			});
+		}
 	}
 	let selectedFeatureId: number | string | undefined;
 	// The fact box (FT-35), on the click that already reveals the name.

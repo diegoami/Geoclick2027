@@ -220,14 +220,15 @@
 		})
 			.setLngLat(target.centroid)
 			.addTo(map);
-		const at = map.project([
+		const center: [number, number] = [
 			longitudeNear(target.centroid[0], map.getCenter?.().lng ?? target.centroid[0]),
 			target.centroid[1]
-		]);
+		];
+		const at = map.project(center);
 		const rect = container.getBoundingClientRect();
 		const trayTop = rect.height - (trayHeightPx ?? trayMinPx);
 		if (at.x < 0 || at.x > rect.width || at.y < 80 || at.y > trayTop)
-			map.easeTo({ center: target.centroid, duration: 400 });
+			map.easeTo({ center, duration: 400 });
 	}
 
 	/** A name picked in Name-it mode. */
