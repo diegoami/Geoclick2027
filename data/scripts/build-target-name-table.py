@@ -101,6 +101,17 @@ def registered_subdivision_names(target, row):
                 label + suffix if label and name_key(label) == name_key(base) else label
                 for label in names
             )
+    if authority == "poland":
+        qualifier = re.fullmatch(r"(.+)( \([^)]+\))", official)
+        qualified_names = []
+        for language, label in zip(LANGUAGES, names):
+            if label and language == "pl" and label.casefold().startswith("powiat "):
+                # The authored county views omit the class name from their labels.
+                label = label[len("powiat "):]
+            if label and qualifier and not re.search(r"\([^)]+\)$", label):
+                label += qualifier.group(2)
+            qualified_names.append(label)
+        return tuple(qualified_names)
     return names
 
 
@@ -180,9 +191,10 @@ def main():
     town_ids = town_identity_index((*EUROPEAN_SOURCES, "italy"))
     labels = town_labels()
     subdivisions = subdivision_rows(args.subdivisions)
-    registered_subdivisions = json.loads(
-        (ROOT / "data/names/european-subdivision-labels.json").read_text(encoding="utf-8")
-    )["targets"]
+    registered_subdivisions = {}
+    for name in ("european-subdivision-labels", "polish-county-labels"):
+        path = ROOT / "data/names" / (name + ".json")
+        registered_subdivisions.update(json.loads(path.read_text(encoding="utf-8"))["targets"])
     entries = {}
     counts = defaultdict(int)
     matched = defaultdict(int)

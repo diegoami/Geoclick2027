@@ -134,6 +134,35 @@ describe('geographic display names', () => {
 		});
 	});
 
+	it('separates same-named Polish counties by the verified TERC voivodeship', () => {
+		const opolskie = {
+			id: 'powiat-brzeski-opolskie',
+			name: 'powiat brzeski (Opolskie)',
+			type: 'county',
+			centroid: [17.4842, 50.7917]
+		} satisfies Partial<Target>;
+		const malopolskie = {
+			id: 'powiat-brzeski-ma-opolskie',
+			name: 'powiat brzeski (Małopolskie)',
+			type: 'county',
+			centroid: [20.6448, 49.9814]
+		} satisfies Partial<Target>;
+		expect(targetNameForLanguage(opolskie, 'fr')).toBe('Brzeg (Opolskie)');
+		expect(targetNameForLanguage(malopolskie, 'fr')).toBe('Brzesko (Małopolskie)');
+		expect(targetNameForLanguage(malopolskie, 'pl')).toBe('brzeski (Małopolskie)');
+	});
+
+	it('matches the renamed Karkonosze county without changing the historical target ID', () => {
+		const source = {
+			id: 'powiat-jeleniogorski',
+			name: 'powiat jeleniogórski',
+			type: 'county',
+			centroid: [15.6651, 50.8744]
+		} satisfies Partial<Target>;
+		expect(targetNameForLanguage(source, 'pl')).toBe('karkonoski');
+		expect(source.id).toBe('powiat-jeleniogorski');
+	});
+
 	it('resolves the Italian town and region labels independently', () => {
 		expect(
 			targetNameForLanguage(
