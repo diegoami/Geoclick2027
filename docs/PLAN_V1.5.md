@@ -25,6 +25,10 @@ The approved scope and acceptance criteria are in [issue #443](https://github.co
 
 The public-site Atlas redesign is tracked separately in [issue #447](https://github.com/diegoami/Geoclick2027/issues/447). It builds on the playable catalogue and keeps its existing navigation, progress, and static content.
 
+The Atlas branch gives the public map and catalogue a shared palette and typography. On wide screens the map and answer tray share a frame with the start of the study section visible below. On phones the activity controls wrap and the answers use two columns. The scripted compact check verifies a real saved answer at 320 pixels in Polish with high contrast and 115% text size.
+
+The clean Atlas build validated 2,023 map pages and seven catalogues in 17.4 seconds. It produced 7,666 files totaling 166,333,609 bytes. The earlier catalogue workspace carried 37 generated manual files from a standalone build. The 114,074,992-byte Atlas website ZIP passed an integrity check and has SHA-256 `2df9c670da5b219c74562d61206183b51c885b2491eea105fd017ee425efa23e`.
+
 ## Windows investigation
 
 The independent proposal and reproduction commands are in [PR #444](https://github.com/diegoami/Geoclick2027/pull/444).
