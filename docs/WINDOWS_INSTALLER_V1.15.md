@@ -82,11 +82,24 @@ The Linux proxy ran headless Chromium 156 at 1280 × 800 with software WebGL. Ea
 | C · Current interface with lazy dialog |          123,768,972 |            2,254,873 |                      30 |                    2,099,608 |       1,852 (1,387–5,367) |
 | D · Focused interface with lazy dialog |          123,769,414 |            2,255,209 |                      30 |                    2,099,944 |       4,202 (3,453–6,603) |
 
-B added 442 bytes to the frontend. C deferred 4,393 decoded JS/CSS bytes at startup (0.21%), added one startup request and shipped 1,530 extra JS/CSS bytes. The browser runs occurred in variant order on a shared host with varying load, so the timing variation cannot establish a change in startup latency. Windows installer and installed-byte results per variant are pending. [Startup audit script](../scripts/release-checks/windows-startup-audit.mjs)
+B added 442 bytes to the frontend. C deferred 4,393 decoded JS/CSS bytes at startup (0.21%), added one startup request and shipped 1,530 extra JS/CSS bytes. The browser runs occurred in variant order on a shared host with varying load, so the timing variation cannot establish a change in startup latency. [Startup audit script](../scripts/release-checks/windows-startup-audit.mjs)
 
 The published Windows installer also reached the interactive world picker in an actual WebView2 process on the hosted Windows VM. With three fresh WebView2 profiles on that VM, process launch to the observed picker marker took 7,817, 2,177 and 2,290 ms (median 2,290 ms). The observed JS/CSS response bodies ranged from 1,593,977 to 2,107,222 bytes across 29–30 requests. The browser reported Edge 131 in its user agent and used software WebGL flags. These times include CDP attachment and selector polling. Switching to List passed. The first scripted direct quiz entry timed out waiting for the quiz mode control. [Hosted Windows baseline job](https://github.com/diegoami/Geoclick2027/actions/runs/51881376441/job/160401265731)
 
 A follow-up on the published installer selected **List → Italy → Quiz** using the app's rendered controls and answered a question. WebView request routing allowed the local Tauri asset and IPC protocols, and the quiz made zero external WebView requests. The native SQLite database recorded a `sardegna` card with one clean answer. A fresh WebView2 process reached the picker again and the card fields were unchanged after restart. This is a guest-play check on the released v1.4.4 binary in a hosted Windows VM. [Hosted Windows guest and persistence job](https://github.com/diegoami/Geoclick2027/actions/runs/51882182834/job/160403874366)
+
+### Native A–D comparison
+
+The four prototypes were built with Tauri's release NSIS command on the same hosted Windows Server 2022 x64 VM (image 20261213.394.1, AMD EPYC 9V74, Rust 1.100.1 MSVC, Node 24.22.3). The map set and build settings were identical. The verification revision was `b6441c0613e3e8e732c74694a95546dc6c3350af`, based on v1.4.4 with the Windows harness and a browser test fixture change. Each setup ran in the VM and each variant was launched with five fresh WebView2 profiles. List switching passed in all four, and the extra disclosure in B and D exposed the Manual and About links. [Native A–D build, install and startup job](https://github.com/diegoami/Geoclick2027/actions/runs/51881376441/job/160402518729)
+
+| Variant                                |  NSIS bytes | App directory bytes | Median startup JS/CSS requests | Median decoded JS/CSS bytes | Launch-to-picker median (range), ms |
+| -------------------------------------- | ----------: | ------------------: | -----------------------------: | --------------------------: | ----------------------------------: |
+| A · Current interface and loading      | 107,286,300 |         117,698,321 |                             28 |                   1,574,962 |                1,828 (1,739–15,660) |
+| B · Focused interface                  | 107,342,642 |         117,698,321 |                             28 |                   1,575,303 |                 1,566 (1,535–1,743) |
+| C · Current interface with lazy dialog | 107,321,870 |         117,698,321 |                             29 |                   1,570,569 |                 1,802 (1,545–1,969) |
+| D · Focused interface with lazy dialog | 107,356,131 |         117,698,321 |                             29 |                   1,570,910 |                 1,863 (1,580–2,029) |
+
+B, C and D increased the setup download by 56,342, 35,570 and 69,831 bytes respectively. Each installed directory contained a 117,608,448-byte executable and an 89,873-byte uninstaller. C deferred 4,393 decoded JS/CSS bytes, or 0.28% of A's median, while adding one request. A's first launch took 15,660 ms. The next four took 1,739–1,857 ms. Because A ran first and the VM was reused across variants, the medians describe this run. A separate randomized sequence with controlled system cache state would be needed to compare launch latency. Guest-mode UI checks did not exercise the account dialog against a configured Windows account.
 
 ## Windows reproduction
 
@@ -175,7 +188,7 @@ The audit waits for the continent marker created by the map's load callback. CDP
 
 The exact executable measurements put 95.0 MB in PMTiles and shared styles. A pack pilot addresses most of the initial download burden. The World sampler trades roughly 5.3 MB of initial download against three extra offline maps compared with the Tutorial starter. Keep the full installer as the complete offline option and make the sampler separately selectable after a pilot. Interface simplification can be evaluated on usability, and deferred code can be evaluated on latency separately.
 
-1. Complete Windows-native controlled builds, install/runtime accounting and startup timings for A–D.
+1. Measure the marginal outer installer compression by asset family with controlled Windows builds. Use a randomized sequence if launch latency influences a decision about the UI.
 2. Obtain owner approval for the sampler map list and the pack lifecycle. Make the full offline installer available throughout the pilot.
 3. Implement a versioned, signed manifest and pack reader. Preserve existing route, map and target IDs, and keep SQLite out of pack directories.
 4. Prove the offline and interrupted-state cases in a disposable Windows VM, including progression through cached, deleted and reinstalled packs. Measure setup bytes and startup latency on the resulting builds, then decide whether to distribute the pilot.
