@@ -1,4 +1,4 @@
-# Geoclick 1.15 Windows distribution proposal
+# Geoclick 1.5 Windows distribution proposal
 
 The current full installer supports offline map play on Windows with WebView2 installed. Keep it available. If smaller installers are worth supporting, prototype the World sampler as an additional download with Italy Regions, Europe Countries, Asia Capitals and Asia Rivers. It covers the tutorial and gives learners four map families to try offline. The Tutorial starter is smaller, but its single map gives a more limited first experience. Approve a pack implementation separately after completing the Windows measurements. [Release scope and W1–W4](https://github.com/diegoami/Geoclick2027/issues/443)
 
