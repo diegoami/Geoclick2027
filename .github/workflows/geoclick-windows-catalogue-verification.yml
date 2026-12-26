@@ -1,0 +1,50 @@
+name: Geoclick 1.15 Windows catalogue smoke
+
+on:
+  push:
+    branches: [verify/geoclick-115-windows-catalogue]
+    paths:
+      - .github/workflows/geoclick-windows-catalogue-verification.yml
+      - scripts/release-checks/windows-catalogue-candidate.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geoclick-115-windows-catalogue-smoke
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    name: Exact candidate build, guest quiz and restart
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check out the exact catalogue candidate
+        shell: pwsh
+        run: |
+          $harness = Get-Content scripts/release-checks/windows-catalogue-candidate.mjs -Raw
+          git switch --detach 47126396206260fba43bfac009bf1e1f8fef6458
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force rendered/windows-catalogue-harness | Out-Null
+          Set-Content rendered/windows-catalogue-harness/run.mjs -Value $harness -Encoding utf8NoBOM
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - run: npm ci
+      - run: rustup default stable-x86_64-pc-windows-msvc
+      - name: Build, install and verify the candidate
+        run: node rendered/windows-catalogue-harness/run.mjs
+      - name: Save candidate measurements and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-catalogue-evidence
+          path: |
+            rendered/windows-native-verification/*.json
+            rendered/windows-native-verification/*.png
+          retention-days: 7
