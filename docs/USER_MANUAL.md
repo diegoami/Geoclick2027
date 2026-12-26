@@ -186,8 +186,9 @@ The Android app fills the phone screen, under the phone's own status bar:
   back to the start screen (**Maps**).
 - **My maps** (your favourites and recent maps) and **About** open from the
   start screen's toolbar; the **user manual** opens via **?** or from About.
-- The **tutorial** can be started from the start screen or from any map screen,
-  and it takes you through the main screens in turn.
+- The **tutorial** can be started from the user manual (opened via **?**),
+  from any map's Settings, or from the first-visit box, and it takes you
+  through the main screens in turn.
 
 Every screen has a web address of its own, for example `/map/italy-regions/quiz`
 for the Italy — Regions quiz, so a screen can be bookmarked or shared as a link.
@@ -1078,7 +1079,9 @@ separately configured browser or Windows build, signing into the same Google
 account enables experimental synchronization; public Pages and Android remain
 guest-only.
 
-**How do I see the tutorial offer again?** Press **Tutorial** at any time. The
+**How do I see the tutorial offer again?** Open the user manual via **?** and
+press **Start the tutorial** at the top, or open any map's Settings and press
+**Tutorial**, at any time. The
 offer box itself normally stays dismissed when storage is available, but can
 return in a later session if that choice could not be stored.
 
