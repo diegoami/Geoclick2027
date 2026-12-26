@@ -1,7 +1,8 @@
-import { expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import TourView from './TourView.svelte';
 import { riverView } from './riverViews.fixture';
+import { setRouteLanguage } from './i18n.svelte';
 
 const fixture = vi.hoisted(() => ({ load: undefined as (() => void) | undefined }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(), afterNavigate: vi.fn() }));
@@ -35,6 +36,13 @@ vi.mock('./facts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./facts')>()),
 	fetchFacts: async () => ({})
 }));
+
+beforeEach(() => {
+	fixture.load = undefined;
+	// These accessibility queries use English regardless of browser preferences.
+	setRouteLanguage('en');
+});
+afterEach(() => setRouteLanguage(undefined));
 
 it('keeps the tour paused through map loading, manual steps, speed changes, and the final stop', async () => {
 	const screen = await render(TourView, { mapId: riverView.mapId });
