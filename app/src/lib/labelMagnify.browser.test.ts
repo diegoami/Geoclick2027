@@ -129,12 +129,14 @@ describe('enableLabelMagnify', () => {
 
 	it('the mouse magnifies the label it is over, and lets go when it leaves', async () => {
 		const { container, toscana, canvas } = fixture();
+		// Check the hover style in the frame that handles the synthetic pointer.
+		// The browser's real pointer can leave the fixture during the transition.
+		toscana.style.transition = 'none';
 		enableLabelMagnify(container);
 		pointer(canvas, 'pointermove', centre(toscana), 'mouse');
 		await nextFrame();
 		expect(withClass(container, HOVERED_CLASS)).toEqual(['Toscana']);
-		// Grows over a 120ms transition (app.css).
-		await expect.poll(() => getComputedStyle(toscana).fontSize).toBe('20px');
+		expect(getComputedStyle(toscana).fontSize).toBe('20px');
 
 		pointer(canvas, 'pointermove', { x: 550, y: 350 }, 'mouse');
 		await nextFrame();
