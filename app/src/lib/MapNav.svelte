@@ -111,27 +111,8 @@
 		</a>
 		<a
 			class="nav-btn nav-btn--action"
-			class:nav-btn--active={active === 'explore'}
-			data-tutorial="nav-explore"
-			href={resolve('/map/[mapId]', { mapId })}
-		>
-			<svg
-				class="nav-icon"
-				width="22"
-				height="22"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></svg
-			>
-			<span class="nav-label">{t('nav.explore')}</span>
-		</a>
-		<a
-			class="nav-btn nav-btn--action"
 			class:nav-btn--active={active === 'overview'}
+			aria-current={active === 'overview' ? 'page' : undefined}
 			data-tutorial="nav-overview"
 			href={resolve('/map/[mapId]/overview', { mapId })}
 		>
@@ -155,7 +136,29 @@
 		</a>
 		<a
 			class="nav-btn nav-btn--action"
+			class:nav-btn--active={active === 'explore'}
+			aria-current={active === 'explore' ? 'page' : undefined}
+			data-tutorial="nav-explore"
+			href={resolve('/map/[mapId]', { mapId })}
+		>
+			<svg
+				class="nav-icon"
+				width="22"
+				height="22"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></svg
+			>
+			<span class="nav-label">{t('nav.explore')}</span>
+		</a>
+		<a
+			class="nav-btn nav-btn--action"
 			class:nav-btn--active={active === 'quiz'}
+			aria-current={active === 'quiz' ? 'page' : undefined}
 			data-tutorial="nav-quiz"
 			href={resolve('/map/[mapId]/quiz', { mapId })}
 		>
@@ -176,6 +179,7 @@
 		<a
 			class="nav-btn nav-btn--action"
 			class:nav-btn--active={active === 'tour'}
+			aria-current={active === 'tour' ? 'page' : undefined}
 			data-tutorial="nav-tour"
 			href={resolve('/map/[mapId]/tour', { mapId })}
 		>
@@ -208,13 +212,11 @@
 									if (countryMap.id !== mapId) {
 										const params = { mapId: countryMap.id };
 										goto(
-											active === 'quiz'
-												? resolve('/map/[mapId]/quiz', params)
-												: active === 'overview'
-													? resolve('/map/[mapId]/overview', params)
-													: active === 'tour'
-														? resolve('/map/[mapId]/tour', params)
-														: resolve('/map/[mapId]', params)
+											active === 'tour'
+												? resolve('/map/[mapId]/tour', params)
+												: active === 'explore'
+													? resolve('/map/[mapId]', params)
+													: resolve('/map/[mapId]/overview', params)
 										);
 									}
 								}}

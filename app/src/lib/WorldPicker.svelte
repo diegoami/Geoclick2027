@@ -168,7 +168,7 @@
 		const mapId = group && pickerDefaultMapIdOf(group);
 		if (!mapId) return false;
 		countryToMark = undefined;
-		void goto(resolve('/map/[mapId]', { mapId }));
+		void goto(resolve('/map/[mapId]/overview', { mapId }));
 		return true;
 	}
 

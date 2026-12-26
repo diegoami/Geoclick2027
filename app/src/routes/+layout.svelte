@@ -52,7 +52,8 @@
 				if (target.kind === 'exit') {
 					if (!pickerGoUp()) App.exitApp();
 				} else if (target.kind === 'home') goto(resolve('/'), { replaceState: true });
-				else goto(resolve('/map/[mapId]', { mapId: target.mapId }), { replaceState: true });
+				else
+					goto(resolve('/map/[mapId]/overview', { mapId: target.mapId }), { replaceState: true });
 			});
 			if (destroyed) handle.remove();
 			else removeListener = () => handle.remove();
