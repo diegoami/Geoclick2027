@@ -11,14 +11,10 @@
 	// Implemented as a listbox rather than a native <select> because the
 	// closed state should stay terse ("EN") while the open list is readable
 	// ("English"), and a <select> can only show one string for both.
-	import { getLanguage, setLanguage, LANGUAGES, type Language } from './i18n.svelte';
-	import { t } from './i18n.svelte';
+	import { getLanguage, setLanguage, LANGUAGES, t, type Language } from './i18n.svelte';
+	import { LANGUAGE_METADATA } from './i18n/languages';
 
-	// Shown in their own language, never translated - the convention every
-	// real language switcher uses, so a language you cannot yet read is still
-	// recognisable. The short form is what the closed button shows.
-	const SHORT: Record<Language, string> = { en: 'EN', de: 'DE', it: 'IT' };
-	const NATIVE: Record<Language, string> = { en: 'English', de: 'Deutsch', it: 'Italiano' };
+	let active = $derived(LANGUAGE_METADATA[getLanguage()]);
 
 	let { open = $bindable(false) }: { open?: boolean } = $props();
 	// Which option the keyboard is on. Kept separate from the CHOSEN language:
@@ -119,11 +115,11 @@
 		class="lang-button"
 		aria-haspopup="listbox"
 		aria-expanded={open}
-		aria-label="{t('lang.label')}: {NATIVE[getLanguage()]}"
+		aria-label="{t('lang.label')}: {active.nativeName}"
 		onclick={() => (open ? closeList(false) : openList())}
 		onkeydown={onButtonKey}
 	>
-		<span class="lang-code">{SHORT[getLanguage()]}</span>
+		<span class="lang-code">{active.shortName}</span>
 		<svg class="lang-caret" viewBox="0 0 24 24" width="10" height="10" aria-hidden="true">
 			<path
 				d="M6 9l6 6 6-6"
@@ -156,8 +152,10 @@
 					tabindex="-1"
 					onclick={() => choose(lang)}
 				>
-					<span class="lang-option-code">{SHORT[lang]}</span>
-					<span class="lang-option-name">{NATIVE[lang]}</span>
+					<span class="lang-option-code">{LANGUAGE_METADATA[lang].shortName}</span>
+					<span class="lang-option-name" lang={LANGUAGE_METADATA[lang].locale}
+						>{LANGUAGE_METADATA[lang].nativeName}</span
+					>
 					{#if getLanguage() === lang}
 						<svg class="lang-tick" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
 							<path
@@ -227,6 +225,8 @@
 		display: flex;
 		flex-direction: column;
 		min-width: 9rem;
+		max-height: min(22rem, 55vh);
+		overflow-y: auto;
 		padding: 0.25rem;
 		background: var(--gc-surface, #ffffff);
 		border: 1px solid var(--gc-border, rgba(17, 24, 21, 0.14));
@@ -234,6 +234,7 @@
 		box-shadow: 0 6px 20px rgba(17, 24, 21, 0.18);
 	}
 	.lang-option {
+		flex-shrink: 0;
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;

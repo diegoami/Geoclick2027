@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
 import LanguageSwitcher from './LanguageSwitcher.svelte';
-import { getLanguage, setLanguage } from './i18n.svelte';
+import { getLanguage, LANGUAGES, setLanguage, setRouteLanguage } from './i18n.svelte';
 
 // Canary for the browser test project (GC-003): no MapLibre dependency, so a
 // failure here means the component harness itself is broken, not a map.
@@ -11,7 +11,10 @@ import { getLanguage, setLanguage } from './i18n.svelte';
 describe('LanguageSwitcher', () => {
 	// The language is module-scope state persisted to localStorage - pin it so
 	// the test does not depend on whatever an earlier run left behind.
-	beforeEach(() => setLanguage('en'));
+	beforeEach(() => {
+		setRouteLanguage(undefined);
+		setLanguage('en');
+	});
 
 	it('shows one button, not one per language', async () => {
 		// The whole point of the change: adding a language must not add
@@ -29,7 +32,7 @@ describe('LanguageSwitcher', () => {
 		await expect.element(trigger).toHaveAttribute('aria-expanded', 'true');
 
 		const options = screen.getByRole('option');
-		expect(options.elements()).toHaveLength(3);
+		expect(options.elements()).toHaveLength(LANGUAGES.length);
 
 		// Names are in their own language, so one you cannot read is still
 		// recognisable.
@@ -44,6 +47,16 @@ describe('LanguageSwitcher', () => {
 		expect(getLanguage()).toBe('de');
 		// Choosing closes the popup and puts focus back where it started.
 		await expect.element(trigger).toHaveAttribute('aria-expanded', 'false');
+	});
+
+	it('temporarily gives an explicit route language precedence over saved preferences', async () => {
+		setLanguage('de');
+		setRouteLanguage('it');
+		const screen = await render(LanguageSwitcher);
+		await expect.element(screen.getByRole('button')).toHaveAccessibleName('Lingua: Italiano');
+		expect(localStorage.getItem('geoclick:language:v1')).toBe('de');
+		setRouteLanguage(undefined);
+		await expect.element(screen.getByRole('button')).toHaveAccessibleName('Sprache: Deutsch');
 	});
 
 	it('closes on Escape without changing the language', async () => {

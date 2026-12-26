@@ -425,10 +425,10 @@ product owner reviews tutorial copy there. Then:
    Start, Next, a route change, a map gesture, a name shown in Explore, a
    right or wrong drop, Finish), its copy keys, and what it highlights on
    each screen.
-2. **The copy** goes in `app/src/lib/i18n.svelte.ts`, in English, German
-   and Italian; the `TranslationKey` union makes a missing language a
-   type error. Keep TUTORIAL.md's copy table and the app in step: FT-11
-   generated the strings from that table. Bold is `**word**`.
+2. **The copy** goes in the interface dictionaries under
+   `app/src/lib/i18n/`. Add the key to `types.ts` and translate it in every
+   shipped dictionary, preserving its placeholders. Keep TUTORIAL.md's copy
+   table and the app in step. Mark bold as `**word**`.
 3. **The highlighted element** needs a `data-tutorial="..."` attribute
    (see TUTORIAL.md, "Anchors"). A missing one isn't an error: the card
    then shows without a spotlight.

@@ -6,7 +6,8 @@
 // continent whose Countries map lists it - bundled at build time like
 // data/maps/index.json, so the prerendered list is grouped too.
 import picker from '../../../data/maps/world-picker/picker.json';
-import { getLanguage, t, type Language, type TranslationKey } from './i18n.svelte';
+import { getLanguage, tForLanguage, type Language, type TranslationKey } from './i18n.svelte';
+import { LANGUAGE_METADATA } from './i18n/languages';
 import { mapGroups, pickerIdOf } from './mapCatalog';
 
 /** The continents, in the picker's order (Europe first). */
@@ -14,8 +15,7 @@ export const CONTINENT_IDS: string[] = picker.continents.map((c) => c.id);
 
 const continentOfCountry = new Map(picker.countries.map((c) => [c.id, c.continent]));
 
-// The picker's per-language country names, by picker id (#71, FT-84). Only
-// it/de are set; a country whose name is the same everywhere has none.
+// The picker's per-language country names, by picker id (#71, FT-84).
 const countryNames = new Map<string, Partial<Record<Language, string>>>(
 	(picker.countries as { id: string; names?: Partial<Record<Language, string>> }[]).map((c) => [
 		c.id,
@@ -55,29 +55,41 @@ export function quizMapCandidates(mapId: string): string[] {
 }
 
 /** A continent's country groups, by name. */
-export function countryGroupsOf<G extends Grouped>(continent: string, groups: G[]): G[] {
+export function countryGroupsOf<G extends Grouped>(
+	continent: string,
+	groups: G[],
+	language = getLanguage()
+): G[] {
+	const collator = new Intl.Collator(LANGUAGE_METADATA[language].locale);
 	return groups
 		.filter((g) => !isContinentGroup(g) && continentOf(g) === continent)
-		.sort((a, b) => countryNameOf(a).localeCompare(countryNameOf(b), getLanguage()));
+		.sort((a, b) =>
+			collator.compare(localizeCountryName(a, language), localizeCountryName(b, language))
+		);
 }
 
 /** A country group's name in the player's language, or the catalog's English
  * when the picker has none (FT-84). "Great Britain" and "USA" keep their
- * catalog names, since the picker's `names` carries only it/de. */
+ * catalog names, since the picker's `names` carries the names shipped in the picker. */
 export function countryNameOf(group: Grouped): string {
-	return countryNames.get(pickerIdOf(group))?.[getLanguage()] ?? group.country;
+	return localizeCountryName(group, getLanguage());
+}
+
+function localizeCountryName(group: Grouped, language: Language): string {
+	return countryNames.get(pickerIdOf(group))?.[language] ?? group.country;
 }
 
 /** The exact name MapRows renders for a continent or country group. */
-export function rowNameOf(group: Grouped): string {
+export function rowNameOf(group: Grouped, language = getLanguage()): string {
 	return isContinentGroup(group)
-		? t(`continent.${pickerIdOf(group)}` as TranslationKey)
-		: countryNameOf(group);
+		? tForLanguage(`continent.${pickerIdOf(group)}` as TranslationKey, language)
+		: localizeCountryName(group, language);
 }
 
 /** Add the row's displayed name as the group's localized search alias. */
 export function withRowNameSearchAliases<G extends Grouped>(
-	groups: G[]
+	groups: G[],
+	language = getLanguage()
 ): (G & { countryAliases: string[] })[] {
-	return groups.map((group) => ({ ...group, countryAliases: [rowNameOf(group)] }));
+	return groups.map((group) => ({ ...group, countryAliases: [rowNameOf(group, language)] }));
 }

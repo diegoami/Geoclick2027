@@ -16,6 +16,7 @@
 	import TutorialOverlay from '$lib/TutorialOverlay.svelte';
 	import { tutorialRouteChanged } from '$lib/tutorial.svelte';
 	import { getLanguage } from '$lib/i18n.svelte';
+	import { LANGUAGE_METADATA } from '$lib/i18n/languages';
 	import { parentRoute } from '$lib/backNavigation';
 
 	let { children } = $props();
@@ -64,13 +65,13 @@
 	});
 
 	// Keep <html lang> in step with the UI language, so screen readers use the
-	// right voice and :lang()/hyphenation follow a switch to DE/IT. app.html
+	// right voice and :lang()/hyphenation follow language switches. app.html
 	// ships lang="en" as the prerender default; this takes over on hydration
 	// and re-runs on every switch (getLanguage() reads $state). $effect never
 	// runs during prerender - the guard mirrors i18n.svelte.ts's localStorage one.
 	$effect(() => {
 		if (typeof document === 'undefined') return;
-		document.documentElement.lang = getLanguage();
+		document.documentElement.lang = LANGUAGE_METADATA[getLanguage()].locale;
 	});
 </script>
 
