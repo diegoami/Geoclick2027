@@ -96,11 +96,17 @@ async function visit(page, path, base = origin) {
 async function mapReady(page, id, mode, language) {
 	const activity = page.locator(`[data-activity="${mode}"]`);
 	const selector = `${mapSelector(id)} [data-activity="${mode}"] .maplibregl-canvas`;
-	await page.waitForFunction(
-		({ expectedLanguage, selector }) =>
-			document.documentElement.lang === expectedLanguage && document.querySelector(selector),
-		{ expectedLanguage: tags.get(language), selector }
-	);
+	try {
+		await page.waitForFunction(
+			({ expectedLanguage, selector }) =>
+				document.documentElement.lang === expectedLanguage && document.querySelector(selector),
+			{ expectedLanguage: tags.get(language), selector }
+		);
+	} catch (error) {
+		throw new Error(`The ${language} ${id} ${mode} map did not become ready at ${page.url()}`, {
+			cause: error
+		});
+	}
 	assert.equal(await page.locator('[data-activity]').count(), 1, 'Expected one active map view');
 	assert.equal(await page.locator('nav').count(), 1, 'Expected one site navigation bar');
 	assert.equal(
