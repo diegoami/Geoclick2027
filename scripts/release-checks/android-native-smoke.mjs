@@ -74,10 +74,22 @@ async function openSocket(url) {
 
 	const pending = new Map();
 	const requests = new Set();
+	const appErrors = [];
+	function recordError(message) {
+		appErrors.push(String(message).split('\n')[0].slice(0, 300));
+		if (appErrors.length > 10) appErrors.shift();
+	}
 	let nextId = 0;
 	ws.addEventListener('message', ({ data }) => {
 		const message = JSON.parse(data);
 		if (message.method === 'Network.requestWillBeSent') requests.add(message.params.request.url);
+		if (message.method === 'Runtime.exceptionThrown') {
+			const details = message.params.exceptionDetails;
+			recordError(details.exception?.description ?? details.text);
+		}
+		if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
+			recordError(message.params.args.map((arg) => arg.value ?? arg.description ?? '').join(' '));
+		}
 		const handle = pending.get(message.id);
 		if (!handle) return;
 		pending.delete(message.id);
@@ -105,7 +117,7 @@ async function openSocket(url) {
 			pending.set(id, { resolve, reject, timer });
 			ws.send(JSON.stringify({ id, method, params }));
 		});
-	return { send, requests, close: () => ws.close() };
+	return { send, requests, appErrors, close: () => ws.close() };
 }
 
 async function connect() {
@@ -138,7 +150,7 @@ async function connect() {
 		url.hostname = '127.0.0.1';
 		url.port = port;
 		socket = await openSocket(url.href);
-		await socket.send('Network.enable');
+		await Promise.all([socket.send('Network.enable'), socket.send('Runtime.enable')]);
 		const evaluate = async (expression) => {
 			const response = await socket.send('Runtime.evaluate', {
 				expression,
@@ -168,7 +180,7 @@ async function connect() {
 			visible,
 			click,
 			requests: socket.requests,
-			send: socket.send,
+			appErrors: socket.appErrors,
 			close
 		};
 	} catch (error) {
@@ -185,7 +197,22 @@ function launch() {
 
 async function openQuiz(page) {
 	await page.waitFor('native Capacitor platform', "window.Capacitor?.getPlatform() === 'android'");
-	await page.send('Page.navigate', { url: origin + quiz });
+	// The native Exit button appears after the start page hydrates.
+	await page.visible('.gc-bar .gc-tools > button:last-child');
+	await page.click('.gc-bar .gc-toggle > button:nth-of-type(2)');
+	await page.visible('#map-search');
+	const mapOption = `option[value="${mapId}"]`;
+	await page.visible(`select:has(${mapOption})`);
+	await page.evaluate(`(() => {
+		const option = document.querySelector(${JSON.stringify(mapOption)});
+		const region = option.closest('[data-picker-id]').querySelector('button.name');
+		const search = document.querySelector('#map-search');
+		search.value = region.textContent.trim() + ' ' + option.textContent.trim();
+		search.dispatchEvent(new Event('input', { bubbles: true }));
+	})()`);
+	await page.click(`.row:has(#maps-${mapId}) button.name`);
+	await page.waitFor('selected map route', `location.pathname === ${JSON.stringify(bare)}`);
+	await page.click('[data-tutorial="nav-quiz"]');
 	await page.waitFor('native quiz route', `location.pathname === ${JSON.stringify(quiz)}`);
 	await page.visible('[data-testid="mode-name"]');
 	if (
@@ -293,6 +320,23 @@ try {
 	console.log('Native Back and the same SQLite answer after process restart passed offline');
 	screenshot('android-asia-capitals-restarted.png');
 } catch (error) {
+	if (page) {
+		try {
+			const state = await page.evaluate(`({
+				pathname: location.pathname,
+				navLabels: Array.from(document.querySelectorAll('.nav-row a, .gc-bar button'), (element) =>
+					(element.getAttribute('aria-label') ?? element.textContent).trim().slice(0, 80)).slice(0, 12),
+				title: document.title.slice(0, 150),
+				excerpt: (document.body?.innerText ?? '').replace(/\\s+/gu, ' ').trim().slice(0, 450)
+			})`);
+			console.error(
+				'Android WebView state',
+				JSON.stringify({ ...state, appErrors: page.appErrors })
+			);
+		} catch (diagnosticsError) {
+			console.warn('Could not read the Android WebView state', diagnosticsError.message);
+		}
+	}
 	try {
 		screenshot('android-failure.png');
 	} catch (screenshotError) {
