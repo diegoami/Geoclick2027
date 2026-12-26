@@ -7,6 +7,7 @@
 // data/maps/index.json, so the prerendered list is grouped too.
 import picker from '../../../data/maps/world-picker/picker.json';
 import { getLanguage, tForLanguage, type Language, type TranslationKey } from './i18n.svelte';
+import { countryNameForLanguage } from './geography/names';
 import { LANGUAGE_METADATA } from './i18n/languages';
 import { mapGroups, pickerIdOf } from './mapCatalog';
 
@@ -76,7 +77,11 @@ export function countryNameOf(group: Grouped): string {
 }
 
 function localizeCountryName(group: Grouped, language: Language): string {
-	return countryNames.get(pickerIdOf(group))?.[language] ?? group.country;
+	if (group.country === 'Great Britain') return countryNameForLanguage(group.country, language);
+	return (
+		countryNames.get(pickerIdOf(group))?.[language] ??
+		countryNameForLanguage(group.country, language)
+	);
 }
 
 /** The exact name MapRows renders for a continent or country group. */
