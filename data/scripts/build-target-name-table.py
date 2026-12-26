@@ -138,6 +138,31 @@ def name_match(target, cities, italian_cities, subdivisions):
     return list(primary) if primary else None
 
 
+def suppress_ambiguous_labels(maps, entries):
+    def folded(label):
+        return unicodedata.normalize("NFC", label).strip().casefold()
+
+    suppressed = set()
+    for targets in maps:
+        for index, language in enumerate(LANGUAGES):
+            authored = defaultdict(set)
+            proposed = defaultdict(list)
+            for target in targets:
+                key = target_key(target)
+                base_name = target.get("names", {}).get(language) or target["name"]
+                authored[folded(base_name)].add(key)
+                candidate = entries.get(key, [None] * len(LANGUAGES))[index]
+                if not target.get("names", {}).get(language) and isinstance(candidate, str):
+                    proposed[folded(candidate)].append(key)
+            for label, keys in proposed.items():
+                for key in keys:
+                    if len(keys) > 1 or authored[label] - {key}:
+                        suppressed.add((key, index))
+    for key, index in suppressed:
+        entries[key][index] = None
+    return len(suppressed)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--places", type=Path, required=True)
@@ -152,8 +177,10 @@ def main():
     entries = {}
     counts = defaultdict(int)
     matched = defaultdict(int)
+    map_targets = []
     for item in inventory:
         definition = json.loads((directory / item["id"] / "map.json").read_text(encoding="utf-8"))
+        map_targets.append(definition["targets"])
         for target in definition["targets"]:
             kind = target["type"]
             if kind in IGNORED_TYPES:
@@ -167,13 +194,15 @@ def main():
                     raise ValueError(f"Conflicting source labels for {key}")
                 entries[key] = names
                 matched[kind] += 1
+    suppressed = suppress_ambiguous_labels(map_targets, entries)
+    entries = {key: values for key, values in entries.items() if any(value is not None for value in values)}
     args.out.write_text(
         json.dumps(entries, ensure_ascii=False, indent="\t", sort_keys=True) + "\n",
         encoding="utf-8",
     )
     for kind, count in sorted(counts.items()):
         print(f"{kind}: {matched[kind]} of {count} target occurrences matched")
-    print(f"{len(entries)} unique target-name entries")
+    print(f"{len(entries)} unique target-name entries; {suppressed} ambiguous labels suppressed")
 
 
 if __name__ == "__main__":

@@ -185,7 +185,9 @@ Italy snapshot. Refresh those labels with
 item against the Natural Earth river layers. These supplemental labels
 work with the existing map packages and leave progress IDs unchanged.
 The public catalogue reports source-confirmed retained names separately
-from unresolved labels where the map keeps its authored name.
+from unresolved labels where the map keeps its authored name. The town and
+subdivision extractor rejects secondary names that would make two targets
+read the same on a map.
 
 The two lookup tables can be refreshed after a map or upstream source
 change. The commands require Python with `pyshp`, the Natural Earth 5.1.2

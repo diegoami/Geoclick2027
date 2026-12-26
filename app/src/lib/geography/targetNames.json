@@ -3994,14 +3994,7 @@
 	"county:giurgiu:259767,441424": ["Kreis Giurgiu", true, true, true, true, "Okręg Giurgiu"],
 	"county:gorj:232080,449515": ["Kreis Gorj", true, true, true, true, "Okręg Gorj"],
 	"county:gotland:185698,574085": ["Gotlands län", true, true, true, true, true],
-	"county:grad-zagreb:159991,457964": [
-		"Zagreb",
-		"Zagabria",
-		"Zagreb",
-		"Zagreb",
-		"Zagreb",
-		"Zagrzeb"
-	],
+	"county:grad-zagreb:159991,457964": ["Zagreb", null, null, null, null, "Zagrzeb"],
 	"county:gyor-moson-sopron:172207,477094": [
 		"Komitat Győr-Moson-Sopron",
 		true,
@@ -4456,14 +4449,7 @@
 		"Zadar",
 		"zadarska"
 	],
-	"county:zagrebacka:159708,457680": [
-		"Gespanschaft Zagreb",
-		"Zagabria",
-		"Zagreb",
-		"Zagreb",
-		"Zagreb",
-		"zagrzebska"
-	],
+	"county:zagrebacka:159708,457680": ["Gespanschaft Zagreb", null, null, null, null, "zagrzebska"],
 	"county:zala:167933,466795": ["Komitat Zala", true, true, true, true, "Komitat Zala"],
 	"district:belgrade:204196,446795": [
 		"Belgrad",
@@ -4716,14 +4702,6 @@
 		true,
 		"Alpes Marítimos",
 		"Alpy Nadmorskie"
-	],
-	"province:altay:824799,525609": [
-		"Republik Altai",
-		"Repubblica dell'Altaj",
-		"Altái",
-		"république de l'Altaï",
-		"Altai",
-		"Republika Ałtaju"
 	],
 	"province:amasya:357627,406377": [true, true, true, true, true, true],
 	"province:amnat-charoen:1047658,158840": [
@@ -5229,14 +5207,6 @@
 		"São Petersburgo",
 		"Petersburg"
 	],
-	"province:ciudad-de-buenos-aires:-584283,-346483": [
-		"Buenos Aires",
-		"Buenos Aires",
-		"Buenos Aires",
-		"Buenos Aires",
-		"Buenos Aires",
-		"Buenos Aires"
-	],
 	"province:ciudad-real:-38409,389639": [true, true, true, true, "Cidade Real", true],
 	"province:cochabamba:-656244,-171802": [
 		true,
@@ -5339,14 +5309,7 @@
 	"province:denizli:293172,376809": [true, true, true, true, true, true],
 	"province:deux-sevres:-3743,465340": ["Département Deux-Sèvres", true, true, true, true, true],
 	"province:dhi-qar:463842,312661": [true, true, "Di Car", true, true, "Zi Kar"],
-	"province:dinagat-islands:1255847,101625": [
-		true,
-		"Isole Dinagat",
-		"Islas Dinagat",
-		"des Îles Dinagat",
-		"Ilhas de Dinagat",
-		"Prowincja Dinagat Islands"
-	],
+	"province:dinagat-islands:1255847,101625": [true, null, null, null, null, null],
 	"province:diyala:451491,341072": ["Governorat Diyala", true, "Diala", true, true, "Dijala"],
 	"province:diyarbak-r:402678,380575": [true, true, true, true, true, true],
 	"province:dnipropetrovsk:349555,483296": [
@@ -5532,14 +5495,6 @@
 	],
 	"province:golestan:549767,373018": [true, true, "Golestán", true, true, true],
 	"province:gorizia:135132,458604": [true, true, true, true, true, "Prowincja Gorycja"],
-	"province:gorno-altay:869418,508694": [
-		"Republik Altai",
-		"Repubblica dell'Altaj",
-		"Altái",
-		"république de l'Altaï",
-		"Altai",
-		"Republika Ałtaju"
-	],
 	"province:gorontalo:1223301,6697": [true, true, true, true, true, true],
 	"province:granada:-32650,373881": [true, true, true, "Grenade", true, "Grenada"],
 	"province:granma:-769584,203066": [true, true, true, true, true, "Prowincja Granma"],
@@ -6511,15 +6466,8 @@
 		"Prowincja Morona-Santiago"
 	],
 	"province:moselle:67862,490094": ["Mosel", "Mosella", "Mosela", true, "Mosela", "Mozela"],
-	"province:moskovskaya:376903,555941": [
-		"Moskau",
-		"Mosca",
-		"Moscú",
-		"Moscou",
-		"Moscovo",
-		"moskiewski"
-	],
-	"province:moskva:373736,554473": ["Moskau", "Mosca", "Moscú", "Moscou", "Moscovo", "Moskwa"],
+	"province:moskovskaya:376903,555941": [null, null, null, null, null, "moskiewski"],
+	"province:moskva:373736,554473": [null, null, null, null, null, "Moskwa"],
 	"province:mountain-province:1211676,170572": [
 		"Mountain",
 		"Mountain",
@@ -7526,14 +7474,6 @@
 		"Prowincja Suphanburi"
 	],
 	"province:surat-thani:992744,90545": [true, true, true, true, true, "Prowincja Surat Thani"],
-	"province:surigao-del-norte:1257775,96911": [
-		"Dinagat Islands",
-		"Isole Dinagat",
-		"Islas Dinagat",
-		"des Îles Dinagat",
-		"Ilhas de Dinagat",
-		"Prowincja Dinagat Islands"
-	],
 	"province:surigao-del-sur:1260989,87077": [
 		true,
 		true,
@@ -8153,7 +8093,7 @@
 	"region:attica:234936,372432": ["Attika", true, "Ática", "Attique", true, "Attyka"],
 	"region:atyrau:517583,476262": [true, true, true, "Atyraou", true, "atyrauski"],
 	"region:auckland:1748782,-367058": [true, true, true, true, true, true],
-	"region:austurland:-154529,648797": [true, true, true, true, true, "Okręg Wschodni"],
+	"region:austurland:-154529,648797": [true, true, true, true, true, null],
 	"region:ayacucho:-739899,-138768": [true, true, true, true, true, true],
 	"region:aysen:-734148,-463906": [
 		true,
@@ -9289,7 +9229,7 @@
 	"region:vaud:66593,465898": ["Kanton Waadt", "Canton Vaud", true, "canton de Vaud", true, true],
 	"region:vaupes:-705866,4309": ["del Vaupés", "dipartimento di Vaupés", true, true, true, true],
 	"region:vestfir-ir:-227621,657197": [true, true, true, true, true, true],
-	"region:vesturland:-219345,648754": [true, true, true, true, true, "Okręg Wschodni"],
+	"region:vesturland:-219345,648754": [true, true, true, true, true, null],
 	"region:vichada:-692461,45460": [true, "dipartimento di Vichada", true, true, true, true],
 	"region:volta:6306,65364": [true, true, true, true, "do Volta", "Wolta"],
 	"region:vysocina:156386,494150": ["Kraj Vysočina", true, true, true, true, "Kraj Vysočina"],
@@ -9449,14 +9389,7 @@
 	"state:delhi:770822,286574": [true, true, true, true, "Deli", true],
 	"state:delta-amacuro:-612066,88883": [true, true, true, true, true, true],
 	"state:delta:58820,57818": [true, true, true, true, true, true],
-	"state:district-of-columbia:-770145,388995": [
-		"Washington",
-		"Washington",
-		"Washington D. C.",
-		"Washington",
-		"Washington",
-		"Waszyngton"
-	],
+	"state:district-of-columbia:-770145,388995": [null, null, "Washington D. C.", null, null, null],
 	"state:distrito-capital:-670135,104848": [
 		"Capital",
 		"Capitale",
@@ -9476,10 +9409,10 @@
 	"state:distrito-federal:-991458,193145": [
 		"Mexiko-Stadt",
 		"Città del Messico",
-		"México",
+		null,
 		"Mexico",
 		"Cidade do México",
-		"Meksyk"
+		null
 	],
 	"state:durango:-1048083,245789": [true, true, true, true, true, true],
 	"state:ebonyi:79666,62319": [true, true, true, true, true, true],
@@ -9588,7 +9521,7 @@
 		"Estado de México",
 		"État de Mexico",
 		true,
-		"Meksyk"
+		null
 	],
 	"state:michigan:-862800,450005": [true, true, "Míchigan", true, true, true],
 	"state:michoacan:-1019324,191540": [true, true, true, true, true, true],
@@ -9858,7 +9791,7 @@
 	"state:victoria:1454696,-365378": [true, true, true, true, "Vitória", "Wiktoria"],
 	"state:virginia:-795224,379953": [true, true, true, "Virginie", "Virgínia", "Wirginia"],
 	"state:vorarlberg:98617,471943": [true, true, true, true, true, true],
-	"state:washington:-1208067,472794": [true, true, true, true, true, "Waszyngton"],
+	"state:washington:-1208067,472794": [true, true, true, true, true, null],
 	"state:west-bengal:878587,244025": [
 		"Westbengalen",
 		"Bengala Occidentale",
