@@ -6,6 +6,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"predev": "node scripts/prepare-assets.mjs && node scripts/build-manual.mjs",
+		"build:public": "node scripts/build-public.mjs",
 		"build": "vite build",
 		"prebuild": "node scripts/prepare-assets.mjs && node scripts/build-manual.mjs",
 		"postbuild": "node scripts/check-build-assets.mjs && node scripts/copy-maplibre-worker.mjs",

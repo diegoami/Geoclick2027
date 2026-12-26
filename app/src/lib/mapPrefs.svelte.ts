@@ -262,19 +262,20 @@ export function setSoundOn(on: boolean): void {
 
 const QUIZ_MODE_KEY = 'geoclick:quiz-mode:v1';
 
-function readQuizMode(): 'place' | 'name' {
-	if (typeof localStorage === 'undefined') return 'place';
+function readQuizMode(): 'place' | 'name' | undefined {
+	if (typeof localStorage === 'undefined') return;
 	try {
-		return localStorage.getItem(QUIZ_MODE_KEY) === 'name' ? 'name' : 'place';
+		const saved = localStorage.getItem(QUIZ_MODE_KEY);
+		if (saved === 'place' || saved === 'name') return saved;
 	} catch {
-		return 'place';
+		// Use the host's default when storage is disabled.
 	}
 }
 
-let quizModeChoice = $state<'place' | 'name'>(readQuizMode());
+let quizModeChoice = $state(readQuizMode());
 
-export function quizMode(): 'place' | 'name' {
-	return quizModeChoice;
+export function quizMode(defaultMode: 'place' | 'name' = 'place'): 'place' | 'name' {
+	return quizModeChoice ?? defaultMode;
 }
 
 export function setQuizMode(mode: 'place' | 'name'): void {

@@ -15,6 +15,7 @@
 	import { answerFeedback } from './feedback';
 	import { choiceCount, choicesFor } from './nameIt';
 	import { quizMode, setQuizMode } from './mapPrefs.svelte';
+	import { getActivityHost } from './activityHost';
 	import MapNav from './MapNav.svelte';
 	import { getLanguage, t } from './i18n.svelte';
 	import { targetName } from './targetName';
@@ -143,7 +144,8 @@
 	// Which way the round asks (#264). In 'name' mode there is no hand: one
 	// place is lit up (`asking`) and the tray offers a few names (`choices`).
 	// The tutorial always teaches the drag, so it plays in 'place' mode.
-	let mode = $state<'place' | 'name'>(quizMode());
+	const activityHost = getActivityHost();
+	let mode = $state<'place' | 'name'>(quizMode(activityHost ? 'name' : 'place'));
 	let asking = $state<string | undefined>(undefined);
 	let choices = $state<string[]>([]);
 	const inTutorialMap = () => tutorialState().status !== 'idle' && mapId === TUTORIAL_MAP_ID;
@@ -509,7 +511,7 @@
 		studyQueue.mapId = mapId;
 		studyQueue.ids = toWorkOn.map((i) => i.id);
 		for (const item of toWorkOn) setNameOverride(mapId, item.id, 'shown');
-		goto(resolve('/map/[mapId]', { mapId }));
+		goto(activityHost?.href(mapId, 'learn') ?? resolve('/map/[mapId]', { mapId }));
 	}
 
 	// Tell the tutorial when the tray is empty (FT-44). Its "get one wrong on
@@ -1344,12 +1346,20 @@
 					{t('quiz.revise')}
 				</button>
 			{:else}
-				<a class="next-quiz-action" href={resolve('/map/[mapId]/overview', { mapId })}>
+				<a
+					class="next-quiz-action"
+					href={activityHost?.href(mapId, 'overview') ??
+						resolve('/map/[mapId]/overview', { mapId })}
+				>
 					{t('quiz.revise')}
 				</a>
 			{/if}
 			{#if suggestedMap}
-				<a class="next-quiz-action" href={resolve('/map/[mapId]/quiz', { mapId: suggestedMap })}>
+				<a
+					class="next-quiz-action"
+					href={activityHost?.href(suggestedMap, 'quiz') ??
+						resolve('/map/[mapId]/quiz', { mapId: suggestedMap })}
+				>
 					{t('quiz.tryMap', { map: mapDisplayName(suggestedMap) ?? suggestedMap })}
 				</a>
 			{/if}
@@ -1481,7 +1491,7 @@
 		position: relative;
 		width: 100%;
 		height: 100vh;
-		height: 100dvh;
+		height: var(--gc-activity-height, 100dvh);
 		overflow: hidden;
 	}
 	.tray {

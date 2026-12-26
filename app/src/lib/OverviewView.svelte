@@ -235,7 +235,7 @@
 		position: relative;
 		width: 100%;
 		height: 100vh;
-		height: 100dvh;
+		height: var(--gc-activity-height, 100dvh);
 	}
 	.error {
 		position: relative;
