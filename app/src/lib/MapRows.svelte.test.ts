@@ -110,7 +110,7 @@ describe('MapRows (FT-84)', () => {
 		const italy = document.querySelector<HTMLSelectElement>('#maps-italy-regions')!;
 		expect(italy.selectedOptions[0]?.text).toBe('Regions');
 		document.querySelector<HTMLButtonElement>('.name')!.click();
-		expect(gotoMock).toHaveBeenCalledWith('/map/italy-regions');
+		expect(gotoMock).toHaveBeenCalledWith('/map/italy-regions/overview');
 	});
 
 	it('changing the combobox remembers and opens that map; the row button keeps opening it', async () => {
@@ -140,7 +140,7 @@ describe('MapRows (FT-84)', () => {
 		italy.dispatchEvent(new Event('change', { bubbles: true }));
 		expect(italy.value).toBe('');
 		expect(gotoMock).toHaveBeenCalledTimes(1);
-		expect(gotoMock).toHaveBeenCalledWith('/map/italy-provinces');
+		expect(gotoMock).toHaveBeenCalledWith('/map/italy-provinces/overview');
 		expect(JSON.parse(localStorage.getItem(MAP_TYPE_SELECTIONS_KEY)!)).toEqual({
 			italy: 'italy-provinces'
 		});
@@ -154,7 +154,7 @@ describe('MapRows (FT-84)', () => {
 
 		gotoMock.mockClear();
 		document.querySelector<HTMLButtonElement>('.name')!.click();
-		expect(gotoMock).toHaveBeenCalledWith('/map/italy-provinces');
+		expect(gotoMock).toHaveBeenCalledWith('/map/italy-provinces/overview');
 	});
 
 	it('ignores a remembered map type while the tutorial sandbox is active (#154)', async () => {
@@ -200,7 +200,7 @@ describe('MapRows (FT-84)', () => {
 		});
 		croatia.dispatchEvent(activation);
 		expect(activation.defaultPrevented).toBe(true);
-		expect(gotoMock).toHaveBeenCalledWith('/map/croatia-regions');
+		expect(gotoMock).toHaveBeenCalledWith('/map/croatia-regions/overview');
 	});
 
 	it('opens a single-option map on explicit keyboard activation, not arrow navigation', async () => {
@@ -227,7 +227,7 @@ describe('MapRows (FT-84)', () => {
 		});
 		croatia.dispatchEvent(activation);
 		expect(activation.defaultPrevented).toBe(true);
-		expect(gotoMock).toHaveBeenCalledWith('/map/croatia-regions');
+		expect(gotoMock).toHaveBeenCalledWith('/map/croatia-regions/overview');
 	});
 
 	it('restores a manual choice from local storage', async () => {

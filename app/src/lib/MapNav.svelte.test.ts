@@ -86,6 +86,25 @@ describe('MapNav sibling map buttons', () => {
 		setDetailedMapsShown(false);
 	});
 
+	it('orders the activities and opens another map in Overview from a Quiz', async () => {
+		await render(MapNav, {
+			mapId: 'italy-regions',
+			mapName: 'Italy — Regions',
+			active: 'quiz'
+		});
+
+		const activities = document.querySelectorAll('.nav-btn--action');
+		expect(Array.from(activities, (link) => link.textContent?.trim())).toEqual([
+			'Overview',
+			'Learn',
+			'Quiz',
+			'Tour'
+		]);
+		expect(activities[2]).toHaveAttribute('aria-current', 'page');
+		document.querySelector<HTMLButtonElement>('.map-type-btn[data-map-id="italy-rivers"]')!.click();
+		expect(gotoMock).toHaveBeenCalledWith('/map/italy-rivers/overview');
+	});
+
 	it('offers only maps from the current country and keeps Overview on another map', async () => {
 		await render(MapNav, {
 			mapId: 'italy-provinces',

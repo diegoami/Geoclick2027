@@ -26,7 +26,7 @@ describe('My maps', () => {
 		const italyFavourite = favourites
 			.element()
 			.closest('section')
-			?.querySelector('a[href="/map/italy-regions"]');
+			?.querySelector('a[href="/map/italy-regions/overview"]');
 		expect(italyFavourite?.textContent).toContain('Italy — Regions');
 		await expect.element(screen.getByRole('link', { name: 'Back' })).toBeVisible();
 	});

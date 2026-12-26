@@ -341,7 +341,7 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 			lngLat: { lng: 12, lat: 42 },
 			originalEvent: { target: { closest: () => null } }
 		});
-		expect(gotoMock).toHaveBeenCalledWith('/map/italy-regions');
+		expect(gotoMock).toHaveBeenCalledWith('/map/italy-regions/overview');
 	});
 
 	it('reveals and opens Russia at its tapped location inside the Europe view', async () => {
@@ -380,7 +380,7 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 			lngLat: { lng: 45, lat: 55 },
 			originalEvent: { target: { closest: () => null } }
 		});
-		expect(gotoMock).toHaveBeenCalledWith('/map/russia-regions');
+		expect(gotoMock).toHaveBeenCalledWith('/map/russia-regions/overview');
 	});
 
 	it('keeps the no-maps notice for a country with no playable maps', async () => {
@@ -418,7 +418,7 @@ describe('WorldPicker (FT-83, FT-86, #87)', () => {
 		const navigation = screen.getByRole('group', { name: 'Continents', exact: true });
 		const current = navigation.getByRole('button', { name: 'Europe', exact: true });
 		await current.click();
-		expect(gotoMock).toHaveBeenLastCalledWith('/map/europe-countries');
+		expect(gotoMock).toHaveBeenLastCalledWith('/map/europe-countries/overview');
 		gotoMock.mockClear();
 		const other = navigation.getByRole('combobox', { name: 'Other continents' });
 		await other.selectOptions('north-america');

@@ -67,7 +67,9 @@
 	}
 
 	function openMap(mapId: string) {
-		if (mapId) goto(resolve('/map/[mapId]', { mapId }));
+		if (!mapId) return;
+		const route = isTutorialSandboxActive() ? '/map/[mapId]' : '/map/[mapId]/overview';
+		void goto(resolve(route, { mapId }));
 	}
 
 	function openSingleMapOnPointer(group: Row, event: PointerEvent) {

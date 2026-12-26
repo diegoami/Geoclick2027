@@ -30,7 +30,7 @@
 <li class="map-card">
 	<!-- A map opens on Known (FT-39): the map you build by tapping names
 	     onto it. Overview, which labels everything at once, is a tab away. -->
-	<a href={resolve('/map/[mapId]', { mapId })}>
+	<a href={resolve('/map/[mapId]/overview', { mapId })}>
 		<span class="map-name">{label}</span>
 		{#if !mastery && targetCount}
 			<span class="size" data-testid="map-size">{t('home.nameCount', { count: targetCount })}</span>

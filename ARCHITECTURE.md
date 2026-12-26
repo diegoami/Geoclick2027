@@ -156,8 +156,12 @@ replace maps, alter camera state or access private MapLibre locale fields.
   `<select>` of its maps. A tap on a country marks its row, or its
   continent's for a country with no maps (`hasMaps`, `worldPicker.ts`). The
   home page shows the picker or the list by `homeView()` (FT-78). The list
-  is the same `MapSections`. The prerendered HTML is the list, and a
-  running tutorial forces it.
+  is the same `MapSections`. The prerendered HTML is the list. A running
+  tutorial shows the world picker. `MapCatalogue.svelte` also provides
+  the searchable list at `/catalogue/[continent]`, linked from the home
+  screen and filtered using the same picker data. Map selections open
+  Overview. `MapNav.svelte` orders the activities Overview, Learn, Quiz,
+  and Tour.
 
 - **A derived fact per target** (v0.8.0, FT-34). `data/scripts/build-facts.ts`
   writes `data/maps/<id>/facts.json` beside each `map.json` — structured
