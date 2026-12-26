@@ -25,7 +25,8 @@
 		masteries,
 		targetCount,
 		highlight,
-		tutorialMapId
+		tutorialMapId,
+		browseContinents = false
 	}: {
 		groups: Row[];
 		masteries: Record<string, Mastery | undefined>;
@@ -34,6 +35,7 @@
 		highlight?: string;
 		/** The tutorial's map: its row carries the tutorial's anchor. */
 		tutorialMapId?: string;
+		browseContinents?: boolean;
 	} = $props();
 
 	// A continent's row, and a country's, read in the player's language
@@ -112,6 +114,7 @@
 <ul class="rows">
 	{#each groups as group (group.country)}
 		{@const selectId = `maps-${group.maps[0].id}`}
+		{@const pickerId = pickerIdOf(group)}
 		{@const progress = groupProgress(
 			group.maps.map((m) => m.id),
 			masteries,
@@ -120,15 +123,23 @@
 		<!-- The tutorial's first step points at its map's row (docs/TUTORIAL.md). -->
 		<li
 			class="row"
-			class:highlight={highlight === pickerIdOf(group)}
-			data-picker-id={pickerIdOf(group)}
+			class:highlight={highlight === pickerId}
+			data-picker-id={pickerId}
 			data-tutorial={tutorialMapId && group.maps.some((m) => m.id === tutorialMapId)
 				? 'home-map-card'
 				: undefined}
 		>
-			<button class="name" type="button" onclick={() => openSelectedMap(group)}>
-				{nameOf(group)}
-			</button>
+			{#if browseContinents && !isTutorialSandboxActive()}
+				<a
+					class="name continent-link"
+					href={resolve('/catalogue/[continent]', { continent: pickerId })}
+					data-continent-link={pickerId}>{nameOf(group)}</a
+				>
+			{:else}
+				<button class="name" type="button" onclick={() => openSelectedMap(group)}>
+					{nameOf(group)}
+				</button>
+			{/if}
 			{#if progress}
 				<span class="progress">
 					<KnownProgress
@@ -207,6 +218,9 @@
 		font-weight: 700;
 		color: var(--gc-text, #2c3a33);
 		cursor: pointer;
+	}
+	.continent-link {
+		text-underline-offset: 0.15em;
 	}
 	.name:hover {
 		text-decoration: underline;

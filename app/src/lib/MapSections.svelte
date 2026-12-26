@@ -1,9 +1,8 @@
 <script lang="ts">
 	// The catalog in sections (#58, amended 2026-09-26). The whole of it: a
 	// Continents section with each continent's own maps, then a section per
-	// continent with its countries. Or one continent: its own row first, then
-	// its countries. The start screen's panel shows one or the other as the
-	// map drills down, and the list shows the whole.
+	// continent with its countries. A single-continent catalogue uses the
+	// same sections, scoped to that continent.
 	import { CONTINENT_IDS, continentGroups, countryGroupsOf } from './catalogSections';
 	import type { Mastery } from './homeProgress';
 	import { t, type TranslationKey } from './i18n.svelte';
@@ -37,34 +36,40 @@
 	} = $props();
 
 	const continentName = (id: string) => t(`continent.${id}` as TranslationKey);
-	const continents = $derived(continentGroups(groups));
+	const sectionId = $props.id();
+	const continents = $derived(
+		continentGroups(groups).filter((group) => !only || pickerIdOf(group) === only)
+	);
 </script>
 
 <div class="sections">
-	{#if only}
-		{@const own = continents.filter((g) => pickerIdOf(g) === only)}
-		<section>
-			<h3>{continentName(only)}</h3>
+	{#if continents.length}
+		<section data-catalogue-section="continents" aria-labelledby={sectionId + '-continents'}>
+			<h3 id={sectionId + '-continents'}>{t('picker.continents')}</h3>
 			<MapRows
-				groups={[...own, ...countryGroupsOf(only, groups)]}
+				groups={continents}
 				{masteries}
 				{targetCount}
 				{highlight}
 				{tutorialMapId}
+				browseContinents={!only || !!onContinent}
 			/>
 		</section>
-	{:else}
-		{#if continents.length > 0}
-			<section>
-				<h3>{t('picker.continents')}</h3>
-				<MapRows groups={continents} {masteries} {targetCount} {highlight} {tutorialMapId} />
+	{/if}
+	{#if only}
+		{@const countries = countryGroupsOf(only, groups)}
+		{#if countries.length}
+			<section data-catalogue-section="countries" aria-labelledby={sectionId + '-countries'}>
+				<h3 id={sectionId + '-countries'}>{t('mapType.countries')}</h3>
+				<MapRows groups={countries} {masteries} {targetCount} {highlight} {tutorialMapId} />
 			</section>
 		{/if}
+	{:else}
 		{#each CONTINENT_IDS as id (id)}
 			{@const countries = countryGroupsOf(id, groups)}
 			{#if countries.length > 0}
-				<section>
-					<h3>
+				<section data-catalogue-section="countries" aria-labelledby={sectionId + id}>
+					<h3 id={sectionId + id}>
 						{#if onContinent}
 							<button type="button" class="drill" onclick={() => onContinent(id)}>
 								{continentName(id)} →

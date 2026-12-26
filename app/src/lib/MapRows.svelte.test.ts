@@ -14,9 +14,10 @@ vi.mock('$app/paths', () => ({
 }));
 
 import MapRows from './MapRows.svelte';
+import MapSections from './MapSections.svelte';
 import { endTutorialSandbox, startTutorialSandbox } from './tutorialSandbox.svelte';
 import { setLanguage } from './i18n.svelte';
-import { recordVisit } from './mapPrefs.svelte';
+import { forgetDetailed, recordVisit } from './mapPrefs.svelte';
 
 const group = (country: string, pickerId?: string) => ({
 	country,
@@ -89,6 +90,47 @@ describe('MapRows (FT-84)', () => {
 		).toEqual(['europe-countries', 'europe-capitals']);
 		expect(germany.selectedOptions[0]?.text).toBe('States');
 		expect(europe.selectedOptions[0]?.text).toBe('Countries');
+	});
+
+	it('puts continent maps first and links continent names to their catalogues', async () => {
+		const screen = await render(MapSections, {
+			groups: rows,
+			masteries: {},
+			targetCount: () => 0
+		});
+		const continents = screen.getByRole('region', { name: 'Continents', exact: true });
+		const europe = continents.getByRole('link', { name: 'Europe', exact: true });
+		await expect.element(europe).toHaveAttribute('href', '/catalogue/europe');
+		const countries = screen.getByRole('region', { name: 'Europe', exact: true });
+		await expect
+			.element(countries.getByRole('button', { name: 'Germany', exact: true }))
+			.toBeVisible();
+		expect(
+			continents.element().compareDocumentPosition(countries.element()) &
+				Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy();
+	});
+
+	it('keeps the continent and its countries in separate sections on a continent page', async () => {
+		const screen = await render(MapSections, {
+			groups: rows,
+			only: 'europe',
+			masteries: {},
+			targetCount: () => 0
+		});
+		const continents = screen.getByRole('region', { name: 'Continents', exact: true });
+		await expect
+			.element(continents.getByRole('button', { name: 'Europe', exact: true }))
+			.toBeVisible();
+		const countries = screen.getByRole('region', { name: 'Countries', exact: true });
+		await expect
+			.element(countries.getByRole('button', { name: 'Germany', exact: true }))
+			.toBeVisible();
+		await expect.element(screen.getByRole('button', { name: 'Iran' })).not.toBeInTheDocument();
+		expect(
+			continents.element().compareDocumentPosition(countries.element()) &
+				Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy();
 	});
 
 	it('opens the selected first map when the country or continent button is pressed', async () => {
@@ -330,6 +372,8 @@ describe('MapRows: advanced maps (v0.17)', () => {
 });
 
 describe('MapRows: a detailed map the player has opened (v0.17)', () => {
+	afterEach(() => forgetDetailed('germany-districts-east'));
+
 	it('moves in among the normal maps, above the line', async () => {
 		recordVisit('germany-districts-east');
 		await render(MapRows, {

@@ -158,10 +158,11 @@ replace maps, alter camera state or access private MapLibre locale fields.
   home page shows the picker or the list by `homeView()` (FT-78). The list
   is the same `MapSections`. The prerendered HTML is the list. A running
   tutorial shows the world picker. `MapCatalogue.svelte` also provides
-  the searchable list at `/catalogue/[continent]`, linked from the home
-  screen and filtered using the same picker data. Map selections open
-  Overview. `MapNav.svelte` orders the activities Overview, Learn, Quiz,
-  and Tour.
+  the searchable list at `/catalogue/[continent]`. Continent names in the
+  home catalogue open these lists. They use the same picker data and show
+  continent-wide maps in a separate section before country maps. Map
+  selections open Overview. `MapNav.svelte` orders the activities Overview,
+  Learn, Quiz, and Tour.
 
 - **A derived fact per target** (v0.8.0, FT-34). `data/scripts/build-facts.ts`
   writes `data/maps/<id>/facts.json` beside each `map.json` — structured
