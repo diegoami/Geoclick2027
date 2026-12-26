@@ -18,10 +18,10 @@ The approved scope and acceptance criteria are in [issue #443](https://github.co
 | 10 · Names and educational facts | 09 | Three source-linked facts and localized educational prose for every map and locale. Geographic names draw on selected authored entries, Natural Earth, country and region codes and verified Italian town records. Locale-specific name review remains open for the source gaps tabulated below. |
 | 11 · Full map catalogue generation | 10 | 237 standard and 52 river maps yielded exactly 2,023 map documents. Manifest target equality across both tested origin configurations and one shared set of playable map tiles verified. |
 | 12 · Catalogue and related maps | 11 | Seven catalogue documents link every playable map per locale. Checked all rendered anchors, search filtering and the detailed-map toggle. Switching maps in Tour retained the mode. |
-| 13 · Search metadata | 12 | Static validator checks unique headings metadata, absolute canonicals, reciprocal seven-locale alternates and English x-default, robots and exact sitemap membership. Both tested origins passed. |
+| 13 · Search metadata | 12 | Static validator checks unique titles and descriptions, absolute canonicals, reciprocal seven-locale alternates and English x-default, robots and exact sitemap membership. Both tested origins passed. |
 | 14 · Legacy links and storage boundaries | 13 | Verified direct legacy activities, root and nested portable hashes, nested pathname aliases, trailing slash, helpful 404 and same-origin saved cards. Old origin storage stays accessible on the original site. |
 | 15 · Host-ready artifact | 14 | `app/build-public` and [owner runbook](PUBLIC_WEBSITE_V1.15.md). Local server verified HTTP 200, 206, 308 and 404 handling. Measured hosting limits below. |
-| 16 · Regression and handoff | 15 | Static and browser suites, portable draft smoke and repository gates. Native Windows and Android runtime and physical phone checks remain open. |
+| 16 · Regression and handoff | 15 | Static and browser suites, nested portable draft smoke with external requests blocked, and standalone app build and Capacitor asset copy. Native Windows and Android runtime and physical phone checks remain open. |
 
 ## Windows investigation
 
@@ -50,7 +50,7 @@ There are 8,744 playable target occurrences per language. The name columns count
 
 All 289 public descriptions are localized per language. The selected public facts use the three translated Asia Capitals facts and localized statements built from existing structured facts elsewhere. The authored in-app ES/FR/PT-BR/PL sentences use the existing fallback behavior. Some optional Terrain basemap labels also retain source-language text. Per-map counts and target IDs are generated in `app/rendered/public-translation-coverage.json`.
 
-A full build contained 7,662 files and about 164.6 MB, including 2,312 legacy redirects. The largest asset was `maps/russia-regions/tiles.pmtiles` at 3,602,085 bytes. The English reference HTML was about 19.8 KB. A cold browser run received 42 same-origin responses and about 2.57 MB of uncompressed response bodies through the first answer. The output fits the stated file and file-size limits in the owner runbook. Local testing exercised a range-aware static server.
+The final full build and its checks took 22.4 seconds in the Cloud worktree. It contained 7,662 files and 164,582,745 bytes, including 2,312 legacy redirects. The deployment ZIP was 114,722,249 bytes and passed an archive integrity check. The largest asset was `maps/russia-regions/tiles.pmtiles` at 3,602,085 bytes. The English reference HTML was about 19.8 KB. A cold browser run received 42 same-origin responses and about 2.57 MB of uncompressed response bodies through the first answer. The output fits the stated file and file-size limits in the owner runbook. Local testing exercised a range-aware static server.
 
 ## Reference pages and rollout
 
@@ -64,7 +64,9 @@ A full build contained 7,662 files and about 164.6 MB, including 2,312 legacy re
 | Portuguese | `/pt/asia/capitais` |
 | Polish | `/pl/azja/stolice` |
 
-The public catalogue follows the public-reference branch. The Windows proposal is independent. O1–O4 in issue #443 cover the domain, production hosting and DNS, deployment, and Search Console. Same-origin browser progress follows the browser storage origin. Moving from `diegoami.github.io` to `geoclick.net` leaves the previous origin's progress on that origin. Full reload can discard an unfinished round.
+The [public reference PR #445](https://github.com/diegoami/Geoclick2027/pull/445)
+is the base for the [public catalogue branch](https://github.com/diegoami/Geoclick2027/compare/release-115/public-reference...release-115/public-catalogue).
+The Windows proposal can be considered independently. O1–O4 in issue #443 cover the domain, production hosting and DNS, deployment, and Search Console. Same-origin browser progress follows the browser storage origin. Moving from `diegoami.github.io` to `geoclick.net` leaves the previous origin's progress on that origin. Full reload can discard an unfinished round.
 
 ```sh
 npm ci
