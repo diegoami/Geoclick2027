@@ -7,7 +7,7 @@
 // data/maps/index.json, so the prerendered list is grouped too.
 import picker from '../../../data/maps/world-picker/picker.json';
 import { getLanguage, tForLanguage, type Language, type TranslationKey } from './i18n.svelte';
-import { countryNameForLanguage } from './geography/names';
+import { countryNameForLanguage } from './geography/regions';
 import { LANGUAGE_METADATA } from './i18n/languages';
 import { mapGroups, pickerIdOf } from './mapCatalog';
 

@@ -5,6 +5,8 @@ import { mapGroups } from '../mapCatalog';
 import type { Target } from '../mapDefinition';
 import { countryNameForLanguage, localizedTargetName, targetNameForLanguage } from './names';
 import { translatedRegionName } from './regions';
+import { displayName, needsMatchedNames } from './displayNames';
+import { withMatchedNames } from './matchedNames';
 
 describe('geographic display names', () => {
 	it.each(SUPPORTED_LANGUAGES)('localizes every existing catalogue group in %s', (language) => {
@@ -44,6 +46,30 @@ describe('geographic display names', () => {
 			name: 'Doha',
 			status: 'unverified'
 		});
+	});
+
+	it('can skip the large source table for fully supported maps', () => {
+		const targets = asiaCapitals.targets as unknown as Target[];
+		expect(needsMatchedNames(targets)).toBe(false);
+	});
+
+	it('prepares other map labels before the client asks for them', () => {
+		const milan: Target = {
+			id: 'milano',
+			name: 'Milano',
+			type: 'city',
+			centroid: [9.19, 45.4669],
+			tier: 0,
+			aliases: [],
+			bbox: [9.19, 45.4669, 9.19, 45.4669]
+		};
+		expect(needsMatchedNames([milan])).toBe(true);
+		const prepared = withMatchedNames(milan);
+		expect(displayName(prepared, 'pl')).toBe('Mediolan');
+		expect(displayName(prepared, 'pt')).toBe('Milão');
+		expect(prepared.id).toBe(milan.id);
+		expect(prepared.name).toBe(milan.name);
+		expect(milan.names).toBeUndefined();
 	});
 
 	it('resolves the Italian town and region labels independently', () => {

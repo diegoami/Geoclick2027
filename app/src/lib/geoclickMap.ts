@@ -23,6 +23,7 @@ import { HideButtonsControl } from './hideButtonsControl.svelte';
 import { tutorialMapGesture } from './tutorial.svelte';
 import { ensurePmtilesProtocol, registerTilesArchive } from './pmtilesSource';
 import { styleForMapFamily } from './mapFamilyStyle';
+import { needsMatchedNames } from './geography/displayNames';
 import { followMapControlLanguage, mapControlLocale } from './mapControlsLanguage.svelte';
 
 export async function fetchMapDefAndStyle(
@@ -50,6 +51,10 @@ export async function fetchMapDefAndStyle(
 	}
 	const mapDef: MapDefinition = await mapDefRes.json();
 	const baseStyle = await baseStyleRes.json();
+	if (needsMatchedNames(mapDef.targets)) {
+		const { withMatchedNames } = await import('./geography/matchedNames');
+		mapDef.targets = mapDef.targets.map(withMatchedNames);
+	}
 
 	// pmtiles needs an absolute URL; new URL() keeps it absolute while honouring
 	// the base path (and stays correct if asset() ever returns a full CDN URL).
