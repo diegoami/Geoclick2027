@@ -1,0 +1,62 @@
+name: Geoclick 1.15 Windows verification
+
+on:
+  push:
+    branches: [verify/geoclick-115-windows-native]
+    paths:
+      - .github/workflows/geoclick-windows-verification.yml
+      - scripts/release-checks/windows-native-verification.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geoclick-115-windows-verification
+  cancel-in-progress: false
+
+jobs:
+  published:
+    name: Published NSIS install and WebView2 probe
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - run: npm ci
+      - name: Measure published installer
+        run: node scripts/release-checks/windows-native-verification.mjs published
+      - name: Save published installer measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-published-evidence
+          path: rendered/windows-native-verification
+          retention-days: 7
+
+  variants:
+    name: A–D release-equivalent installers and startup
+    needs: published
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - run: npm ci
+      - run: rustup default stable-x86_64-pc-windows-msvc
+      - name: Build, install and run variants
+        run: node scripts/release-checks/windows-native-verification.mjs variants
+      - name: Save variant measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-variant-evidence
+          path: rendered/windows-native-verification
+          retention-days: 7
