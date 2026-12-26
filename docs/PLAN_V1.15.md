@@ -15,13 +15,13 @@ The approved scope and acceptance criteria are in [issue #443](https://github.co
 | 07 · Localized Asia Capitals | 05–06 | Seven first-play and initial HTML checks confirmed the same 47 target IDs, localized country associations including Astana and Kazakhstan, and three sourced facts per language. |
 | 08 · Language and progress | 03, 07 | Browser test completed all 47 cards with a deliberate miss. Verified cards, summary and confusion records across EN→PL→PT, reload, Back/Forward, catalogue, legacy entry, a second map, disabled storage and two local origins. |
 | 09 · Representative map families | 08 | Six-map browser matrix covers Asia Capitals, Asia Countries, Asia Cities, Italy Regions, Italy Towns 50k North and Asia Rivers, with all four modes. Desktop and phone history replayed Tour → sibling map → language → Back twice → Forward twice → reload. |
-| 10 · Names and educational facts | 09 | Three source-linked facts and localized educational prose for every map and locale. Geographic names draw on selected authored entries, Natural Earth, country and region codes and verified Italian town records. Locale-specific name review remains open for the source gaps tabulated below. |
+| 10 · Names and educational facts | 09 | Three source-linked facts and localized educational prose for every map and locale. Geographic names draw on authored labels, Natural Earth and pinned Wikidata snapshots. Exact published coordinates and official subdivision codes verify names for the European towns and subdivisions listed below. Locale-specific review remains open for the source gaps tabulated below. |
 | 11 · Full map catalogue generation | 10 | 237 standard and 52 river maps yielded exactly 2,023 map documents. Manifest target equality across both tested origin configurations and one shared set of playable map tiles verified. |
 | 12 · Catalogue and related maps | 11 | Seven catalogue documents link every playable map per locale. Checked all rendered anchors, search filtering and the detailed-map toggle. Switching maps in Tour retained the mode. |
 | 13 · Search metadata | 12 | Static validator checks unique titles and descriptions, absolute canonicals, reciprocal seven-locale alternates and English x-default, robots and exact sitemap membership. Both tested origins passed. |
 | 14 · Legacy links and storage boundaries | 13 | Verified direct legacy activities, root and nested portable hashes, nested pathname aliases, trailing slash, helpful 404 and same-origin saved cards. Old origin storage stays accessible on the original site. |
 | 15 · Host-ready artifact | 14 | `app/build-public` and [owner runbook](PUBLIC_WEBSITE_V1.15.md). Local server verified HTTP 200, 206, 308 and 404 handling. Measured hosting limits below. |
-| 16 · Regression and handoff | 15 | Static and browser suites, nested portable draft smoke with external requests blocked, and standalone app build and Capacitor asset copy. Native Windows and Android runtime and physical phone checks remain open. |
+| 16 · Regression and handoff | 15 | Static and browser suites, nested strict portable smoke with external requests blocked, and Android debug assembly and signature verification. Native runtime evidence is tracked below. Physical phone checks remain open. |
 
 ## Windows investigation
 
@@ -29,10 +29,16 @@ The independent proposal and reproduction commands are in [PR #444](https://gith
 
 | Task | Depends on | Acceptance evidence and status |
 | --- | --- | --- |
-| W1 · Current installer | — | Published v1.4.4 NSIS and MSI verified and extracted. NSIS 107,324,242 bytes and extracted executable 117,497,344 bytes. PMTiles and shared styles account for 95,000,571 embedded bytes. Native clean-install footprint pending. |
+| W1 · Current installer | — | Published v1.4.4 NSIS and MSI verified and extracted. NSIS 107,324,242 bytes and extracted executable 117,497,344 bytes. PMTiles and shared styles account for 95,000,571 embedded bytes. On Windows Server 2022 x64, the clean app directory held 117,587,217 bytes, including an 89,873-byte uninstaller. The setup reused an existing WebView2 runtime. The world picker reached native readiness in a 2,290 ms median across three fresh profiles. [Windows runner evidence](https://github.com/diegoami/Geoclick2027/actions/runs/51881376441/job/160401265731) |
 | W2 · Full offline and starter installs | W1 | Two modeled starter sets with initial and pack sizes, failure handling, integrity, cache and progress lifecycle. World sampler estimated at 12,133,805 bytes. |
-| W3 · Focused UI and lazy loading | W1 | All four variants measured in Linux Chromium. Lazy dialog deferred 4,393 decoded bytes and added a request. Native Windows A–D and WebView2 timings pending. |
+| W3 · Focused UI and lazy loading | W1 | All four variants measured in Linux Chromium. Lazy dialog deferred 4,393 decoded bytes and added a request. The native A–D matrix builds and measures each variant on a Windows runner. [A–D verification run](https://github.com/diegoami/Geoclick2027/actions/runs/51881376441) |
 | W4 · Windows recommendation | W2–W3 | Pilot the World sampler beside the complete offline installer after native measurement and owner approval. |
+
+## Native and portable verification
+
+- The strict untagged Pages-equivalent archive passed the nested Polish touch quiz with external requests blocked, including tile rendering, persistence across reload and Back. The catalogue continuation also passed strict portable packaging.
+- The Android debug APK assembled against API 36 with Java 21 and its v2 signature verified. The packaged Asia Capitals definition and tile bytes matched the standalone build. The first accelerated API 36 run installed the APK and reached its native WebView. Direct quiz navigation timed out. A separate run uses the rendered map list and Quiz tab to exercise the SQLite bridge. [Android navigation run](https://github.com/diegoami/Geoclick2027/actions/runs/51882403223)
+- The Windows runner installed the published NSIS with a verified release hash and checked WebView2 world-picker readiness. List switching passed. The direct offline quiz attempt timed out before the quiz controls appeared. A separate run enters through the rendered map list and Quiz tab. [Windows navigation run](https://github.com/diegoami/Geoclick2027/actions/runs/51882182834)
 
 ## Coverage and artifact evidence
 
@@ -41,16 +47,18 @@ There are 8,744 playable target occurrences per language. The name columns count
 | Locale | UI messages | Alternate names | Verified same | Name gaps | Public facts | Authored in-app fact sentences |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | EN | 291 | 397 | 8,347 | 0 | 867 | 24,432 |
-| DE | 291 | 2,076 | 4,690 | 1,978 | 867 | 24,432 |
-| IT | 291 | 1,959 | 4,783 | 2,002 | 867 | 24,432 |
-| ES | 291 | 1,934 | 4,500 | 2,310 | 867 | 0 |
-| FR | 291 | 1,811 | 4,634 | 2,299 | 867 | 0 |
-| PT-BR | 291 | 1,853 | 4,535 | 2,356 | 867 | 0 |
-| PL | 297 | 2,651 | 3,780 | 2,313 | 867 | 0 |
+| DE | 291 | 2,330 | 5,976 | 438 | 867 | 24,432 |
+| IT | 291 | 2,359 | 5,923 | 462 | 867 | 24,432 |
+| ES | 291 | 2,533 | 5,726 | 485 | 867 | 0 |
+| FR | 291 | 2,482 | 5,777 | 485 | 867 | 0 |
+| PT-BR | 291 | 2,354 | 5,875 | 515 | 867 | 0 |
+| PL | 297 | 3,315 | 4,966 | 463 | 867 | 0 |
 
-All 289 public descriptions are localized per language. The selected public facts use the three translated Asia Capitals facts and localized statements built from existing structured facts elsewhere. The authored in-app ES/FR/PT-BR/PL sentences use the existing fallback behavior. Some optional Terrain basemap labels also retain source-language text. Per-map counts and target IDs are generated in `app/rendered/public-translation-coverage.json`.
+The catalogue continuation reduced unresolved locale-name occurrences from 13,258 to 2,848, about 79%. It verifies 519 European towns, 400 German districts, 342 Dutch municipalities, 380 Polish counties, 16 Polish voivodeships and 13 French regions. Singapore planning areas, Kenya counties and Serbia’s census towns account for the largest remaining source gaps. Their authored labels remain playable.
 
-The final full build and its checks took 22.4 seconds in the Cloud worktree. It contained 7,662 files and 164,582,745 bytes, including 2,312 legacy redirects. The deployment ZIP was 114,722,249 bytes and passed an archive integrity check. The largest asset was `maps/russia-regions/tiles.pmtiles` at 3,602,085 bytes. The English reference HTML was about 19.8 KB. A cold browser run received 42 same-origin responses and about 2.57 MB of uncompressed response bodies through the first answer. The output fits the stated file and file-size limits in the owner runbook. Local testing exercised a range-aware static server.
+All 289 public descriptions are localized per language. The selected public facts use the three translated Asia Capitals facts and localized statements built from existing structured facts elsewhere. The authored in-app ES/FR/PT-BR/PL sentences use the existing fallback behavior. The optional Terrain layer uses a shared Natural Earth lookup with 1,508 source keys for each of ES, FR, PT-BR and PL. Ambiguous source keys retain the archive label. Per-map counts and target IDs are generated in `app/rendered/public-translation-coverage.json`.
+
+The final full build and its checks took 29.0 seconds in the Cloud worktree. It contained 7,703 files and 166,705,630 bytes, including 2,312 legacy redirects. The deployment ZIP was 116,257,447 bytes and passed an archive integrity check. The largest asset was `maps/russia-regions/tiles.pmtiles` at 3,602,085 bytes. The English reference HTML was about 19.8 KB. A cold browser run received 42 same-origin responses and about 2.57 MB of uncompressed response bodies through the first answer. The output fits the stated file and file-size limits in the owner runbook. Local testing exercised a range-aware static server.
 
 ## Reference pages and rollout
 
@@ -65,7 +73,7 @@ The final full build and its checks took 22.4 seconds in the Cloud worktree. It 
 | Polish | `/pl/azja/stolice` |
 
 The [public reference PR #445](https://github.com/diegoami/Geoclick2027/pull/445)
-is the base for the [public catalogue branch](https://github.com/diegoami/Geoclick2027/compare/release-115/public-reference...release-115/public-catalogue).
+is the base for [public catalogue PR #446](https://github.com/diegoami/Geoclick2027/pull/446).
 The Windows proposal can be considered independently. O1–O4 in issue #443 cover the domain, production hosting and DNS, deployment, and Search Console. Same-origin browser progress follows the browser storage origin. Moving from `diegoami.github.io` to `geoclick.net` leaves the previous origin's progress on that origin. Full reload can discard an unfinished round.
 
 ```sh
