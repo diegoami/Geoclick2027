@@ -275,7 +275,7 @@ export function selectAdmin0Context(
 // draws; a continent across the whole map is noise, not a mnemonic; NE's
 // three "Lake" polygons duplicate the lakes layer; and "Dragons-be-here"
 // is the dataset's own joke entry.
-const TERRAIN_SKIP = ['Island', 'Island group', 'Continent', 'Lake', 'Dragons-be-here'];
+export const TERRAIN_SKIP = ['Island', 'Island group', 'Continent', 'Lake', 'Dragons-be-here'];
 
 // Lake centerlines are left out for the same reason as the "Lake" polygons:
 // the lakes layer already draws them, and a line through a lake reads as a
@@ -590,7 +590,7 @@ function clipGeometryTo(geometry: AnyGeometry, box: [number, number, number, num
 // name, and the `plateau` rows are Antarctic research stations ("Vostok
 // Station (Rus.)", "Fuji Station (Japan)" - which is why Japan's real Fuji
 // has to come from the `mountain` class, not from the tallest row).
-const PEAK_CLASSES = ['mountain', 'depression'];
+export const PEAK_CLASSES = ['mountain', 'depression'];
 
 // How many named peaks one map may draw. China has 97 in its box and Russia
 // 87; a map that writes all of them is a wall of text the collision pass

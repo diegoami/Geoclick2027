@@ -34,7 +34,8 @@ import { registerTilesArchive } from './pmtilesSource';
 import { registerLabel } from './labelCollision';
 import { isNativeShell } from './platform';
 import { getLanguage, type Language } from './i18n.svelte';
-import { formatNumber } from './i18n/languages';
+import { formatNumber, SUPPORTED_LANGUAGES } from './i18n/languages';
+import { terrainNamesFor, type TerrainLabelLayer, type TerrainLabelTable } from './terrainNames';
 
 export const TERRAIN_SOURCE = 'terrain';
 // Below every target layer: this is background, and the target fills are
@@ -184,12 +185,16 @@ const DIMMED: { layer: string; property: 'fill-opacity' | 'circle-opacity'; fact
 	// player has to hit, not a wash of colour over the terrain.
 ];
 
-/** The label text in the player's language, falling back to the source's. */
-function labelFor(properties: Record<string, unknown>, language: Language): string {
+function labelFor(
+	properties: Record<string, unknown>,
+	language: Language,
+	labels: TerrainLabelTable | undefined
+): string {
 	const localized = properties[`name_${language}`];
-	return typeof localized === 'string' && localized !== ''
-		? localized
-		: String(properties.name ?? '');
+	if (typeof localized === 'string' && localized !== '') return localized;
+	const original = String(properties.name ?? '');
+	const key = `${properties.kind ?? ''}	${original.trim().normalize('NFC')}`;
+	return labels?.[key] ?? original;
 }
 
 /**
@@ -231,6 +236,7 @@ export class TerrainLayer {
 	 */
 	private visible = false;
 	private pending = false;
+	private loadingNames: Promise<unknown> | undefined;
 	/**
 	 * The pending "the tiles have arrived" handler, if the source was still
 	 * loading when the labels were last asked for. At most one is live, and
@@ -450,55 +456,72 @@ export class TerrainLayer {
 	/** Draws the labels and says how many; none means the tiles are not in yet. */
 	private drawLabels(language: Language): number {
 		this.removeLabels();
+		const names = terrainNamesFor(language);
+		if (names instanceof Promise) {
+			if (this.loadingNames !== names) {
+				this.loadingNames = names;
+				void names.then(() => {
+					if (this.loadingNames !== names) return;
+					this.loadingNames = undefined;
+					if (this.visible && this.added && this.drawLabels(language) > 0) this.clearSourceReady();
+				});
+			}
+			return 0;
+		}
+		this.loadingNames = undefined;
+
 		const seen = new Set<string>();
-		// Ranges and seas, then the peaks, then the great circles. Each is a
-		// point layer in the same archive. Political maps use unlabelled
-		// summit markers.
-		this.drawLabelLayer(
-			'physical_labels',
-			seen,
-			(p) => labelFor(p, language),
-			(p) => terrainPriority(p.rank)
-		);
-		this.drawLabelLayer(
+		const draw = (
+			sourceLayer: TerrainLabelLayer,
+			priority: (properties: Record<string, unknown>) => number,
+			format?: (name: string, properties: Record<string, unknown>) => string
+		) =>
+			this.drawLabelLayer(
+				sourceLayer,
+				seen,
+				(properties) => labelFor(properties, language, names[sourceLayer]),
+				priority,
+				format
+			);
+
+		// Political maps use unlabelled summit markers.
+		draw('physical_labels', (p) => terrainPriority(p.rank));
+		draw(
 			'peaks',
-			seen,
-			(p) => {
-				const name = labelFor(p, language);
+			// A summit is a sharper hook than the range it sits in, and the tallest wins.
+			(p) => PEAK_LABEL_PRIORITY + (typeof p.elevation === 'number' ? p.elevation / 1e5 : 0),
+			(name, p) => {
 				if (!this.showSummitLabels) return p.kind === 'depression' ? name : '';
 				if (typeof p.elevation !== 'number') return name;
 				const elevation = formatMetres(p.elevation, language);
 				return name ? name + ' ' + elevation : elevation;
-			},
-			// Above the ranges and seas, below every target name: a summit is a
-			// sharper hook than the range it sits in, and the tallest wins.
-			(p) => PEAK_LABEL_PRIORITY + (typeof p.elevation === 'number' ? p.elevation / 1e5 : 0)
+			}
 		);
-		this.drawLabelLayer(
-			'lines',
-			seen,
-			(p) => labelFor(p, language),
-			() => LINE_LABEL_PRIORITY
-		);
+		draw('lines', () => LINE_LABEL_PRIORITY);
 		return this.popups.length;
 	}
 
 	/** One popup per named feature of a point layer in the terrain archive. */
 	private drawLabelLayer(
-		sourceLayer: string,
+		sourceLayer: TerrainLabelLayer,
 		seen: Set<string>,
-		text: (properties: Record<string, unknown>) => string,
-		priority: (properties: Record<string, unknown>) => number
+		nameFor: (properties: Record<string, unknown>) => string,
+		priority: (properties: Record<string, unknown>) => number,
+		format?: (name: string, properties: Record<string, unknown>) => string
 	): void {
 		for (const feature of this.map.querySourceFeatures(TERRAIN_SOURCE, { sourceLayer })) {
 			const properties = (feature.properties ?? {}) as Record<string, unknown>;
-			const label = text(properties);
-			// A feature split across tile boundaries comes back once per tile.
+			const name = nameFor(properties);
+			const label = format ? format(name, properties) : name;
 			if (
 				label === '' ||
 				(this.hiddenNames &&
-					[label, properties.name, properties.name_it, properties.name_de].some(
-						(n) => typeof n === 'string' && this.hiddenNames?.has(normalizeName(n))
+					[
+						name,
+						properties.name,
+						...SUPPORTED_LANGUAGES.map((locale) => properties[`name_${locale}`])
+					].some(
+						(value) => typeof value === 'string' && this.hiddenNames?.has(normalizeName(value))
 					))
 			)
 				continue;
@@ -537,6 +560,7 @@ export class TerrainLayer {
 	}
 
 	destroy(): void {
+		this.visible = false;
 		this.clearSourceReady();
 		this.removeLabels();
 	}

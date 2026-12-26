@@ -1401,10 +1401,10 @@ On political maps, Terrain draws summit markers without names or elevations.
 
 Every map has a **second** tileset beside its `tiles.pmtiles`, holding the
 sea, the rivers and the named physical features around it. The app's Terrain
-button (map bar, beside the language pills) fetches it on demand; it is off
-by default, so a player who never presses the button never downloads it.
+button in map settings turns Terrain on or off. Terrain is on by default.
+The view loads its archive when Terrain is first shown.
 
-**Four layers**, all clipped to the map's padded extent (`-clipsrc`, not
+**Six layers**, all clipped to the map's padded extent (`-clipsrc`, not
 `-spat`: the ocean is a single global polygon, so a bbox *filter* would hand
 every map the whole world's coastline):
 
@@ -1413,9 +1413,22 @@ every map the whole world's coastline):
 | `sea`             | `ne_10m_ocean`                              | the water, so a coastline reads at all                     |
 | `rivers`          | `ne_10m_rivers_lake_centerlines`            | rivers only — lake centerlines and canals are left out     |
 | `terrain`         | `ne_10m_geography_regions_polys`            | named ranges, deserts, plateaus, basins, coasts            |
-| `physical_labels` | the two above + marine polys                | one point per named feature, with `name_de` and `name_it`  |
+| `physical_labels` | named land and marine polygons                | one point per named feature, with `name_de` and `name_it`  |
 | `peaks`           | `ne_10m_geography_regions_elevation_points` | named summits with their height (FT-37)                    |
 | `lines`           | `ne_10m_geographic_lines`                   | Equator, Tropics, Polar Circles, Date Line (FT-37)         |
+
+The terrain archives contain their original names and available German and
+Italian labels. Spanish, French, Brazilian Portuguese and Polish use the
+same [Natural Earth](https://www.naturalearthdata.com/) 5.0.0 datasets for
+supplemental names. Each locale's table is a shared app asset loaded when
+Terrain first draws labels in that language, including in offline packages.
+The lookup matches the layer, feature class and original name. A missing or
+ambiguous match retains the tile label. Existing PMTiles need no rebuild.
+
+After running `data/scripts/fetch-natural-earth.sh`, regenerate the lookup
+tables with `npx tsx data/scripts/build-terrain-names.ts`. The command also
+accepts a directory of the original Natural Earth archives and reports
+alternate, unchanged, ambiguous and unavailable name counts per locale.
 
 Islands, island groups, continents, NE's three "Lake" polygons and its
 `Dragons-be-here` joke entry are skipped: they either restate the coastline

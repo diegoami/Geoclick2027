@@ -311,6 +311,42 @@ describe('terrain labels and the language', () => {
 		expect(layer.labels()).toEqual(['Alpi', 'Monte Bianco 4807 m']);
 	});
 
+	it('uses localized sea names with existing archives and keeps unnamed variants', async () => {
+		const seaFeature = (name: string, longitude: number) => ({
+			properties: { name, kind: 'sea' },
+			geometry: { type: 'Point', coordinates: [longitude, 36] }
+		});
+		const layer = new TestTerrainLayer(
+			fakeMap({
+				physical_labels: [
+					seaFeature('Black Sea', 34),
+					seaFeature('Yellow Sea', 123),
+					seaFeature('Example Sea', 90)
+				]
+			}),
+			'test-map'
+		);
+		await layer.setVisible(true);
+		expect(layer.labels()).toEqual(['Black Sea', 'Yellow Sea', 'Example Sea']);
+
+		for (const [language, labels] of [
+			['es', ['mar Negro', 'mar Amarillo']],
+			['fr', ['mer Noire', 'mer Jaune']],
+			['pt', ['Mar Negro', 'Mar Amarelo']],
+			['pl', ['Morze Czarne', 'Morze Żółte']]
+		] as const) {
+			setLanguage(language);
+			layer.refreshLabels(getLanguage());
+			await expect.poll(() => layer.labels()).toEqual([...labels, 'Example Sea']);
+		}
+
+		layer.hiddenNames = quizNames([{ name: 'Morze Czarne', aliases: [] }]);
+		layer.refreshLabels(getLanguage());
+		expect(layer.labels()).toEqual(['Morze Żółte', 'Example Sea']);
+		layer.destroy();
+		expect(layer.labels()).toEqual([]);
+	});
+
 	it('do not come back when the terrain is switched off', async () => {
 		const layer = new TestTerrainLayer(fakeMap(FEATURES), 'test-map');
 		await layer.setVisible(true);
