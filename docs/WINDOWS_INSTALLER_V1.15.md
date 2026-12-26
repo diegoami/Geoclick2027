@@ -4,7 +4,7 @@ The current full installer supports offline map play on Windows with WebView2 in
 
 ## W1 · What is in the current Windows release
 
-The published Windows x64 v1.4.4 assets are from baseline commit `c3fda42334801cd5ff60940d1883215dd7e403e2` (the peeled tag and release provenance agree). Both installer SHA-256 digests matched GitHub's published metadata. The Windows build uses Tauri's release command and embeds the existing frontend from `app/build`. Linux x86-64 inspection used 7-Zip 25.01, Node 24.22.3 and XZ Utils 5.8.1. The installer executables were inspected as archives. Installation and WebView2 execution require a Windows machine. [Release artifacts](https://github.com/diegoami/Geoclick2027/releases/tag/v1.4.4) · [Build configuration](../desktop/src-tauri/tauri.conf.json) · [Packaging command](../scripts/package-release.mjs)
+The published Windows x64 v1.4.4 assets are from baseline commit `c3fda42334801cd5ff60940d1883215dd7e403e2` (the peeled tag and release provenance agree). Both installer SHA-256 digests matched GitHub's published metadata. The Windows build uses Tauri's release command and embeds the existing frontend from `app/build`. Linux x86-64 archive inspection used 7-Zip 25.01, Node 24.22.3 and XZ Utils 5.8.1. A separate hosted Windows run installed and opened the NSIS release. [Release artifacts](https://github.com/diegoami/Geoclick2027/releases/tag/v1.4.4) · [Build configuration](../desktop/src-tauri/tauri.conf.json) · [Packaging command](../scripts/package-release.mjs)
 
 | Published artifact or payload                 | Measured bytes |
 | --------------------------------------------- | -------------: |
@@ -32,26 +32,30 @@ The extracted NSIS and MSI executables have the same size and differ at two byte
 | Executable remainder, including native code, runtime bindings, resources and tables |           |                 |  **15,156,398** |
 | **Sum**                                                                             |           |                 | **117,497,344** |
 
-The remainder includes 10,882,560 bytes in the PE code section and 26,112 bytes in the PE resource section, which contains native icons and other resources. SVG markup inside UI chunks counts with UI. Windows and WebView2 runtime files and the uninstaller, shortcuts, registry entries and file allocation overhead are outside this executable measurement. Measure the installed application directory, runtime changes and user data separately in a clean VM. NSIS helper payloads are installer resources and do not belong in the application's footprint. The Linux native-frontend rebuild reproduced all map, river and style resources byte for byte. It differed from the published executable's frontend at 33 UI paths, so the category measurements use the released executable directly.
+The remainder includes 10,882,560 bytes in the PE code section and 26,112 bytes in the PE resource section, which contains native icons and other resources. SVG markup inside UI chunks counts with UI. Windows and WebView2 runtime files and the uninstaller, shortcuts, registry entries and file allocation overhead are outside this executable measurement. NSIS helper payloads are installer resources and do not belong in the application's footprint. The Linux native-frontend rebuild reproduced all map, river and style resources byte for byte. It differed from the published executable's frontend at 33 UI paths, so the category measurements use the released executable directly.
+
+### Clean native NSIS installation
+
+The published NSIS installer was installed silently in a fresh hosted Windows Server 2022 x64 job (OS 10.0.20348, image 20261213.394.1, Intel Xeon Platinum 8573C, Node 24.22.3). The installed executable had the same SHA-256 and length as the NSIS-extracted payload. The application install directory measured **117,587,217 logical bytes** before the first launch, consisting of `app.exe` (117,497,344 bytes) and `uninstall.exe` (89,873 bytes). The preinstalled WebView2 application directory was 763,736,636 bytes before and after setup. App configuration started empty and grew to 77,824 bytes after the launches. Separate WebView2 profiles occupied 5,482,624 to 12,686,481 bytes after use. This accounting excludes registry entries, shortcuts and filesystem allocation overhead. [Hosted Windows baseline job](https://github.com/diegoami/Geoclick2027/actions/runs/51881376441/job/160401265731)
 
 ## W2 · Full offline and starter options
 
 The baseline embeds 237 standard map packages and 52 river packages, plus shared resources and the non-playable World Picker. Each proposed starter keeps the picker, shared style, manuals, UI and installed maps' facts, tours and terrain. Downloadable packs each use the existing map ID. The extra map choice in the table provides a concrete first-download example in each starter.
 
-| Distribution                                         | Maps usable from first launch offline                       | Installer download bytes | App executable bytes | Example first extra map and Brotli body bytes |
-| ---------------------------------------------------- | ----------------------------------------------------------- | -----------------------: | -------------------: | --------------------------------------------- |
-| Full offline, measured archive and extracted payload | All 289                                                     |              107,324,242 |          117,497,344 | Already included                              |
-| Tutorial starter, modeled                            | Italy Regions                                               |                6,827,104 |           17,944,048 | Asia Capitals, 3,393,912                      |
-| World sampler, modeled                               | Italy Regions, Europe Countries, Asia Capitals, Asia Rivers |               12,133,805 |           23,202,813 | Asia Cities, 3,117,904                        |
+| Distribution              | Maps usable from first launch offline                       | Installer download bytes | App directory bytes | Example first extra map and Brotli body bytes |
+| ------------------------- | ----------------------------------------------------------- | -----------------------: | ------------------: | --------------------------------------------- |
+| Full offline, measured    | All 289                                                     |              107,324,242 |         117,587,217 | Already included                              |
+| Tutorial starter, modeled | Italy Regions                                               |                6,827,104 |          18,033,921 | Asia Capitals, 3,393,912                      |
+| World sampler, modeled    | Italy Regions, Europe Countries, Asia Capitals, Asia Rivers |               12,133,805 |          23,292,686 | Asia Cities, 3,117,904                        |
 
-The executable estimates subtract measured unique Brotli spans. The NSIS estimates subtract the modeled marginal change in raw LZMA compression when those specific spans are zeroed, using the published setup length as the starting point. The reconstructed baseline LZMA stream for the executable alone is 107,178,425 bytes compared with the setup's 107,260,750-byte stream including the helper files. Alignment, compression order, PE layout, compiled catalogue changes, new pack code and pack envelopes can move the totals. A signed archive manifest, signature and pack framing add transfer bytes. [Model implementation](../scripts/windows-installer-audit.mjs)
+The executable estimates subtract measured unique Brotli spans. The model retains the measured 89,873-byte uninstaller in each app directory. The NSIS estimates subtract the modeled marginal change in raw LZMA compression when those specific spans are zeroed, using the published setup length as the starting point. The reconstructed baseline LZMA stream for the executable alone is 107,178,425 bytes compared with the setup's 107,260,750-byte stream including the helper files. Alignment, compression order, PE layout, compiled catalogue changes, new pack code and pack envelopes can move the totals. A signed archive manifest, signature and pack framing add transfer bytes. [Model implementation](../scripts/windows-installer-audit.mjs)
 
 | Estimate                                                     | Tutorial starter | World sampler |
 | ------------------------------------------------------------ | ---------------: | ------------: |
 | Initial setup savings, bytes                                 |      100,497,138 |    95,190,437 |
 | Initial setup savings, percent                               |            93.6% |         88.7% |
 | Deferred downloadable Brotli bodies, bytes                   |       99,553,296 |    94,294,531 |
-| Eventual app + all packs on disk, bytes before pack metadata |      117,497,344 |   117,497,344 |
+| Eventual app + all packs on disk, bytes before pack metadata |      117,587,217 |   117,587,217 |
 | Setup + example extra map, transfer per 1,000 players        |        10.221 GB |     15.252 GB |
 | Setup + all packs, transfer per 1,000 players                |       106.380 GB |    106.428 GB |
 
@@ -79,6 +83,10 @@ The Linux proxy ran headless Chromium 156 at 1280 × 800 with software WebGL. Ea
 | D · Focused interface with lazy dialog |          123,769,414 |            2,255,209 |                      30 |                    2,099,944 |       4,202 (3,453–6,603) |
 
 B added 442 bytes to the frontend. C deferred 4,393 decoded JS/CSS bytes at startup (0.21%), added one startup request and shipped 1,530 extra JS/CSS bytes. The browser runs occurred in variant order on a shared host with varying load, so the timing variation cannot establish a change in startup latency. Windows installer and installed-byte results per variant are pending. [Startup audit script](../scripts/release-checks/windows-startup-audit.mjs)
+
+The published Windows installer also reached the interactive world picker in an actual WebView2 process on the hosted Windows VM. With three fresh WebView2 profiles on that VM, process launch to the observed picker marker took 7,817, 2,177 and 2,290 ms (median 2,290 ms). The observed JS/CSS response bodies ranged from 1,593,977 to 2,107,222 bytes across 29–30 requests. The browser reported Edge 131 in its user agent and used software WebGL flags. These times include CDP attachment and selector polling. Switching to List passed. The first scripted direct quiz entry timed out waiting for the quiz mode control. [Hosted Windows baseline job](https://github.com/diegoami/Geoclick2027/actions/runs/51881376441/job/160401265731)
+
+A follow-up on the published installer selected **List → Italy → Quiz** using the app's rendered controls and answered a question. WebView request routing allowed the local Tauri asset and IPC protocols, and the quiz made zero external WebView requests. The native SQLite database recorded a `sardegna` card with one clean answer. A fresh WebView2 process reached the picker again and the card fields were unchanged after restart. This is a guest-play check on the released v1.4.4 binary in a hosted Windows VM. [Hosted Windows guest and persistence job](https://github.com/diegoami/Geoclick2027/actions/runs/51882182834/job/160403874366)
 
 ## Windows reproduction
 
@@ -172,4 +180,4 @@ The exact executable measurements put 95.0 MB in PMTiles and shared styles. A pa
 3. Implement a versioned, signed manifest and pack reader. Preserve existing route, map and target IDs, and keep SQLite out of pack directories.
 4. Prove the offline and interrupted-state cases in a disposable Windows VM, including progression through cached, deleted and reinstalled packs. Measure setup bytes and startup latency on the resulting builds, then decide whether to distribute the pilot.
 
-W1 archive and payload measurements and W2 models are reproducible here. Windows clean-install footprint, marginal native installer measurements and WebView2 A–D timings remain open because the available machine is Linux. The recommendation is a proposal for a follow-up decision.
+W1 archive, payload and clean NSIS installation measurements and the W2 models are reproducible here. Marginal outer-compression measurements by asset family and physical Windows device checks remain open. The recommendation is a proposal for a follow-up decision.
