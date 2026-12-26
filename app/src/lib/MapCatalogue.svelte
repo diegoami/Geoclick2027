@@ -11,7 +11,7 @@
 	import { mapDisplayName, mapGroups, mapTypeLabel } from '$lib/mapCatalog';
 	import { resolve } from '$lib/appPaths';
 	import { suggestNext } from '$lib/suggestion';
-	import { CONTINENT_IDS, continentOf, withRowNameSearchAliases } from '$lib/catalogSections';
+	import { continentOf, withRowNameSearchAliases } from '$lib/catalogSections';
 	import PageBar from '$lib/PageBar.svelte';
 	import { favouriteMaps, homeView, setHomeView } from '$lib/mapPrefs.svelte';
 	import { isNativeShell } from '$lib/platform';
@@ -137,17 +137,6 @@
 {/if}
 
 <main>
-	{#if !tutorialRuns}
-		<nav class="continents" aria-label={t('picker.continents')}>
-			{#each CONTINENT_IDS as id (id)}
-				<a
-					href={resolve('/catalogue/[continent]', { continent: id })}
-					aria-current={id === continent ? 'page' : undefined}
-					data-continent-link={id}>{continentName(id)}</a
-				>
-			{/each}
-		</nav>
-	{/if}
 	{#if !continent && mounted && progressLoaded && !tutorialRuns && !hasPlayed}
 		<div class="first">
 			<span>{t('home.first')}</span><a
@@ -229,33 +218,6 @@
 {/if}
 
 <style>
-	.continents {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.4rem;
-		margin-bottom: 1.25rem;
-	}
-	.continents a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		padding: 0 0.8rem;
-		border: 1px solid currentColor;
-		border-radius: 999px;
-		background: var(--gc-accent-soft, #fbf4ec);
-		color: var(--gc-accent, #8a4d12);
-		font-size: 0.9rem;
-		font-weight: 600;
-		text-decoration: none;
-	}
-	.continents a:hover {
-		text-decoration: underline;
-	}
-	.continents a[aria-current='page'] {
-		background: var(--gc-accent, #914e18);
-		color: white;
-	}
 	.first {
 		display: flex;
 		flex-wrap: wrap;
