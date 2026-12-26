@@ -511,6 +511,7 @@
 		studyQueue.mapId = mapId;
 		studyQueue.ids = toWorkOn.map((i) => i.id);
 		for (const item of toWorkOn) setNameOverride(mapId, item.id, 'shown');
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- Public activity URLs come from the host registry.
 		goto(activityHost?.href(mapId, 'learn') ?? resolve('/map/[mapId]', { mapId }));
 	}
 
@@ -1338,6 +1339,7 @@
 		</div>
 	{/if}
 
+	<!-- eslint-disable svelte/no-navigation-without-resolve -- Public activity URLs come from the host registry. -->
 	{#snippet nextQuizzes()}
 		<button type="button" class="next-quiz-action" onclick={retry}>{t('quiz.retry')}</button>
 		{#if !inTutorialMap()}
@@ -1365,6 +1367,7 @@
 			{/if}
 		{/if}
 	{/snippet}
+	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 	<ChartMapShell>
 		<div class="container" data-tutorial="quiz-progress" bind:this={container}></div>
