@@ -84,6 +84,19 @@ describe('geographic display names', () => {
 		}
 	});
 
+	it('retains a verified multilingual German town name at its exact coordinates', () => {
+		const witten = {
+			id: 'witten',
+			name: 'Witten',
+			type: 'city',
+			centroid: [7.3333, 51.4333]
+		} satisfies Partial<Target>;
+		for (const language of SUPPORTED_LANGUAGES) {
+			expect(localizedTargetName(witten, language)).toEqual({ name: 'Witten', status: 'same' });
+		}
+		expect(localizedTargetName({ ...witten, centroid: [7, 51] }, 'fr').status).toBe('unverified');
+	});
+
 	it('resolves the Italian town and region labels independently', () => {
 		expect(
 			targetNameForLanguage(

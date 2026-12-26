@@ -9,15 +9,15 @@ names the exact map inputs and their committed packages are left untouched.
 import argparse
 from collections import defaultdict
 import json
-from math import floor
 from pathlib import Path
 import unicodedata
 
 import shapefile
 
+from town_name_sources import EUROPEAN_SOURCES, ROOT, map_inventory, matching_town_id, name_key, target_key, town_identity_index
+from wikidata_name_sources import LANGUAGES
 
-ROOT = Path(__file__).resolve().parents[2]
-LANGUAGES = ("de", "it", "es", "fr", "pt", "pl")
+
 LABEL_LANGUAGES = ("en", *LANGUAGES)
 CITIES = "city"
 IGNORED_TYPES = {"river", "country"}
@@ -42,21 +42,9 @@ BRAZILIAN_CITY_NAMES = {
 }
 
 
-def name_key(name):
-    if not name:
-        return ""
-    letters = unicodedata.normalize("NFKD", name).casefold()
-    return "".join(char for char in letters if char.isalnum())
-
-
 def observed_names(row, field):
     keys = [field, *(f"{field}_{language}" for language in LABEL_LANGUAGES)]
     return {name_key(row.get(key)) for key in keys} - {""}
-
-
-def target_key(target):
-    x, y = (floor(number * 10000 + 0.5) for number in target["centroid"])
-    return f"{target['type']}:{target['id']}:{x},{y}"
 
 
 def languages_for(row, field):
@@ -78,20 +66,17 @@ def city_rows(source):
     return index
 
 
-def italian_city_rows():
-    source = json.loads((ROOT / "data/places/italy.geojson").read_text(encoding="utf-8"))
-    labels = json.loads((ROOT / "data/names/italian-town-labels.json").read_text(encoding="utf-8"))
-    index = defaultdict(list)
-    for feature in source["features"]:
-        properties = feature["properties"]
-        row = labels.get(properties["WIKIDATA"], {})
-        explicit = row.get("names", {})
-        names = tuple(explicit.get(language, row.get("multilingual")) for language in LANGUAGES)
-        if any(names):
-            x, y = feature["geometry"]["coordinates"]
-            entry = x, y, names
-            index[name_key(properties["NAME"])].append(entry)
-    return index
+def town_labels():
+    labels = {}
+    for name in ("italian-town-labels", "european-town-labels"):
+        labels.update(json.loads((ROOT / "data/names" / (name + ".json")).read_text(encoding="utf-8")))
+    return labels
+
+
+def published_town_names(target, town_ids, labels):
+    row = labels.get(matching_town_id(target, town_ids), {})
+    explicit = row.get("names", {})
+    return tuple(explicit.get(language, row.get("multilingual")) for language in LANGUAGES)
 
 
 def subdivision_rows(source):
@@ -109,16 +94,13 @@ def subdivision_rows(source):
     return index
 
 
-def name_match(target, cities, italian_cities, subdivisions):
+def name_match(target, cities, town_ids, labels, subdivisions):
     if target["name"] in CURRENT_NAMES:
         return [target["name"]] * len(LANGUAGES)
     key = name_key(target["name"])
     x, y = target["centroid"]
     if target["type"] == CITIES:
-        authored = {
-            names for px, py, names in italian_cities.get(key, [])
-            if (px - x) ** 2 + (py - y) ** 2 <= 0.0001**2
-        }
+        authored = published_town_names(target, town_ids, labels)
         candidates = [
             tuple(names)
             for px, py, names in cities.get(key, [])
@@ -132,9 +114,8 @@ def name_match(target, cities, italian_cities, subdivisions):
         ]
     matches = set(candidates)
     primary = matches.pop() if len(matches) == 1 else None
-    if target["type"] == CITIES and len(authored) == 1:
-        labels = authored.pop()
-        return [label or backup for label, backup in zip(labels, primary or (None,) * len(LANGUAGES))]
+    if target["type"] == CITIES and any(authored):
+        return [label or backup for label, backup in zip(authored, primary or (None,) * len(LANGUAGES))]
     return list(primary) if primary else None
 
 
@@ -170,23 +151,21 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "app/src/lib/geography/targetNames.json")
     args = parser.parse_args()
     cities = city_rows(args.places)
-    italian_cities = italian_city_rows()
+    town_ids = town_identity_index((*EUROPEAN_SOURCES, "italy"))
+    labels = town_labels()
     subdivisions = subdivision_rows(args.subdivisions)
-    directory = ROOT / "data/maps"
-    inventory = json.loads((directory / "index.json").read_text(encoding="utf-8"))
     entries = {}
     counts = defaultdict(int)
     matched = defaultdict(int)
     map_targets = []
-    for item in inventory:
-        definition = json.loads((directory / item["id"] / "map.json").read_text(encoding="utf-8"))
+    for definition in map_inventory():
         map_targets.append(definition["targets"])
         for target in definition["targets"]:
             kind = target["type"]
             if kind in IGNORED_TYPES:
                 continue
             counts[kind] += 1
-            names = name_match(target, cities, italian_cities, subdivisions)
+            names = name_match(target, cities, town_ids, labels, subdivisions)
             if names is not None:
                 key = target_key(target)
                 names = [True if name == target["name"] else name for name in names]
