@@ -34,6 +34,12 @@ export default defineConfig(
 		}
 	},
 	{
+		// The public tree uses its own SvelteKit configuration and canonical route registry.
+		files: ['public-routes/**/*.svelte'],
+		languageOptions: { parserOptions: { projectService: false } },
+		rules: { 'svelte/no-navigation-without-resolve': 'off' }
+	},
+	{
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {}

@@ -12,6 +12,7 @@
 	],
 	"scripts": {
 		"dev": "npm run dev --workspace=app",
+		"build:public": "npm run build:public --workspace=app",
 		"build": "npm run build --workspaces --if-present",
 		"test": "node --test scripts/migrate-releases.test.mjs scripts/html5.test.mjs scripts/release-assets.test.mjs && npm run test --workspaces --if-present",
 		"check": "npm run check --workspaces --if-present && tsc -p data/tsconfig.json",

@@ -12,6 +12,7 @@
 	// hand-duplicate Svelte markup when a shared component is exactly the
 	// right tool for it.
 	import { onMount } from 'svelte';
+	import { getActivityHost } from './activityHost';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$lib/appPaths';
 	import type { Snippet } from 'svelte';
@@ -53,6 +54,7 @@
 	// recordVisit reads the list it writes, and an effect would re-run on its
 	// own write.
 	onMount(() => recordVisit(mapId));
+	const hosted = !!getActivityHost();
 
 	// The tutorial points at the tabs and the pills, so they show while it
 	// runs even if the player had hidden them.
@@ -85,7 +87,9 @@
 	);
 </script>
 
-<svelte:head><title>{pageTitle}</title></svelte:head>
+<svelte:head
+	>{#if !hosted}<title>{pageTitle}</title>{/if}</svelte:head
+>
 
 <!-- Hidden by the button under the zoom control (hideButtonsControl). -->
 <div
@@ -94,160 +98,162 @@
 	class:language-menu-open={languageMenuOpen}
 	data-map-overlay="top"
 >
-	<div class="nav-row">
-		<a class="nav-btn nav-btn--back" href={resolve('/')}>
-			<svg
-				class="nav-icon"
-				width="22"
-				height="22"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg
-			>
-			<span class="nav-label">{t('nav.maps')}</span>
-		</a>
-		<a
-			class="nav-btn nav-btn--action"
-			class:nav-btn--active={active === 'explore'}
-			data-tutorial="nav-explore"
-			href={resolve('/map/[mapId]', { mapId })}
-		>
-			<svg
-				class="nav-icon"
-				width="22"
-				height="22"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></svg
-			>
-			<span class="nav-label">{t('nav.explore')}</span>
-		</a>
-		<a
-			class="nav-btn nav-btn--action"
-			class:nav-btn--active={active === 'overview'}
-			data-tutorial="nav-overview"
-			href={resolve('/map/[mapId]/overview', { mapId })}
-		>
-			<svg
-				class="nav-icon"
-				width="22"
-				height="22"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" /><circle
-					cx="12"
-					cy="12"
-					r="3"
-				/></svg
-			>
-			<span class="nav-label">{t('nav.overview')}</span>
-		</a>
-		<a
-			class="nav-btn nav-btn--action"
-			class:nav-btn--active={active === 'quiz'}
-			data-tutorial="nav-quiz"
-			href={resolve('/map/[mapId]/quiz', { mapId })}
-		>
-			<svg
-				class="nav-icon"
-				width="22"
-				height="22"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.5 2.5 5.5-6" /></svg
-			>
-			<span class="nav-label">{t('nav.quiz')}</span>
-		</a>
-		<a
-			class="nav-btn nav-btn--action"
-			class:nav-btn--active={active === 'tour'}
-			data-tutorial="nav-tour"
-			href={resolve('/map/[mapId]/tour', { mapId })}
-		>
-			<svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24"
-				><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg
-			>
-			<span class="nav-label">{t('nav.tour')}</span>
-		</a>
-		<AccountSyncStatus />
-	</div>
-	<!-- Keep the favourite star beside the map-type row/title, not in the tab
-	     row, which is already full at phone width (FT-13, FT-16). -->
-	<div class="map-title">
-		{#if showMapSwitcher}
-			<div class="map-type-row">
-				<div
-					class="map-type-scroll"
-					role="group"
-					aria-label={t('home.mapTypeFor', { name: currentGroup?.country ?? '' })}
+	{#if !hosted}
+		<div class="nav-row">
+			<a class="nav-btn nav-btn--back" href={resolve('/')}>
+				<svg
+					class="nav-icon"
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg
 				>
-					{#each groupMaps as countryMap (countryMap.id)}
-						<span class="map-type-chip">
-							<button
-								type="button"
-								class="map-type-btn"
-								data-map-id={countryMap.id}
-								class:map-type-btn--active={countryMap.id === mapId}
-								aria-pressed={countryMap.id === mapId}
-								onclick={() => {
-									if (countryMap.id !== mapId) {
-										const params = { mapId: countryMap.id };
-										goto(
-											active === 'quiz'
-												? resolve('/map/[mapId]/quiz', params)
-												: active === 'overview'
-													? resolve('/map/[mapId]/overview', params)
-													: active === 'tour'
-														? resolve('/map/[mapId]/tour', params)
-														: resolve('/map/[mapId]', params)
-										);
-									}
-								}}
-							>
-								{mapTypeLabel(countryMap)}
-							</button>
-							<!-- A detailed map there because it was opened can be put away again
-						     (v0.18). Not on the open map, nor when the tick shows them all. -->
-							{#if countryMap.advanced && isSeenDetailed(countryMap.id) && !detailedMapsShown() && countryMap.id !== mapId}
+				<span class="nav-label">{t('nav.maps')}</span>
+			</a>
+			<a
+				class="nav-btn nav-btn--action"
+				class:nav-btn--active={active === 'explore'}
+				data-tutorial="nav-explore"
+				href={resolve('/map/[mapId]', { mapId })}
+			>
+				<svg
+					class="nav-icon"
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></svg
+				>
+				<span class="nav-label">{t('nav.explore')}</span>
+			</a>
+			<a
+				class="nav-btn nav-btn--action"
+				class:nav-btn--active={active === 'overview'}
+				data-tutorial="nav-overview"
+				href={resolve('/map/[mapId]/overview', { mapId })}
+			>
+				<svg
+					class="nav-icon"
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" /><circle
+						cx="12"
+						cy="12"
+						r="3"
+					/></svg
+				>
+				<span class="nav-label">{t('nav.overview')}</span>
+			</a>
+			<a
+				class="nav-btn nav-btn--action"
+				class:nav-btn--active={active === 'quiz'}
+				data-tutorial="nav-quiz"
+				href={resolve('/map/[mapId]/quiz', { mapId })}
+			>
+				<svg
+					class="nav-icon"
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.5 2.5 5.5-6" /></svg
+				>
+				<span class="nav-label">{t('nav.quiz')}</span>
+			</a>
+			<a
+				class="nav-btn nav-btn--action"
+				class:nav-btn--active={active === 'tour'}
+				data-tutorial="nav-tour"
+				href={resolve('/map/[mapId]/tour', { mapId })}
+			>
+				<svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24"
+					><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg
+				>
+				<span class="nav-label">{t('nav.tour')}</span>
+			</a>
+			<AccountSyncStatus />
+		</div>
+		<!-- Keep the favourite star beside the map-type row/title, not in the tab
+	     row, which is already full at phone width (FT-13, FT-16). -->
+		<div class="map-title">
+			{#if showMapSwitcher}
+				<div class="map-type-row">
+					<div
+						class="map-type-scroll"
+						role="group"
+						aria-label={t('home.mapTypeFor', { name: currentGroup?.country ?? '' })}
+					>
+						{#each groupMaps as countryMap (countryMap.id)}
+							<span class="map-type-chip">
 								<button
 									type="button"
-									class="map-type-x"
-									data-forget-id={countryMap.id}
-									aria-label={t('nav.hideDetailedMap', { name: mapTypeLabel(countryMap) })}
-									title={t('nav.hideDetailedMap', { name: mapTypeLabel(countryMap) })}
-									onclick={() => forgetDetailed(countryMap.id)}>✕</button
+									class="map-type-btn"
+									data-map-id={countryMap.id}
+									class:map-type-btn--active={countryMap.id === mapId}
+									aria-pressed={countryMap.id === mapId}
+									onclick={() => {
+										if (countryMap.id !== mapId) {
+											const params = { mapId: countryMap.id };
+											goto(
+												active === 'quiz'
+													? resolve('/map/[mapId]/quiz', params)
+													: active === 'overview'
+														? resolve('/map/[mapId]/overview', params)
+														: active === 'tour'
+															? resolve('/map/[mapId]/tour', params)
+															: resolve('/map/[mapId]', params)
+											);
+										}
+									}}
 								>
-							{/if}
-						</span>
-					{/each}
+									{mapTypeLabel(countryMap)}
+								</button>
+								<!-- A detailed map there because it was opened can be put away again
+						     (v0.18). Not on the open map, nor when the tick shows them all. -->
+								{#if countryMap.advanced && isSeenDetailed(countryMap.id) && !detailedMapsShown() && countryMap.id !== mapId}
+									<button
+										type="button"
+										class="map-type-x"
+										data-forget-id={countryMap.id}
+										aria-label={t('nav.hideDetailedMap', { name: mapTypeLabel(countryMap) })}
+										title={t('nav.hideDetailedMap', { name: mapTypeLabel(countryMap) })}
+										onclick={() => forgetDetailed(countryMap.id)}>✕</button
+									>
+								{/if}
+							</span>
+						{/each}
+					</div>
+					<FavouriteStar {mapId} size="bar" />
 				</div>
+			{:else}
+				<span class="map-label">{mapName ?? t('nav.loading')}</span>
 				<FavouriteStar {mapId} size="bar" />
-			</div>
-		{:else}
-			<span class="map-label">{mapName ?? t('nav.loading')}</span>
-			<FavouriteStar {mapId} size="bar" />
-		{/if}
-	</div>
+			{/if}
+		</div>
+	{/if}
 	{#if controls}{@render controls()}{/if}
 	<details class="settings-panel" bind:open={settingsOpen}>
 		<summary>{t('nav.settings')}</summary>
 		<div class="settings-content">
-			{#if hasDetailed}
+			{#if !hosted && hasDetailed}
 				<label class="detailed-toggle">
 					<input
 						type="checkbox"
@@ -258,11 +264,11 @@
 				</label>
 			{/if}
 			<div class="prefs-row">
-				<LanguageSwitcher bind:open={languageMenuOpen} />
+				{#if !hosted}<LanguageSwitcher bind:open={languageMenuOpen} />{/if}
 				{#if !isRiverMap(mapId)}<TerrainButton />{/if}
 				{#if active === 'quiz'}<SoundButton />{/if}
 				<AppearanceButton />
-				<TutorialButton />
+				{#if !hosted}<TutorialButton />{/if}
 			</div>
 		</div>
 	</details>

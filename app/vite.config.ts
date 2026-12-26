@@ -7,6 +7,8 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
 const html5 = process.env.VITE_GEOCLICK_HTML5 === '1';
+const publicSite = process.env.VITE_GEOCLICK_PUBLIC === '1';
+if (html5 && publicSite) throw new Error('Select one Geoclick build target');
 
 const pkg = JSON.parse(
 	readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8')
@@ -71,9 +73,14 @@ export default defineConfig({
 			// to serve unmatched routes with a 200 instead of a 404.
 			adapter: html5
 				? adapter({ pages: 'build-html5', assets: 'build-html5', fallback: 'index.html' })
-				: adapter({ fallback: '200.html' }),
-			outDir: html5 ? '.svelte-kit-html5' : '.svelte-kit',
-			files: { routes: html5 ? '.html5-routes/routes' : 'src/routes' },
+				: publicSite
+					? adapter({ pages: 'build-public', assets: 'build-public' })
+					: adapter({ fallback: '200.html' }),
+			outDir: html5 ? '.svelte-kit-html5' : publicSite ? '.svelte-kit-public' : '.svelte-kit',
+			files: {
+				routes: html5 ? '.html5-routes/routes' : publicSite ? 'public-routes' : 'src/routes',
+				appTemplate: publicSite ? 'src/public.html' : 'src/app.html'
+			},
 			router: { type: html5 ? 'hash' : 'pathname' },
 
 			// Prerendered/fallback HTML must use absolute asset paths, not
