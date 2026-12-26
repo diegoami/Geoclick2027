@@ -1,0 +1,132 @@
+name: Geoclick Android offline smoke
+
+on:
+  push:
+    branches:
+      - verify/geoclick-115-android-catalogue
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-geoclick-115-android-catalogue
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ANDROID_SERIAL: emulator-5554
+      ANDROID_IMAGE: system-images;android-36;google_apis;x86_64
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the test branch
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Prepare evidence and check the runner
+        run: |
+          scratch="$RUNNER_TEMP/geoclick-android"
+          mkdir -p "$scratch/raw" "$scratch/evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$scratch/evidence/commit.txt"
+          if [[ ! -c /dev/kvm ]]; then
+            echo "::error::This Android smoke requires /dev/kvm on the Ubuntu x64 runner." | tee "$scratch/evidence/kvm.log"
+            exit 1
+          fi
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo chown "$(id -u)" /dev/kvm
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@f2beeb24e141e01a676f977032f5a29d81c9e27e # v5.1.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK 36 and the emulator image
+        run: |
+          scratch="$RUNNER_TEMP/geoclick-android"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" --licenses < <(yes) > "$scratch/raw/sdk.log" 2>&1
+          "$sdkmanager" --install platform-tools emulator "platforms;android-36" \
+            "build-tools;36.0.0" "$ANDROID_IMAGE" >> "$scratch/raw/sdk.log" 2>&1
+          "$ANDROID_HOME/emulator/emulator" -accel-check | tee "$scratch/evidence/kvm.log"
+
+      - name: Build the Android debug APK
+        run: |
+          scratch="$RUNNER_TEMP/geoclick-android"
+          npm ci > "$scratch/raw/build.log" 2>&1
+          npm run build --workspace=app >> "$scratch/raw/build.log" 2>&1
+          npm run sync --workspace=@geoclick/mobile -- android >> "$scratch/raw/build.log" 2>&1
+          (
+            cd mobile/android
+            bash ./gradlew --no-daemon assembleDebug
+          ) >> "$scratch/raw/build.log" 2>&1
+
+      - name: Run the offline smoke on the accelerated emulator
+        run: |
+          scratch="$RUNNER_TEMP/geoclick-android"
+          export ANDROID_AVD_HOME="$scratch/avd"
+          export GEOCLICK_ANDROID_ADB="$ANDROID_HOME/platform-tools/adb"
+          export GEOCLICK_ANDROID_SCREENSHOTS="$scratch/evidence"
+          mkdir -p "$ANDROID_AVD_HOME"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            --name geoclick-api36 --package "$ANDROID_IMAGE" --force <<< "no" > "$scratch/raw/avd.log" 2>&1
+
+          "$ANDROID_HOME/emulator/emulator" -avd geoclick-api36 -port 5554 -accel on \
+            -gpu swiftshader -no-window -no-audio -no-snapshot -no-boot-anim \
+            -camera-front none -camera-back none > "$scratch/raw/emulator.log" 2>&1 &
+          emulator_pid=$!
+          cleanup() {
+            timeout 12s "$GEOCLICK_ANDROID_ADB" logcat -d -t 350 > "$scratch/raw/logcat.log" 2>&1 || true
+            timeout 10s "$GEOCLICK_ANDROID_ADB" emu kill || true
+            kill "$emulator_pid" 2>/dev/null || true
+            wait "$emulator_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          timeout 7m bash -e -c '
+            "$GEOCLICK_ANDROID_ADB" wait-for-device
+            until [[ $("$GEOCLICK_ANDROID_ADB" shell getprop sys.boot_completed | tr -d "\r") == 1 ]] &&
+              "$GEOCLICK_ANDROID_ADB" shell cmd package path android >/dev/null 2>&1; do
+              sleep 2
+            done
+          '
+          sdk=$("$GEOCLICK_ANDROID_ADB" shell getprop ro.build.version.sdk | tr -d '\r')
+          if [[ "$sdk" != 36 ]]; then
+            echo "::error::Expected Android API 36, got API $sdk."
+            exit 1
+          fi
+          "$GEOCLICK_ANDROID_ADB" shell wm dismiss-keyguard
+          "$GEOCLICK_ANDROID_ADB" install mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          node scripts/release-checks/android-native-smoke.mjs 2>&1 | tee "$scratch/evidence/native-smoke.log"
+
+      - name: Limit diagnostic log sizes
+        if: always()
+        run: |
+          scratch="$RUNNER_TEMP/geoclick-android"
+          mkdir -p "$scratch/evidence"
+          for file in sdk build avd emulator logcat; do
+            if [[ -f "$scratch/raw/$file.log" ]]; then
+              tail -c 131072 "$scratch/raw/$file.log" > "$scratch/evidence/$file.log"
+            fi
+          done
+
+      - name: Upload smoke evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: android-native-smoke
+          path: ${{ runner.temp }}/geoclick-android/evidence/
+          if-no-files-found: ignore
+          retention-days: 7
