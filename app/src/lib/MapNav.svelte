@@ -1,6 +1,6 @@
 <script lang="ts">
 	import AccountSyncStatus from './AccountSyncStatus.svelte';
-	import AppearanceButton from './AppearanceButton.svelte';
+	import MapActivityTools from './MapActivityTools.svelte';
 	// Shared top nav bar for every map-scoped view - the same buttons everywhere
 	// (Maps/Known/Overview/Quiz/Tour) so you can jump directly between modes,
 	// with the current view shown as the active tab. The bare /map/<id> route is
@@ -30,9 +30,6 @@
 	import { mapGroups, mapTypeLabel } from './mapCatalog';
 	import FavouriteStar from './FavouriteStar.svelte';
 	import TutorialButton from './TutorialButton.svelte';
-	import { isRiverMap } from './riverMaps';
-	import TerrainButton from './TerrainButton.svelte';
-	import SoundButton from './SoundButton.svelte';
 	import { STEPS } from './tutorialMachine';
 	import { tutorialState } from './tutorial.svelte';
 
@@ -268,9 +265,7 @@
 			{/if}
 			<div class="prefs-row">
 				{#if !hosted}<LanguageSwitcher bind:open={languageMenuOpen} />{/if}
-				{#if !isRiverMap(mapId)}<TerrainButton />{/if}
-				{#if active === 'quiz'}<SoundButton />{/if}
-				<AppearanceButton />
+				<MapActivityTools {mapId} quiz={active === 'quiz'} />
 				{#if !hosted}<TutorialButton />{/if}
 			</div>
 		</div>
