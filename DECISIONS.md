@@ -1188,6 +1188,17 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
 
 ## Hosting & infra
 
+### One search document per playable map and language (1.15, #443)
+
+The public build prerenders useful map content and links without needing
+MapLibre at build time. It uses browser code to mount the same activities the
+standalone builds use and locate the initial activity from a query parameter.
+The locale is explicit throughout prerendering and takes precedence over a
+browser preference on public routes. Dedicated slug data gives URL stability
+when educational copy changes. Legacy paths are generated as redirect
+documents, with portable fragments resolved in the browser. Shared progress
+depends on the site's origin and the existing map and target IDs.
+
 - **Netlify, not Cloudflare Pages.** Cloudflare was tried first and
   abandoned after several distinct platform-specific failures (Workers-
   vs-Pages confusion, `_redirects` ordering differences, and — the actual

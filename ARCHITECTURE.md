@@ -529,6 +529,16 @@ just an unstarted task, see that file).
 
 ## Hosting / deployment
 
+The 1.15 public website uses the same Vite/SvelteKit application with
+`app/public-routes`, a separate template and `app/build-public` output. The
+registry combines authored geographic groups with stable locale slug data and
+checks the combined standard and river inventory during generation. The server
+load renders a catalogue or an educational document with an explicit locale.
+The host mounts the existing activity after hydration and passes navigation to
+the activity through Svelte context. The same progress repository keys and
+target IDs are used across public URLs. Each activity variant uses a query
+parameter and shares its map-language document and canonical URL.
+
 **GitHub Pages mirror.** `.github/workflows/pages.yml` builds the existing
 portable HTML5 export from `main`, validates authored content with
 `package-html5.mjs --allow-untagged`, and publishes the extracted static site.

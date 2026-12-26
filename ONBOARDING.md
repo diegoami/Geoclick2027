@@ -161,6 +161,13 @@ npm run test:unit --workspace=app -- --run src/lib/sqliteProgressJournal.test.ts
 This covers the journal/SQL engine and bridge contracts. Installed native auth,
 host actor storage and device sharing remain separate acceptance checks.
 
+### Public map website
+
+Run `npm run build:public` and `node app/scripts/serve-public.mjs`, then open
+<http://127.0.0.1:3000/asia/capitals>. The build writes static documents and
+shared assets under `app/build-public`. See the [public website runbook](docs/PUBLIC_WEBSITE_V1.15.md)
+for origin configuration, checks and hosting.
+
 ### Portable browser export
 
 Run `node scripts/package-html5.mjs --draft` for a development ZIP in

@@ -34,9 +34,13 @@ export default defineConfig(
 		}
 	},
 	{
-		// The public tree uses its own SvelteKit configuration and canonical route registry.
+		// The separate public route tree has its own SvelteKit configuration.
 		files: ['public-routes/**/*.svelte'],
-		languageOptions: { parserOptions: { projectService: false } },
+		languageOptions: { parserOptions: { projectService: false } }
+	},
+	{
+		// Public links come from a checked registry of canonical paths.
+		files: ['public-routes/**/*.svelte', 'src/lib/public/*.svelte'],
 		rules: { 'svelte/no-navigation-without-resolve': 'off' }
 	},
 	{

@@ -19,6 +19,10 @@ type LocaleDictionaries = { [Lang in Language]: Lang extends 'pl' ? PolishDictio
 const dictionaries: LocaleDictionaries = { en, de, it, es, fr, pt, pl };
 export const LANGUAGES = SUPPORTED_LANGUAGES;
 
+export function uiMessageCount(language: Language): number {
+	return Object.keys(dictionaries[language]).length;
+}
+
 const placeholder = /\{(\w+)\}/g;
 
 function interpolate(template: string, language: Language, params?: TranslationParams): string {

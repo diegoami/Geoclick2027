@@ -1,11 +1,19 @@
 import { error } from '@sveltejs/kit';
-import { asiaOverview, publicOrigin } from '$lib/public/content.server';
-import { asiaCapitalsPath } from '$lib/public/registry';
 import type { EntryGenerator, PageServerLoad } from './$types';
+import { isLanguage, SUPPORTED_LANGUAGES } from '$lib/i18n/languages';
+import { cataloguePage, isPublished, mapPage, publicRoutes } from '$lib/public/content.server';
+import { routeForPath } from '$lib/public/registry';
 
-export const entries: EntryGenerator = () => [{ path: asiaCapitalsPath.slice(1) }];
+export const entries: EntryGenerator = () => [
+	...SUPPORTED_LANGUAGES.filter((language) => language !== 'en').map((path) => ({ path })),
+	...publicRoutes.map(({ path }) => ({ path: path.slice(1) }))
+];
 
 export const load: PageServerLoad = ({ params }) => {
-	if ('/' + params.path !== asiaCapitalsPath) error(404, 'Map not found');
-	return { ...asiaOverview(), canonical: publicOrigin() + asiaCapitalsPath };
+	const path = params.path;
+
+	if (path !== 'en' && isLanguage(path)) return { document: cataloguePage(path) };
+	const route = routeForPath('/' + path);
+	if (!route || !isPublished(route.id)) error(404, 'Map not found');
+	return { document: mapPage(route) };
 };

@@ -16,7 +16,8 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$lib/appPaths';
 	import type { Snippet } from 'svelte';
-	import { t } from './i18n.svelte';
+	import { getLanguage, t } from './i18n.svelte';
+	import { countryNameForLanguage } from './geography/regions';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import {
 		detailedMapsShown,
@@ -199,7 +200,9 @@
 					<div
 						class="map-type-scroll"
 						role="group"
-						aria-label={t('home.mapTypeFor', { name: currentGroup?.country ?? '' })}
+						aria-label={t('home.mapTypeFor', {
+							name: countryNameForLanguage(currentGroup?.country ?? '', getLanguage())
+						})}
 					>
 						{#each groupMaps as countryMap (countryMap.id)}
 							<span class="map-type-chip">

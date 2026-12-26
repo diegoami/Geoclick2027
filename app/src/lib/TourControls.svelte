@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getActivityHost } from './activityHost';
 	import { resolve } from '$lib/appPaths';
 	import { t } from './i18n.svelte';
 	import { TOUR_SPEEDS } from './tourSpeed';
@@ -27,6 +28,8 @@
 		/** The map toured, for the quiz the end of the tour offers (#269). */
 		mapId: string;
 	} = $props();
+
+	const activityHost = getActivityHost();
 
 	let playLabel = $derived(
 		finished ? t('tour.replay') : playing ? t('tour.pause') : t('tour.play')
@@ -101,9 +104,14 @@
 	</select>
 	{#if finished}
 		<!-- The tour has shown every name; the quiz is the next step (#269). -->
-		<a class="try-quiz" data-testid="tour-quiz" href={resolve('/map/[mapId]/quiz', { mapId })}
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- Public activity URLs come from the host registry. -->
+		<a
+			class="try-quiz"
+			data-testid="tour-quiz"
+			href={activityHost?.href(mapId, 'quiz') ?? resolve('/map/[mapId]/quiz', { mapId })}
 			>{t('tour.tryQuiz')}</a
 		>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	{/if}
 </div>
 

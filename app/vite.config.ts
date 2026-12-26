@@ -79,9 +79,11 @@ export default defineConfig({
 			outDir: html5 ? '.svelte-kit-html5' : publicSite ? '.svelte-kit-public' : '.svelte-kit',
 			files: {
 				routes: html5 ? '.html5-routes/routes' : publicSite ? 'public-routes' : 'src/routes',
-				appTemplate: publicSite ? 'src/public.html' : 'src/app.html'
+				appTemplate: publicSite ? 'src/public.html' : 'src/app.html',
+				hooks: { server: publicSite ? 'src/public-hooks.server' : 'src/hooks.server' }
 			},
 			router: { type: html5 ? 'hash' : 'pathname' },
+			...(publicSite ? { prerender: { crawl: false, concurrency: 6 } } : {}),
 
 			// Prerendered/fallback HTML must use absolute asset paths, not
 			// relative ones - the fallback (200.html) gets served for whatever

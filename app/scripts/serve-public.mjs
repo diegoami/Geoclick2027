@@ -1,10 +1,12 @@
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../build-public', import.meta.url));
+const root = resolve(
+	process.env.GEOCLICK_PUBLIC_DIR ?? fileURLToPath(new URL('../build-public', import.meta.url))
+);
 const port = Number(process.env.GEOCLICK_PREVIEW_PORT ?? 3000);
 const host = process.env.GEOCLICK_PREVIEW_HOST ?? '127.0.0.1';
 const contentTypes = {
@@ -25,9 +27,10 @@ const server = createServer(async (req, res) => {
 		res.writeHead(405, { Allow: 'GET, HEAD' }).end();
 		return;
 	}
-	let pathname;
+	let url, pathname;
 	try {
-		pathname = decodeURIComponent(new URL(req.url, 'http://local').pathname);
+		url = new URL(req.url, 'http://local');
+		pathname = decodeURIComponent(url.pathname);
 	} catch {
 		res.writeHead(400).end();
 		return;
@@ -45,9 +48,38 @@ const server = createServer(async (req, res) => {
 				: candidate.replace(/[\\/]$/, '') + '.html';
 	const info = await stat(file).catch(() => undefined);
 	if (!info?.isFile()) {
+		if (!extname(pathname)) {
+			const notFound = await readFile(resolve(root, '404.html')).catch(() => undefined);
+			if (notFound) {
+				res
+					.writeHead(404, { 'Content-Type': contentTypes['.html'] })
+					.end(req.method === 'HEAD' ? undefined : notFound);
+				return;
+			}
+		}
 		res
 			.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
-			.end('Page or asset not found');
+			.end(req.method === 'HEAD' ? undefined : 'Page or asset not found');
+		return;
+	}
+
+	if (/^\/Geoclick2027\/?$/.test(pathname)) {
+		res.writeHead(308, { Location: '/' }).end();
+		return;
+	}
+
+	// Static hosts follow the generated meta refresh. Expose the same destination
+	// as an HTTP redirect when serving locally.
+	if (/^\/(?:Geoclick2027(?:\/|$)|map\/)/.test(pathname) && extname(file) === '.html') {
+		const html = await readFile(file, 'utf8');
+		const location = /<meta http-equiv="refresh" content="0;url=(\/[^"]+)">/.exec(html)?.[1];
+		if (location) {
+			res.writeHead(308, { Location: location }).end();
+			return;
+		}
+	}
+	if (pathname !== '/' && pathname.endsWith('/')) {
+		res.writeHead(308, { Location: url.pathname.replace(/\/+$/, '') + url.search }).end();
 		return;
 	}
 	const headers = {

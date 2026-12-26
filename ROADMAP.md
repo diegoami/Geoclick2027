@@ -25,6 +25,14 @@ Check items off as they land; update "Status" as iterations complete.
 
 ## Status
 
+### Geoclick 1.15 public website
+
+[Issue #443](https://github.com/diegoami/Geoclick2027/issues/443) covers a playable,
+searchable page for every map in seven languages and an independent Windows
+installer investigation. Follow [the release plan](docs/PLAN_V1.15.md) for
+implementation and verification. The existing public portable site remains
+available during owner evaluation.
+
 ### Next release
 
 **v1.4.4** adds a standard Cities quiz for every continent. Regional city quizzes are optional. The map uses black rounded continent buttons and removes the initial Learn map hint ([PR #434](https://github.com/diegoami/Geoclick2027/pull/434)). The continent picker links to World, the current continent’s Countries map and the other continents. The star counts favourites, and the home question mark opens the manual with a Start the tutorial action. River names use stronger ink and prefer space beside the course. Tours stay paused while players step through stops manually. [Proposal #426](https://github.com/diegoami/Geoclick2027/issues/426), [PR #427](https://github.com/diegoami/Geoclick2027/pull/427).
