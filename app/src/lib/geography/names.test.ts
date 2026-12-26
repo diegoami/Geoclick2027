@@ -72,6 +72,18 @@ describe('geographic display names', () => {
 		expect(milan.names).toBeUndefined();
 	});
 
+	it('uses certified multilingual town names as invariant proper names', () => {
+		const carpi = {
+			id: 'carpi',
+			name: 'Carpi',
+			type: 'city',
+			centroid: [10.885, 44.78333]
+		} satisfies Partial<Target>;
+		for (const language of SUPPORTED_LANGUAGES) {
+			expect(localizedTargetName(carpi, language)).toEqual({ name: 'Carpi', status: 'same' });
+		}
+	});
+
 	it('resolves the Italian town and region labels independently', () => {
 		expect(
 			targetNameForLanguage(

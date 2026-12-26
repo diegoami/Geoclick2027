@@ -178,7 +178,10 @@ regions. They follow the conventional names of those regions in each
 language.
 
 Other towns and subdivisions use a Natural Earth name match confirmed by
-the target's coordinates. Rivers match the authored river ID and Wikidata
+the target's coordinates. Italian town labels also use Wikidata revisions
+matched to the original municipality IDs and coordinates in the authored
+Italy snapshot. Refresh those labels with
+`python data/scripts/refresh-italian-town-labels.py` when needed. Rivers match the authored river ID and Wikidata
 item against the Natural Earth river layers. These supplemental labels
 work with the existing map packages and leave progress IDs unchanged.
 The public catalogue reports source-confirmed retained names separately

@@ -78,6 +78,22 @@ def city_rows(source):
     return index
 
 
+def italian_city_rows():
+    source = json.loads((ROOT / "data/places/italy.geojson").read_text(encoding="utf-8"))
+    labels = json.loads((ROOT / "data/names/italian-town-labels.json").read_text(encoding="utf-8"))
+    index = defaultdict(list)
+    for feature in source["features"]:
+        properties = feature["properties"]
+        row = labels.get(properties["WIKIDATA"], {})
+        explicit = row.get("names", {})
+        names = tuple(explicit.get(language, row.get("multilingual")) for language in LANGUAGES)
+        if any(names):
+            x, y = feature["geometry"]["coordinates"]
+            entry = x, y, names
+            index[name_key(properties["NAME"])].append(entry)
+    return index
+
+
 def subdivision_rows(source):
     index = defaultdict(list)
     with shapefile.Reader(str(source)) as archive:
@@ -93,12 +109,16 @@ def subdivision_rows(source):
     return index
 
 
-def name_match(target, cities, subdivisions):
+def name_match(target, cities, italian_cities, subdivisions):
     if target["name"] in CURRENT_NAMES:
         return [target["name"]] * len(LANGUAGES)
     key = name_key(target["name"])
     x, y = target["centroid"]
     if target["type"] == CITIES:
+        authored = {
+            names for px, py, names in italian_cities.get(key, [])
+            if (px - x) ** 2 + (py - y) ** 2 <= 0.0001**2
+        }
         candidates = [
             tuple(names)
             for px, py, names in cities.get(key, [])
@@ -111,7 +131,11 @@ def name_match(target, cities, subdivisions):
             if west <= x <= east and south <= y <= north
         ]
     matches = set(candidates)
-    return list(matches.pop()) if len(matches) == 1 else None
+    primary = matches.pop() if len(matches) == 1 else None
+    if target["type"] == CITIES and len(authored) == 1:
+        labels = authored.pop()
+        return [label or backup for label, backup in zip(labels, primary or (None,) * len(LANGUAGES))]
+    return list(primary) if primary else None
 
 
 def main():
@@ -121,6 +145,7 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "app/src/lib/geography/targetNames.json")
     args = parser.parse_args()
     cities = city_rows(args.places)
+    italian_cities = italian_city_rows()
     subdivisions = subdivision_rows(args.subdivisions)
     directory = ROOT / "data/maps"
     inventory = json.loads((directory / "index.json").read_text(encoding="utf-8"))
@@ -134,7 +159,7 @@ def main():
             if kind in IGNORED_TYPES:
                 continue
             counts[kind] += 1
-            names = name_match(target, cities, subdivisions)
+            names = name_match(target, cities, italian_cities, subdivisions)
             if names is not None:
                 key = target_key(target)
                 names = [True if name == target["name"] else name for name in names]
