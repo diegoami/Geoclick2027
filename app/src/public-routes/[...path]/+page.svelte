@@ -1,8 +1,16 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { browser } from '$app/environment';
+	import type { ActivityMode } from '$lib/activityHost';
 	import type QuizView from '$lib/QuizView.svelte';
 	import { provideActivityHost } from '$lib/activityHost';
-	import { activityUrl, asiaCapitalsId, asiaCapitalsPath } from '$lib/public/registry';
+	import {
+		activityMode,
+		activityModes,
+		activityUrl,
+		asiaCapitalsId,
+		asiaCapitalsPath
+	} from '$lib/public/registry';
 	import { getLanguage, setLanguage } from '$lib/i18n.svelte';
 
 	let {
@@ -15,7 +23,22 @@
 		};
 	} = $props();
 
-	let Quiz = $state<typeof QuizView>();
+	const loaders = {
+		quiz: () => import('$lib/QuizView.svelte'),
+		learn: () => import('$lib/MapView.svelte'),
+		overview: () => import('$lib/OverviewView.svelte'),
+		tour: () => import('$lib/TourView.svelte')
+	};
+	const modeLabels: Record<ActivityMode, string> = {
+		quiz: 'Quiz',
+		learn: 'Learn',
+		overview: 'Overview',
+		tour: 'Tour'
+	};
+	const mode = $derived(browser ? activityMode(page.url.searchParams.get('mode')) : 'quiz');
+	let loaded = $state<{ mode: ActivityMode; View: typeof QuizView }>();
+	let loadError = $state(false);
+	const View = $derived(loaded?.mode === mode ? loaded.View : undefined);
 	const title = 'Learn Asia Capitals';
 	const description = $derived(
 		`Find and name ${data.targets.length} capitals across Asia with an interactive map quiz.`
@@ -23,9 +46,21 @@
 	provideActivityHost({
 		href: (id, mode) => (id === asiaCapitalsId ? activityUrl(asiaCapitalsPath, mode) : '/')
 	});
-	onMount(() => {
+	$effect(() => {
+		const requested = mode;
+		let cancelled = false;
+		loadError = false;
 		if (getLanguage() !== 'en') setLanguage('en');
-		void import('$lib/QuizView.svelte').then((module) => (Quiz = module.default));
+		void loaders[requested]()
+			.then((module) => {
+				if (!cancelled) loaded = { mode: requested, View: module.default };
+			})
+			.catch(() => {
+				if (!cancelled) loadError = true;
+			});
+		return () => {
+			cancelled = true;
+		};
 	});
 </script>
 
@@ -40,9 +75,22 @@
 		<header>
 			<a href="/">Geoclick maps</a>
 			<h1>{title}</h1>
+			<nav aria-label="Map activities">
+				{#each activityModes as activity (activity)}
+					<a
+						href={activityUrl(asiaCapitalsPath, activity)}
+						aria-current={mode === activity ? 'page' : undefined}
+						data-sveltekit-noscroll>{modeLabels[activity]}</a
+					>
+				{/each}
+			</nav>
 		</header>
-		{#if Quiz}
-			<div class="activity"><Quiz mapId={asiaCapitalsId} /></div>
+		{#if View}
+			<div class="activity" data-activity={mode}>
+				{#key mode}<View mapId={asiaCapitalsId} />{/key}
+			</div>
+		{:else if loadError}
+			<p role="alert">Could not load this activity. Reload the page to try again.</p>
 		{/if}
 	</div>
 	<section class="study" aria-labelledby="study-title">
@@ -96,6 +144,19 @@
 	}
 	.first-screen:has(.activity) {
 		height: max(24rem, 100dvh);
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.125rem;
+	}
+	nav a {
+		padding: 0.4rem 0.55rem;
+		border-radius: 0.25rem;
+	}
+	nav a[aria-current] {
+		background: var(--gc-hover, #dce8df);
+		font-weight: 650;
 	}
 	.study {
 		max-width: 62rem;
