@@ -101,6 +101,13 @@ def registered_subdivision_names(target, row):
                 label + suffix if label and name_key(label) == name_key(base) else label
                 for label in names
             )
+    if authority == "poland-regions":
+        return tuple(
+            official if language == "pl" and label
+            and name_key(label.casefold().removeprefix("województwo ")) == name_key(official)
+            else label
+            for language, label in zip(LANGUAGES, names)
+        )
     if authority == "poland":
         qualifier = re.fullmatch(r"(.+)( \([^)]+\))", official)
         qualified_names = []
@@ -192,7 +199,7 @@ def main():
     labels = town_labels()
     subdivisions = subdivision_rows(args.subdivisions)
     registered_subdivisions = {}
-    for name in ("european-subdivision-labels", "polish-county-labels"):
+    for name in ("european-subdivision-labels", "polish-county-labels", "european-regional-labels"):
         path = ROOT / "data/names" / (name + ".json")
         registered_subdivisions.update(json.loads(path.read_text(encoding="utf-8"))["targets"])
     entries = {}

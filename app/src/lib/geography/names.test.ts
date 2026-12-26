@@ -163,6 +163,24 @@ describe('geographic display names', () => {
 		expect(source.id).toBe('powiat-jeleniogorski');
 	});
 
+	it('uses the verified French and Polish region names', () => {
+		const brittany = {
+			id: 'bretagne',
+			name: 'Bretagne',
+			type: 'region',
+			centroid: [-2.912, 48.162]
+		} satisfies Partial<Target>;
+		const mazovia = {
+			id: 'mazowieckie',
+			name: 'Mazowieckie',
+			type: 'province',
+			centroid: [21.1915, 52.2284]
+		} satisfies Partial<Target>;
+		expect(targetNameForLanguage(brittany, 'pl')).toBe('Bretania');
+		expect(targetNameForLanguage(mazovia, 'fr')).toBe('voïvodie de Mazovie');
+		expect(localizedTargetName(mazovia, 'pl')).toEqual({ name: 'Mazowieckie', status: 'same' });
+	});
+
 	it('resolves the Italian town and region labels independently', () => {
 		expect(
 			targetNameForLanguage(

@@ -1,0 +1,428 @@
+{
+	"sources": {
+		"france": {
+			"url": "https://geo.api.gouv.fr/regions?fields=nom,code",
+			"sha256": "9d35c4a69354199ab65e26ed7772802a60af8d78ea65bc978a4cf49eb178301b",
+			"property": "P2585"
+		},
+		"poland": {
+			"url": "https://www.wikidata.org/wiki/Property:P300",
+			"identifier": "ISO 3166-2:PL"
+		}
+	},
+	"targets": {
+		"province:dolnoslaskie:163326,509324": {
+			"authority": "poland-regions",
+			"code": "PL-02",
+			"item": "Q54150",
+			"revision": 2581969727,
+			"names": {
+				"de": "Woiwodschaft Niederschlesien",
+				"it": "voivodato della Bassa Slesia",
+				"es": "Voivodato de Baja Silesia",
+				"fr": "voïvodie de Basse-Silésie",
+				"pt": "Voivodia da Baixa Silésia",
+				"pl": "województwo dolnośląskie"
+			}
+		},
+		"province:kujawsko-pomorskie:185227,529870": {
+			"authority": "poland-regions",
+			"code": "PL-04",
+			"item": "Q54153",
+			"revision": 2581834718,
+			"names": {
+				"de": "Woiwodschaft Kujawien-Pommern",
+				"it": "voivodato della Cuiavia-Pomerania",
+				"es": "Cuyavia y Pomerania",
+				"fr": "voïvodie de Couïavie-Poméranie",
+				"pt": "Voivodia da Cujávia-Pomerânia",
+				"pl": "województwo kujawsko-pomorskie"
+			}
+		},
+		"province:lubelskie:229509,513047": {
+			"authority": "poland-regions",
+			"code": "PL-06",
+			"item": "Q54155",
+			"revision": 2575939278,
+			"names": {
+				"de": "Woiwodschaft Lublin",
+				"it": "voivodato di Lublino",
+				"es": "Voivodato de Lublin",
+				"fr": "voïvodie de Lublin",
+				"pt": "Voivodia de Lublin",
+				"pl": "województwo lubelskie"
+			}
+		},
+		"province:lubuskie:154555,522509": {
+			"authority": "poland-regions",
+			"code": "PL-08",
+			"item": "Q54157",
+			"revision": 2575947444,
+			"names": {
+				"de": "Woiwodschaft Lebus",
+				"it": "voivodato di Lubusz",
+				"es": "Voivodato de Lubusz",
+				"fr": "voïvodie de Lubusz",
+				"pt": "Voivodia da Lubúsquia",
+				"pl": "województwo lubuskie"
+			}
+		},
+		"province:ma-opolskie:203134,498338": {
+			"authority": "poland-regions",
+			"code": "PL-12",
+			"item": "Q54159",
+			"revision": 2575279428,
+			"names": {
+				"de": "Woiwodschaft Kleinpolen",
+				"it": "voivodato della Piccola Polonia",
+				"es": "Voivodato de Pequeña Polonia",
+				"fr": "voïvodie de Petite-Pologne",
+				"pt": "Voivodia da Pequena Polônia",
+				"pl": "województwo małopolskie"
+			}
+		},
+		"province:mazowieckie:211915,522284": {
+			"authority": "poland-regions",
+			"code": "PL-14",
+			"item": "Q54169",
+			"revision": 2575279437,
+			"names": {
+				"de": "Woiwodschaft Masowien",
+				"it": "voivodato della Masovia",
+				"es": "Voivodato de Mazovia",
+				"fr": "voïvodie de Mazovie",
+				"pt": "Voivodia da Mazóvia",
+				"pl": "województwo mazowieckie"
+			}
+		},
+		"province:odzkie:193565,515692": {
+			"authority": "poland-regions",
+			"code": "PL-10",
+			"item": "Q54158",
+			"revision": 2575947430,
+			"names": {
+				"de": "Woiwodschaft Łódź",
+				"it": "voivodato di Łódź",
+				"es": "Voivodato de Łódź",
+				"fr": "voïvodie de Łódź",
+				"pt": "Voivodia de Łódź",
+				"pl": "województwo łódzkie"
+			}
+		},
+		"province:opolskie:177998,505619": {
+			"authority": "poland-regions",
+			"code": "PL-16",
+			"item": "Q54171",
+			"revision": 2575947438,
+			"names": {
+				"de": "Woiwodschaft Opole",
+				"it": "voivodato di Opole",
+				"es": "Voivodato de Opole",
+				"fr": "voïvodie d'Opole",
+				"pt": "Voivodia de Opole",
+				"pl": "województwo opolskie"
+			}
+		},
+		"province:podkarpackie:224374,499377": {
+			"authority": "poland-regions",
+			"code": "PL-18",
+			"item": "Q54175",
+			"revision": 2577791849,
+			"names": {
+				"de": "Woiwodschaft Karpatenvorland",
+				"it": "voivodato della Precarpazia",
+				"es": "Voivodato de Subcarpacia",
+				"fr": "Basses-Carpates",
+				"pt": "Voivodia da Subcarpácia",
+				"pl": "województwo podkarpackie"
+			}
+		},
+		"province:podlaskie:227227,533389": {
+			"authority": "poland-regions",
+			"code": "PL-20",
+			"item": "Q54177",
+			"revision": 2575279478,
+			"names": {
+				"de": "Woiwodschaft Podlachien",
+				"it": "voivodato della Podlachia",
+				"es": "Voivodato de Podlaquia",
+				"fr": "voïvodie de Podlachie",
+				"pt": "Voivodia da Podláquia",
+				"pl": "województwo podlaskie"
+			}
+		},
+		"province:pomorskie:182717,541361": {
+			"authority": "poland-regions",
+			"code": "PL-22",
+			"item": "Q54180",
+			"revision": 2575279508,
+			"names": {
+				"de": "Woiwodschaft Pommern",
+				"it": "voivodato della Pomerania",
+				"es": "Voivodato de Pomerania",
+				"fr": "Poméranie",
+				"pt": "Voivodia da Pomerânia",
+				"pl": "województwo pomorskie"
+			}
+		},
+		"province:slaskie:189877,502132": {
+			"authority": "poland-regions",
+			"code": "PL-24",
+			"item": "Q54181",
+			"revision": 2575279620,
+			"names": {
+				"de": "Woiwodschaft Schlesien",
+				"it": "voivodato della Slesia",
+				"es": "Voivodato de Silesia",
+				"fr": "voïvodie de Silésie",
+				"pt": "Voivodia da Silésia",
+				"pl": "województwo śląskie"
+			}
+		},
+		"province:swietokrzyskie:207974,507322": {
+			"authority": "poland-regions",
+			"code": "PL-26",
+			"item": "Q54183",
+			"revision": 2575279679,
+			"names": {
+				"de": "Woiwodschaft Heiligkreuz",
+				"it": "voivodato della Santacroce",
+				"es": "Voivodato de Santa Cruz",
+				"fr": "voïvodie de Sainte-Croix",
+				"pt": "Voivodia de Santa Cruz",
+				"pl": "województwo świętokrzyskie"
+			}
+		},
+		"province:warminsko-mazurskie:209698,537637": {
+			"authority": "poland-regions",
+			"code": "PL-28",
+			"item": "Q54184",
+			"revision": 2581834773,
+			"names": {
+				"de": "Woiwodschaft Ermland-Masuren",
+				"it": "voivodato della Varmia-Masuria",
+				"es": "Voivodato de Varmia y Masuria",
+				"fr": "voïvodie de Varmie-Mazurie",
+				"pt": "Voivodia da Vármia-Masúria",
+				"pl": "województwo warmińsko-mazurskie"
+			}
+		},
+		"province:wielkopolskie:174357,523270": {
+			"authority": "poland-regions",
+			"code": "PL-30",
+			"item": "Q54187",
+			"revision": 2575965637,
+			"names": {
+				"de": "Woiwodschaft Großpolen",
+				"it": "voivodato della Grande Polonia",
+				"es": "Voivodato de Gran Polonia",
+				"fr": "voïvodie de Grande-Pologne",
+				"pt": "Voivodia da Grande Polônia",
+				"pl": "województwo wielkopolskie"
+			}
+		},
+		"province:zachodniopomorskie:155732,535866": {
+			"authority": "poland-regions",
+			"code": "PL-32",
+			"item": "Q54188",
+			"revision": 2576674682,
+			"names": {
+				"de": "Woiwodschaft Westpommern",
+				"it": "voivodato della Pomerania Occidentale",
+				"es": "Voivodato de Pomerania Occidental",
+				"fr": "Poméranie-Occidentale",
+				"pt": "Voivodia da Pomerânia Ocidental",
+				"pl": "województwo zachodniopomorskie"
+			}
+		},
+		"region:auvergne-rhone-alpes:46097,454564": {
+			"authority": "france-regions",
+			"code": "84",
+			"item": "Q18338206",
+			"revision": 2584283465,
+			"names": {
+				"de": "Auvergne-Rhône-Alpes",
+				"it": "Alvernia-Rodano-Alpi",
+				"es": "Auvernia-Ródano-Alpes",
+				"fr": "Auvergne-Rhône-Alpes",
+				"pt": "Auvérnia-Ródano-Alpes",
+				"pl": "Owernia-Rodan-Alpy"
+			},
+			"multilingual": "Auvergne-Rhône-Alpes"
+		},
+		"region:bourgogne-franche-comte:49918,472918": {
+			"authority": "france-regions",
+			"code": "27",
+			"item": "Q18578267",
+			"revision": 2584876090,
+			"names": {
+				"de": "Bourgogne-Franche-Comté",
+				"it": "Borgogna-Franca Contea",
+				"es": "Borgoña-Franco Condado",
+				"fr": "Bourgogne-Franche-Comté",
+				"pt": "Borgonha-Franco-Condado",
+				"pl": "Burgundia-Franche-Comté"
+			},
+			"multilingual": "Région Bourgogne Franche-Comté"
+		},
+		"region:bretagne:-29120,481620": {
+			"authority": "france-regions",
+			"code": "53",
+			"item": "Q12130",
+			"revision": 2584283402,
+			"names": {
+				"de": "Bretagne",
+				"it": "Bretagna",
+				"es": "Bretaña",
+				"fr": "Bretagne",
+				"pt": "Bretanha",
+				"pl": "Bretania"
+			}
+		},
+		"region:centre-val-de-loire:15896,476452": {
+			"authority": "france-regions",
+			"code": "24",
+			"item": "Q13947",
+			"revision": 2584264499,
+			"names": {
+				"de": "Centre-Val de Loire",
+				"it": "Centro-Valle della Loira",
+				"es": "Centro-Valle de Loira",
+				"fr": "Centre-Val de Loire",
+				"pt": "Centro",
+				"pl": "Region Centralny-Dolina Loary"
+			}
+		},
+		"region:corse:90627,422292": {
+			"authority": "france-regions",
+			"code": "94",
+			"item": "Q14112",
+			"revision": 2584283499,
+			"names": {
+				"de": "Korsika",
+				"it": "Corsica",
+				"es": "Córcega",
+				"fr": "Corse",
+				"pt": "Córsega",
+				"pl": "Korsyka"
+			},
+			"multilingual": "Corse"
+		},
+		"region:grand-est:57891,487856": {
+			"authority": "france-regions",
+			"code": "44",
+			"item": "Q18677983",
+			"revision": 2584283356,
+			"names": {
+				"de": "Grand Est",
+				"it": "Grand Est",
+				"es": "Gran Este",
+				"fr": "Grand Est",
+				"pt": "Grande Leste",
+				"pl": "Grand Est"
+			},
+			"multilingual": "Grand Est"
+		},
+		"region:hauts-de-france:28105,499688": {
+			"authority": "france-regions",
+			"code": "32",
+			"item": "Q18677767",
+			"revision": 2584283329,
+			"names": {
+				"de": "Hauts-de-France",
+				"it": "Alta Francia",
+				"es": "Alta Francia",
+				"fr": "Hauts-de-France",
+				"pt": "Altos da França",
+				"pl": "Hauts-de-France"
+			},
+			"multilingual": "Hauts-de-France"
+		},
+		"region:ile-de-france:24959,486762": {
+			"authority": "france-regions",
+			"code": "11",
+			"item": "Q13917",
+			"revision": 2584264485,
+			"names": {
+				"de": "Île-de-France",
+				"it": "Île-de-France",
+				"es": "Isla de Francia",
+				"fr": "Île-de-France",
+				"pt": "Ilha de França",
+				"pl": "Île-de-France"
+			},
+			"multilingual": "Île-de-France"
+		},
+		"region:normandie:-651,491259": {
+			"authority": "france-regions",
+			"code": "28",
+			"item": "Q18677875",
+			"revision": 2584462686,
+			"names": {
+				"de": "Normandie",
+				"it": "Normandia",
+				"es": "Normandía",
+				"fr": "Normandie",
+				"pt": "Normandia",
+				"pl": "Normandia"
+			}
+		},
+		"region:nouvelle-aquitaine:3992,449651": {
+			"authority": "france-regions",
+			"code": "75",
+			"item": "Q18678082",
+			"revision": 2584283423,
+			"names": {
+				"de": "Nouvelle-Aquitaine",
+				"it": "Nuova Aquitania",
+				"es": "Nueva Aquitania",
+				"fr": "Nouvelle-Aquitaine",
+				"pt": "Nova Aquitânia",
+				"pl": "Nowa Akwitania"
+			}
+		},
+		"region:occitanie:22724,436849": {
+			"authority": "france-regions",
+			"code": "76",
+			"item": "Q18678265",
+			"revision": 2584462696,
+			"names": {
+				"de": "Okzitanien",
+				"it": "Occitania",
+				"es": "Occitania",
+				"fr": "Occitanie",
+				"pt": "Occitânia",
+				"pl": "Oksytania"
+			}
+		},
+		"region:pays-de-la-loire:-8219,474146": {
+			"authority": "france-regions",
+			"code": "52",
+			"item": "Q16994",
+			"revision": 2584283378,
+			"names": {
+				"de": "Pays de la Loire",
+				"it": "Paesi della Loira",
+				"es": "Países del Loira",
+				"fr": "Pays de la Loire",
+				"pt": "País do Loire",
+				"pl": "Kraj Loary"
+			}
+		},
+		"region:provence-alpes-cote-d-azur:59489,441015": {
+			"authority": "france-regions",
+			"code": "93",
+			"item": "Q15104",
+			"revision": 2584283482,
+			"names": {
+				"de": "Provence-Alpes-Côte d’Azur",
+				"it": "Provenza-Alpi-Costa Azzurra",
+				"es": "Provenza-Alpes-Costa Azul",
+				"fr": "Provence-Alpes-Côte d'Azur",
+				"pt": "Provença-Alpes-Costa Azul",
+				"pl": "Prowansja-Alpy-Lazurowe Wybrzeże"
+			},
+			"multilingual": "Provence-Alpes-Côte d'Azur"
+		}
+	}
+}
