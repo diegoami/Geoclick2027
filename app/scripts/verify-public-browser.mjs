@@ -435,7 +435,9 @@ async function verifyProgressAndLegacy(targetCount) {
 				[`/map/${mapId}/overview`, 'overview'],
 				[`/map/${mapId}/tour`, 'tour'],
 				[`/#/map/${mapId}/overview`, 'overview'],
-				[`/Geoclick2027/#/map/${mapId}/tour`, 'tour']
+				[`/Geoclick2027/#/map/${mapId}/tour`, 'tour'],
+				[`/Geoclick2027/map/${mapId}/quiz`, 'quiz'],
+				[`${englishPath}/`, 'quiz']
 			]) {
 				await visit(page, legacy);
 				await page.waitForURL(new URL(baseMapPath(englishPath, mode), origin).href);
