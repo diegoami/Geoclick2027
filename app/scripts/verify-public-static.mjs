@@ -32,6 +32,7 @@ assert.equal(
 );
 const expected = new Set(['/']);
 const titles = new Set();
+const descriptions = new Set();
 const documents = new Map();
 for (const { language, maps } of coverage.locales) {
 	assert.equal(
@@ -77,7 +78,12 @@ function verifyHead(html, path, language, variants) {
 	const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
 	assert(title && !titles.has(title), 'Missing or duplicate title: ' + path);
 	titles.add(title);
-	assert(/<meta name="description" content="[^"]+"/.test(html), 'Missing description: ' + path);
+	const description = /<meta name="description" content="([^"]+)"/.exec(html)?.[1];
+	assert(
+		description && !descriptions.has(description),
+		'Missing or duplicate description: ' + path
+	);
+	descriptions.add(description);
 
 	// Prerendered HTML contains the same ordinary anchors the browser hydrates.
 	for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
