@@ -97,6 +97,43 @@ describe('geographic display names', () => {
 		expect(localizedTargetName({ ...witten, centroid: [7, 51] }, 'fr').status).toBe('unverified');
 	});
 
+	it('keeps German cities distinct from their surrounding districts', () => {
+		const city = {
+			id: 'leipzig',
+			name: 'Leipzig',
+			type: 'county',
+			centroid: [12.3876, 51.3345]
+		} satisfies Partial<Target>;
+		const district = {
+			id: 'landkreis-leipzig',
+			name: 'Landkreis Leipzig',
+			type: 'county',
+			centroid: [12.5416, 51.2248]
+		} satisfies Partial<Target>;
+		expect(targetNameForLanguage(city, 'fr')).toBe('Leipzig');
+		expect(targetNameForLanguage(district, 'fr')).toBe('Arrondissement de Leipzig');
+	});
+
+	it('preserves the official municipality qualifiers for the two Dutch Bergens', () => {
+		const limburg = {
+			id: 'bergen-l',
+			name: 'Bergen (L.)',
+			type: 'region',
+			centroid: [6.095, 51.5897]
+		} satisfies Partial<Target>;
+		const northHolland = {
+			id: 'bergen-nh',
+			name: 'Bergen (NH.)',
+			type: 'region',
+			centroid: [4.6679, 52.6669]
+		} satisfies Partial<Target>;
+		expect(localizedTargetName(limburg, 'pl')).toEqual({ name: 'Bergen (L.)', status: 'same' });
+		expect(localizedTargetName(northHolland, 'pl')).toEqual({
+			name: 'Bergen (NH.)',
+			status: 'same'
+		});
+	});
+
 	it('resolves the Italian town and region labels independently', () => {
 		expect(
 			targetNameForLanguage(

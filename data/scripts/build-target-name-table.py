@@ -9,6 +9,7 @@ names the exact map inputs and their committed packages are left untouched.
 import argparse
 from collections import defaultdict
 import json
+import re
 from pathlib import Path
 import unicodedata
 
@@ -73,10 +74,34 @@ def town_labels():
     return labels
 
 
-def published_town_names(target, town_ids, labels):
-    row = labels.get(matching_town_id(target, town_ids), {})
+def snapshot_names(row):
     explicit = row.get("names", {})
     return tuple(explicit.get(language, row.get("multilingual")) for language in LANGUAGES)
+
+
+DISTRICT_PREFIXES = ("Landkreis ", "Circondario di ", "Distrito de ",
+                     "Arrondissement de ", "Distrito de ", "Powiat ")
+
+
+def registered_subdivision_names(target, row):
+    names = snapshot_names(row)
+    official = target["name"]
+    authority = row.get("authority")
+    if authority == "germany" and official.startswith("Landkreis "):
+        base = official.removeprefix("Landkreis ")
+        return tuple(
+            prefix + label if label and name_key(label) == name_key(base) else label
+            for prefix, label in zip(DISTRICT_PREFIXES, names)
+        )
+    if authority == "netherlands":
+        qualifier = re.fullmatch(r"(.+)( \([^)]+\))", official)
+        if qualifier:
+            base, suffix = qualifier.groups()
+            return tuple(
+                label + suffix if label and name_key(label) == name_key(base) else label
+                for label in names
+            )
+    return names
 
 
 def subdivision_rows(source):
@@ -94,19 +119,20 @@ def subdivision_rows(source):
     return index
 
 
-def name_match(target, cities, town_ids, labels, subdivisions):
+def name_match(target, cities, town_ids, labels, subdivisions, registered_subdivisions):
     if target["name"] in CURRENT_NAMES:
         return [target["name"]] * len(LANGUAGES)
     key = name_key(target["name"])
     x, y = target["centroid"]
     if target["type"] == CITIES:
-        authored = published_town_names(target, town_ids, labels)
+        authored = snapshot_names(labels.get(matching_town_id(target, town_ids), {}))
         candidates = [
             tuple(names)
             for px, py, names in cities.get(key, [])
             if (px - x) ** 2 + (py - y) ** 2 <= 0.02**2
         ]
     else:
+        authored = registered_subdivision_names(target, registered_subdivisions.get(target_key(target), {}))
         candidates = [
             tuple(names)
             for west, south, east, north, names in subdivisions.get(key, [])
@@ -114,7 +140,7 @@ def name_match(target, cities, town_ids, labels, subdivisions):
         ]
     matches = set(candidates)
     primary = matches.pop() if len(matches) == 1 else None
-    if target["type"] == CITIES and any(authored):
+    if any(authored):
         return [label or backup for label, backup in zip(authored, primary or (None,) * len(LANGUAGES))]
     return list(primary) if primary else None
 
@@ -154,6 +180,9 @@ def main():
     town_ids = town_identity_index((*EUROPEAN_SOURCES, "italy"))
     labels = town_labels()
     subdivisions = subdivision_rows(args.subdivisions)
+    registered_subdivisions = json.loads(
+        (ROOT / "data/names/european-subdivision-labels.json").read_text(encoding="utf-8")
+    )["targets"]
     entries = {}
     counts = defaultdict(int)
     matched = defaultdict(int)
@@ -165,7 +194,7 @@ def main():
             if kind in IGNORED_TYPES:
                 continue
             counts[kind] += 1
-            names = name_match(target, cities, town_ids, labels, subdivisions)
+            names = name_match(target, cities, town_ids, labels, subdivisions, registered_subdivisions)
             if names is not None:
                 key = target_key(target)
                 names = [True if name == target["name"] else name for name in names]
