@@ -1273,7 +1273,7 @@
 
 <div class="quiz-view" data-map-fit-root>
 	{#if error}
-		<p class="error">{error}</p>
+		<p class="error">{t('map.loadFailed')}</p>
 	{:else}
 		<MapNav {mapId} mapName={mapDisplayName(mapId) ?? mapDef?.name} active="quiz">
 			{#snippet controls()}
@@ -1367,6 +1367,7 @@
 			{/if}
 		{/if}
 	{/snippet}
+
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 	<ChartMapShell>

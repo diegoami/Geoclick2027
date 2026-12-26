@@ -1,0 +1,497 @@
+{
+	"mapPart.center": {
+		"en": "center",
+		"de": "mitte",
+		"it": "centro",
+		"es": "centro",
+		"fr": "centre",
+		"pt": "centro",
+		"pl": "centrum"
+	},
+	"mapPart.east": {
+		"en": "east",
+		"de": "osten",
+		"it": "est",
+		"es": "este",
+		"fr": "est",
+		"pt": "leste",
+		"pl": "wschod"
+	},
+	"mapPart.north": {
+		"en": "north",
+		"de": "norden",
+		"it": "nord",
+		"es": "norte",
+		"fr": "nord",
+		"pt": "norte",
+		"pl": "polnoc"
+	},
+	"mapPart.south": {
+		"en": "south",
+		"de": "sueden",
+		"it": "sud",
+		"es": "sur",
+		"fr": "sud",
+		"pt": "sul",
+		"pl": "poludnie"
+	},
+	"mapPart.southEast": {
+		"en": "south-east",
+		"de": "suedosten",
+		"it": "sud-est",
+		"es": "sureste",
+		"fr": "sud-est",
+		"pt": "sudeste",
+		"pl": "poludniowy-wschod"
+	},
+	"mapPart.southWest": {
+		"en": "south-west",
+		"de": "suedwesten",
+		"it": "sud-ovest",
+		"es": "suroeste",
+		"fr": "sud-ouest",
+		"pt": "sudoeste",
+		"pl": "poludniowy-zachod"
+	},
+	"mapPart.west": {
+		"en": "west",
+		"de": "westen",
+		"it": "ovest",
+		"es": "oeste",
+		"fr": "ouest",
+		"pt": "oeste",
+		"pl": "zachod"
+	},
+	"mapType.boliviaDepartments": {
+		"en": "departments",
+		"de": "departamentos",
+		"it": "dipartimenti",
+		"es": "departamentos",
+		"fr": "departements",
+		"pt": "departamentos",
+		"pl": "departamenty"
+	},
+	"mapType.cantons": {
+		"en": "cantons",
+		"de": "kantone",
+		"it": "cantoni",
+		"es": "cantones",
+		"fr": "cantons",
+		"pt": "cantoes",
+		"pl": "kantony"
+	},
+	"mapType.capitals": {
+		"en": "capitals",
+		"de": "hauptstaedte",
+		"it": "capitali",
+		"es": "capitales",
+		"fr": "capitales",
+		"pt": "capitais",
+		"pl": "stolice"
+	},
+	"mapType.cities": {
+		"en": "cities",
+		"de": "staedte",
+		"it": "citta",
+		"es": "ciudades",
+		"fr": "villes",
+		"pt": "cidades",
+		"pl": "miasta"
+	},
+	"mapType.citiesAndesNorth": {
+		"en": "cities-andes-north",
+		"de": "staedte-anden-und-norden",
+		"it": "citta-ande-e-nord",
+		"es": "ciudades-de-los-andes-y-del-norte",
+		"fr": "villes-des-andes-et-du-nord",
+		"pt": "cidades-dos-andes-e-do-norte",
+		"pl": "miasta-andow-i-polnocy"
+	},
+	"mapType.citiesAustraliaNewZealand": {
+		"en": "cities-australia-new-zealand",
+		"de": "staedte-australien-und-neuseeland",
+		"it": "citta-australia-e-nuova-zelanda",
+		"es": "ciudades-de-australia-y-nueva-zelanda",
+		"fr": "villes-daustralie-et-de-nouvelle-zelande",
+		"pt": "cidades-da-australia-e-da-nova-zelandia",
+		"pl": "miasta-australii-i-nowej-zelandii"
+	},
+	"mapType.citiesBrazilSouthernCone": {
+		"en": "cities-brazil-southern-cone",
+		"de": "staedte-brasilien-und-suedkegel",
+		"it": "citta-brasile-e-cono-sud",
+		"es": "ciudades-de-brasil-y-el-cono-sur",
+		"fr": "villes-du-bresil-et-du-cone-sud",
+		"pt": "cidades-do-brasil-e-do-cone-sul",
+		"pl": "miasta-brazylii-i-poludniowego-stozka"
+	},
+	"mapType.citiesCanadaUsa": {
+		"en": "cities-canada-usa",
+		"de": "staedte-kanada-und-usa",
+		"it": "citta-canada-e-usa",
+		"es": "ciudades-de-canada-y-estados-unidos",
+		"fr": "villes-du-canada-et-des-etats-unis",
+		"pt": "cidades-do-canada-e-dos-estados-unidos",
+		"pl": "miasta-kanady-i-usa"
+	},
+	"mapType.citiesCenter": {
+		"en": "cities-center",
+		"de": "staedte-mitte",
+		"it": "citta-centro",
+		"es": "ciudades-del-centro",
+		"fr": "villes-du-centre",
+		"pt": "cidades-do-centro",
+		"pl": "miasta-w-centrum"
+	},
+	"mapType.citiesCentral": {
+		"en": "cities-central",
+		"de": "staedte-mitte",
+		"it": "citta-centro",
+		"es": "ciudades-del-centro",
+		"fr": "villes-du-centre",
+		"pt": "cidades-do-centro",
+		"pl": "miasta-w-centrum"
+	},
+	"mapType.citiesCentralEastSouth": {
+		"en": "cities-central-east-south",
+		"de": "staedte-zentral-ost-und-suedafrika",
+		"it": "citta-centro-est-e-sud",
+		"es": "ciudades-del-centro-este-y-sur",
+		"fr": "villes-du-centre-de-lest-et-du-sud",
+		"pt": "cidades-do-centro-do-leste-e-do-sul",
+		"pl": "miasta-w-centrum-na-wschodzie-i-poludniu"
+	},
+	"mapType.citiesEast": {
+		"en": "cities-east",
+		"de": "staedte-osten",
+		"it": "citta-est",
+		"es": "ciudades-del-este",
+		"fr": "villes-de-lest",
+		"pt": "cidades-do-leste",
+		"pl": "miasta-na-wschodzie"
+	},
+	"mapType.citiesMexicoCentralCaribbean": {
+		"en": "cities-mexico-central-america-caribbean",
+		"de": "staedte-mexiko-mittelamerika-und-karibik",
+		"it": "citta-messico-america-centrale-e-caraibi",
+		"es": "ciudades-de-mexico-centroamerica-y-el-caribe",
+		"fr": "villes-du-mexique-damerique-centrale-et-des-caraibes",
+		"pt": "cidades-do-mexico-da-america-central-e-do-caribe",
+		"pl": "miasta-meksyku-ameryki-srodkowej-i-karaibow"
+	},
+	"mapType.citiesNorth": {
+		"en": "cities-north",
+		"de": "staedte-norden",
+		"it": "citta-nord",
+		"es": "ciudades-del-norte",
+		"fr": "villes-du-nord",
+		"pt": "cidades-do-norte",
+		"pl": "miasta-na-polnocy"
+	},
+	"mapType.citiesNorthWest": {
+		"en": "cities-north-west",
+		"de": "staedte-nord-und-westafrika",
+		"it": "citta-nord-e-ovest",
+		"es": "ciudades-del-norte-y-del-oeste",
+		"fr": "villes-du-nord-et-de-louest",
+		"pt": "cidades-do-norte-e-do-oeste",
+		"pl": "miasta-na-polnocy-i-zachodzie"
+	},
+	"mapType.citiesPacificIslands": {
+		"en": "cities-pacific-islands",
+		"de": "staedte-pazifikinseln",
+		"it": "citta-isole-del-pacifico",
+		"es": "ciudades-de-las-islas-del-pacifico",
+		"fr": "villes-des-iles-du-pacifique",
+		"pt": "cidades-das-ilhas-do-pacifico",
+		"pl": "miasta-na-wyspach-pacyfiku"
+	},
+	"mapType.citiesSouth": {
+		"en": "cities-south",
+		"de": "staedte-sueden",
+		"it": "citta-sud",
+		"es": "ciudades-del-sur",
+		"fr": "villes-du-sud",
+		"pt": "cidades-do-sul",
+		"pl": "miasta-na-poludniu"
+	},
+	"mapType.citiesSouthEastSoutheast": {
+		"en": "cities-south-east-southeast",
+		"de": "staedte-sued-ost-und-suedostasien",
+		"it": "citta-sud-est-e-sud-est",
+		"es": "ciudades-del-sur-este-y-sureste",
+		"fr": "villes-du-sud-de-lest-et-du-sud-est",
+		"pt": "cidades-do-sul-do-leste-e-do-sudeste",
+		"pl": "miasta-na-poludniu-wschodzie-i-poludniowym-wschodzie"
+	},
+	"mapType.citiesWest": {
+		"en": "cities-west",
+		"de": "staedte-westen",
+		"it": "citta-ovest",
+		"es": "ciudades-del-oeste",
+		"fr": "villes-de-louest",
+		"pt": "cidades-do-oeste",
+		"pl": "miasta-na-zachodzie"
+	},
+	"mapType.citiesWestCentral": {
+		"en": "cities-west-central",
+		"de": "staedte-west-und-zentralasien",
+		"it": "citta-ovest-e-centro",
+		"es": "ciudades-del-oeste-y-del-centro",
+		"fr": "villes-de-louest-et-du-centre",
+		"pt": "cidades-do-oeste-e-do-centro",
+		"pl": "miasta-na-zachodzie-i-w-centrum"
+	},
+	"mapType.counties": {
+		"en": "counties",
+		"de": "grafschaften",
+		"it": "contee",
+		"es": "condados",
+		"fr": "comtes",
+		"pt": "condados",
+		"pl": "hrabstwa"
+	},
+	"mapType.countiesAndCities": {
+		"en": "counties-and-cities",
+		"de": "landkreise-und-staedte",
+		"it": "contee-e-citta",
+		"es": "condados-y-ciudades",
+		"fr": "comtes-et-villes",
+		"pt": "condados-e-cidades",
+		"pl": "hrabstwa-i-miasta"
+	},
+	"mapType.countries": {
+		"en": "countries",
+		"de": "laender",
+		"it": "paesi",
+		"es": "paises",
+		"fr": "pays",
+		"pt": "paises",
+		"pl": "kraje"
+	},
+	"mapType.croatianCounties": {
+		"en": "counties",
+		"de": "gespanschaften",
+		"it": "regioni",
+		"es": "condados",
+		"fr": "comitats",
+		"pt": "condados",
+		"pl": "zupanie"
+	},
+	"mapType.departments": {
+		"en": "departments",
+		"de": "departements",
+		"it": "dipartimenti",
+		"es": "departamentos",
+		"fr": "departements",
+		"pt": "departamentos",
+		"pl": "departamenty"
+	},
+	"mapType.districts": {
+		"en": "districts",
+		"de": "bezirke",
+		"it": "distretti",
+		"es": "distritos",
+		"fr": "districts",
+		"pt": "distritos",
+		"pl": "dystrykty"
+	},
+	"mapType.divisions": {
+		"en": "divisions",
+		"de": "divisionen",
+		"it": "divisioni",
+		"es": "divisiones",
+		"fr": "divisions",
+		"pt": "divisoes",
+		"pl": "jednostki-administracyjne"
+	},
+	"mapType.emirates": {
+		"en": "emirates",
+		"de": "emirate",
+		"it": "emirati",
+		"es": "emiratos",
+		"fr": "emirats",
+		"pt": "emirados",
+		"pl": "emiraty"
+	},
+	"mapType.estonianCounties": {
+		"en": "counties",
+		"de": "landkreise",
+		"it": "contee",
+		"es": "condados",
+		"fr": "comtes",
+		"pt": "condados",
+		"pl": "prowincje"
+	},
+	"mapType.germanDistricts": {
+		"en": "districts",
+		"de": "kreise",
+		"it": "circondari",
+		"es": "distritos",
+		"fr": "arrondissements",
+		"pt": "distritos",
+		"pl": "powiaty"
+	},
+	"mapType.governorates": {
+		"en": "governorates",
+		"de": "gouvernements",
+		"it": "governatorati",
+		"es": "gobernaciones",
+		"fr": "gouvernorats",
+		"pt": "governadorias",
+		"pl": "gubernatorstwa"
+	},
+	"mapType.hungarianCounties": {
+		"en": "counties",
+		"de": "komitate",
+		"it": "comitati",
+		"es": "condados",
+		"fr": "comitats",
+		"pt": "condados",
+		"pl": "komitaty"
+	},
+	"mapType.lithuanianCounties": {
+		"en": "counties",
+		"de": "bezirke",
+		"it": "contee",
+		"es": "condados",
+		"fr": "comtes",
+		"pt": "condados",
+		"pl": "okregi"
+	},
+	"mapType.municipalities": {
+		"en": "municipalities",
+		"de": "gemeinden",
+		"it": "comuni",
+		"es": "municipios",
+		"fr": "communes",
+		"pt": "municipios",
+		"pl": "gminy"
+	},
+	"mapType.planningAreas": {
+		"en": "planning-areas",
+		"de": "planungsgebiete",
+		"it": "aree-di-pianificazione",
+		"es": "zonas-de-planificacion",
+		"fr": "zones-de-planification",
+		"pt": "areas-de-planejamento",
+		"pl": "obszary-planistyczne"
+	},
+	"mapType.polishCounties": {
+		"en": "counties",
+		"de": "kreise",
+		"it": "distretti",
+		"es": "distritos",
+		"fr": "districts",
+		"pt": "distritos",
+		"pl": "powiaty"
+	},
+	"mapType.prefectures": {
+		"en": "prefectures",
+		"de": "praefekturen",
+		"it": "prefetture",
+		"es": "prefecturas",
+		"fr": "prefectures",
+		"pt": "prefeituras",
+		"pl": "prefektury"
+	},
+	"mapType.provinces": {
+		"en": "provinces",
+		"de": "provinzen",
+		"it": "province",
+		"es": "provincias",
+		"fr": "provinces",
+		"pt": "provincias",
+		"pl": "prowincje"
+	},
+	"mapType.provincesCenter": {
+		"en": "provinces-center",
+		"de": "provinzen-mitte",
+		"it": "province-centro",
+		"es": "provincias-del-centro",
+		"fr": "provinces-du-centre",
+		"pt": "provincias-do-centro",
+		"pl": "prowincje-srodkowe"
+	},
+	"mapType.provincesNorth": {
+		"en": "provinces-north",
+		"de": "provinzen-norden",
+		"it": "province-nord",
+		"es": "provincias-del-norte",
+		"fr": "provinces-du-nord",
+		"pt": "provincias-do-norte",
+		"pl": "prowincje-polnocne"
+	},
+	"mapType.provincesSouth": {
+		"en": "provinces-south",
+		"de": "provinzen-sueden",
+		"it": "province-sud",
+		"es": "provincias-del-sur",
+		"fr": "provinces-du-sud",
+		"pt": "provincias-do-sul",
+		"pl": "prowincje-poludniowe"
+	},
+	"mapType.regions": {
+		"en": "regions",
+		"de": "regionen",
+		"it": "regioni",
+		"es": "regiones",
+		"fr": "regions",
+		"pt": "regioes",
+		"pl": "regiony"
+	},
+	"mapType.rivers": {
+		"en": "rivers",
+		"de": "fluesse",
+		"it": "fiumi",
+		"es": "rios",
+		"fr": "cours-deau",
+		"pt": "rios",
+		"pl": "rzeki"
+	},
+	"mapType.romanianCounties": {
+		"en": "counties",
+		"de": "kreise",
+		"it": "distretti",
+		"es": "distritos",
+		"fr": "judete",
+		"pt": "distritos",
+		"pl": "okregi"
+	},
+	"mapType.states": {
+		"en": "states",
+		"de": "staaten",
+		"it": "stati",
+		"es": "estados",
+		"fr": "etats",
+		"pt": "estados",
+		"pl": "stany"
+	},
+	"mapType.towns": {
+		"en": "towns",
+		"de": "staedte",
+		"it": "citta",
+		"es": "localidades",
+		"fr": "localites",
+		"pt": "localidades",
+		"pl": "miejscowosci"
+	},
+	"mapType.towns50k": {
+		"en": "towns-50k",
+		"de": "staedte-50k",
+		"it": "citta-50k",
+		"es": "localidades-de-50-000-habitantes-o-mas",
+		"fr": "localites-de-50-000-habitants-ou-plus",
+		"pt": "localidades-com-50-mil-habitantes-ou-mais",
+		"pl": "miejscowosci-od-50-tys-mieszkancow"
+	},
+	"mapType.wilayas": {
+		"en": "wilayas",
+		"de": "wilayas",
+		"it": "wilaya",
+		"es": "vilayas",
+		"fr": "wilayas",
+		"pt": "vilaias",
+		"pl": "wilajety"
+	}
+}

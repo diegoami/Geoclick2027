@@ -233,7 +233,7 @@
 				className: 'geoclick-solved-popup'
 			})
 				.setLngLat(country.centroid)
-				.setText(targetName(country, language))
+				.setText(targetName({ ...country, type: 'country' }, language))
 				.addTo(map);
 			countryLabelElements[country.id] = popup.getElement();
 			const [w, s, e, n] = country.bbox;
@@ -289,7 +289,7 @@
 		note = own
 			? undefined
 			: t('picker.noMaps', {
-					country: targetName(country),
+					country: targetName({ ...country, type: 'country' }),
 					continent: continentName(country.continent)
 				});
 		await tick();

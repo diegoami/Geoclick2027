@@ -10,7 +10,7 @@
 	import { terrainShown } from './mapPrefs.svelte';
 	import { mapFitPadding } from './mapFit';
 	import MapNav from './MapNav.svelte';
-	import { getLanguage } from './i18n.svelte';
+	import { getLanguage, t } from './i18n.svelte';
 	import { targetName } from './targetName';
 	import { mapDisplayName } from './mapCatalog';
 	import { fetchTour, type Tour } from './tour';
@@ -289,7 +289,7 @@
 
 <div class="tour-view" data-map-fit-root>
 	{#if error}
-		<p class="error">{error}</p>
+		<p class="error">{t('map.loadFailed')}</p>
 	{:else}
 		<MapNav {mapId} mapName={mapDisplayName(mapId) ?? mapDef?.name} active="tour" />
 

@@ -14,6 +14,7 @@ afterEach(() => {
 });
 describe('the localized offline manual', () => {
 	it('starts the tutorial from the manual', async () => {
+		setLanguage('en');
 		tutorialRouteChanged('/manual');
 		vi.stubGlobal(
 			'fetch',

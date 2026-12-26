@@ -5,11 +5,16 @@
 	import PageBar from '$lib/PageBar.svelte';
 	import { dispatch } from '$lib/tutorial.svelte';
 
+	let manualLanguage = $derived.by(() => {
+		const language = getLanguage();
+		return language === 'de' || language === 'it' ? language : 'en';
+	});
+
 	let html = $state('');
 	let failed = $state(false);
 
 	$effect(() => {
-		const language = getLanguage();
+		const language = manualLanguage;
 		const controller = new AbortController();
 		html = '';
 		failed = false;
@@ -47,7 +52,7 @@
 	{#if failed}
 		<p class="note">{t('manual.loadFailed')}</p>
 	{:else}
-		<article class="manual" lang={getLanguage()}>
+		<article class="manual" lang={manualLanguage}>
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- our own manual, rendered at build time -->
 			{@html html}
 		</article>

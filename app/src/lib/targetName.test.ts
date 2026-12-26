@@ -7,6 +7,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { DEFAULT_MAPS_DIR, listMapIds } from '../../../data/scripts/build-map-index';
 import { countryNames, otherNames, townNames } from '../../../data/scripts/multiCountry';
 import { setLanguage } from './i18n.svelte';
+import { SUPPORTED_LANGUAGES } from './i18n/languages';
+import { targetNameForLanguage } from './geography/names';
 import { CONTINENT_IDS as CONTINENTS, isContinentGroup } from './catalogSections';
 import { mapGroups } from './mapCatalog';
 import type { MapDefinition } from './mapDefinition';
@@ -98,6 +100,28 @@ describe('the names the maps carry', () => {
 			const shown = targets.map((t) => targetName(t, language));
 			expect(new Set(shown).size, language).toBe(shown.length);
 		}
+	});
+
+	it('adds no duplicate display names across the shipped maps and languages', () => {
+		const conflicts: string[] = [];
+		const normalize = (label: string) => label.trim().normalize('NFC').toLowerCase();
+		for (const id of mapIds) {
+			const { targets } = readMap(id);
+			for (const language of SUPPORTED_LANGUAGES) {
+				const labels = new Map<string, Set<string>>();
+				for (const target of targets) {
+					const label = normalize(targetNameForLanguage(target, language));
+					const authored = normalize(target.names?.[language] ?? target.name);
+					const originals = labels.get(label) ?? new Set<string>();
+					originals.add(authored);
+					labels.set(label, originals);
+				}
+				for (const [label, originals] of labels) {
+					if (originals.size > 1) conflicts.push(`${id} (${language}): ${label}`);
+				}
+			}
+		}
+		expect(conflicts).toEqual([]);
 	});
 
 	it('every country has its Italian and German names', () => {

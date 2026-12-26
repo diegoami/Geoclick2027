@@ -1188,6 +1188,17 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
 
 ## Hosting & infra
 
+### One search document per playable map and language (1.15, #443)
+
+The public build prerenders useful map content and links without needing
+MapLibre at build time. It uses browser code to mount the same activities the
+standalone builds use and locate the initial activity from a query parameter.
+The locale is explicit throughout prerendering and takes precedence over a
+browser preference on public routes. Dedicated slug data gives URL stability
+when educational copy changes. Legacy paths are generated as redirect
+documents, with portable fragments resolved in the browser. Shared progress
+depends on the site's origin and the existing map and target IDs.
+
 - **Netlify, not Cloudflare Pages.** Cloudflare was tried first and
   abandoned after several distinct platform-specific failures (Workers-
   vs-Pages confusion, `_redirects` ordering differences, and — the actual
@@ -1404,21 +1415,12 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
 
 ## Internationalization (i18n)
 
-- **Hand-rolled dictionary + `t()`/`tPlural()` helper (`app/src/lib/
-  i18n.svelte.ts`), not a library (`sveltekit-i18n`, `typesafe-i18n`,
-  inlang/Paraglide).** Requested directly by the user (2026-09-12),
-  alongside map-list reorganization and optional SSO. Scoped to the app's
-  own UI chrome only — nav labels, home page text, quiz/tour status and
-  button copy — around 35 distinct strings across five components. That's
-  well under the scale where a library's build-step/plugin machinery,
-  message-extraction tooling, or generated-types pipeline pays for
-  itself; AGENTS.md's own guidance ("three similar lines is better than a
-  premature abstraction") points the same direction. A plain
-  `Record<TranslationKey, string>` per language, with `TranslationKey` a
-  union type (not `Record<string,string>`) so TypeScript itself catches a
-  missing translation as a compile error, gets the one property worth
-  having from a real i18n library — completeness checking — without any
-  of the tooling overhead.
+- **Use typed, hand-authored dictionaries for interface copy.** A dictionary
+  per locale under `app/src/lib/i18n/` keeps translation changes independent.
+  The shared `TranslationKey` union checks keys at compile time. Unit tests
+  also validate the placeholders in every dictionary against English.
+  Static documents use explicit-language helpers from `i18n/messages.ts`
+  so rendering one page never changes the locale used by another.
 - **State lives in a module-scope Svelte 5 rune (`.svelte.ts`), not a
   classic `writable` store.** `$state` at module scope is the documented
   Svelte 5 pattern for state shared across components; every call site
@@ -1439,15 +1441,10 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   Routing those through the UI dictionary would conflict with decisions
   already made per-country for reasons that have nothing to do with the
   viewer's own display language.
-- **Pluralization is a hand-picked `.one`/`.other` key pair per counted
-  string (`tPlural()`), not a CLDR plural-rules library.** English,
-  German, and Italian all only distinguish singular (count === 1) from
-  everything else for the specific counts this app displays (mistakes,
-  days until next review) - matches how these strings were already
-  worded before i18n existed (`mistake`/`mistakes`, `day`/`days`).
-  Good enough for three languages and a handful of counted strings; would
-  need revisiting (a real plural-rules table) if a language with richer
-  plural categories (e.g. Polish, Russian) were ever added.
+- **Use `Intl.PluralRules` for counted messages.** Retain `.one` and
+  `.other` forms and require Polish `.few` and `.many` forms for each
+  counted message. Format numbers with the document or player locale.
+  Brazilian Portuguese uses the `pt` application code and `pt-BR` locale.
 - **~~Three small text pills (EN/DE/IT)~~ one pill that opens a list.**
   *Corrected 2026-09-19 (FT-43).* Three pills matched the muted small-pill
   language from GUI/UX round 1, which is why they were chosen — but they

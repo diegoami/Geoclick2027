@@ -3,8 +3,20 @@
 // factGeometry.ts and mapBuildUtils.ts are - build-facts.ts itself needs
 // ogr2ogr, these parts do not.
 
-/** The languages the authored name-facts can be written in. */
-export type Language = 'en' | 'it' | 'de';
+import type { Language } from '../../app/src/lib/i18n/languages.js';
+
+export type { Language };
+
+// Preserve the order used in authored files while accepting the new locales.
+export const AUTHORED_LANGUAGES = [
+	'en',
+	'it',
+	'de',
+	'es',
+	'fr',
+	'pt',
+	'pl'
+] as const satisfies readonly Language[];
 
 /**
  * A place's name-facts per language. Only the languages a place actually has
@@ -24,7 +36,6 @@ export interface AuthoredHooks {
 	city?: LangHooks;
 }
 
-const LANGUAGES: Language[] = ['en', 'it', 'de'];
 const KINDS = ['any', 'region', 'city'] as const;
 
 function isSentences(value: unknown): value is string[] {
@@ -35,10 +46,10 @@ function isSentences(value: unknown): value is string[] {
 	);
 }
 
-/** The en/it/de keys of an object, normalised; undefined if none. */
+/** The language keys of an object, normalised; undefined if none. */
 function pickLanguages(record: Record<string, unknown>): LangHooks | undefined {
 	const hooks: LangHooks = {};
-	for (const language of LANGUAGES) {
+	for (const language of AUTHORED_LANGUAGES) {
 		const sentences = record[language];
 		if (isSentences(sentences)) hooks[language] = sentences;
 	}
@@ -69,7 +80,7 @@ export function parseAuthoredHooks(value: unknown): AuthoredHooks | undefined {
 	if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
 	const record = value as Record<string, unknown>;
 	const kinds = KINDS.filter((kind) => record[kind] !== undefined);
-	const languages = LANGUAGES.filter((language) => record[language] !== undefined);
+	const languages = AUTHORED_LANGUAGES.filter((language) => record[language] !== undefined);
 	if (kinds.length > 0 && languages.length > 0) {
 		throw new Error(
 			`an authored value cannot mix a language key (${languages.join(', ')}) with a kind key ` +

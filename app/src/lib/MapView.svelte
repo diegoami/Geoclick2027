@@ -317,7 +317,7 @@
 
 <div class="map-view" data-map-fit-root>
 	{#if error}
-		<p class="error">{error}</p>
+		<p class="error">{t('map.loadFailed')}</p>
 	{:else}
 		<MapNav {mapId} mapName={mapDisplayName(mapId) ?? mapDef?.name} active="explore" />
 	{/if}

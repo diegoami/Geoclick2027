@@ -15,6 +15,12 @@ describe('parseAuthoredHooks', () => {
 		});
 	});
 
+	it('retains authored Spanish, French, Brazilian Portuguese and Polish', () => {
+		const hooks = { en: ['a'], es: ['b'], fr: ['c'], pt: ['d'], pl: ['e'] };
+		expect(parseAuthoredHooks(hooks)).toEqual({ any: hooks });
+		expect(() => parseAuthoredHooks({ pl: ['a'], city: ['b'] })).toThrow(/cannot mix/);
+	});
+
 	it('reads the per-kind form', () => {
 		expect(parseAuthoredHooks({ region: ['r'], city: ['c'] })).toEqual({
 			region: { en: ['r'] },

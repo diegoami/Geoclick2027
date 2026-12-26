@@ -1,3 +1,4 @@
+import type { Language } from './i18n/languages';
 import type { MultiLineString } from 'geojson';
 import { wrappedPointBounds } from '@geoclick/quiz-engine';
 
@@ -7,7 +8,16 @@ import { wrappedPointBounds } from '@geoclick/quiz-engine';
 // other value here (confirmed nothing in app/ branches on TargetType).
 // 'country' for the maps of a continent (#39), the same kind of metadata.
 export type TargetType =
-	'region' | 'division' | 'wilaya' | 'state' | 'province' | 'city' | 'county' | 'country' | 'river';
+	| 'region'
+	| 'division'
+	| 'wilaya'
+	| 'state'
+	| 'province'
+	| 'city'
+	| 'county'
+	| 'country'
+	| 'district'
+	| 'river';
 
 export interface Target {
 	id: string;
@@ -22,7 +32,7 @@ export interface Target {
 	// The name in the other languages, where it differs (#71): a country on
 	// a Countries map, a town on a map of several countries. `name` stays
 	// the key the tiles are joined on; read the shown name with targetName().
-	names?: Partial<Record<'en' | 'it' | 'de', string>>;
+	names?: Partial<Record<Language, string>>;
 	centroid: [number, number];
 	// For a point target (type: 'city'), degenerate - the centroid repeated
 	// as both corners - rather than a separate nullable field, since a

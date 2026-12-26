@@ -1,6 +1,6 @@
 <script lang="ts">
 	import AccountSyncStatus from './AccountSyncStatus.svelte';
-	import AppearanceButton from './AppearanceButton.svelte';
+	import MapActivityTools from './MapActivityTools.svelte';
 	// Shared top nav bar for every map-scoped view - the same buttons everywhere
 	// (Maps/Known/Overview/Quiz/Tour) so you can jump directly between modes,
 	// with the current view shown as the active tab. The bare /map/<id> route is
@@ -16,7 +16,8 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$lib/appPaths';
 	import type { Snippet } from 'svelte';
-	import { t } from './i18n.svelte';
+	import { getLanguage, t } from './i18n.svelte';
+	import { countryNameForLanguage } from './geography/regions';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import {
 		detailedMapsShown,
@@ -29,9 +30,6 @@
 	import { mapGroups, mapTypeLabel } from './mapCatalog';
 	import FavouriteStar from './FavouriteStar.svelte';
 	import TutorialButton from './TutorialButton.svelte';
-	import { isRiverMap } from './riverMaps';
-	import TerrainButton from './TerrainButton.svelte';
-	import SoundButton from './SoundButton.svelte';
 	import { STEPS } from './tutorialMachine';
 	import { tutorialState } from './tutorial.svelte';
 
@@ -199,7 +197,9 @@
 					<div
 						class="map-type-scroll"
 						role="group"
-						aria-label={t('home.mapTypeFor', { name: currentGroup?.country ?? '' })}
+						aria-label={t('home.mapTypeFor', {
+							name: countryNameForLanguage(currentGroup?.country ?? '', getLanguage())
+						})}
 					>
 						{#each groupMaps as countryMap (countryMap.id)}
 							<span class="map-type-chip">
@@ -265,9 +265,7 @@
 			{/if}
 			<div class="prefs-row">
 				{#if !hosted}<LanguageSwitcher bind:open={languageMenuOpen} />{/if}
-				{#if !isRiverMap(mapId)}<TerrainButton />{/if}
-				{#if active === 'quiz'}<SoundButton />{/if}
-				<AppearanceButton />
+				<MapActivityTools {mapId} quiz={active === 'quiz'} />
 				{#if !hosted}<TutorialButton />{/if}
 			</div>
 		</div>

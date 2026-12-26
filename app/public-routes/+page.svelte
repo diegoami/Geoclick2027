@@ -1,11 +1,8 @@
 <script lang="ts">
-	import { asiaCapitalsPath } from '$lib/public/registry';
+	import CatalogueDocument from '$lib/public/CatalogueDocument.svelte';
+	import type { CataloguePageData } from '$lib/public/pageData';
+
+	let { data }: { data: { document: CataloguePageData } } = $props();
 </script>
 
-<svelte:head><title>Geoclick · Map catalogue</title></svelte:head>
-<main>
-	<h1>Geoclick maps</h1>
-	<ul>
-		<li><a href={asiaCapitalsPath}>Learn Asia Capitals</a></li>
-	</ul>
-</main>
+<CatalogueDocument data={data.document} />

@@ -4,6 +4,11 @@ import { asset } from './appPaths';
 import type { RiverFact } from './facts';
 import type { MapDefinition, Target } from './mapDefinition';
 import manifest from './riverMaps.json';
+import riverNames from './geography/riverNames.json';
+import type { Language } from './i18n/languages';
+
+const localizedNames: Readonly<Record<string, Record<string, Partial<Record<Language, string>>>>> =
+	riverNames;
 
 const riverIndex = new Map(Object.entries(manifest));
 export const riverMapIndex = Object.entries(manifest).map(([id, targetIds]) => ({ id, targetIds }));
@@ -22,6 +27,7 @@ interface RiverProperties {
 	facts: RiverFact;
 	id: string;
 	name: string;
+	item?: string;
 	de?: string;
 	it?: string;
 }
@@ -74,10 +80,13 @@ function riverTarget(geometry: MultiLineString, properties: RiverProperties): Ta
 			longest = length;
 		}
 	}
+	const names = { ...localizedNames[properties.id]?.[properties.item ?? ''] };
+	if (properties.de) names.de = properties.de;
+	if (properties.it) names.it = properties.it;
 	return {
 		id: properties.id,
 		name: properties.name,
-		names: { de: properties.de, it: properties.it },
+		names,
 		type: 'river',
 		tier: 1,
 		aliases: [],

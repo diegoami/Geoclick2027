@@ -1,14 +1,7 @@
-// Single source of truth for "which country and map-type does this map id
-// belong to" - used by the home page (to build the grouped and ordered
-// list) and by every map-scoped view (to build a translated breadcrumb,
-// e.g. "Sweden — Towns") instead of reading the untranslatable English
-// `name` baked into each map's own map.json at build time. See
-// DECISIONS.md's i18n entry: country names stay in English everywhere
-// (real proper nouns, out of scope, same as region/target names), only
-// the map-type word (Regions/Towns/...) is translated.
-
+// Geographic groups and map types shared by the picker and activity headings.
 import { isRiverMap } from './riverMaps';
-import { t, type TranslationKey } from './i18n.svelte';
+import { countryNameForLanguage } from './geography/regions';
+import { getLanguage, t, type TranslationKey } from './i18n.svelte';
 
 // Only the map-type keys belong here, not the full TranslationKey union -
 // keeps this file from being able to accidentally reference an unrelated
@@ -990,7 +983,7 @@ export function mapCountry(mapId: string): string | undefined {
 export function mapDisplayName(mapId: string): string | undefined {
 	const meta = mapIndex.get(mapId);
 	if (!meta) return undefined;
-	return `${meta.country} — ${mapTypeLabel(meta.entry)}`;
+	return `${countryNameForLanguage(meta.country, getLanguage())} — ${mapTypeLabel(meta.entry)}`;
 }
 
 /** A name made into an id, as the map builders make target ids. */

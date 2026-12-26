@@ -168,6 +168,38 @@ python data/scripts/build-river-maps.py <source-directory> --write
 Test the changed maps at phone
 width, including taps near tributary junctions and the opening frame.
 
+## Locale-specific geographic labels
+
+Country and continent labels resolve through ISO and UN region codes. The
+Asia Capitals names use the existing country association and Natural Earth
+populated places v5.1.2, with reviewed spellings for Brazilian Portuguese
+and the current name Astana. Italian region names apply to the dissolved
+regions. They follow the conventional names of those regions in each
+language.
+
+Other towns and subdivisions use a Natural Earth name match confirmed by
+the target's coordinates. Italian town labels also use Wikidata revisions
+matched to the original municipality IDs and coordinates in the authored
+Italy snapshot. Refresh those labels with
+`python data/scripts/refresh-italian-town-labels.py` when needed. Rivers match the authored river ID and Wikidata
+item against the Natural Earth river layers. These supplemental labels
+work with the existing map packages and leave progress IDs unchanged.
+The public catalogue reports source-confirmed retained names separately
+from unresolved labels where the map keeps its authored name. The town and
+subdivision extractor rejects secondary names that would make two targets
+read the same on a map.
+
+The two lookup tables can be refreshed after a map or upstream source
+change. The commands require Python with `pyshp`, the Natural Earth 5.1.2
+populated places GeoJSON, the Natural Earth 5.1.1 admin-1 ZIP, and the same
+four river ZIPs used by the river builder.
+
+```sh
+python data/scripts/build-target-name-table.py --places <populated-places.geojson> --subdivisions <admin-1.zip>
+python data/scripts/build-river-name-table.py --source <river-source-directory>
+npm exec --workspace=app -- prettier --write src/lib/geography/targetNames.json src/lib/geography/riverNames.json
+```
+
 ## Maps currently shipping
 
 Exact commands, so any of these can be regenerated identically:
@@ -1369,10 +1401,10 @@ On political maps, Terrain draws summit markers without names or elevations.
 
 Every map has a **second** tileset beside its `tiles.pmtiles`, holding the
 sea, the rivers and the named physical features around it. The app's Terrain
-button (map bar, beside the language pills) fetches it on demand; it is off
-by default, so a player who never presses the button never downloads it.
+button in map settings turns Terrain on or off. Terrain is on by default.
+The view loads its archive when Terrain is first shown.
 
-**Four layers**, all clipped to the map's padded extent (`-clipsrc`, not
+**Six layers**, all clipped to the map's padded extent (`-clipsrc`, not
 `-spat`: the ocean is a single global polygon, so a bbox *filter* would hand
 every map the whole world's coastline):
 
@@ -1381,9 +1413,22 @@ every map the whole world's coastline):
 | `sea`             | `ne_10m_ocean`                              | the water, so a coastline reads at all                     |
 | `rivers`          | `ne_10m_rivers_lake_centerlines`            | rivers only — lake centerlines and canals are left out     |
 | `terrain`         | `ne_10m_geography_regions_polys`            | named ranges, deserts, plateaus, basins, coasts            |
-| `physical_labels` | the two above + marine polys                | one point per named feature, with `name_de` and `name_it`  |
+| `physical_labels` | named land and marine polygons                | one point per named feature, with `name_de` and `name_it`  |
 | `peaks`           | `ne_10m_geography_regions_elevation_points` | named summits with their height (FT-37)                    |
 | `lines`           | `ne_10m_geographic_lines`                   | Equator, Tropics, Polar Circles, Date Line (FT-37)         |
+
+The terrain archives contain their original names and available German and
+Italian labels. Spanish, French, Brazilian Portuguese and Polish use the
+same [Natural Earth](https://www.naturalearthdata.com/) 5.0.0 datasets for
+supplemental names. Each locale's table is a shared app asset loaded when
+Terrain first draws labels in that language, including in offline packages.
+The lookup matches the layer, feature class and original name. A missing or
+ambiguous match retains the tile label. Existing PMTiles need no rebuild.
+
+After running `data/scripts/fetch-natural-earth.sh`, regenerate the lookup
+tables with `npx tsx data/scripts/build-terrain-names.ts`. The command also
+accepts a directory of the original Natural Earth archives and reports
+alternate, unchanged, ambiguous and unavailable name counts per locale.
 
 Islands, island groups, continents, NE's three "Lake" polygons and its
 `Dragons-be-here` joke entry are skipped: they either restate the coastline

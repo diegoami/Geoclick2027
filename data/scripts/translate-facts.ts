@@ -12,19 +12,20 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import type { Language } from './authoredHooks.js';
+import { AUTHORED_LANGUAGES } from './authoredHooks.js';
+import { isLanguage } from '../../app/src/lib/i18n/languages.js';
 import { REPO_ROOT } from './mapBuildUtils.js';
 import { mergeTranslations, missingTranslations, type Patch } from './translation.js';
 
 const arg = (name: string) =>
 	process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const country = arg('country');
-const lang = arg('lang') as Language | undefined;
+const lang = arg('lang');
 const extract = arg('extract');
 const merge = arg('merge');
-if (!country || (lang !== 'it' && lang !== 'de') || !(extract || merge)) {
+if (!country || !isLanguage(lang) || lang === 'en' || !(extract || merge)) {
 	console.error(
-		'Usage: translate-facts.ts --country=<file basename> --lang=it|de --extract=<out.json> | --merge=<patch.json>'
+		`Usage: translate-facts.ts --country=<file basename> --lang=${AUTHORED_LANGUAGES.slice(1).join('|')} --extract=<out.json> | --merge=<patch.json>`
 	);
 	process.exit(1);
 }
