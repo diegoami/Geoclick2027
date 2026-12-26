@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: geoclick-115-windows-verification
+  group: geoclick-115-windows-verification-${{ contains(github.event.head_commit.message, '[guest smoke only]') && 'guest' || 'measurement' }}
   cancel-in-progress: false
 
 jobs:
@@ -39,6 +39,7 @@ jobs:
 
   variants:
     name: A–D release-equivalent installers and startup
+    if: ${{ !contains(github.event.head_commit.message, '[guest smoke only]') }}
     needs: published
     runs-on: windows-2022
     timeout-minutes: 45

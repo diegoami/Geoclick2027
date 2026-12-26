@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { cpus, release, totalmem } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
@@ -122,6 +123,37 @@ async function findTab(browser) {
 	throw new Error('WebView2 CDP is reachable but no Tauri page appeared.');
 }
 
+function italyCards() {
+	const file = join(userConfig, 'geoclick.db');
+	if (!existsSync(file)) return [];
+	const database = new DatabaseSync(file, { readOnly: true });
+	try {
+		return database
+			.prepare(
+				'SELECT target_id, ease_factor, interval, repetitions, clean_streak, due_date, last_reviewed_at FROM card_states WHERE map_id = ? ORDER BY target_id'
+			)
+			.all('italy-regions');
+	} finally {
+		database.close();
+	}
+}
+
+async function waitForCard() {
+	const deadline = Date.now() + 10000;
+	while (Date.now() < deadline) {
+		try {
+			const rows = italyCards();
+			if (rows.length === 1) return rows;
+		} catch {
+			// Retry while the app's SQLite writer finishes the transaction.
+		}
+		await delay(125);
+	}
+	throw new Error(
+		'The answer did not produce an Italy Regions card in the native SQLite database.'
+	);
+}
+
 async function smoke(page, name) {
 	if (name === 'B' || name === 'D') {
 		await page.getByText('More', { exact: true }).click({ timeout: 5000 });
@@ -133,14 +165,40 @@ async function smoke(page, name) {
 	await page.locator('#map-search').waitFor({ timeout: 7000 });
 	if (name !== 'published') return;
 
-	// Keep the Tauri app protocol available while preventing external page requests.
-	await page.route('**/*', (route) =>
-		new URL(route.request().url()).hostname === 'tauri.localhost' ? route.continue() : route.abort()
-	);
-	await page.goto(new URL('/map/italy-regions/quiz', page.url()).href);
-	await page.getByTestId('mode-name').click({ timeout: 12000 });
-	await page.getByTestId('choice').first().click({ timeout: 12000 });
+	// Keep the Tauri app protocol available while preventing external WebView requests.
+	let blockedExternalRequests = 0;
+	await page.route('**/*', (route) => {
+		const { hostname, protocol } = new URL(route.request().url());
+		if (
+			['tauri.localhost', 'ipc.localhost', 'asset.localhost'].includes(hostname) ||
+			(hostname === 'localhost' && protocol === 'ipc:') ||
+			protocol === 'blob:' ||
+			protocol === 'data:'
+		)
+			return route.continue();
+		blockedExternalRequests++;
+		return route.abort();
+	});
+	await page.locator('#map-search').fill('Italy');
+	await page
+		.locator('[data-picker-id="italy"]')
+		.getByRole('button', { name: 'Italy', exact: true })
+		.click({ timeout: 12000 });
+	await page.waitForURL(/\/map\/italy-regions\/?$/, { timeout: 12000 });
+	await page.locator('[data-tutorial="nav-quiz"]').click({ timeout: 12000 });
+	await page.waitForURL(/\/map\/italy-regions\/quiz\/?$/, { timeout: 12000 });
+	await page.locator('.quiz-view canvas.maplibregl-canvas').waitFor({ timeout: 15000 });
+	await page.getByTestId('mode-name').click({ timeout: 15000 });
+	const choice = page.getByTestId('choice').first();
+	await choice.waitFor({ timeout: 12000 });
+	assert.deepEqual(italyCards(), []);
+	await choice.click({ timeout: 12000 });
 	await page.locator('p.tap-hint[role=status]').waitFor({ timeout: 8000 });
+	return {
+		savedCards: await waitForCard(),
+		blockedExternalRequests,
+		quizPath: new URL(page.url()).pathname
+	};
 }
 
 async function start(appPath, name, sample, fullSmoke) {
@@ -160,11 +218,12 @@ async function start(appPath, name, sample, fullSmoke) {
 		app.once('error', reject);
 	});
 	let browser;
+	let page;
 	let observed;
 	try {
 		await spawned;
 		browser = await connect(app);
-		const page = await findTab(browser);
+		page = await findTab(browser);
 		await page
 			.locator('.picker .maplibregl-marker .picker-continent')
 			.first()
@@ -184,7 +243,7 @@ async function start(appPath, name, sample, fullSmoke) {
 		}));
 		observed.launchToObservedMs = launchToObservedMs;
 		if (fullSmoke) {
-			await smoke(page, name);
+			observed.guestQuiz = await smoke(page, name);
 			observed.smoke =
 				name === 'published'
 					? 'List and guest quiz with external requests blocked'
@@ -194,7 +253,12 @@ async function start(appPath, name, sample, fullSmoke) {
 				.catch(() => undefined);
 		}
 	} catch (error) {
-		observed = { ...observed, error: error.message };
+		observed = { ...observed, error: error.message, pageUrl: page?.url() };
+		if (page && fullSmoke) {
+			await page
+				.screenshot({ path: join(output, name + '-smoke-failure.png'), timeout: 5000 })
+				.catch(() => undefined);
+		}
 	} finally {
 		if (browser) await browser.close().catch(() => undefined);
 		if (app.pid && app.exitCode === null) {
@@ -239,6 +303,16 @@ async function measure(name, installer, samples) {
 		const measurement = await start(executable, name, i, i === samples);
 		record.startup.push(measurement);
 		if (!measurement.isPickerVisible && i === 1) break;
+	}
+	const savedCards = record.startup.at(-1)?.guestQuiz?.savedCards;
+	if (savedCards) {
+		const restart = await start(executable, name, samples + 1, false);
+		const restoredCards = italyCards();
+		record.persistence = {
+			pickerReadyAfterRestart: restart.isPickerVisible ?? false,
+			retained: JSON.stringify(restoredCards) === JSON.stringify(savedCards),
+			restoredCards
+		};
 	}
 	record.configAfterRun = tree(userConfig);
 	save(name + '-runtime', record);
