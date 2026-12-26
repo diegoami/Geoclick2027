@@ -1,4 +1,4 @@
-# Geoclick 1.15 public website runbook
+# Geoclick 1.5 public website runbook
 
 ## Build and serve locally
 
@@ -10,7 +10,7 @@ npm run build:public
 node app/scripts/serve-public.mjs
 ```
 
-Open <http://127.0.0.1:3000/asia/capitals>. The page should show the quiz with the map and answer choices in the first viewport. Scroll below the activity for the capital–country list and selected facts. The six other reference URLs are listed in [the release plan](PLAN_V1.15.md).
+Open <http://127.0.0.1:3000/asia/capitals>. The page should show the quiz with the map and answer choices in the first viewport. Scroll below the activity for the capital–country list and selected facts. The six other reference URLs are listed in [the release plan](PLAN_V1.5.md).
 
 The build writes the site to `app/build-public`, validates it and writes per-map translation coverage to `app/rendered/public-translation-coverage.json`. Ship the complete contents of `app/build-public` together. The standard pathname app builds to `app/build`. The portable HTML5 package builds separately with `node scripts/package-html5.mjs --draft`.
 

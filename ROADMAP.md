@@ -25,11 +25,11 @@ Check items off as they land; update "Status" as iterations complete.
 
 ## Status
 
-### Geoclick 1.15 public website
+### Geoclick 1.5 public website
 
 [Issue #443](https://github.com/diegoami/Geoclick2027/issues/443) covers a playable,
 searchable page for every map in seven languages and an independent Windows
-installer investigation. Follow [the release plan](docs/PLAN_V1.15.md) for
+installer investigation. Follow [the release plan](docs/PLAN_V1.5.md) for
 implementation and verification. The existing public portable site remains
 available during owner evaluation.
 

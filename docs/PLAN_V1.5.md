@@ -20,8 +20,10 @@ The approved scope and acceptance criteria are in [issue #443](https://github.co
 | 12 · Catalogue and related maps | 11 | Seven catalogue documents link every playable map per locale. Checked all rendered anchors, search filtering and the detailed-map toggle. Switching maps in Tour retained the mode. |
 | 13 · Search metadata | 12 | Static validator checks unique titles and descriptions, absolute canonicals, reciprocal seven-locale alternates and English x-default, robots and exact sitemap membership. Both tested origins passed. |
 | 14 · Legacy links and storage boundaries | 13 | Verified direct legacy activities, root and nested portable hashes, nested pathname aliases, trailing slash, helpful 404 and same-origin saved cards. Old origin storage stays accessible on the original site. |
-| 15 · Host-ready artifact | 14 | `app/build-public` and [owner runbook](PUBLIC_WEBSITE_V1.15.md). Local server verified HTTP 200, 206, 308 and 404 handling. Measured hosting limits below. |
+| 15 · Host-ready artifact | 14 | `app/build-public` and [owner runbook](PUBLIC_WEBSITE_V1.5.md). Local server verified HTTP 200, 206, 308 and 404 handling. Measured hosting limits below. |
 | 16 · Regression and handoff | 15 | Static and browser suites and the strict nested portable smoke passed. The exact catalogue candidate passed offline quiz and native progress across restart on a Windows Server VM and an accelerated Android 16 emulator. Physical-device checks remain open. |
+
+The public-site Atlas redesign is tracked separately in [issue #447](https://github.com/diegoami/Geoclick2027/issues/447). It builds on the playable catalogue and keeps its existing navigation, progress, and static content.
 
 ## Windows investigation
 
