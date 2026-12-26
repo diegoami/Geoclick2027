@@ -1,6 +1,6 @@
 <script lang="ts">
-	import '../app.css';
-	import '../appearance.css';
+	import '../src/app.css';
+	import '../src/appearance.css';
 	import AppearanceSettings from '$lib/AppearanceSettings.svelte';
 	import favicon from '$lib/assets/favicon.svg';
 

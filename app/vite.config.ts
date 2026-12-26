@@ -78,7 +78,7 @@ export default defineConfig({
 					: adapter({ fallback: '200.html' }),
 			outDir: html5 ? '.svelte-kit-html5' : publicSite ? '.svelte-kit-public' : '.svelte-kit',
 			files: {
-				routes: html5 ? '.html5-routes/routes' : publicSite ? 'src/public-routes' : 'src/routes',
+				routes: html5 ? '.html5-routes/routes' : publicSite ? 'public-routes' : 'src/routes',
 				appTemplate: publicSite ? 'src/public.html' : 'src/app.html'
 			},
 			router: { type: html5 ? 'hash' : 'pathname' },
