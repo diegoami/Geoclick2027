@@ -130,6 +130,13 @@ const geographyNames = {
 	}
 } satisfies Record<string, Partial<Record<Language, string>>>;
 
+// These self-designations are already preferred by the map builders.
+const officialNames: Readonly<Record<string, string>> = {
+	CI: "Côte d'Ivoire",
+	CV: 'Cabo Verde',
+	TL: 'Timor-Leste'
+};
+
 export function regionCodeForName(sourceName: string): string | undefined {
 	return codesByName.get(nameKey(sourceName));
 }
@@ -140,7 +147,8 @@ export function translatedRegionName(sourceName: string, language: Language): st
 		geographyNames[key as keyof typeof geographyNames];
 	if (special) return special[language] ?? sourceName;
 	const code = codesByName.get(key);
-	return code && (language === 'en' ? sourceName : regionNames[language].of(code));
+	if (!code) return undefined;
+	return language === 'en' ? sourceName : (officialNames[code] ?? regionNames[language].of(code));
 }
 
 export function countryNameForLanguage(sourceName: string, language: Language): string {
