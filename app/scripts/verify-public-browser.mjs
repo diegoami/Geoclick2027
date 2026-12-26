@@ -158,7 +158,13 @@ async function firstScreen(page, method, name) {
 	const choices = await page.locator(choiceSelector).evaluateAll((buttons) =>
 		buttons.map((button) => {
 			const { left, top, right, bottom } = button.getBoundingClientRect();
-			return left >= 0 && top >= 0 && right <= innerWidth && bottom <= innerHeight;
+			const tray = button.closest('.tray-slips').getBoundingClientRect();
+			return (
+				left >= 0 &&
+				top >= Math.max(0, tray.top - 1) &&
+				right <= innerWidth &&
+				bottom <= Math.min(innerHeight, tray.bottom + 1)
+			);
 		})
 	);
 	assert.ok(
@@ -282,6 +288,28 @@ async function initialPlay() {
 	console.log(
 		'First answer saved using desktop keyboard and emulated phone touch; phone scrolling and resize passed'
 	);
+}
+
+async function verifyCompactAppearance() {
+	const phone = await newContext({ ...mobile, viewport: { width: 320, height: 640 } });
+	try {
+		await phone.addInitScript(() => {
+			localStorage.setItem(
+				'geoclick:appearance:v1',
+				JSON.stringify({ scale: 115, scheme: 'contrast' })
+			);
+		});
+		const page = await phone.newPage();
+		await visit(page, paths.get('pl'));
+		await mapReady(page, mapId, 'quiz', 'pl');
+		assert.equal(await page.locator('html').getAttribute('data-scheme'), 'contrast');
+		assert.equal(await page.locator('html').getAttribute('data-text-size'), 'large');
+		assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+		await firstScreen(page, 'touch', 'asia-capitals-phone-pl-contrast');
+	} finally {
+		await phone.close();
+	}
+	console.log('Compact Polish phone passed with high contrast and enlarged text');
 }
 
 async function localeAndHistory(page, id, language, path) {
@@ -577,6 +605,7 @@ try {
 	if (checkpoint) console.log('Running the samples checkpoint with legacy URL checks deferred');
 	const count = await directWithoutJavaScript();
 	await initialPlay();
+	await verifyCompactAppearance();
 	await verifyProgressAndLegacy(count);
 	await verifyDeniedStorage();
 	await representatives({ viewport: desktopViewport });

@@ -44,11 +44,28 @@
 
 <style>
 	:global(body) {
+		--public-paper: var(--gc-page, #f3efe4);
+		--public-surface: var(--gc-surface);
+		--public-ink: var(--gc-text);
+		--public-muted: var(--gc-muted);
+		--public-rule: var(--gc-border);
+		--public-band: #16352f;
+		--public-band-ink: #fffaf0;
+		--public-band-rule: #769788;
+		--public-focus: #f1c986;
+		--public-display: Georgia, 'Times New Roman', serif;
+		margin: 0;
 		font-family: system-ui, sans-serif;
-		color: var(--gc-text, #203b2e);
-		background: var(--gc-page, #f7faf4);
+		color: var(--public-ink);
+		background: var(--public-paper);
+	}
+	:global(html[data-scheme]:not([data-scheme='classic']) body) {
+		--public-band: var(--gc-surface);
+		--public-band-ink: var(--gc-text);
+		--public-band-rule: var(--gc-border);
+		--public-focus: var(--gc-accent);
 	}
 	:global(body a) {
-		color: var(--gc-text, #1d5f48);
+		color: var(--public-ink);
 	}
 </style>
