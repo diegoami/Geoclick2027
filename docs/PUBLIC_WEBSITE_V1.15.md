@@ -39,6 +39,16 @@ node app/scripts/verify-public-browser.mjs
 npm run gates -- --quiet
 ```
 
+In Windows PowerShell, run these commands in the second terminal while the server is running:
+
+```powershell
+npx playwright install chromium
+$env:GEOCLICK_PUBLIC_TEST_ORIGIN = 'http://localhost:3000'
+$env:GEOCLICK_PUBLIC_TEST_SECOND_ORIGIN = 'http://127.0.0.1:3000'
+node app/scripts/verify-public-browser.mjs
+npm run gates -- --quiet
+```
+
 Use `GEOCLICK_CHROMIUM_PATH` to select an installed Chromium, and `GEOCLICK_PUBLIC_SCREENSHOTS` to save browser captures.
 
 ## Hosting and rollback
