@@ -1,3 +1,5 @@
+import type { PolishDictionary } from './types';
+
 export default {
 	'account.status.idle': 'Zapisano na tym urządzeniu',
 	'account.status.pending': 'Oczekiwanie na synchronizację',
@@ -139,6 +141,7 @@ export default {
 	'known.emptyBody':
 		'Tutaj pojawiają się nazwy poprawnie umieszczone w quizie. Otwórz Przegląd, aby się ich nauczyć, lub przejdź do quizu.',
 	'nav.loading': 'Wczytywanie…',
+	'map.loadFailed': 'Nie udało się wczytać tej mapy.',
 	'nav.detailedMaps': 'Pokaż szczegółowe mapy',
 	'nav.hideDetailedMap': 'Ukryj: {name}',
 	'home.recent': 'Ostatnie',
@@ -329,4 +332,4 @@ export default {
 	'quiz.totalMistakes.many': 'Łącznie {count} błędów.',
 	'quiz.namesAtATime.few': '{count} nazwy naraz',
 	'quiz.namesAtATime.many': '{count} nazw naraz'
-};
+} satisfies PolishDictionary;

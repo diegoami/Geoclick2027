@@ -135,6 +135,7 @@ export default {
 	'known.emptyBody':
 		'Every name you place right in the quiz is written here. Study them in the Overview, or start the quiz.',
 	'nav.loading': 'Loading…',
+	'map.loadFailed': 'This map could not be loaded.',
 	'nav.detailedMaps': 'Show detailed maps',
 	'nav.hideDetailedMap': 'Hide {name}',
 

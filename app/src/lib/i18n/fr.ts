@@ -1,3 +1,5 @@
+import type { Dictionary } from './types';
+
 export default {
 	'account.status.idle': 'Enregistré sur cet appareil',
 	'account.status.pending': 'Synchronisation en attente',
@@ -138,6 +140,7 @@ export default {
 	'known.emptyBody':
 		'Les noms que vous placez correctement au quiz sont inscrits ici. Étudiez-les dans la vue d’ensemble ou lancez le quiz.',
 	'nav.loading': 'Chargement…',
+	'map.loadFailed': 'Impossible de charger cette carte.',
 	'nav.detailedMaps': 'Afficher les cartes détaillées',
 	'nav.hideDetailedMap': 'Masquer {name}',
 	'home.recent': 'Récentes',
@@ -323,4 +326,4 @@ export default {
 		'Les noms que vous avez placés restent sur la carte. Passez à **Apprendre** pour les revoir ou touchez un lieu pour afficher son nom.',
 	'tutorial.step11':
 		'Pour finir, ouvrez la **Visite**. Elle survole chaque région à tour de rôle et affiche son nom.'
-};
+} satisfies Dictionary;

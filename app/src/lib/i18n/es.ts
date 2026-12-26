@@ -1,3 +1,5 @@
+import type { Dictionary } from './types';
+
 export default {
 	'account.status.idle': 'Guardado en este dispositivo',
 	'account.status.pending': 'Sincronización pendiente',
@@ -137,6 +139,7 @@ export default {
 	'known.emptyBody':
 		'Aquí aparece cada nombre que colocas correctamente en el juego. Estúdialos en la vista general o empieza a jugar.',
 	'nav.loading': 'Cargando…',
+	'map.loadFailed': 'No se pudo cargar este mapa.',
 	'nav.detailedMaps': 'Mostrar mapas detallados',
 	'nav.hideDetailedMap': 'Ocultar {name}',
 	'home.recent': 'Recientes',
@@ -319,4 +322,4 @@ export default {
 		'En el mapa aparecen los nombres que ya colocaste. Ve a **Aprender** para repasarlos o toca un lugar para ver cómo se llama.',
 	'tutorial.step11':
 		'Un último paso. El **Recorrido** te lleva por cada región y te muestra su nombre. Ábrelo.'
-};
+} satisfies Dictionary;

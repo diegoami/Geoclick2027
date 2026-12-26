@@ -49,6 +49,24 @@ describe('LanguageSwitcher', () => {
 		await expect.element(trigger).toHaveAttribute('aria-expanded', 'false');
 	});
 
+	it('chooses Polish with the keyboard and Brazilian Portuguese by pointer', async () => {
+		const screen = await render(LanguageSwitcher);
+		const trigger = screen.getByRole('button');
+		await trigger.click();
+		await userEvent.keyboard('{End}{Enter}');
+		expect(getLanguage()).toBe('pl');
+		await expect.element(trigger).toHaveAccessibleName('Język: Polski');
+
+		await trigger.click();
+		const portuguese = screen.getByRole('option', { name: /Português/ });
+		await expect
+			.element(portuguese.getByText('Português (Brasil)'))
+			.toHaveAttribute('lang', 'pt-BR');
+		await portuguese.click();
+		expect(getLanguage()).toBe('pt');
+		await expect.element(trigger).toHaveAccessibleName('Idioma: Português (Brasil)');
+	});
+
 	it('temporarily gives an explicit route language precedence over saved preferences', async () => {
 		setLanguage('de');
 		setRouteLanguage('it');

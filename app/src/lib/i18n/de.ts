@@ -138,6 +138,7 @@ export default {
 	'known.emptyBody':
 		'Jeder Name, den du im Quiz richtig platzierst, steht dann hier. Lerne sie in der Übersicht oder starte das Quiz.',
 	'nav.loading': 'Lädt…',
+	'map.loadFailed': 'Diese Karte konnte nicht geladen werden.',
 	'nav.detailedMaps': 'Detaillierte Karten anzeigen',
 	'nav.hideDetailedMap': '{name} ausblenden',
 

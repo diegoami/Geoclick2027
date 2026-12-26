@@ -140,6 +140,7 @@ export default {
 	'known.emptyBody':
 		'Ogni nome che posizioni giusto nel quiz viene scritto qui. Studiali nella Panoramica o inizia il quiz.',
 	'nav.loading': 'Caricamento…',
+	'map.loadFailed': 'Impossibile caricare questa mappa.',
 	'nav.detailedMaps': 'Mostra le mappe dettagliate',
 	'nav.hideDetailedMap': 'Nascondi {name}',
 

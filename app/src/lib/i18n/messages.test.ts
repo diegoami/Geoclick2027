@@ -36,6 +36,14 @@ describe('UI dictionaries', () => {
 		expect(tForLanguage('quiz.find', 'en', { name: 'Astana' })).toBe('Tap Astana on the map');
 	});
 
+	it('uses Polish one, few, many and fractional forms', () => {
+		expect(tPluralForLanguage('home.mistakeCount', 1, 'pl')).toBe('(1 błąd)');
+		expect(tPluralForLanguage('home.mistakeCount', 2, 'pl')).toBe('(2 błędy)');
+		expect(tPluralForLanguage('home.mistakeCount', 12, 'pl')).toBe('(12 błędów)');
+		expect(tPluralForLanguage('home.mistakeCount', 22, 'pl')).toBe('(22 błędy)');
+		expect(tPluralForLanguage('home.mistakeCount', 1.5, 'pl')).toBe('(1,5 błędu)');
+	});
+
 	it('uses locale-sensitive numbers and the existing translations for singular and plural', () => {
 		expect(tPluralForLanguage('home.mistakeCount', 1, 'en')).toBe('(1 mistake)');
 		expect(tPluralForLanguage('home.mistakeCount', 15000, 'en')).toBe('(15,000 mistakes)');

@@ -122,6 +122,7 @@ export type TranslationKey =
 	| 'known.emptyBody'
 	| 'known.dismissEmpty'
 	| 'nav.loading'
+	| 'map.loadFailed'
 	| 'nav.detailedMaps'
 	| 'nav.hideDetailedMap'
 	| 'home.recent'

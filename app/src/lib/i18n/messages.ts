@@ -1,6 +1,10 @@
 import de from './de';
 import en from './en';
+import es from './es';
+import fr from './fr';
 import it from './it';
+import pl from './pl';
+import pt from './pt';
 import { formatNumber, LANGUAGE_METADATA, SUPPORTED_LANGUAGES, type Language } from './languages';
 import type {
 	Dictionary,
@@ -12,18 +16,8 @@ import type {
 
 type LocaleDictionaries = { [Lang in Language]: Lang extends 'pl' ? PolishDictionary : Dictionary };
 
-// Register a language when its complete dictionary is ready. This list also
-// determines what the standalone switcher offers and accepts from storage.
-const dictionaries: Partial<LocaleDictionaries> & Pick<LocaleDictionaries, 'en'> = { en, de, it };
-export const LANGUAGES: readonly Language[] = SUPPORTED_LANGUAGES.filter(
-	(language) => dictionaries[language] !== undefined
-);
-
-function dictionaryFor(language: Language): Dictionary | PolishDictionary {
-	const dictionary = dictionaries[language];
-	if (!dictionary) throw new Error(`No UI dictionary registered for "${language}"`);
-	return dictionary;
-}
+const dictionaries: LocaleDictionaries = { en, de, it, es, fr, pt, pl };
+export const LANGUAGES = SUPPORTED_LANGUAGES;
 
 const placeholder = /\{(\w+)\}/g;
 
@@ -41,7 +35,7 @@ export function tForLanguage(
 	language: Language,
 	params?: TranslationParams
 ): string {
-	return interpolate(dictionaryFor(language)[key], language, params);
+	return interpolate(dictionaries[language][key], language, params);
 }
 
 const pluralRules = new Map(
@@ -57,7 +51,7 @@ export function tPluralForLanguage(
 	language: Language,
 	params: TranslationParams = {}
 ): string {
-	const dictionary: Readonly<Record<string, string>> = dictionaryFor(language);
+	const dictionary: Readonly<Record<string, string>> = dictionaries[language];
 	const category = pluralRules.get(language)?.select(count);
 	const template = dictionary[`${base}.${category}`] ?? dictionary[`${base}.other`];
 	return interpolate(template, language, { count, ...params });
@@ -70,7 +64,7 @@ function placeholdersOf(message: string): string[] {
 /** Audit keys and placeholders against English, including Polish's additional plural forms. */
 export function translationProblems(
 	language: Language,
-	dictionary: Readonly<Record<string, string>> = dictionaryFor(language)
+	dictionary: Readonly<Record<string, string>> = dictionaries[language]
 ): string[] {
 	const reference: Record<string, string> = { ...en };
 	if (language === 'pl') {

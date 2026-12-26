@@ -1,3 +1,5 @@
+import type { Dictionary } from './types';
+
 export default {
 	'account.status.idle': 'Salvo neste dispositivo',
 	'account.status.pending': 'Sincronização pendente',
@@ -138,6 +140,7 @@ export default {
 	'known.emptyBody':
 		'Os nomes que você coloca no lugar certo durante o quiz aparecem aqui. Estude na visão geral ou comece o quiz.',
 	'nav.loading': 'Carregando…',
+	'map.loadFailed': 'Não foi possível carregar este mapa.',
 	'nav.detailedMaps': 'Mostrar mapas detalhados',
 	'nav.hideDetailedMap': 'Ocultar {name}',
 	'home.recent': 'Recentes',
@@ -322,4 +325,4 @@ export default {
 		'Os nomes que você acertou ficam no mapa. Abra **Aprender** para revisá-los ou toque num lugar para ver seu nome.',
 	'tutorial.step11':
 		'Para terminar, abra o **Passeio**. Ele sobrevoa cada região, uma por vez, e exibe seus nomes.'
-};
+} satisfies Dictionary;
