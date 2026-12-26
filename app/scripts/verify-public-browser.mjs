@@ -38,6 +38,15 @@ const samples = [
 const englishPath = references[0][2];
 const paths = new Map(references.map(([language, , path]) => [language, path]));
 const tags = new Map(references.map(([language, tag]) => [language, tag]));
+const astanaCountry = {
+	en: 'Kazakhstan',
+	de: 'Kasachstan',
+	it: 'Kazakistan',
+	es: 'Kazajistán',
+	fr: 'Kazakhstan',
+	pt: 'Cazaquistão',
+	pl: 'Kazachstan'
+};
 const targetSelector = 'li[data-target-id]';
 const mapSelector = (id) => `main[data-map-id="${id}"]`;
 const modeLink = (page, mode) => page.locator(`nav a[data-mode="${mode}"]`);
@@ -178,9 +187,11 @@ async function directWithoutJavaScript() {
 				ids,
 				`Initial ${language} HTML differs from the playable target IDs`
 			);
-			assert.match(
-				await page.locator(`${targetSelector}[data-target-id="astana"]`).innerText(),
-				/Astana/u
+			const astana = await page.locator(`${targetSelector}[data-target-id="astana"]`).innerText();
+			assert.match(astana, /Astana/u);
+			assert.ok(
+				astana.includes(astanaCountry[language]),
+				`Wrong Astana country label in ${language}`
 			);
 			const canonical = new URL(await page.locator('link[rel="canonical"]').getAttribute('href'));
 			assert.equal(canonical.pathname, path);
@@ -430,6 +441,8 @@ async function verifyProgressAndLegacy(targetCount) {
 		await visit(page, englishPath);
 		await page.locator('a[data-catalogue-link]').click();
 		await page.waitForURL(new URL('/', origin).href);
+		await page.getByRole('searchbox').fill('Asia');
+		await page.locator('a[data-map-link="italy-regions"]').first().waitFor({ state: 'hidden' });
 		await page.locator(`a[data-map-link="${mapId}"]`).first().click();
 		await page.waitForURL(new URL(englishPath, origin).href);
 		await mapReady(page, mapId, 'quiz', 'en');
@@ -453,6 +466,10 @@ async function verifyProgressAndLegacy(targetCount) {
 		await mapReady(page, mapId, 'quiz', 'en');
 		assert.deepEqual(await progress(page, mapId), completed);
 		assert.deepEqual(await progress(page, 'asia-countries'), countryProgress);
+		const recent = await page.evaluate(() =>
+			JSON.parse(localStorage.getItem('geoclick:recent-maps:v1'))
+		);
+		assert.deepEqual(recent.slice(0, 2), [mapId, 'asia-countries']);
 
 		const remote = secondOrigin();
 		await visit(page, englishPath, remote);
