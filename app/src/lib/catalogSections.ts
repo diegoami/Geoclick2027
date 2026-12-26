@@ -77,7 +77,6 @@ export function countryNameOf(group: Grouped): string {
 }
 
 function localizeCountryName(group: Grouped, language: Language): string {
-	if (group.country === 'Great Britain') return countryNameForLanguage(group.country, language);
 	return (
 		countryNames.get(pickerIdOf(group))?.[language] ??
 		countryNameForLanguage(group.country, language)

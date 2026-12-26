@@ -8,7 +8,16 @@ import { wrappedPointBounds } from '@geoclick/quiz-engine';
 // other value here (confirmed nothing in app/ branches on TargetType).
 // 'country' for the maps of a continent (#39), the same kind of metadata.
 export type TargetType =
-	'region' | 'division' | 'wilaya' | 'state' | 'province' | 'city' | 'county' | 'country' | 'river';
+	| 'region'
+	| 'division'
+	| 'wilaya'
+	| 'state'
+	| 'province'
+	| 'city'
+	| 'county'
+	| 'country'
+	| 'district'
+	| 'river';
 
 export interface Target {
 	id: string;

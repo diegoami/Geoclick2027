@@ -1,0 +1,155 @@
+"""Match translated Natural Earth labels to the existing Geoclick target IDs.
+
+The city source is the Natural Earth 5.1.2 populated places GeoJSON. The
+subdivision source is the Natural Earth admin-1 shapefile ZIP. Resolve names
+and location independently before recording a match. The playable inventory
+names the exact map inputs and their committed packages are left untouched.
+"""
+
+import argparse
+from collections import defaultdict
+import json
+from math import floor
+from pathlib import Path
+import unicodedata
+
+import shapefile
+
+
+ROOT = Path(__file__).resolve().parents[2]
+LANGUAGES = ("de", "it", "es", "fr", "pt", "pl")
+LABEL_LANGUAGES = ("en", *LANGUAGES)
+CITIES = "city"
+IGNORED_TYPES = {"river", "country"}
+
+# Keep official names that were corrected after the Natural Earth snapshot,
+# even when an English or historical exonym still appears in the source.
+CURRENT_NAMES = {
+    "Astana", "Odesa", "Kyiv", "Dnipro", "Chornomorsk", "Kropyvnytskyi",
+    "Khmelnytskyi", "Nowa Huta", "Ourense", "Sitges", "Ngerulmud",
+}
+
+# The Portuguese fields in Natural Earth sometimes follow European usage.
+BRAZILIAN_CITY_NAMES = {
+    "Bangkok": "Bangcoc",
+    "Beijing": "Pequim",
+    "Copenhagen": "Copenhague",
+    "Lisbon": "Lisboa",
+    "Moscow": "Moscou",
+    "New York": "Nova York",
+    "Tehran": "Teerã",
+    "Warsaw": "Varsóvia",
+}
+
+
+def name_key(name):
+    if not name:
+        return ""
+    letters = unicodedata.normalize("NFKD", name).casefold()
+    return "".join(char for char in letters if char.isalnum())
+
+
+def observed_names(row, field):
+    keys = [field, *(f"{field}_{language}" for language in LABEL_LANGUAGES)]
+    return {name_key(row.get(key)) for key in keys} - {""}
+
+
+def target_key(target):
+    x, y = (floor(number * 10000 + 0.5) for number in target["centroid"])
+    return f"{target['type']}:{target['id']}:{x},{y}"
+
+
+def languages_for(row, field):
+    return [row.get(f"{field}_{locale}") or None for locale in LANGUAGES]
+
+
+def city_rows(source):
+    index = defaultdict(list)
+    for feature in json.loads(source.read_text(encoding="utf-8"))["features"]:
+        row = {key.lower(): value for key, value in feature["properties"].items()}
+        names = languages_for(row, "name")
+        if not any(names):
+            continue
+        x, y = feature["geometry"]["coordinates"]
+        if row["name"] in BRAZILIAN_CITY_NAMES:
+            names[LANGUAGES.index("pt")] = BRAZILIAN_CITY_NAMES[row["name"]]
+        for alias in observed_names(row, "name"):
+            index[alias].append((x, y, names))
+    return index
+
+
+def subdivision_rows(source):
+    index = defaultdict(list)
+    with shapefile.Reader(str(source)) as archive:
+        for record in archive.iterShapeRecords():
+            row = record.record.as_dict()
+            if not getattr(record.shape, "bbox", None):
+                continue
+            names = languages_for(row, "name")
+            if not any(names):
+                continue
+            for alias in observed_names(row, "name"):
+                index[alias].append((*record.shape.bbox, names))
+    return index
+
+
+def name_match(target, cities, subdivisions):
+    if target["name"] in CURRENT_NAMES:
+        return [target["name"]] * len(LANGUAGES)
+    key = name_key(target["name"])
+    x, y = target["centroid"]
+    if target["type"] == CITIES:
+        candidates = [
+            tuple(names)
+            for px, py, names in cities.get(key, [])
+            if (px - x) ** 2 + (py - y) ** 2 <= 0.02**2
+        ]
+    else:
+        candidates = [
+            tuple(names)
+            for west, south, east, north, names in subdivisions.get(key, [])
+            if west <= x <= east and south <= y <= north
+        ]
+    matches = set(candidates)
+    return list(matches.pop()) if len(matches) == 1 else None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--places", type=Path, required=True)
+    parser.add_argument("--subdivisions", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=ROOT / "app/src/lib/geography/targetNames.json")
+    args = parser.parse_args()
+    cities = city_rows(args.places)
+    subdivisions = subdivision_rows(args.subdivisions)
+    directory = ROOT / "data/maps"
+    inventory = json.loads((directory / "index.json").read_text(encoding="utf-8"))
+    entries = {}
+    counts = defaultdict(int)
+    matched = defaultdict(int)
+    for item in inventory:
+        definition = json.loads((directory / item["id"] / "map.json").read_text(encoding="utf-8"))
+        for target in definition["targets"]:
+            kind = target["type"]
+            if kind in IGNORED_TYPES:
+                continue
+            counts[kind] += 1
+            names = name_match(target, cities, subdivisions)
+            if names is not None:
+                key = target_key(target)
+                names = [True if name == target["name"] else name for name in names]
+                if key in entries and entries[key] != names:
+                    raise ValueError(f"Conflicting source labels for {key}")
+                entries[key] = names
+                matched[kind] += 1
+    args.out.write_text(
+        json.dumps(entries, ensure_ascii=False, indent="\t", sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    for kind, count in sorted(counts.items()):
+        print(f"{kind}: {matched[kind]} of {count} target occurrences matched")
+    print(f"{len(entries)} unique target-name entries")
+
+
+if __name__ == "__main__":
+    main()

@@ -62,6 +62,10 @@ const names: Readonly<Record<string, readonly [string, string, string, string, s
 	yerevan: ['AM', 'Ereván', 'Erevan', 'Erevan', 'Erywań']
 };
 
+export function hasAsiaCapitalName(id: string, countryCode: string): boolean {
+	return names[id]?.[0] === countryCode;
+}
+
 export function asiaCapitalName(
 	id: string,
 	countryCode: string,

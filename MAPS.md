@@ -168,6 +168,33 @@ python data/scripts/build-river-maps.py <source-directory> --write
 Test the changed maps at phone
 width, including taps near tributary junctions and the opening frame.
 
+## Locale-specific geographic labels
+
+Country and continent labels resolve through ISO and UN region codes. The
+Asia Capitals names use the existing country association and Natural Earth
+populated places v5.1.2, with reviewed spellings for Brazilian Portuguese
+and the current name Astana. Italian region names apply to the dissolved
+regions. They follow the conventional names of those regions in each
+language.
+
+Other towns and subdivisions use a Natural Earth name match confirmed by
+the target's coordinates. Rivers match the authored river ID and Wikidata
+item against the Natural Earth river layers. These supplemental labels
+work with the existing map packages and leave progress IDs unchanged.
+The public catalogue reports source-confirmed retained names separately
+from unresolved labels where the map keeps its authored name.
+
+The two lookup tables can be refreshed after a map or upstream source
+change. The commands require Python with `pyshp`, the Natural Earth 5.1.2
+populated places GeoJSON, the Natural Earth 5.1.1 admin-1 ZIP, and the same
+four river ZIPs used by the river builder.
+
+```sh
+python data/scripts/build-target-name-table.py --places <populated-places.geojson> --subdivisions <admin-1.zip>
+python data/scripts/build-river-name-table.py --source <river-source-directory>
+npm exec --workspace=app -- prettier --write src/lib/geography/targetNames.json src/lib/geography/riverNames.json
+```
+
 ## Maps currently shipping
 
 Exact commands, so any of these can be regenerated identically:
