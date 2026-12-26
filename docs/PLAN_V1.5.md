@@ -1,4 +1,4 @@
-# Geoclick 1.15 — searchable map website
+# Geoclick 1.5 — searchable map website
 
 The approved scope and acceptance criteria are in [issue #443](https://github.com/diegoami/Geoclick2027/issues/443). The production reference origin is `https://geoclick.net`. The current application version remains governed by the release process.
 
