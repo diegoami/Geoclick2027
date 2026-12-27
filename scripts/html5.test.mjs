@@ -53,6 +53,7 @@ afterEach(() => {
 });
 test('portable plan preserves all three metadata objects without changing original files', () => {
 	const { root, build, stage } = fixture();
+	write(path.join(build, 'rivers', 'example.json'), '{}');
 	const p = planHtml5Files(root, build, stage, { version: '1.0.0', draft: true });
 	const entry = p.entries.find((e) => e.path === 'maps/example/bundle.json');
 	assert.ok(entry);
@@ -72,6 +73,10 @@ test('portable plan preserves all three metadata objects without changing origin
 		);
 		assert.equal(existsSync(path.join(build, 'maps/example', file)), true);
 	}
+	const links = p.entries.find((entry) => entry.path === 'map-links.json');
+	assert.deepEqual(JSON.parse(readFileSync(links.source, 'utf8')), {
+		maps: ['example', 'example-rivers']
+	});
 	assert.equal(p.manifest.mapCount, 1);
 	assert.ok(p.entries.length < 1000);
 	assert.equal(

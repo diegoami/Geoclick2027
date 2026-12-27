@@ -544,6 +544,11 @@ without rebuilding. Browser-local progress is scoped to the Pages origin;
 no Firebase account configuration is supplied. This mirror leaves the normal
 Netlify pathname-routed build intact.
 
+The Pages build sets `VITE_GEOCLICK_WEBSITE_URL` to enable **Open on the
+website** on map screens. It reads the published website map routes and
+keeps the active map, activity, and language where available. The HTML5
+archive supplies `map-links.json` to let the website identify shared maps.
+
 The browser leg needs a public host. Because the app is **local-first with
 no backend** (see Storage, above), the browser build ships as a fully
 static site — `@sveltejs/adapter-static` instead of `adapter-auto`. Not

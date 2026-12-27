@@ -92,6 +92,15 @@ export function planHtml5Files(root, build, stage, provenance) {
 		for (const file of ['tiles.pmtiles', 'terrain.pmtiles'])
 			add('maps/' + id + '/' + file, path.join(dir, file));
 	}
+	const rivers = [...paths].flatMap((file) => {
+		const geography = /^rivers\/([a-z0-9-]+)\.json$/.exec(file)?.[1];
+		return geography ? [geography + '-rivers'] : [];
+	});
+	generated(
+		'map-links.json',
+		JSON.stringify({ maps: [...new Set([...ids, ...rivers])].sort() }) + '\n'
+	);
+
 	// The country selector is not a playable map and has its own two-file format.
 	for (const file of ['picker.json', 'tiles.pmtiles'])
 		add('maps/world-picker/' + file, path.join(build, 'maps/world-picker', file));

@@ -58,6 +58,7 @@ export type TranslationKey =
 	| 'account.error.storage'
 	| 'account.error.sync'
 	| 'account.error.import'
+	| 'nav.openWebsite'
 	| 'nav.settings'
 	| 'appearance.title'
 	| 'appearance.textSize'
@@ -359,6 +360,7 @@ const en: Dictionary = {
 		'Synchronization did not finish. Saved account progress remains on this device. Try again when online.',
 	'account.error.import':
 		'Import did not finish. Check your connection and retry. Your original device progress is kept.',
+	'nav.openWebsite': 'Open on the website',
 	'nav.settings': 'Settings',
 	'appearance.title': 'Appearance',
 	'appearance.textSize': 'Text size',
@@ -683,6 +685,7 @@ const de: Dictionary = {
 		'Synchronisierung nicht abgeschlossen. Gespeicherter Kontofortschritt bleibt auf diesem Gerät. Versuche es erneut, wenn du online bist.',
 	'account.error.import':
 		'Import nicht abgeschlossen. Prüfe die Verbindung und versuche es erneut. Dein ursprünglicher Gerätefortschritt bleibt erhalten.',
+	'nav.openWebsite': 'Auf der Website öffnen',
 	'nav.settings': 'Einstellungen',
 	'appearance.title': 'Darstellung',
 	'appearance.textSize': 'Textgröße',
@@ -1012,6 +1015,7 @@ const it: Dictionary = {
 		'Sincronizzazione non completata. I progressi salvati dell’account restano su questo dispositivo. Riprova quando sei online.',
 	'account.error.import':
 		'Importazione non completata. Controlla la connessione e riprova. I progressi originali del dispositivo restano intatti.',
+	'nav.openWebsite': 'Apri sul sito web',
 	'nav.settings': 'Impostazioni',
 	'appearance.title': 'Aspetto',
 	'appearance.textSize': 'Dimensione del testo',
