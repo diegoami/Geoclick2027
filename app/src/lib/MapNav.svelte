@@ -15,7 +15,8 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$lib/appPaths';
 	import type { Snippet } from 'svelte';
-	import { t } from './i18n.svelte';
+	import { getLanguage, t } from './i18n.svelte';
+	import { websiteMapHref, websiteMapRoutes } from './websiteLinks';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import {
 		detailedMapsShown,
@@ -53,6 +54,18 @@
 	// recordVisit reads the list it writes, and an effect would re-run on its
 	// own write.
 	onMount(() => recordVisit(mapId));
+
+	let websiteRoutes = $state.raw<Awaited<ReturnType<typeof websiteMapRoutes>>>();
+	const websiteHref = $derived(websiteMapHref(websiteRoutes, mapId, getLanguage(), active));
+	onMount(() => {
+		let mounted = true;
+		void websiteMapRoutes()?.then((routes) => {
+			if (mounted) websiteRoutes = routes;
+		});
+		return () => {
+			mounted = false;
+		};
+	});
 
 	// The tutorial points at the tabs and the pills, so they show while it
 	// runs even if the player had hidden them.
@@ -244,6 +257,12 @@
 			<span class="map-label">{mapName ?? t('nav.loading')}</span>
 			<FavouriteStar {mapId} size="bar" />
 		{/if}
+		{#if websiteHref && tutorialState().status === 'idle'}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- Other site's published URL. -->
+			<a class="website-link" href={websiteHref} data-sveltekit-reload data-open-website
+				>{t('nav.openWebsite')}</a
+			>
+		{/if}
 	</div>
 	{#if controls}{@render controls()}{/if}
 	<details class="settings-panel" bind:open={settingsOpen}>
@@ -390,6 +409,16 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 4px;
+	}
+	.website-link {
+		background: var(--gc-surface, white);
+		color: var(--gc-text, #1c2b22);
+		border-radius: 0.3rem;
+		padding: 0.2rem 0.4rem;
+		font:
+			0.75rem system-ui,
+			sans-serif;
+		text-underline-offset: 0.12em;
 	}
 	.map-title {
 		display: flex;
