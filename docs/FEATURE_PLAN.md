@@ -301,11 +301,11 @@ Effort: **Low** is under an hour or so, **Medium** is a focused session,
     - there is no auto-update.
   - Extend `scripts/package-release.mjs` (or a sibling script) with a
     `--publish` step: `gh release create vX.Y.Z --repo
-    diegoami/Geoclick2027 <files> --notes-file <player-facing part
+    opengameslab/Geoclick2027 <files> --notes-file <player-facing part
     of the CHANGELOG entry>`. It is never run without the product owner's
     OK (🧑 per release).
   - **Web home page:** a small "Download for Windows / Android" link to
-    `https://github.com/diegoami/Geoclick2027/releases/latest`. Show
+    `https://github.com/opengameslab/Geoclick2027/releases/latest`. Show
     it only on the web build, not inside the desktop or Android apps
     (use the `isTauri()` / `Capacitor.isNativePlatform()` checks
     `progressRepository.ts` already uses). Link text goes in all three

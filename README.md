@@ -1,10 +1,10 @@
 # Geoclick
 
-**[Play Geoclick in your browser](https://diegoami.github.io/Geoclick2027/)**
+**[Play Geoclick in your browser](https://opengameslab.github.io/Geoclick2027/)**
 
 No install or account is required. Guest progress is saved in this browser.
 
-**Try it: [Can you place Tuscany?](https://diegoami.github.io/Geoclick2027/#/map/italy-regions/quiz)**
+**Try it: [Can you place Tuscany?](https://opengameslab.github.io/Geoclick2027/#/map/italy-regions/quiz)**
 Click or tap a name and then its region, or drag the name there. New here?
 Press **?** and then **Start** for the three-minute tutorial; **About → User
 manual** opens the illustrated player guide.
@@ -21,7 +21,7 @@ eight interface languages, including Ukrainian. Portfolio project — see
 Created by Diego Amicabile.
 
 **Windows or Android app:** installers are on the public
-[releases page](https://github.com/diegoami/Geoclick2027/releases/latest)
+[releases page](https://github.com/opengameslab/Geoclick2027/releases/latest)
 in this source repository. How they're built and published:
 [docs/RELEASES.md](docs/RELEASES.md).
 
@@ -29,7 +29,7 @@ in this source repository. How they're built and published:
 [Deutsch](docs/USER_MANUAL.de.md) or [Italiano](docs/USER_MANUAL.it.md).
 
 **Support and feedback:** report problems on the
-[Issues page](https://github.com/diegoami/Geoclick2027/issues), including the
+[Issues page](https://github.com/opengameslab/Geoclick2027/issues), including the
 version/build, map, mode, browser/device and reproduction steps when possible.
 The public Pages game is guest-only: progress belongs to that browser and site.
 Another browser has a separate copy, and clearing site data erases it. External
@@ -41,7 +41,7 @@ The rights holders reserve all rights to their original code and content. For pe
 
 ## Download
 
-Get the version marked **Latest** from [Releases](https://github.com/diegoami/Geoclick2027/releases/latest).
+Get the version marked **Latest** from [Releases](https://github.com/opengameslab/Geoclick2027/releases/latest).
 
 | Platform | File |
 | --- | --- |
@@ -69,7 +69,7 @@ original files.
 ## Quick start (browser)
 
 ```bash
-git clone git@github.com:diegoami/Geoclick2027.git
+git clone git@github.com:opengameslab/Geoclick2027.git
 cd Geoclick2027
 npm install
 npm run setup-hooks              # once per clone: pre-push runs the quality gates
@@ -142,7 +142,7 @@ Android Studio to see it.
 
 ## GitHub Pages
 
-[Play Geoclick on GitHub Pages](https://diegoami.github.io/Geoclick2027/).
+[Play Geoclick on GitHub Pages](https://opengameslab.github.io/Geoclick2027/).
 The Actions workflow builds the existing portable HTML5 export from `main` and
 publishes only its static files. Hash navigation keeps map, tour and quiz URLs
 working under `/Geoclick2027/`, including on reload. PMTiles are served from the

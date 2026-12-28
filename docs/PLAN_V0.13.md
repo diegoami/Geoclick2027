@@ -1,10 +1,10 @@
 # v0.13.0 — The world map as the start screen (planned 2026-09-26)
 
-> **Agreed** on [#58](https://github.com/diegoami/Geoclick2027/issues/58),
+> **Agreed** on [#58](https://github.com/opengameslab/Geoclick2027/issues/58),
 > 2026-09-25. The agreed design is the issue's last comment; this file holds
 > the tasks. Nothing is built yet. It also carries the one finding v0.12.0
-> left open, [#68](https://github.com/diegoami/Geoclick2027/issues/68), and
-> [#71](https://github.com/diegoami/Geoclick2027/issues/71) (place names in
+> left open, [#68](https://github.com/opengameslab/Geoclick2027/issues/68), and
+> [#71](https://github.com/opengameslab/Geoclick2027/issues/71) (place names in
 > the chosen language, agreed 2026-09-26) as FT-81.
 
 ## Why

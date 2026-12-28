@@ -14,8 +14,8 @@ The log itself: [`CHANGELOG.md`](../CHANGELOG.md).
 > — one Opus agent in a loop rather than an orchestrator directing others — and
 > what each batch contains, since the nice-to-have tier came back in.
 >
-> **Fourth change (2026-09-23, [#26](https://github.com/diegoami/Geoclick2027/issues/26)),
-> amended the same day ([#29](https://github.com/diegoami/Geoclick2027/issues/29)).**
+> **Fourth change (2026-09-23, [#26](https://github.com/opengameslab/Geoclick2027/issues/26)),
+> amended the same day ([#29](https://github.com/opengameslab/Geoclick2027/issues/29)).**
 > A release is a **milestone** (`AGENTS.md`, *Releases*): an annotated tag on `main`,
 > on exactly the commit an independent review agreed with, and the release
 > is built from that tag. The short-lived `release/X.Y.Z` PR of #26 was
@@ -184,7 +184,7 @@ or beta pre-release, and clearly marked so.**
 | **stable** | the product owner has tried it (the "Cutting a release" checklist below) | `X.Y.Z` | both |
 
 - **Published as GitHub pre-releases** on
-  [`diegoami/Geoclick2027`](https://github.com/diegoami/Geoclick2027):
+  [`opengameslab/Geoclick2027`](https://github.com/opengameslab/Geoclick2027):
   - `publish-release.mjs` adds `--prerelease`, puts "(alpha)" or "(beta)"
     in the title, and opens the notes with a warning banner;
   - GitHub never marks a pre-release as "latest", so the website's
@@ -404,12 +404,12 @@ There is no CI (FEATURE_PLAN.md, decision 2).
    - it builds the release notes from the player-facing part of the
      version's `CHANGELOG.md` entry;
    - it shows exactly what it would upload to
-     [`diegoami/Geoclick2027`](https://github.com/diegoami/Geoclick2027).
+     [`opengameslab/Geoclick2027`](https://github.com/opengameslab/Geoclick2027).
 
    Only `--confirm` creates the GitHub Release. The tag must already exist
    on the public source repository at the packaged commit (`--verify-tag`).
    Installation instructions live in the root `README.md`.
-   Release notes link players to <https://diegoami.github.io/Geoclick2027/>.
+   Release notes link players to <https://opengameslab.github.io/Geoclick2027/>.
 4. **Say what shipped** in the release's `CHANGELOG.md` entry: which
    installers, and any shell that was not rebuilt.
 

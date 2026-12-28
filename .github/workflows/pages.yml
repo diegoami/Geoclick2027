@@ -29,7 +29,7 @@ jobs:
       # A Pages deployment follows main; it does not create a release tag.
       - run: node scripts/package-html5.mjs --allow-untagged
         env:
-          VITE_GEOCLICK_WEBSITE_URL: https://diegoami.github.io/geoclick2027-web/
+          VITE_GEOCLICK_WEBSITE_URL: https://opengameslab.github.io/geoclick2027-web/
       - name: Stage the portable site
         run: |
           python3 - <<'PY'

@@ -39,7 +39,7 @@ for (const manual of manuals) {
 const outDir = resolve(args.out ?? join(here, '..', 'static', 'manual'));
 const imagesDir = resolve(args.images ?? join(repoDir, 'docs'));
 
-const GITHUB_BLOB = 'https://github.com/diegoami/Geoclick2027/blob/main/';
+const GITHUB_BLOB = 'https://github.com/opengameslab/Geoclick2027/blob/main/';
 let srcRepoPath = '';
 
 /** GitHub's heading id: lower case, punctuation dropped, spaces to hyphens. */

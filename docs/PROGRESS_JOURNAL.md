@@ -197,7 +197,7 @@ remote events synchronize through 101 pages (the last is empty). A subsequent
 local upload can take cloud history to 10,001; the next cycle then fails with
 `history-limit`. A later local mistake remains pending with its projection
 unchanged after close/reopen. This is a final-release limitation tracked in
-[#332](https://github.com/diegoami/Geoclick2027/issues/332), not a completed scale
+[#332](https://github.com/opengameslab/Geoclick2027/issues/332), not a completed scale
 gate. Quota failure partway through upload separately proves that only successful,
 exactly acknowledged events leave the queue; the remaining suffix resumes after
 reopening without double grading.

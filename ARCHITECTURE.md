@@ -644,7 +644,7 @@ Other candidates considered, not pursued further once Netlify worked:
   reconsidering later if the optional sync backend from Iteration 8+
   materializes (Replit could host a Node API + Postgres alongside the
   static frontend without switching platforms).
-- **Public play link** — direct players to [GitHub Pages](https://diegoami.github.io/Geoclick2027/).
+- **Public play link** — direct players to [GitHub Pages](https://opengameslab.github.io/Geoclick2027/).
 
 **Status**: deployed and verified — all three demo maps (as of Iteration 3.5;
 243 maps across 87 countries are in the working tree (Natural Earth labels Czech Republic and Czechia are joined), click-to-highlight,

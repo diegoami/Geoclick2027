@@ -63,7 +63,7 @@ describe('build-manual', () => {
 	it('sends a link to a repository file to GitHub, relative to the manual', () => {
 		const { html } = build('[the readme](../README.md#top)\n');
 		expect(html).toMatch(
-			/href="https:\/\/github\.com\/diegoami\/Geoclick2027\/blob\/main\/[^"]*README\.md#top"/
+			/href="https:\/\/github\.com\/opengameslab\/Geoclick2027\/blob\/main\/[^"]*README\.md#top"/
 		);
 	});
 

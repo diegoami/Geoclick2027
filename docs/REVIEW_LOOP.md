@@ -8,9 +8,9 @@
 **The process then lived in `CLAUDE.md` §3a (now `AGENTS.md`, *Releases*)** and
 the prompt template in
 [`.claude/skills/review-handoff/SKILL.md`](../.claude/skills/review-handoff/SKILL.md)
-(product owner, 2026-09-23, [#26](https://github.com/diegoami/Geoclick2027/issues/26),
+(product owner, 2026-09-23, [#26](https://github.com/opengameslab/Geoclick2027/issues/26),
 adapted from diegoami/discola-web; milestones redefined the same day,
-[#29](https://github.com/diegoami/Geoclick2027/issues/29)). In short: a
+[#29](https://github.com/opengameslab/Geoclick2027/issues/29)). In short: a
 milestone is a release tag on `main`. Before the tag, Claude opens a
 milestone issue and hands the product owner a prompt; the owner runs it in
 a different model, in any tool; the reviewer opens one GitHub issue per

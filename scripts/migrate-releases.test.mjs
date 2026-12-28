@@ -62,7 +62,7 @@ test('checksum filenames and duplicates are checked before reading files', () =>
 });
 test('copied notes retain provenance and replace old download URLs', () => {
 	const body = migratedBody(original);
-	assert.ok(body.includes('diegoami/Geoclick2027/releases/latest'));
+	assert.ok(body.includes('opengameslab/Geoclick2027/releases/latest'));
 	assert.ok(body.includes(original.published_at));
 	assert.ok(!body.includes('diegoami/geoclick-releases'));
 	assert.ok(

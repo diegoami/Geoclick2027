@@ -39,7 +39,7 @@ describe('the localized offline manual', () => {
 					vi.fn(
 						async () =>
 							new Response(
-								'<h1>Geoclick — User manual</h1><p><a href="#">https://github.com/diegoami/Geoclick2027/releases/latest</a></p><pre>Geoclick-1.2.0-windows-x64-setup.exe --a-long-command-without-spaces</pre><table><tr><td>A comparison cell</td><td>Another comparison cell</td></tr></table>'
+								'<h1>Geoclick — User manual</h1><p><a href="#">https://github.com/opengameslab/Geoclick2027/releases/latest</a></p><pre>Geoclick-1.2.0-windows-x64-setup.exe --a-long-command-without-spaces</pre><table><tr><td>A comparison cell</td><td>Another comparison cell</td></tr></table>'
 							)
 					)
 				);

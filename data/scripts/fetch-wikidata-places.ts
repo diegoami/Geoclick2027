@@ -21,7 +21,7 @@ import path from 'node:path';
 import { REPO_ROOT, parseArgs } from './mapBuildUtils.js';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
-const USER_AGENT = 'GeoclickMapBuild/1.0 (https://github.com/diegoami/Geoclick2027)';
+const USER_AGENT = 'GeoclickMapBuild/1.0 (https://github.com/opengameslab/Geoclick2027)';
 
 interface CountrySpec {
 	/** ADM0NAME written into every feature, as Natural Earth spells it. */

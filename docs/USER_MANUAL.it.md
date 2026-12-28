@@ -113,7 +113,7 @@ Puoi usare il browser oppure le applicazioni per Windows e Android. Il tutorial 
 
 ## 2. Come ottenere il gioco
 
-I download ufficiali sono nella [pagina delle versioni di Geoclick2027](https://github.com/diegoami/Geoclick2027/releases). Gioca nel browser su [GitHub Pages](https://diegoami.github.io/Geoclick2027/). La disponibilità di un pacchetto dipende dalla versione pubblicata.
+I download ufficiali sono nella [pagina delle versioni di Geoclick2027](https://github.com/opengameslab/Geoclick2027/releases). Gioca nel browser su [GitHub Pages](https://opengameslab.github.io/Geoclick2027/). La disponibilità di un pacchetto dipende dalla versione pubblicata.
 
 Su Windows esegui il programma di installazione. Su Android installa il file APK; il sistema può chiedere di autorizzare l’installazione dalla sorgente utilizzata. Le applicazioni includono le mappe per giocare senza connessione. Nel browser, le risorse necessarie vengono caricate dal sito. Installare un aggiornamento sopra l’applicazione esistente conserva i dati, se identità e firma dell’applicazione restano le stesse.
 
@@ -327,7 +327,7 @@ Le fonti includono Natural Earth, Wikidata e registri o confini aperti con le ri
 
 **Posso giocare su due dispositivi?** Sì. I progressi ospite restano separati. Nelle versioni browser e Windows configurate separatamente, lo stesso account Google può sincronizzare sperimentalmente i progressi; GitHub Pages e Android restano senza account.
 
-**Come identifico la mia versione?** Leggi il badge in alto o la pagina Informazioni. Il [codice sorgente](https://github.com/diegoami/Geoclick2027) e le versioni pubblicate sono nel repository ufficiale.
+**Come identifico la mia versione?** Leggi il badge in alto o la pagina Informazioni. Il [codice sorgente](https://github.com/opengameslab/Geoclick2027) e le versioni pubblicate sono nel repository ufficiale.
 
 ## 22. Glossario
 
