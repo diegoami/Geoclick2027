@@ -122,7 +122,7 @@ Geoclick is a game for learning geography: where a country's regions, states
 or provinces are, where its main towns and cities are, and where the countries
 and capitals of a continent are.
 
-- **237 maps across 81 countries and the six continents.** Most countries have
+- **239 maps across 83 countries and the six continents.** Most countries have
   two maps: its regions (called states, provinces, prefectures or districts,
   depending on the country) and its larger towns. Some also have finer, more
   detailed maps. See [The maps](#20-the-maps).
@@ -142,8 +142,9 @@ and capitals of a continent are.
   its quiz offers at a time.
 - **Most places have something to say.** A name's origin and something about
   the place: see [Facts and name origins](#12-facts-and-name-origins).
-- **Three languages:** English, German and Italian, for the buttons and for
-  the facts.
+- **Eight interface languages:** English, German, Italian, Spanish, French,
+  Brazilian Portuguese, Polish and Ukrainian. Authored facts use English as a
+  fallback where a translation is still missing.
 - **Play with or without an account.** Guest progress stays in that browser or
   app. Separately configured browser and Windows builds offer experimental
   Google sign-in and synchronization; the public Pages game and Android are
@@ -343,7 +344,7 @@ detailed maps**, the language menu, **Terrain**, **Sound** (in a quiz),
 **Appearance** and **Tutorial**. Click Settings again to hide these controls.
 The quiz-mode buttons remain outside Settings, directly under the map selector.
 
-- **EN ⌄**: the language menu (English, Deutsch, Italiano):
+- **EN ⌄**: the language menu. Each option shows the language’s own name.
 
 ![The language menu](manual/language-menu.jpg)
 
@@ -734,12 +735,13 @@ a million, and three slices at 200 000: East, Center and West.
 
 ## 12. Facts and name origins
 
-Most places have a few sentences of their own, in your language. The first is
+Most places have a few sentences of their own. The first is
 usually about the **name**: where the word comes from, who it is named after, what
 it meant. Hiroshima is "wide island"; Lombardia is named for the Longobards, the
 "long-beards"; Chicago is a word for wild garlic. Where an origin is disputed, the
 sentence says so. The current catalogue includes English, German and Italian fact text for
-every playable target. The exact card content varies by place; a name origin
+every playable target. Spanish, French, Brazilian Portuguese, Polish and Ukrainian
+fact translations are being added in batches. The exact card content varies by place; a name origin
 may explain that its derivation is uncertain.
 
 A **fact card** opens at the bottom of the screen:
@@ -797,8 +799,7 @@ the maps in both.
 
 The tutorial is a hands-on walkthrough: it doesn't show a video, it asks you to
 do the real thing on the real screens, and waits until you have. It always ends
-up on Italy — Regions, takes about three minutes, and works in English, German
-and Italian.
+up on Italy — Regions, takes about three minutes, and works in all eight interface languages.
 
 **The tutorial's practice on Italy — Regions doesn't change your real
 progress.** Its quiz uses a separate, temporary record, and Italy — Regions
@@ -948,7 +949,7 @@ website.
 
 The apps are the same game as the website, packaged to install:
 
-- **Same screens and features**, including the tutorial and all three languages.
+- **Same screens and features**, including the tutorial and all eight interface languages.
   The differences are that the "Download for Windows or Android" link isn't shown
   inside the apps, and that they have an **Exit** button on the start screen.
 - **The maps are built in**, so the apps don't need the internet to play.
@@ -999,19 +1000,19 @@ language; use its contents links to jump to a topic.
 
 ## 20. The maps
 
-237 maps across 81 countries and the six continents.
+239 maps across 83 countries and the six continents.
 
 - **Continents.** Each continent has **Countries**, **Capitals**, **Cities**, and
   **Rivers**. **Cities** covers the entire continent. The optional regional city
   maps appear under the detailed maps, including Europe's north, south, east,
   west and centre.
-- **Countries.** 81 country groups have maps of their own:
-  Algeria, Angola, Argentina, Australia, Austria, Bangladesh, Belgium, Bolivia,
+- **Countries.** 83 country groups have maps of their own:
+  Albania, Algeria, Angola, Argentina, Australia, Austria, Bangladesh, Belgium, Bolivia,
   Brazil, Bulgaria, Canada, Chile, China, Colombia, Congo-Kinshasa, Costa Rica,
   Croatia, Cuba, Czechia, Denmark, Ecuador, Egypt, Estonia, Ethiopia, Finland, France, Germany, Ghana,
   Great Britain, Greece, Hungary, Iceland, India, Indonesia, Iran, Iraq, Ireland,
   Israel, Italy, Japan, Kazakhstan, Kenya, Latvia, Lithuania, Malaysia, Mexico,
-  Morocco, Nepal, Netherlands, New Zealand, Nigeria, Norway, Pakistan, Peru,
+  Mongolia, Morocco, Nepal, Netherlands, New Zealand, Nigeria, Norway, Pakistan, Peru,
   Philippines, Poland, Portugal, Romania, Russia, Saudi Arabia, Serbia, Singapore,
   Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland,
   Taiwan, Tanzania, Thailand, Turkey, Uganda, Ukraine, United Arab Emirates, USA,

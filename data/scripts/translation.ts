@@ -8,9 +8,7 @@
 // must be sentence 2 in English. A place split by kind ({ region, city })
 // gets a patch split the same way.
 
-import type { Language } from './authoredHooks.js';
-
-const LANGUAGES: Language[] = ['en', 'it', 'de'];
+import { AUTHORED_LANGUAGES, type Language } from './authoredHooks.js';
 const KINDS = ['any', 'region', 'city'] as const;
 type Kind = (typeof KINDS)[number];
 
@@ -66,7 +64,7 @@ export function houseStyle(lang: Language, given: string[], en: string[]): strin
 	return undefined;
 }
 
-/** A list or a per-language object with `lang` added, keys in en/it/de order. */
+/** A list or a per-language object with `lang` added, keys in the established authorship order. */
 function withLanguage(
 	value: unknown,
 	lang: Language,
@@ -75,7 +73,7 @@ function withLanguage(
 	const record: Record<string, unknown> = isList(value) ? { en: value } : { ...(value as object) };
 	record[lang] = sentences;
 	const ordered: Record<string, unknown> = {};
-	for (const l of LANGUAGES) if (record[l] !== undefined) ordered[l] = record[l];
+	for (const l of AUTHORED_LANGUAGES) if (record[l] !== undefined) ordered[l] = record[l];
 	return ordered;
 }
 

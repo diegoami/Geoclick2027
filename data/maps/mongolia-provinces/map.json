@@ -1,0 +1,869 @@
+{
+	"id": "mongolia-provinces",
+	"name": "Mongolia — Provinces",
+	"country": "Mongolia",
+	"attribution": "Natural Earth (public domain), https://www.naturalearthdata.com",
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "hovsgol",
+			"name": "Hövsgöl",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Хувсгел"
+			},
+			"centroid": [
+				99.75915,
+				50.20945
+			],
+			"bbox": [
+				96.8988,
+				48.3122,
+				102.6195,
+				52.1067
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						98.4816,
+						50.3696
+					],
+					[
+						100.1977,
+						50.1322
+					],
+					[
+						101.9138,
+						50.3786
+					]
+				],
+				"aspect": 0.79
+			}
+		},
+		{
+			"id": "uvs",
+			"name": "Uvs",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Увс"
+			},
+			"centroid": [
+				92.84155000000001,
+				49.6205
+			],
+			"bbox": [
+				89.9971,
+				48.3976,
+				95.686,
+				50.8434
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						90.9153,
+						49.8631
+					],
+					[
+						93.0481,
+						49.6913
+					],
+					[
+						95.1091,
+						49.297
+					]
+				],
+				"aspect": 1.5
+			}
+		},
+		{
+			"id": "selenge",
+			"name": "Selenge",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Селенге"
+			},
+			"centroid": [
+				106.45975,
+				49.49085
+			],
+			"bbox": [
+				104.3495,
+				48.5052,
+				108.57,
+				50.4765
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						104.7807,
+						49.4911
+					],
+					[
+						106.3948,
+						49.9722
+					],
+					[
+						108.0088,
+						49.4515
+					]
+				],
+				"aspect": 2.15
+			}
+		},
+		{
+			"id": "darhan-uul",
+			"name": "Darhan-Uul",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Дархан-Уул"
+			},
+			"centroid": [
+				106.30405,
+				49.3742
+			],
+			"bbox": [
+				105.8084,
+				49.1312,
+				106.7997,
+				49.6172
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						105.914,
+						49.3341
+					],
+					[
+						106.3205,
+						49.4205
+					],
+					[
+						106.7269,
+						49.3008
+					]
+				],
+				"aspect": 1.56
+			}
+		},
+		{
+			"id": "orhon",
+			"name": "Orhon",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Орхон"
+			},
+			"centroid": [
+				104.2601,
+				49.010149999999996
+			],
+			"bbox": [
+				104.0007,
+				48.8991,
+				104.5195,
+				49.1212
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						104.0839,
+						49.042
+					],
+					[
+						104.2603,
+						48.9999
+					],
+					[
+						104.4366,
+						49.0319
+					]
+				],
+				"aspect": 1.32
+			}
+		},
+		{
+			"id": "bulgan",
+			"name": "Bulgan",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Булган"
+			},
+			"centroid": [
+				103.20724999999999,
+				48.824799999999996
+			],
+			"bbox": [
+				101.654,
+				47.2506,
+				104.7605,
+				50.399
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						103.3264,
+						50.0625
+					],
+					[
+						102.9493,
+						48.8731
+					],
+					[
+						103.8555,
+						47.7968
+					]
+				],
+				"aspect": 1.66
+			}
+		},
+		{
+			"id": "bayan-olgiy",
+			"name": "Bayan-Ölgiy",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Баян-Улгий"
+			},
+			"centroid": [
+				89.7984,
+				48.31335
+			],
+			"bbox": [
+				87.7569,
+				46.623,
+				91.8399,
+				50.0037
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						88.8241,
+						49.2847
+					],
+					[
+						90.5881,
+						48.4518
+					],
+					[
+						91.0768,
+						47.0189
+					]
+				],
+				"aspect": 2.85
+			}
+		},
+		{
+			"id": "dzavhan",
+			"name": "Dzavhan",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Завхан"
+			},
+			"centroid": [
+				96.17275000000001,
+				48.31
+			],
+			"bbox": [
+				93.1908,
+				46.605,
+				99.1547,
+				50.015
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						93.8101,
+						48.2512
+					],
+					[
+						96.1729,
+						48.4808
+					],
+					[
+						98.5358,
+						48.1664
+					]
+				],
+				"aspect": 2.31
+			}
+		},
+		{
+			"id": "dornod",
+			"name": "Dornod",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Дорнод"
+			},
+			"centroid": [
+				116.01465,
+				48.28745
+			],
+			"bbox": [
+				112.1264,
+				46.298,
+				119.9029,
+				50.2769
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						113.5709,
+						49.4698
+					],
+					[
+						115.0912,
+						47.444
+					],
+					[
+						118.3759,
+						46.9583
+					]
+				],
+				"aspect": 2.19
+			}
+		},
+		{
+			"id": "arhangay",
+			"name": "Arhangay",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Архангай"
+			},
+			"centroid": [
+				100.93125,
+				48.01815
+			],
+			"bbox": [
+				98.1848,
+				46.8182,
+				103.6777,
+				49.2181
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						98.8843,
+						47.8597
+					],
+					[
+						100.7608,
+						48.153
+					],
+					[
+						102.6373,
+						47.7333
+					]
+				],
+				"aspect": 1.88
+			}
+		},
+		{
+			"id": "ulaanbaatar",
+			"name": "Ulaanbaatar",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Улан-Батор"
+			},
+			"centroid": [
+				106.96445,
+				47.95405
+			],
+			"bbox": [
+				106.3567,
+				47.6518,
+				107.5722,
+				48.2563
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						106.4898,
+						48.084
+					],
+					[
+						106.9546,
+						47.9163
+					],
+					[
+						107.4505,
+						47.7914
+					]
+				],
+				"aspect": 1.84
+			}
+		},
+		{
+			"id": "tov",
+			"name": "Töv",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Туве"
+			},
+			"centroid": [
+				106.55235,
+				47.76365
+			],
+			"bbox": [
+				104.0686,
+				46.4035,
+				109.0361,
+				49.1238
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						104.7285,
+						47.4625
+					],
+					[
+						106.6294,
+						47.1291
+					],
+					[
+						108.5304,
+						48.0286
+					]
+				],
+				"aspect": 1.3
+			}
+		},
+		{
+			"id": "hentiy",
+			"name": "Hentiy",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Хентій"
+			},
+			"centroid": [
+				110.55855,
+				47.757000000000005
+			],
+			"bbox": [
+				108.4288,
+				46.0741,
+				112.6883,
+				49.4399
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						109.2299,
+						47.7654
+					],
+					[
+						110.6248,
+						47.5313
+					],
+					[
+						112.0197,
+						48.1967
+					]
+				],
+				"aspect": 0.65
+			}
+		},
+		{
+			"id": "govi-sumber",
+			"name": "Govĭ-Sümber",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Говь-Сумбер"
+			},
+			"centroid": [
+				108.3434,
+				47.73495
+			],
+			"bbox": [
+				108.2019,
+				47.5563,
+				108.4849,
+				47.9136
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						108.3707,
+						47.6166
+					],
+					[
+						108.3031,
+						47.7392
+					],
+					[
+						108.4012,
+						47.8493
+					]
+				],
+				"aspect": 2.23
+			}
+		},
+		{
+			"id": "hovd",
+			"name": "Hovd",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Ховд"
+			},
+			"centroid": [
+				92.45855,
+				46.980050000000006
+			],
+			"bbox": [
+				90.6511,
+				44.9975,
+				94.266,
+				48.9626
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						91.93,
+						45.2998
+					],
+					[
+						93.094,
+						46.885
+					],
+					[
+						92.0497,
+						48.4432
+					]
+				],
+				"aspect": 1.86
+			}
+		},
+		{
+			"id": "suhbaatar",
+			"name": "Sühbaatar",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Сухе-Батор"
+			},
+			"centroid": [
+				113.9065,
+				46.27825
+			],
+			"bbox": [
+				111.231,
+				44.7463,
+				116.582,
+				47.8102
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						111.7662,
+						46.4815
+					],
+					[
+						113.7401,
+						46.0889
+					],
+					[
+						115.714,
+						46.033
+					]
+				],
+				"aspect": 1.2
+			}
+		},
+		{
+			"id": "ovorhangay",
+			"name": "Övörhangay",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Уверхангай"
+			},
+			"centroid": [
+				102.85705,
+				45.7037
+			],
+			"bbox": [
+				101.1102,
+				44.0566,
+				104.6039,
+				47.3508
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						102.2073,
+						44.5702
+					],
+					[
+						102.2643,
+						45.943
+					],
+					[
+						103.531,
+						46.9628
+					]
+				],
+				"aspect": 1.53
+			}
+		},
+		{
+			"id": "dundgovi",
+			"name": "Dundgovi",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Дундговь"
+			},
+			"centroid": [
+				106.11695,
+				45.4858
+			],
+			"bbox": [
+				103.6202,
+				44.1972,
+				108.6137,
+				46.7744
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						104.4298,
+						45.6221
+					],
+					[
+						106.272,
+						45.3319
+					],
+					[
+						108.1142,
+						45.6047
+					]
+				],
+				"aspect": 1.33
+			}
+		},
+		{
+			"id": "govi-altay",
+			"name": "Govi-Altay",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Говь-Алтай"
+			},
+			"centroid": [
+				95.77755,
+				45.248599999999996
+			],
+			"bbox": [
+				93.0759,
+				42.723,
+				98.4792,
+				47.7742
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						94.5555,
+						46.8302
+					],
+					[
+						96.3732,
+						45.3046
+					],
+					[
+						97.2678,
+						43.3703
+					]
+				],
+				"aspect": 1.63
+			}
+		},
+		{
+			"id": "bayanhongor",
+			"name": "Bayanhongor",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Баянхонгор"
+			},
+			"centroid": [
+				99.69675000000001,
+				45.1139
+			],
+			"bbox": [
+				97.6387,
+				42.5642,
+				101.7548,
+				47.6636
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						98.9424,
+						42.9766
+					],
+					[
+						100.57,
+						45.0471
+					],
+					[
+						99.3529,
+						47.1568
+					]
+				],
+				"aspect": 2.13
+			}
+		},
+		{
+			"id": "dornogovi",
+			"name": "Dornogovi",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Дорноговь"
+			},
+			"centroid": [
+				109.83165,
+				44.7051
+			],
+			"bbox": [
+				107.6787,
+				42.3984,
+				111.9846,
+				47.0118
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						108.2409,
+						44.056
+					],
+					[
+						109.7648,
+						44.6734
+					],
+					[
+						111.2888,
+						44.8101
+					]
+				],
+				"aspect": 0.61
+			}
+		},
+		{
+			"id": "omnogovi",
+			"name": "Ömnögovi",
+			"type": "province",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Умнеговь"
+			},
+			"centroid": [
+				103.77005,
+				43.392250000000004
+			],
+			"bbox": [
+				99.4872,
+				41.5961,
+				108.0529,
+				45.1884
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						100.1425,
+						43.2636
+					],
+					[
+						103.7708,
+						43.2567
+					],
+					[
+						107.3985,
+						43.3212
+					]
+				],
+				"aspect": 2.51
+			}
+		}
+	],
+	"tourOrder": [
+		"hovsgol",
+		"uvs",
+		"selenge",
+		"darhan-uul",
+		"orhon",
+		"bulgan",
+		"bayan-olgiy",
+		"dzavhan",
+		"dornod",
+		"arhangay",
+		"ulaanbaatar",
+		"tov",
+		"hentiy",
+		"govi-sumber",
+		"hovd",
+		"suhbaatar",
+		"ovorhangay",
+		"dundgovi",
+		"govi-altay",
+		"bayanhongor",
+		"dornogovi",
+		"omnogovi"
+	]
+}

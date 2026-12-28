@@ -61,6 +61,10 @@ export const mapGroups: CountryGroup[] = [
 		]
 	},
 	{
+		country: 'Albania',
+		maps: [{ id: 'albania-counties', labelKey: 'mapType.counties' }]
+	},
+	{
 		country: 'Algeria',
 		maps: [
 			{ id: 'algeria-wilayas', labelKey: 'mapType.wilayas' },
@@ -557,6 +561,10 @@ export const mapGroups: CountryGroup[] = [
 			{ id: 'mexico-regions', labelKey: 'mapType.states' },
 			{ id: 'mexico-towns-100k', labelKey: 'mapType.towns' }
 		]
+	},
+	{
+		country: 'Mongolia',
+		maps: [{ id: 'mongolia-provinces', labelKey: 'mapType.provinces' }]
 	},
 	{
 		country: 'Morocco',

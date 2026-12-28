@@ -5,6 +5,8 @@
 // plumbing, so app/src/lib/multiCountry.test.ts can check them without a
 // toolchain - the same split as placeSelection.ts.
 
+import { SUPPORTED_LANGUAGES, type Language } from '../../app/src/lib/i18n/languages.js';
+
 type Position = [number, number];
 type Ring = Position[];
 interface PolygonLike {
@@ -104,7 +106,7 @@ export const COUNTRY_NAME_FIXUPS: Record<string, string> = {
 };
 
 /** The languages a place's name is shown in (#71), as the app's own. */
-export type NameLanguage = 'en' | 'it' | 'de';
+export type NameLanguage = Language;
 
 /**
  * A country's name in Italian and German where Natural Earth's NAME_IT or
@@ -144,7 +146,7 @@ export function otherNames(
 	candidates: Partial<Record<NameLanguage, string | null | undefined>>
 ): Partial<Record<NameLanguage, string>> {
 	const names: Partial<Record<NameLanguage, string>> = {};
-	for (const language of ['en', 'it', 'de'] as const) {
+	for (const language of SUPPORTED_LANGUAGES) {
 		const value = candidates[language]?.trim();
 		if (value && value !== name) names[language] = value;
 	}

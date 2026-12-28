@@ -1,0 +1,426 @@
+{
+	"shkoder": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Kukës",
+			"Lezhë"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Shkodër",
+			"nameDe": "Shkodra",
+			"nameIt": "Scutari",
+			"population": 155767
+		},
+		"position": "north-west",
+		"hooks": {
+			"en": [
+				"The county takes its name from Shkodër, known in antiquity as Scodra.",
+				"Rozafa Castle stands above the rivers near the city.",
+				"Lake Shkodër is shared by Albania and Montenegro."
+			],
+			"it": [
+				"La contea prende il nome da Scutari, nota nell’antichità come Scodra.",
+				"Il castello di Rozafa sorge sopra i fiumi vicino alla città.",
+				"Il lago di Scutari è condiviso dall’Albania e dal Montenegro."
+			],
+			"de": [
+				"Der Kreis ist nach Shkodër benannt, das in der Antike Scodra hieß.",
+				"Die Burg Rozafa thront über den Flüssen bei der Stadt.",
+				"Der Skutarisee gehört zu Albanien und Montenegro."
+			]
+		}
+	},
+	"kukes": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Dibër",
+			"Lezhë",
+			"Shkodër"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Kukës",
+			"nameDe": "Kukës",
+			"nameIt": "Kukës",
+			"population": 17832
+		},
+		"peak": {
+			"name": "Maja e Jezercë",
+			"elevation": 2694
+		},
+		"position": "north",
+		"hooks": {
+			"en": [
+				"The county is named for the town of Kukës.",
+				"The old town was submerged when the Fierza reservoir was created in the 1970s.",
+				"The modern town stands near the meeting of the Black and White Drin."
+			],
+			"it": [
+				"La contea prende il nome dalla città di Kukës.",
+				"La vecchia città fu sommersa quando negli anni Settanta fu creato il bacino di Fierza.",
+				"La città moderna sorge presso la confluenza del Drin Nero e del Drin Bianco."
+			],
+			"de": [
+				"Der Kreis ist nach der Stadt Kukës benannt.",
+				"Die alte Stadt wurde beim Bau des Fierza-Stausees in den 1970er-Jahren überflutet.",
+				"Die heutige Stadt liegt nahe dem Zusammenfluss des Schwarzen und des Weißen Drin."
+			]
+		}
+	},
+	"lezhe": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Dibër",
+			"Durrës",
+			"Kukës",
+			"Shkodër"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Lezhë",
+			"nameDe": "Lezha",
+			"nameIt": "Alessio",
+			"population": 18695
+		},
+		"position": "north",
+		"hooks": {
+			"en": [
+				"Lezhë was known as Lissus in antiquity.",
+				"In 1444 the League of Lezhë brought together Albanian nobles under Skanderbeg.",
+				"The town has a memorial at the site where Skanderbeg was buried."
+			],
+			"it": [
+				"Nell’antichità Lezhë era nota come Lissus.",
+				"Nel 1444 la Lega di Lezhë riunì i nobili albanesi sotto la guida di Scanderbeg.",
+				"La città ospita un memoriale nel luogo in cui fu sepolto Scanderbeg."
+			],
+			"de": [
+				"Lezhë war in der Antike als Lissus bekannt.",
+				"1444 vereinte die Liga von Lezhë albanische Adlige unter Skanderbeg.",
+				"In der Stadt erinnert eine Gedenkstätte an den Ort seiner Bestattung."
+			]
+		}
+	},
+	"diber": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Durrës",
+			"Elbasan",
+			"Kukës",
+			"Lezhë",
+			"Tiranë"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Burrel",
+			"nameDe": "Burrel",
+			"nameIt": "Burrel",
+			"population": 15405
+		},
+		"peak": {
+			"name": "Korab",
+			"elevation": 2764
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Dibër is also the name of a historical region that extends across the border with North Macedonia.",
+				"Mount Korab lies on that border and is the highest point of both countries.",
+				"The Black Drin flows through the county on its way north toward Kukës."
+			],
+			"it": [
+				"Dibër è anche il nome di una regione storica che si estende oltre il confine con la Macedonia del Nord.",
+				"Sul confine sorge il monte Korab, la cima più alta di entrambi i Paesi.",
+				"Il Drin Nero attraversa la contea dirigendosi a nord verso Kukës."
+			],
+			"de": [
+				"Dibër heißt auch eine historische Region, die sich über die Grenze zu Nordmazedonien erstreckt.",
+				"Der Korab liegt an dieser Grenze und ist der höchste Berg beider Länder.",
+				"Der Schwarze Drin durchquert den Kreis auf seinem Weg nach Norden Richtung Kukës."
+			]
+		}
+	},
+	"durres": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Dibër",
+			"Lezhë",
+			"Tiranë"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Durrës",
+			"nameDe": "Durrës",
+			"nameIt": "Durazzo",
+			"population": 142432
+		},
+		"position": "west",
+		"hooks": {
+			"en": [
+				"Durrës was called Epidamnos in Greek antiquity and Dyrrhachium in Roman times.",
+				"A Roman amphitheatre survives in the city centre.",
+				"The port was the western starting point of one branch of the Via Egnatia."
+			],
+			"it": [
+				"Durazzo si chiamava Epidamno nell’antichità greca e Dyrrachium in epoca romana.",
+				"Nel centro della città si conserva un anfiteatro romano.",
+				"Dal porto partiva uno dei rami occidentali della Via Egnazia."
+			],
+			"de": [
+				"Durrës hieß in der griechischen Antike Epidamnos und in der Römerzeit Dyrrhachium.",
+				"Im Stadtzentrum ist ein römisches Amphitheater erhalten.",
+				"Am Hafen begann im Westen einer der Zweige der Via Egnatia."
+			]
+		}
+	},
+	"tirane": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Dibër",
+			"Durrës",
+			"Elbasan",
+			"Fier"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Tirana",
+			"nameDe": "Tirana",
+			"nameIt": "Tirana",
+			"population": 895350
+		},
+		"position": "west",
+		"hooks": {
+			"en": [
+				"The county is named for Tirana, the capital of Albania.",
+				"Tirana became the seat of government following the Congress of Lushnjë in 1920.",
+				"Mount Dajti rises immediately east of the capital."
+			],
+			"it": [
+				"La contea prende il nome da Tirana, capitale dell’Albania.",
+				"Tirana divenne sede del governo dopo il Congresso di Lushnjë del 1920.",
+				"Il monte Dajti si innalza subito a est della capitale."
+			],
+			"de": [
+				"Der Kreis ist nach Tirana, der Hauptstadt Albaniens, benannt.",
+				"Nach dem Kongress von Lushnjë im Jahr 1920 wurde Tirana Regierungssitz.",
+				"Unmittelbar östlich der Hauptstadt erhebt sich der Berg Dajti."
+			]
+		}
+	},
+	"elbasan": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Berat",
+			"Dibër",
+			"Fier",
+			"Korçë",
+			"Tiranë"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Elbasan",
+			"nameDe": "Elbasan",
+			"nameIt": "Elbasan",
+			"population": 165010
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"The name Elbasan is associated with the Ottoman fortress built at the site in the fifteenth century.",
+				"The earlier Roman settlement of Scampis stood on the Via Egnatia.",
+				"The Shkumbin valley is often cited as the rough boundary between the Gheg and Tosk dialect areas."
+			],
+			"it": [
+				"Il nome Elbasan è legato alla fortezza ottomana costruita sul luogo nel Quattrocento.",
+				"Il precedente insediamento romano di Scampis sorgeva sulla Via Egnazia.",
+				"La valle dello Shkumbin è spesso indicata come confine approssimativo tra le aree dialettali del ghego e del tosco."
+			],
+			"de": [
+				"Der Name Elbasan ist mit der osmanischen Festung verbunden, die hier im 15. Jahrhundert errichtet wurde.",
+				"Die frühere römische Siedlung Scampis lag an der Via Egnatia.",
+				"Das Tal des Shkumbin gilt als ungefähre Grenze zwischen dem gegischen und dem toskischen Dialektgebiet."
+			]
+		}
+	},
+	"fier": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Berat",
+			"Elbasan",
+			"Gjirokastër",
+			"Tiranë",
+			"Vlorë"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Fier",
+			"nameDe": "Fier",
+			"nameIt": "Fier",
+			"population": 82297
+		},
+		"position": "west",
+		"hooks": {
+			"en": [
+				"The county is named for the city of Fier.",
+				"The ruins of ancient Apollonia lie near Pojan, to the west of Fier.",
+				"The coastal national park at Divjakë includes the Karavasta Lagoon."
+			],
+			"it": [
+				"La contea prende il nome dalla città di Fier.",
+				"Le rovine dell’antica Apollonia si trovano presso Pojan, a ovest di Fier.",
+				"Il parco nazionale costiero di Divjakë comprende la laguna di Karavasta."
+			],
+			"de": [
+				"Der Kreis ist nach der Stadt Fier benannt.",
+				"Die Ruinen des antiken Apollonia liegen bei Pojan, westlich von Fier.",
+				"Zum Küstennationalpark von Divjakë gehört die Karavasta-Lagune."
+			]
+		}
+	},
+	"berat": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Elbasan",
+			"Fier",
+			"Gjirokastër",
+			"Korçë"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Berat",
+			"nameDe": "Berat",
+			"nameIt": "Berat",
+			"population": 46866
+		},
+		"position": "south",
+		"hooks": {
+			"en": [
+				"Berat is often called the city of a thousand windows for the houses on its slopes.",
+				"Its historic centre shares a UNESCO World Heritage listing with Gjirokastër.",
+				"The Osum River separates the historic quarters of Gorica and Mangalem."
+			],
+			"it": [
+				"Berat è spesso chiamata la città dalle mille finestre per le case sui pendii.",
+				"Il suo centro storico è Patrimonio dell’umanità dell’UNESCO insieme a quello di Argirocastro.",
+				"Il fiume Osum separa i quartieri storici di Gorica e Mangalem."
+			],
+			"de": [
+				"Wegen der Häuser an den Hängen wird Berat oft Stadt der tausend Fenster genannt.",
+				"Seine Altstadt gehört zusammen mit der von Gjirokastër zum UNESCO-Welterbe.",
+				"Der Fluss Osum trennt die historischen Viertel Gorica und Mangalem."
+			]
+		}
+	},
+	"korce": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Berat",
+			"Elbasan",
+			"Gjirokastër"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Korçë",
+			"nameDe": "Korça",
+			"nameIt": "Coriza",
+			"population": 58259
+		},
+		"position": "south-east",
+		"hooks": {
+			"en": [
+				"Korçë County takes its name from its main city.",
+				"The city’s first Albanian-language school opened in 1887.",
+				"The county reaches the Prespa lakes near the borders with Greece and North Macedonia."
+			],
+			"it": [
+				"La contea di Korçë prende il nome dal suo capoluogo.",
+				"La prima scuola in lingua albanese della città aprì nel 1887.",
+				"La contea si estende fino ai laghi di Prespa, vicino ai confini con la Grecia e la Macedonia del Nord."
+			],
+			"de": [
+				"Der Kreis Korçë ist nach seiner Hauptstadt benannt.",
+				"Die erste albanischsprachige Schule der Stadt wurde 1887 eröffnet.",
+				"Der Kreis reicht bis zu den Prespaseen nahe der Grenze zu Griechenland und Nordmazedonien."
+			]
+		}
+	},
+	"gjirokaster": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Berat",
+			"Fier",
+			"Korçë",
+			"Vlorë"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Gjirokastër",
+			"nameDe": "Gjirokastra",
+			"nameIt": "Argirocastro",
+			"population": 23437
+		},
+		"position": "south",
+		"hooks": {
+			"en": [
+				"The Greek form Argyrokastro refers to a silver castle.",
+				"The city’s historic centre is part of a UNESCO World Heritage site.",
+				"Its stone houses climb the slopes above the Drino valley."
+			],
+			"it": [
+				"La forma greca Argyrokastro significa «castello d’argento».",
+				"Il centro storico della città fa parte di un sito Patrimonio dell’umanità dell’UNESCO.",
+				"Le case di pietra risalgono i pendii sopra la valle del Drino."
+			],
+			"de": [
+				"Die griechische Namensform Argyrokastro bedeutet „silberne Burg“.",
+				"Die Altstadt gehört zum UNESCO-Welterbe.",
+				"Ihre Steinhäuser ziehen sich die Hänge über dem Drino-Tal hinauf."
+			]
+		}
+	},
+	"vlore": {
+		"kind": "region",
+		"type": "County",
+		"borders": [
+			"Fier",
+			"Gjirokastër"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Vlorë",
+			"nameDe": "Vlora",
+			"nameIt": "Valona",
+			"population": 89546
+		},
+		"position": "south-west",
+		"hooks": {
+			"en": [
+				"Vlorë was known as Aulon in antiquity.",
+				"Albania declared independence in the city in 1912.",
+				"The archaeological site of Butrint in the county’s south is a UNESCO World Heritage site."
+			],
+			"it": [
+				"Nell’antichità Valona era nota come Aulon.",
+				"Nel 1912 l’Albania proclamò l’indipendenza in questa città.",
+				"Il sito archeologico di Butrinto, nel sud della contea, è Patrimonio dell’umanità dell’UNESCO."
+			],
+			"de": [
+				"Vlorë hieß in der Antike Aulon.",
+				"1912 wurde in der Stadt die Unabhängigkeit Albaniens erklärt.",
+				"Die archäologische Stätte Butrint im Süden des Kreises gehört zum UNESCO-Welterbe."
+			]
+		}
+	}
+}

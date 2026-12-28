@@ -2050,3 +2050,20 @@ so the two polygons share a boundary without overlaps. Both prepared country
 collections pass GDAL/GEOS validity and nonempty checks. These are learning-map
 reconstructions, not a full audit of small boundary adjustments or cadastral
 products. The importer pins the older inputs and checks the expected counts.
+
+## Albania Counties and Mongolia Provinces
+
+Albania Counties has 12 counties. Mongolia Provinces has 21 provinces and
+Ulaanbaatar, for 22 targets. Both use Natural Earth 1:10m admin-1 boundaries
+and its Ukrainian names. The map IDs and geometry keep the source names as
+their keys regardless of the interface language.
+
+After downloading the Natural Earth inputs, regenerate the packages with:
+
+```sh
+npm run build-map -- --country=Albania --out=data/maps/albania-counties --type=county --name='Albania — Counties' --name-uk-field=name_uk
+npm run build-map -- --country=Mongolia --out=data/maps/mongolia-provinces --type=province --name='Mongolia — Provinces' --name-uk-field=name_uk
+npx tsx data/scripts/build-facts.ts --map=albania-counties
+npx tsx data/scripts/build-facts.ts --map=mongolia-provinces
+npm run build-map-index
+```

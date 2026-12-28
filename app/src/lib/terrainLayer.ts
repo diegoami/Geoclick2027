@@ -34,6 +34,7 @@ import { registerTilesArchive } from './pmtilesSource';
 import { registerLabel } from './labelCollision';
 import { isNativeShell } from './platform';
 import { getLanguage, type Language } from './i18n.svelte';
+import { formatNumber } from './i18n/languages';
 
 export const TERRAIN_SOURCE = 'terrain';
 // Below every target layer: this is background, and the target fills are
@@ -71,7 +72,7 @@ const PEAK_CLEARANCE_PX = 9;
 
 /** "4807" as "4807 m", in the player's own digits. */
 function formatMetres(elevation: number, language: Language): string {
-	return `${Math.round(elevation).toLocaleString(language)} m`;
+	return `${formatNumber(Math.round(elevation), language)} m`;
 }
 
 const LAYERS: LayerSpecification[] = [
@@ -185,8 +186,7 @@ const DIMMED: { layer: string; property: 'fill-opacity' | 'circle-opacity'; fact
 
 /** The label text in the player's language, falling back to the source's. */
 function labelFor(properties: Record<string, unknown>, language: Language): string {
-	const localized =
-		language === 'de' ? properties.name_de : language === 'it' ? properties.name_it : undefined;
+	const localized = properties[`name_${language}`];
 	return typeof localized === 'string' && localized !== ''
 		? localized
 		: String(properties.name ?? '');

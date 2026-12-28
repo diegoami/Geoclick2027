@@ -1,0 +1,780 @@
+{
+	"hovsgol": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Arhangay",
+			"Bulgan",
+			"Dzavhan"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Mörön",
+			"nameDe": "Mörön",
+			"nameIt": "Môrôn",
+			"population": 27690
+		},
+		"position": "north",
+		"hooks": {
+			"en": [
+				"The province is named for Lake Khövsgöl.",
+				"The lake drains into the Eg River, part of the river system that feeds Lake Baikal.",
+				"Mörön is the provincial centre."
+			],
+			"it": [
+				"La provincia prende il nome dal lago Khövsgöl.",
+				"Il lago defluisce nel fiume Eg, che fa parte del sistema fluviale che alimenta il lago Bajkal.",
+				"Mörön è il capoluogo della provincia."
+			],
+			"de": [
+				"Die Provinz ist nach dem Chöwsgöl-See benannt.",
+				"Der See entwässert in den Eg, der zum Flusssystem des Baikalsees gehört.",
+				"Mörön ist die Provinzhauptstadt."
+			]
+		}
+	},
+	"uvs": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Bayan-Ölgiy",
+			"Dzavhan",
+			"Hovd"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Ulaangom",
+			"nameDe": "Ulaangom",
+			"nameIt": "Ulaangom",
+			"population": 35796
+		},
+		"position": "north-west",
+		"hooks": {
+			"en": [
+				"Uvs Province takes its name from Uvs Lake, on the border with Russia.",
+				"The salty lake has no outlet to the sea.",
+				"Its basin is a World Heritage site shared by Mongolia and Russia."
+			],
+			"it": [
+				"La provincia di Uvs prende il nome dal lago Uvs, sul confine con la Russia.",
+				"Il lago salato non ha sbocco al mare.",
+				"Il suo bacino è un sito Patrimonio dell’umanità condiviso tra Mongolia e Russia."
+			],
+			"de": [
+				"Die Provinz Uws ist nach dem Uws-See an der russischen Grenze benannt.",
+				"Der Salzsee hat keinen Abfluss zum Meer.",
+				"Sein Becken gehört in der Mongolei und in Russland zum Welterbe."
+			]
+		}
+	},
+	"selenge": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Bulgan",
+			"Darhan-Uul",
+			"Hentiy",
+			"Orhon",
+			"Töv"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Suchboatar",
+			"nameDe": "Süchbaatar",
+			"nameIt": "Sùchbaatar",
+			"population": 24235
+		},
+		"position": "north",
+		"hooks": {
+			"en": [
+				"The province is named for the Selenge River.",
+				"The Orkhon meets the Selenge near the provincial centre of Sükhbaatar.",
+				"From northern Mongolia the Selenge flows into Russia and eventually reaches Lake Baikal."
+			],
+			"it": [
+				"La provincia prende il nome dal fiume Selenge.",
+				"L’Orkhon confluisce nella Selenge vicino al capoluogo Sükhbaatar.",
+				"Dalla Mongolia settentrionale la Selenge entra in Russia e raggiunge infine il lago Bajkal."
+			],
+			"de": [
+				"Die Provinz ist nach dem Fluss Selenga benannt.",
+				"Nahe der Provinzhauptstadt Süchbaatar mündet der Orchon in die Selenga.",
+				"Aus der nördlichen Mongolei fließt die Selenga nach Russland und schließlich in den Baikalsee."
+			]
+		}
+	},
+	"darhan-uul": {
+		"kind": "region",
+		"type": "Municipality",
+		"borders": [
+			"Selenge"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Darkhan",
+			"nameDe": "Darchan",
+			"nameIt": "Darhan",
+			"population": 74738
+		},
+		"position": "north",
+		"hooks": {
+			"en": [
+				"Darhan-Uul combines the city name Darkhan and the Mongolian word uul, meaning mountain.",
+				"Darkhan was founded in 1961 as an industrial city.",
+				"The small province is surrounded by Selenge."
+			],
+			"it": [
+				"Darhan-Uul unisce il nome della città di Darkhan alla parola mongola uul, che significa «montagna».",
+				"Darkhan fu fondata nel 1961 come città industriale.",
+				"La piccola provincia è circondata da quella di Selenge."
+			],
+			"de": [
+				"Darhan-Uul verbindet den Stadtnamen Darchan mit dem mongolischen Wort uul für „Berg“.",
+				"Darchan wurde 1961 als Industriestadt gegründet.",
+				"Die kleine Provinz ist vollständig von Selenge umgeben."
+			]
+		}
+	},
+	"orhon": {
+		"kind": "region",
+		"type": "Municipality",
+		"borders": [
+			"Bulgan",
+			"Selenge"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Erdenet",
+			"nameDe": "Erdenet",
+			"nameIt": "Erdenet",
+			"population": 79647
+		},
+		"position": "north",
+		"hooks": {
+			"en": [
+				"Orhon is another spelling of Orkhon, the name of a major Mongolian river.",
+				"The provincial centre, Erdenet, grew around a copper and molybdenum mine.",
+				"Orhon lies between the provinces of Bulgan and Selenge."
+			],
+			"it": [
+				"Orhon è una variante di Orkhon, il nome di un importante fiume mongolo.",
+				"Il capoluogo Erdenet è cresciuto attorno a una miniera di rame e molibdeno.",
+				"Orhon si trova tra le province di Bulgan e Selenge."
+			],
+			"de": [
+				"Orhon ist eine Schreibweise von Orchon, dem Namen eines bedeutenden mongolischen Flusses.",
+				"Die Provinzhauptstadt Erdenet wuchs um ein Kupfer- und Molybdänbergwerk.",
+				"Orhon liegt zwischen den Provinzen Bulgan und Selenge."
+			]
+		}
+	},
+	"bulgan": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Arhangay",
+			"Hövsgöl",
+			"Orhon",
+			"Övörhangay",
+			"Selenge",
+			"Töv"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Bulgan",
+			"nameDe": "Bulgan",
+			"nameIt": "Bulgan",
+			"population": 17348
+		},
+		"position": "north",
+		"hooks": {
+			"en": [
+				"The province and its administrative centre are both called Bulgan.",
+				"Uran Togoo is an extinct volcano in the province’s north.",
+				"Bulgan borders Khövsgöl to the west and Selenge to the east."
+			],
+			"it": [
+				"La provincia e il suo capoluogo si chiamano entrambi Bulgan.",
+				"Nella parte settentrionale della provincia sorge l’Uran Togoo, un vulcano spento.",
+				"Bulgan confina a ovest con Khövsgöl e a est con Selenge."
+			],
+			"de": [
+				"Die Provinz und ihre Hauptstadt heißen beide Bulgan.",
+				"Im Norden der Provinz liegt der erloschene Vulkan Uran Togoo.",
+				"Bulgan grenzt im Westen an Chöwsgöl und im Osten an Selenge."
+			]
+		}
+	},
+	"bayan-olgiy": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Hovd",
+			"Uvs"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Olgiy",
+			"nameDe": "Ölgii",
+			"nameIt": "Ôlgij",
+			"population": 34934
+		},
+		"peak": {
+			"name": "Munkh Khairkhan",
+			"elevation": 4231
+		},
+		"position": "west",
+		"hooks": {
+			"en": [
+				"Ölgii, the provincial centre, gives Bayan-Ölgii part of its name.",
+				"Many inhabitants of this western province are ethnic Kazakhs.",
+				"The Altai Tavan Bogd massif rises near the meeting of Mongolia, Russia and China."
+			],
+			"it": [
+				"Ölgii, il capoluogo, dà alla provincia di Bayan-Ölgii una parte del suo nome.",
+				"Molti abitanti di questa provincia occidentale sono di etnia kazaka.",
+				"Il massiccio dell’Altai Tavan Bogd si innalza vicino al punto d’incontro tra Mongolia, Russia e Cina."
+			],
+			"de": [
+				"Ölgii, die Provinzhauptstadt, gibt Bayan-Ölgii einen Teil seines Namens.",
+				"Viele Einwohner dieser westlichen Provinz sind ethnische Kasachen.",
+				"Das Altai-Tawan-Bogd-Massiv erhebt sich nahe dem Dreiländereck der Mongolei, Russlands und Chinas."
+			]
+		}
+	},
+	"dzavhan": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Arhangay",
+			"Bayanhongor",
+			"Govi-Altay",
+			"Hovd",
+			"Hövsgöl",
+			"Uvs"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Uliastay",
+			"nameDe": "Uliastai",
+			"nameIt": "Uliastaj",
+			"population": 8056
+		},
+		"peak": {
+			"name": "Otgon Tenger",
+			"elevation": 4000
+		},
+		"position": "west",
+		"hooks": {
+			"en": [
+				"Dzavhan is also written Zavkhan, the name of a river in western Mongolia.",
+				"Uliastai is the provincial centre.",
+				"Otgontenger, the highest peak of the Khangai Mountains, is in this province."
+			],
+			"it": [
+				"Dzavhan si scrive anche Zavkhan, il nome di un fiume della Mongolia occidentale.",
+				"Il capoluogo è Uliastai.",
+				"In questa provincia sorge l’Otgontenger, la cima più alta dei monti Khangai."
+			],
+			"de": [
+				"Dzavhan wird auch Zavkhan geschrieben, wie der gleichnamige Fluss in der westlichen Mongolei.",
+				"Uliastai ist die Provinzhauptstadt.",
+				"In der Provinz liegt der Otgontenger, der höchste Gipfel des Changai-Gebirges."
+			]
+		}
+	},
+	"dornod": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Hentiy",
+			"Sühbaatar"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Choibalsan",
+			"nameDe": "Tschoibalsan",
+			"nameIt": "Choibalsan",
+			"population": 33376
+		},
+		"position": "east",
+		"hooks": {
+			"en": [
+				"Dornod means east in Mongolian.",
+				"Choibalsan, the provincial centre, stands on the Kherlen River.",
+				"Battles between Soviet and Mongolian forces and Japanese forces took place near the Khalkhin Gol in 1939."
+			],
+			"it": [
+				"Dornod significa «est» in mongolo.",
+				"Choibalsan, il capoluogo, sorge sul fiume Kherlen.",
+				"Nel 1939 nei pressi del Khalkhin Gol si affrontarono le forze sovietico-mongole e quelle giapponesi."
+			],
+			"de": [
+				"Dornod bedeutet auf Mongolisch „Osten“.",
+				"Die Provinzhauptstadt Tschoibalsan liegt am Cherlen.",
+				"1939 kämpften am Chalchin Gol sowjetische und mongolische Truppen gegen japanische Truppen."
+			]
+		}
+	},
+	"arhangay": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Bayanhongor",
+			"Bulgan",
+			"Dzavhan",
+			"Hövsgöl",
+			"Övörhangay"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Tsetserleg",
+			"nameDe": "Tsetserleg",
+			"nameIt": "Cecerleg",
+			"population": 19812
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Arkhangai refers to the northern side of the Khangai Mountains.",
+				"Tsetserleg is the provincial centre.",
+				"The extinct Khorgo volcano stands near Terkhiin Tsagaan Lake."
+			],
+			"it": [
+				"Il nome Arkhangai indica il versante settentrionale dei monti Khangai.",
+				"Il capoluogo è Tsetserleg.",
+				"Il vulcano spento Khorgo sorge vicino al lago Terkhiin Tsagaan."
+			],
+			"de": [
+				"Der Name Archangai bezeichnet die Nordseite des Changai-Gebirges.",
+				"Tsetserleg ist die Provinzhauptstadt.",
+				"Der erloschene Vulkan Khorgo liegt nahe dem See Terkhiin Tsagaan."
+			]
+		}
+	},
+	"ulaanbaatar": {
+		"kind": "region",
+		"type": "Municipality",
+		"borders": [
+			"Töv"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Ulaanbaatar",
+			"nameDe": "Ulaanbaatar",
+			"nameIt": "Ulan Bator",
+			"population": 885000
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Ulaanbaatar means red hero in Mongolian.",
+				"The Tuul River flows through the capital.",
+				"The capital has its own administrative territory and is surrounded by Töv Province."
+			],
+			"it": [
+				"Ulaanbaatar significa «eroe rosso» in mongolo.",
+				"Il fiume Tuul attraversa la capitale.",
+				"La capitale ha un territorio amministrativo proprio ed è circondata dalla provincia di Töv."
+			],
+			"de": [
+				"Ulaanbaatar bedeutet auf Mongolisch „roter Held“.",
+				"Durch die Hauptstadt fließt der Tuul.",
+				"Die Hauptstadt hat ein eigenes Verwaltungsgebiet und wird von der Provinz Töv umschlossen."
+			]
+		}
+	},
+	"tov": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Bulgan",
+			"Dornogovi",
+			"Dundgovi",
+			"Govĭ-Sümber",
+			"Hentiy",
+			"Övörhangay",
+			"Selenge",
+			"Ulaanbaatar"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Dzuunmod",
+			"nameDe": "Dsuunmod",
+			"nameIt": "Zuunmod",
+			"population": 17738
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Töv means centre in Mongolian.",
+				"Zuunmod, the provincial centre, lies south of Ulaanbaatar.",
+				"The Bogd Khan mountain lies between Zuunmod and the capital."
+			],
+			"it": [
+				"Töv significa «centro» in mongolo.",
+				"Zuunmod, il capoluogo, si trova a sud di Ulaanbaatar.",
+				"Il monte Bogd Khan si trova tra Zuunmod e la capitale."
+			],
+			"de": [
+				"Töv bedeutet auf Mongolisch „Mitte“.",
+				"Die Provinzhauptstadt Zuunmod liegt südlich von Ulaanbaatar.",
+				"Zwischen Zuunmod und der Hauptstadt erhebt sich der Bogd Khan Uul."
+			]
+		}
+	},
+	"hentiy": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Dornod",
+			"Dornogovi",
+			"Govĭ-Sümber",
+			"Selenge",
+			"Sühbaatar",
+			"Töv"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Öndörkhaan",
+			"nameDe": "Öndörchaan",
+			"nameIt": "Ôndôrhaan",
+			"population": 14723
+		},
+		"position": "east",
+		"hooks": {
+			"en": [
+				"Khentii Province takes its name from the Khentii Mountains.",
+				"The provincial centre Öndörkhaan was renamed Chinggis in 2013.",
+				"The Onon River rises in the Khentii Mountains."
+			],
+			"it": [
+				"La provincia di Khentii prende il nome dall’omonima catena montuosa.",
+				"Nel 2013 il capoluogo Öndörkhaan ha cambiato nome in Chinggis.",
+				"Il fiume Onon nasce nei monti Khentii."
+			],
+			"de": [
+				"Die Provinz Chentii ist nach dem Chentii-Gebirge benannt.",
+				"Die Provinzhauptstadt Öndörkhaan wurde 2013 in Chinggis umbenannt.",
+				"Der Onon entspringt im Chentii-Gebirge."
+			]
+		}
+	},
+	"govi-sumber": {
+		"kind": "region",
+		"type": "Municipality",
+		"borders": [
+			"Hentiy",
+			"Töv"
+		],
+		"coastal": false,
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Govi in the name is the Mongolian form of Gobi.",
+				"Choir is the centre of Govisümber Province.",
+				"The Trans-Mongolian Railway runs through Choir on its way between Ulaanbaatar and China."
+			],
+			"it": [
+				"Govi, nel nome della provincia, è la forma mongola di Gobi.",
+				"Choir è il capoluogo della provincia di Govisümber.",
+				"La ferrovia Transmongolica passa per Choir nel suo percorso tra Ulaanbaatar e la Cina."
+			],
+			"de": [
+				"Govi im Namen ist die mongolische Form von Gobi.",
+				"Choir ist die Hauptstadt der Provinz Govisümber.",
+				"Auf dem Weg von Ulaanbaatar nach China fährt die Transmongolische Eisenbahn durch Choir."
+			]
+		}
+	},
+	"hovd": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Bayan-Ölgiy",
+			"Dzavhan",
+			"Govi-Altay",
+			"Uvs"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Dund-Us",
+			"nameDe": "Chowd",
+			"nameIt": "Hovd",
+			"population": 30500
+		},
+		"position": "west",
+		"hooks": {
+			"en": [
+				"The province shares the name Khovd with a city and a river in western Mongolia.",
+				"Khovd city is also known as Jargalant.",
+				"Khar-Us Lake lies to the east of the city."
+			],
+			"it": [
+				"La provincia condivide il nome Khovd con una città e un fiume della Mongolia occidentale.",
+				"La città di Khovd è nota anche come Jargalant.",
+				"Il lago Khar-Us si trova a est della città."
+			],
+			"de": [
+				"Die Provinz teilt den Namen Chowd mit einer Stadt und einem Fluss in der westlichen Mongolei.",
+				"Die Stadt Chowd wird auch Jargalant genannt.",
+				"Östlich der Stadt liegt der Char-Us-See."
+			]
+		}
+	},
+	"suhbaatar": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Dornod",
+			"Dornogovi",
+			"Hentiy"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Baruun-Urt",
+			"nameDe": "Baruun-Urt",
+			"nameIt": "Baruun-Urt",
+			"population": 15805
+		},
+		"position": "east",
+		"hooks": {
+			"en": [
+				"The province is named for the revolutionary leader Damdin Sükhbaatar.",
+				"Baruun-Urt is the provincial centre.",
+				"The Dariganga area in the south is known for its volcanic cones."
+			],
+			"it": [
+				"La provincia prende il nome dal rivoluzionario Damdin Sükhbaatar.",
+				"Il capoluogo è Baruun-Urt.",
+				"La zona di Dariganga, a sud, è nota per i suoi coni vulcanici."
+			],
+			"de": [
+				"Die Provinz ist nach dem Revolutionär Damdin Süchbaatar benannt.",
+				"Baruun-Urt ist die Provinzhauptstadt.",
+				"Die Region Dariganga im Süden ist für ihre Vulkankegel bekannt."
+			]
+		}
+	},
+	"ovorhangay": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Arhangay",
+			"Bayanhongor",
+			"Bulgan",
+			"Dundgovi",
+			"Ömnögovi",
+			"Töv"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Arvaikheer",
+			"nameDe": "Arwaicheer",
+			"nameIt": "Arvajhėėr",
+			"population": 28053
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Övörkhangai refers to the southern side of the Khangai Mountains.",
+				"Arvaikheer is the provincial centre.",
+				"The Erdene Zuu monastery at Kharkhorin stands near the site of the former imperial capital Karakorum."
+			],
+			"it": [
+				"Il nome Övörkhangai indica il versante meridionale dei monti Khangai.",
+				"Il capoluogo è Arvaikheer.",
+				"Il monastero di Erdene Zuu, a Kharkhorin, sorge vicino al sito di Karakorum, un tempo capitale imperiale."
+			],
+			"de": [
+				"Der Name Öwörchangai bezeichnet die Südseite des Changai-Gebirges.",
+				"Arwaicheer ist die Provinzhauptstadt.",
+				"Das Kloster Erdene Dsuu in Charchorin liegt nahe der einstigen Reichshauptstadt Karakorum."
+			]
+		}
+	},
+	"dundgovi": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Dornogovi",
+			"Ömnögovi",
+			"Övörhangay",
+			"Töv"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Mandalgovi",
+			"nameDe": "Mandalgobi",
+			"nameIt": "Mandalgov'",
+			"population": 2984
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Dundgovi means middle Gobi.",
+				"Mandalgovi is the provincial centre.",
+				"The layered cliffs of Tsagaan Suvarga are a landmark in the province’s south."
+			],
+			"it": [
+				"Dundgovi significa «Gobi centrale».",
+				"Il capoluogo è Mandalgovi.",
+				"Le pareti stratificate di Tsagaan Suvarga sono un punto di riferimento nel sud della provincia."
+			],
+			"de": [
+				"Dundgovi bedeutet „mittlere Gobi“.",
+				"Mandalgovi ist die Provinzhauptstadt.",
+				"Die geschichteten Felswände von Tsagaan Suvarga sind ein Wahrzeichen im Süden der Provinz."
+			]
+		}
+	},
+	"govi-altay": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Bayanhongor",
+			"Dzavhan",
+			"Hovd"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Altai",
+			"nameDe": "Altai",
+			"nameIt": "Altaj",
+			"population": 32488
+		},
+		"position": "west",
+		"hooks": {
+			"en": [
+				"The province’s name combines Gobi and Altai.",
+				"Its administrative centre is called Altai.",
+				"The province extends south to the border with China."
+			],
+			"it": [
+				"Il nome della provincia unisce Gobi e Altai.",
+				"Il capoluogo si chiama Altai.",
+				"La provincia si estende verso sud fino al confine con la Cina."
+			],
+			"de": [
+				"Der Provinzname verbindet Gobi und Altai.",
+				"Ihre Hauptstadt heißt Altai.",
+				"Die Provinz reicht im Süden bis zur Grenze mit China."
+			]
+		}
+	},
+	"bayanhongor": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Arhangay",
+			"Dzavhan",
+			"Govi-Altay",
+			"Ömnögovi",
+			"Övörhangay"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Bayankhongor",
+			"nameDe": "Bajanchongor",
+			"nameIt": "Bajanhongor",
+			"population": 26252
+		},
+		"peak": {
+			"name": "Tergun Bogd",
+			"elevation": 3957
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"The province shares its name with its centre, Bayankhongor.",
+				"It stretches from the Khangai highlands in the north into the Gobi in the south.",
+				"Ikh Bogd, a major peak of the Gobi Altai, rises in the province."
+			],
+			"it": [
+				"La provincia condivide il nome con il capoluogo Bayankhongor.",
+				"Dagli altopiani del Khangai a nord si estende fino al Gobi a sud.",
+				"Nella provincia sorge l’Ikh Bogd, una delle vette principali dell’Altai del Gobi."
+			],
+			"de": [
+				"Die Provinz teilt ihren Namen mit der Hauptstadt Bajanchongor.",
+				"Sie erstreckt sich vom Changai-Hochland im Norden bis in die Gobi im Süden.",
+				"In der Provinz liegt der Ich Bogd, einer der Hauptgipfel des Gobi-Altai."
+			]
+		}
+	},
+	"dornogovi": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Dundgovi",
+			"Hentiy",
+			"Ömnögovi",
+			"Sühbaatar",
+			"Töv"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Buyant-Uhaa",
+			"nameDe": "Sainschand",
+			"nameIt": "Sajnšand",
+			"population": 8776
+		},
+		"position": "south-east",
+		"hooks": {
+			"en": [
+				"Dornogovi means eastern Gobi.",
+				"The provincial centre Sainshand is a stop on the railway between Ulaanbaatar and China.",
+				"The Khamar monastery lies south of Sainshand."
+			],
+			"it": [
+				"Dornogovi significa «Gobi orientale».",
+				"Il capoluogo Sainshand è una fermata della ferrovia tra Ulaanbaatar e la Cina.",
+				"Il monastero di Khamar sorge a sud di Sainshand."
+			],
+			"de": [
+				"Dornogovi bedeutet „östliche Gobi“.",
+				"Die Provinzhauptstadt Sainschand ist eine Station der Eisenbahn zwischen Ulaanbaatar und China.",
+				"Südlich von Sainschand liegt das Kloster Khamar."
+			]
+		}
+	},
+	"omnogovi": {
+		"kind": "region",
+		"type": "Province",
+		"borders": [
+			"Bayanhongor",
+			"Dornogovi",
+			"Dundgovi",
+			"Övörhangay"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Dalandzadgad",
+			"nameDe": "Dalandsadgad",
+			"nameIt": "Dalanzadgad",
+			"population": 15093
+		},
+		"peak": {
+			"name": "Dund Sayhni Nuru",
+			"elevation": 2825
+		},
+		"position": "south",
+		"hooks": {
+			"en": [
+				"Ömnögovi means southern Gobi.",
+				"Dalanzadgad is the provincial centre.",
+				"Fossil dinosaur eggs were discovered at the province’s Flaming Cliffs in 1923."
+			],
+			"it": [
+				"Ömnögovi significa «Gobi meridionale».",
+				"Il capoluogo è Dalanzadgad.",
+				"Nel 1923 furono scoperte uova fossili di dinosauro presso le rupi fiammeggianti della provincia."
+			],
+			"de": [
+				"Ömnögovi bedeutet „südliche Gobi“.",
+				"Dalandsadgad ist die Provinzhauptstadt.",
+				"1923 wurden an den Flammenden Klippen der Provinz fossile Dinosauriereier entdeckt."
+			]
+		}
+	}
+}

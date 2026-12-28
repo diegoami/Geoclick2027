@@ -3,7 +3,7 @@
 // data/scripts/build-facts.ts writes STRUCTURED FIELDS per target - a
 // population, a list of neighbours, a compass position - and this module
 // turns them into short clauses at run time, through the i18n dictionary.
-// That is what makes the derived half of the fact box trilingual without a
+// That is what makes the derived half of the fact box multilingual without a
 // word of it being translated by hand: the numbers and the proper nouns are
 // the same in every language, and only the words around them change.
 //
@@ -13,7 +13,8 @@
 // nothing here guesses.
 
 import { fetchMapResource } from './mapResource';
-import { getLanguage, t, type Language, type TranslationKey } from './i18n.svelte';
+import { getLanguage, tForLanguage, type Language, type TranslationKey } from './i18n.svelte';
+import { formatNumber } from './i18n/languages';
 
 export type CompassPosition =
 	| 'north'
@@ -95,7 +96,7 @@ export async function fetchFacts(mapId: string): Promise<Facts> {
 
 /** A number the way the player's own language writes it. */
 export function formatCount(value: number, language = getLanguage()): string {
-	return value.toLocaleString(language);
+	return formatNumber(value, language);
 }
 
 /** The name of a place in the player's language, where the data has one. */
@@ -138,15 +139,14 @@ function localName(
  * line here and nothing has to be rebuilt. What the unused fields cost in
  * shipped bytes is recorded in MAPS.md.
  */
-export function factClauses(fact: Fact | undefined): string[] {
+export function factClauses(fact: Fact | undefined, language = getLanguage()): string[] {
 	if (!fact) return [];
 	const clauses: string[] = [];
 	const add = (key: TranslationKey, params?: Record<string, string | number>) =>
-		clauses.push(t(key, params));
+		clauses.push(tForLanguage(key, language, params));
 
 	if (fact.kind === 'river' && fact.river) {
 		const river = fact.river;
-		const language = getLanguage();
 		const name = (label: RiverLabel) => label[language] ?? label.en;
 		if (river.note) clauses.push(name(river.note));
 		if (river.namesake && !river.note) add('fact.riverNamesake', { name: name(river.namesake) });
@@ -169,8 +169,8 @@ export function factClauses(fact: Fact | undefined): string[] {
 
 	if (fact.largestCity) {
 		add('fact.largestCity', {
-			name: localName(fact.largestCity),
-			population: formatCount(fact.largestCity.population)
+			name: localName(fact.largestCity, language),
+			population: formatCount(fact.largestCity.population, language)
 		});
 	}
 	return clauses;

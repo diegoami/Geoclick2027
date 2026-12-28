@@ -566,6 +566,11 @@ async function main() {
 	// English-translated ("Silesian", "Lesser Poland") - `name_pl` gives the
 	// correct Polish, same reasoning as build-points-map.ts's --name-field.
 	const nameField = args['name-field'] ?? 'name';
+	// Opt in to a Ukrainian label from the same boundary row as its canonical name.
+	const nameUkField = args['name-uk-field'];
+	if (nameUkField && (source || countryLevel || dissolveField)) {
+		throw new Error('--name-uk-field requires undissolved Natural Earth admin-1 boundaries.');
+	}
 	// An independent extra ogr2ogr filter (no country constraint), merged in
 	// alongside the main country filter before dissolve - for features a
 	// plain `admin='<country>'` filter can't reach. Added for Ukraine:
@@ -622,7 +627,9 @@ async function main() {
 
 	// Select every base field plus whichever extra ones this run actually
 	// needs (name-field/exclude-field default to 'name', already included).
-	const fields = Array.from(new Set([...BASE_FIELDS, nameField, excludeField]));
+	const fields = Array.from(
+		new Set([...BASE_FIELDS, nameField, excludeField, ...(nameUkField ? [nameUkField] : [])])
+	);
 	const clipArgs = clip ? ['-clipsrc', ...(clip.includes('(') ? [clip] : clip.split(','))] : [];
 
 	// A country's names in the other languages, by its name (#71).
@@ -773,6 +780,13 @@ async function main() {
 		}
 		const fixed = fixups[feature.properties.name];
 		if (fixed) feature.properties.name = fixed;
+		if (nameUkField) {
+			const nameUk = feature.properties[nameUkField];
+			if (typeof nameUk === 'string' && nameUk.trim()) {
+				otherNamesOf.set(feature.properties.name, { uk: nameUk.trim() });
+			}
+			delete feature.properties[nameUkField];
+		}
 	}
 	// A slice keeps the regions whose middle is inside the box (FT-29). Done
 	// here, before the tiles are written, so the tileset, the lakes and the
