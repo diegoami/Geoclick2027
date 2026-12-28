@@ -125,7 +125,7 @@ that says nothing still holds.
 ## Getting it running locally
 
 ```bash
-git clone git@github.com:diegoami/Geoclick2027.git
+git clone git@github.com:opengameslab/Geoclick2027.git
 cd Geoclick2027
 npm install
 npm run setup-hooks            # once per clone - see "The pre-push hook" below

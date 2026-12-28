@@ -155,10 +155,10 @@ and capitals of a continent are.
 
 ## 2. Getting Geoclick
 
-- **In a web browser:** open https://diegoami.github.io/Geoclick2027/. Nothing to
+- **In a web browser:** open https://opengameslab.github.io/Geoclick2027/. Nothing to
   install; it works in any recent browser, on a computer or a phone.
 - **Windows and Android apps:** download them from the public releases page,
-  https://github.com/diegoami/Geoclick2027/releases/latest. The web
+  https://github.com/opengameslab/Geoclick2027/releases/latest. The web
   version's About page links there too ("Download for Windows or Android").
   - **Windows:** run the `-setup.exe` file (or the `.msi`). Windows SmartScreen
     warns about an "unknown publisher", because the installer isn't
@@ -168,7 +168,7 @@ and capitals of a continent are.
 - **Previews:** the releases page sometimes also has *alpha* or *beta* versions,
   marked as pre-releases. They're test builds of the next version; the one
   marked *Latest* is the normal one.
-- **Source code:** https://github.com/diegoami/Geoclick2027.
+- **Source code:** https://github.com/opengameslab/Geoclick2027.
 
 The Windows app is a window showing the same screens as the website:
 
@@ -1090,7 +1090,7 @@ but the start screen, or at the About page, for example `v1.4.1 · <build>`.
 code-signed; choose *More info*, then *Run anyway*.
 
 **Who makes Geoclick?** Diego Amicabile. The source code is at
-https://github.com/diegoami/Geoclick2027.
+https://github.com/opengameslab/Geoclick2027.
 
 ### If something does not look right
 
@@ -1107,7 +1107,7 @@ https://github.com/diegoami/Geoclick2027.
 If a problem persists, note the **version and build code** from the badge or
 About, the map name, the mode, and the steps that caused it. Include your
 browser or app, device, and a screenshot when reporting it through the
-[source repository’s Issues page](https://github.com/diegoami/Geoclick2027/issues).
+[source repository’s Issues page](https://github.com/opengameslab/Geoclick2027/issues).
 
 ### Controls at a glance
 

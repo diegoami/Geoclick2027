@@ -304,7 +304,7 @@ owner's answers. The owner agreed the change on #71.
 
 The product owner asked for continents, the parts of Europe, more of
 Germany and a finer level than admin-1. The proposal is
-[#39](https://github.com/diegoami/Geoclick2027/issues/39); the owner's
+[#39](https://github.com/opengameslab/Geoclick2027/issues/39); the owner's
 answers to its six questions are on the issue. This entry records what the
 first batch (continents and the parts of Europe) settled.
 
@@ -335,7 +335,7 @@ first batch (continents and the parts of Europe) settled.
   asks for where that changed: Czechia, Côte d'Ivoire, Cabo Verde,
   Timor-Leste, each with the old name as an alias - the rule Kyiv and
   Odesa already follow. Turkey stays Turkey, as on its own map.
-  *Amended 2026-09-26 ([#71](https://github.com/diegoami/Geoclick2027/issues/71)):*
+  *Amended 2026-09-26 ([#71](https://github.com/opengameslab/Geoclick2027/issues/71)):*
   that is its English name. In Italian and German it is shown in that
   language (Francia, Frankreich); see "Place names in the chosen language".
 - **A capital is the one the country's constitution names**, several where
@@ -443,7 +443,7 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   obstacle to every popup except a magnified one*, which still always
   gets its place; a magnified stretched name comes forward (full
   strength, 8 % larger) rather than growing out of its region.
-- **Amended 2026-09-23 ([#34](https://github.com/diegoami/Geoclick2027/issues/34)):
+- **Amended 2026-09-23 ([#34](https://github.com/opengameslab/Geoclick2027/issues/34)):
   the hybrid is one typography at two sizes, not two styles.** On Argentina,
   where three names were curved and six were orange sans-serif boxes, the
   product owner found the labels "kind of mixed". The size rule is unchanged,
@@ -475,7 +475,7 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   SVG labels to all four map views (Known, Overview, Quiz, Tour), preserving
   each view's label states. Polygon regions without a usable spine keep the
   popup fallback; towns remain point labels beside their dots.
-- **Amended 2026-12-20 ([#407](https://github.com/diegoami/Geoclick2027/issues/407)):
+- **Amended 2026-12-20 ([#407](https://github.com/opengameslab/Geoclick2027/issues/407)):
   a shape too twisted for one curve gets the name on its largest thick part.**
   The owner finished China — Provinces and Hebei, the largest province on the
   screen, had the smallest name: the popup at 13 px, set on its centroid,
@@ -707,7 +707,7 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
 - **A milestone is a release**: an annotated `vX.Y.Z` tag on `main`, on
   exactly the commit the review agreed with and the release is built from
   (product owner's cross-project definition, adopted after evaluation,
-  [#29](https://github.com/diegoami/Geoclick2027/issues/29); amends the
+  [#29](https://github.com/opengameslab/Geoclick2027/issues/29); amends the
   GitHub-review entry below, the same day). The review runs on a
   **milestone issue** over `git diff <previous tag>..<candidate>`; **the tag
   waits for it**; a BLOCK moves the candidate and brings a re-review
@@ -733,7 +733,7 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   `publish-release.mjs` refuses unless HEAD is the tag and names the
   tagged commit in the notes. Baseline: `v0.9.4` (`5387ff2`), already
   tagged on `main`; the first milestone under these rules is `v0.10.0`.
-- **Amended 2026-12-19, with v1.4.0 ([#377](https://github.com/diegoami/Geoclick2027/issues/377)):**
+- **Amended 2026-12-19, with v1.4.0 ([#377](https://github.com/opengameslab/Geoclick2027/issues/377)):**
   an AGREE does not keep the candidate when its findings are fixed
   anyway. SHOULD findings fixed after the verdict are ordinary PRs, like
   BLOCK fixes; they move the candidate, and the tag cannot go on the SHA
@@ -750,7 +750,7 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
 - *Amended by the entry above: milestones are now release tags only; the
   release PR and the `Review:` line below are gone.*
 - **The review is recorded on GitHub by the reviewer itself** (product
-  owner, 2026-09-23, [#26](https://github.com/diegoami/Geoclick2027/issues/26),
+  owner, 2026-09-23, [#26](https://github.com/opengameslab/Geoclick2027/issues/26),
   adapted from diegoami/discola-web; amends the first version of this
   entry, below). One issue per reproduced finding, labelled `review` plus a
   category; always one AGREE/BLOCK verdict comment naming the SHA; a
@@ -985,7 +985,7 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   "All caught up!", "Next review in N days" and the "Up to date!" screen -
   and with that screen, the empty-chip glitch the v0.5.0 review found
   (F13).
-  *Amended by [#410](https://github.com/diegoami/Geoclick2027/issues/410):*
+  *Amended by [#410](https://github.com/opengameslab/Geoclick2027/issues/410):*
   the result and the start screen encourage exploration by suggesting an
   unplayed map, preferring a related standard map. The result suggestion
   remains available after closing the score panel. The world picker no
@@ -1371,7 +1371,7 @@ real zooms, desktop and phone. Branch `spike/ft-64-stretched-names`
   label - both levels meet the stated minimum, the grouping is the part
   beyond it.
   **Amended 2026-09-29 (v0.15.0, proposal
-  [#110](https://github.com/diegoami/Geoclick2027/issues/110)):** a
+  [#110](https://github.com/opengameslab/Geoclick2027/issues/110)):** a
   country's own maps are no longer alphabetical. They are ordered **broad
   to specific** - the top-level administrative map; its zoomed/split maps;
   the smaller divisions broad to narrow, each division's split maps
@@ -1880,8 +1880,8 @@ product question the backlog flagged was put to the product owner. The
 answers:
 
 - **Downloads live in the public source repository**, amended by the owner
-  on 2026-10-25 ([proposal #241](https://github.com/diegoami/Geoclick2027/issues/241)).
-  Source and releases now share `diegoami/Geoclick2027`; release assets stay
+  on 2026-10-25 ([proposal #241](https://github.com/opengameslab/Geoclick2027/issues/241)).
+  Source and releases now share `opengameslab/Geoclick2027`; release assets stay
   outside Git history. The previous separate public-download repository was
   needed while source was private. Migrate all historical releases and verify
   every asset before retiring it. Keep original metadata and an asset backup;
@@ -1890,7 +1890,7 @@ answers:
   requires an existing pushed tag, matching packaged commit, and `--confirm`.
   The owner selected **1.0.0** for this public distribution and 22-country
   expansion, superseding the earlier reservation for domain/app-store work.
-  The public play link now points to [GitHub Pages](https://diegoami.github.io/Geoclick2027/).
+  The public play link now points to [GitHub Pages](https://opengameslab.github.io/Geoclick2027/).
   **Amended 2026-12-15:** for the forum launch the owner chose GitHub Pages as
   the only public play platform and retired the itch.io plan for now (#240 and
   #241 closed, milestone #355). Releases and installers remain in this source

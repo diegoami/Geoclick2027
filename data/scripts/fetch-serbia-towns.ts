@@ -16,7 +16,7 @@ async function pinned(file: string, url: string, sha: string) {
 	if (!existsSync(full)) {
 		const response = await fetch(url, {
 			headers: {
-				'User-Agent': 'GeoclickContentBuild/1.0 (https://github.com/diegoami/Geoclick2027)'
+				'User-Agent': 'GeoclickContentBuild/1.0 (https://github.com/opengameslab/Geoclick2027)'
 			},
 			signal: AbortSignal.timeout(120000)
 		});

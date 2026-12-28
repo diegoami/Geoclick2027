@@ -28,7 +28,7 @@ guessed at.
 artifacts on GitHub, plus make sure the live web app's link
 ([geoclick.netlify.app](https://geoclick.netlify.app/))
 is easy to find. Question raised: the repo
-([github.com/diegoami/Geoclick2027](https://github.com/diegoami/Geoclick2027))
+([github.com/opengameslab/Geoclick2027](https://github.com/opengameslab/Geoclick2027))
 is **private** — confirmed directly via `gh repo view` — can binaries even
 be published from it?
 
@@ -216,7 +216,7 @@ paragraph to `tasks.yaml`-style specs the way the other two can.
 
 **Update 2026-10-30:** the findings below describe the original September
 request. Map labels now use rem and support hover/tap magnification. The
-owner approved [proposal #284](https://github.com/diegoami/Geoclick2027/issues/284)
+owner approved [proposal #284](https://github.com/opengameslab/Geoclick2027/issues/284)
 for persistent overall 50–300% text scaling and four interface color schemes;
 implementation and owner testing are tracked there.
 

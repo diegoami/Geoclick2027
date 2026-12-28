@@ -107,7 +107,7 @@ export function planHtml5Files(root, build, stage, provenance) {
 	if (existsSync(path.join(root, 'LICENSE'))) add('LICENSE.txt', path.join(root, 'LICENSE'));
 	generated(
 		'README-upload.txt',
-		`Geoclick ${provenance.version}\n\nUpload this ZIP as an HTML5 browser game with index.html as entry.\nRecommended frame: 1280 x 800; fullscreen stays player-controlled.\nFor local testing, extract and serve this directory over HTTP with byte-range support.\nOpening index.html directly as a file is not supported.\n\nSource: https://github.com/diegoami/Geoclick2027\nPlay: https://diegoami.github.io/Geoclick2027/\n\n${provenance.draft ? 'DRAFT: development export; not a published release.\n' : ''}`
+		`Geoclick ${provenance.version}\n\nUpload this ZIP as an HTML5 browser game with index.html as entry.\nRecommended frame: 1280 x 800; fullscreen stays player-controlled.\nFor local testing, extract and serve this directory over HTTP with byte-range support.\nOpening index.html directly as a file is not supported.\n\nSource: https://github.com/opengameslab/Geoclick2027\nPlay: https://opengameslab.github.io/Geoclick2027/\n\n${provenance.draft ? 'DRAFT: development export; not a published release.\n' : ''}`
 	);
 	for (const entry of entries) {
 		const data = readFileSync(entry.source);

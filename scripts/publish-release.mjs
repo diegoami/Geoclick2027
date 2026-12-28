@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { releaseAssets, verifyReleaseChecksums, verifyHtml5Provenance } from './release-assets.mjs';
 
-const RELEASES_REPO = 'diegoami/Geoclick2027';
+const RELEASES_REPO = 'opengameslab/Geoclick2027';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIRM = process.argv.includes('--confirm');
@@ -84,12 +84,12 @@ if (!forPlayers)
 const playerPart = `${lead}\n\n${forPlayers.trim()}`;
 const banner = {
 	alpha:
-		"> ⚠️ **Alpha pre-release: a preview for testing.** It contains work that is not finished yet and has only had the developer's checks. Things may break. For everyday use, take the [latest stable release](https://github.com/diegoami/Geoclick2027/releases/latest). Your progress is kept when you later install a stable version over it.\n\n",
-	beta: "> ⚠️ **Beta pre-release: a release candidate.** Everything for this version is in and has passed the developer's checks, but it is still being tested before it becomes the stable release. For everyday use, take the [latest stable release](https://github.com/diegoami/Geoclick2027/releases/latest). Your progress is kept when you later install the stable version over it.\n\n"
+		"> ⚠️ **Alpha pre-release: a preview for testing.** It contains work that is not finished yet and has only had the developer's checks. Things may break. For everyday use, take the [latest stable release](https://github.com/opengameslab/Geoclick2027/releases/latest). Your progress is kept when you later install a stable version over it.\n\n",
+	beta: "> ⚠️ **Beta pre-release: a release candidate.** Everything for this version is in and has passed the developer's checks, but it is still being tested before it becomes the stable release. For everyday use, take the [latest stable release](https://github.com/opengameslab/Geoclick2027/releases/latest). Your progress is kept when you later install the stable version over it.\n\n"
 };
 const notes =
 	(stage ? banner[stage] : '') +
-	`**Play in the browser:** [GitHub Pages](https://diegoami.github.io/Geoclick2027/)\n\n` +
+	`**Play in the browser:** [GitHub Pages](https://opengameslab.github.io/Geoclick2027/)\n\n` +
 	`${playerPart}\n\n---\n\n` +
 	`Built from commit \`${tagged}\` (tag \`${tag}\`).\n\n` +
 	`Windows: run the \`-setup.exe\` (SmartScreen warns about an unknown publisher: *More info → Run anyway*). ` +

@@ -1,8 +1,8 @@
 # v0.15.0 — direct map entry, in-country switching, and antique sea art
 
 > Navigation scope approved via proposal
-> [#110](https://github.com/diegoami/Geoclick2027/issues/110) on 2026-09-28;
-> antique sea art approved via [#112](https://github.com/diegoami/Geoclick2027/issues/112)
+> [#110](https://github.com/opengameslab/Geoclick2027/issues/110) on 2026-09-28;
+> antique sea art approved via [#112](https://github.com/opengameslab/Geoclick2027/issues/112)
 > on 2026-09-29. These are the v0.15 feature set; the proposals are the decision
 > threads, and this plan holds implementation tasks and the ledger.
 

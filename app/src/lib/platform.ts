@@ -10,11 +10,11 @@ export async function isNativeShell(): Promise<boolean> {
 }
 
 /** Public source, downloads and browser game. */
-export const SOURCE_URL = 'https://github.com/diegoami/Geoclick2027';
+export const SOURCE_URL = 'https://github.com/opengameslab/Geoclick2027';
 export const RELEASES_REPO_URL = SOURCE_URL + '/releases';
 /** Latest installers. */
 export const RELEASES_URL = SOURCE_URL + '/releases/latest';
-export const PLAY_URL = 'https://diegoami.github.io/Geoclick2027/';
+export const PLAY_URL = 'https://opengameslab.github.io/Geoclick2027/';
 
 /**
  * Leaves the app, from the start screen's Exit button: Android's own exit,

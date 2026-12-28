@@ -1,7 +1,7 @@
 # v0.16.0 - Map selection, map readability, and tutorial refresh
 
-Proposal [#125](https://github.com/diegoami/Geoclick2027/issues/125), approved
-by the product owner on 2026-09-30; scope additions [#140](https://github.com/diegoami/Geoclick2027/issues/140), approved on 2026-09-30, and [#146](https://github.com/diegoami/Geoclick2027/issues/146), approved on 2026-10-01. Each task below is a separate PR, with its own tests and gates. Recommended answers to all proposal questions were accepted. The tutorial task is last so its audit reflects the UI after the preceding changes.
+Proposal [#125](https://github.com/opengameslab/Geoclick2027/issues/125), approved
+by the product owner on 2026-09-30; scope additions [#140](https://github.com/opengameslab/Geoclick2027/issues/140), approved on 2026-09-30, and [#146](https://github.com/opengameslab/Geoclick2027/issues/146), approved on 2026-10-01. Each task below is a separate PR, with its own tests and gates. Recommended answers to all proposal questions were accepted. The tutorial task is last so its audit reflects the UI after the preceding changes.
 
 ## Agreed scope
 

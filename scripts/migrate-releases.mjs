@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const SOURCE = 'diegoami/geoclick-releases';
-export const DESTINATION = 'diegoami/Geoclick2027';
+export const DESTINATION = 'opengameslab/Geoclick2027';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export function safeName(name) {

@@ -73,9 +73,9 @@ fn migrations() -> Vec<Migration> {
 #[tauri::command]
 fn open_about_link(app: tauri::AppHandle, destination: &str) -> Result<(), String> {
   let url = match destination {
-    "play" => "https://diegoami.github.io/Geoclick2027/",
-    "source" => "https://github.com/diegoami/Geoclick2027",
-    "releases" => "https://github.com/diegoami/Geoclick2027/releases",
+    "play" => "https://opengameslab.github.io/Geoclick2027/",
+    "source" => "https://github.com/opengameslab/Geoclick2027",
+    "releases" => "https://github.com/opengameslab/Geoclick2027/releases",
     _ => return Err("Unknown About link".into()),
   };
   app

@@ -276,7 +276,7 @@ for (const country of selected) {
 		const response = await fetch(url, {
 			headers: {
 				Accept: 'application/sparql-results+json',
-				'User-Agent': 'GeoclickMapBuild/1.0 (https://github.com/diegoami/Geoclick2027)'
+				'User-Agent': 'GeoclickMapBuild/1.0 (https://github.com/opengameslab/Geoclick2027)'
 			},
 			signal: AbortSignal.timeout(90_000)
 		});

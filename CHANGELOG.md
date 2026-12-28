@@ -46,7 +46,7 @@ Under the hood:
 
 Release scope and verification:
 
-- Published from reviewed tag `v1.4.1` / `00fc83abd436b1b84b216c4be1c540c9d914108d`: [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.4.1), [milestone #397](https://github.com/diegoami/Geoclick2027/issues/397). MiniMax-M4 recorded AGREE in round 1 on `5d0851a`, with two findings, #398 and #399, fixed in #400 to #402; GPT-6 via Codex recorded AGREE in round 2 on the candidate with those fixes, with no findings. The tag-push gates passed again. The candidate's setup installed on Windows over v1.4.0, with the owner's progress and settings saved beforehand and put back afterwards: on a Rivers map a tap on a river's name opened its card in Overview and put a shown name away in Known, "Pick the name" offered no name already on the map in nine questions, and the quiz was answered in both directions with the Dora Baltea fact card in EN, DE and IT. Its signed APK replaced the previous one on the `Medium_Phone` emulator with the device offline, where the same Overview tap opened the Po's card and, on the first candidate, "Pick the name" and "Find on map" were answered too. The candidate HTML5 ZIP passed nested byte-range serving (HTTP 206), a run of 14 checks, both fixes, a reload and the manual pictures in EN (36), DE (13) and IT (13). Final artifacts were rebuilt from the tag; the first build stopped once in the NSIS step on an I/O error and went through when run again, and all six uploaded SHA-256 digests match. The MSI was built but not installed; no physical phone (so #372 stays open), participant pilot or live deployment check is claimed.
+- Published from reviewed tag `v1.4.1` / `00fc83abd436b1b84b216c4be1c540c9d914108d`: [release](https://github.com/opengameslab/Geoclick2027/releases/tag/v1.4.1), [milestone #397](https://github.com/opengameslab/Geoclick2027/issues/397). MiniMax-M4 recorded AGREE in round 1 on `5d0851a`, with two findings, #398 and #399, fixed in #400 to #402; GPT-6 via Codex recorded AGREE in round 2 on the candidate with those fixes, with no findings. The tag-push gates passed again. The candidate's setup installed on Windows over v1.4.0, with the owner's progress and settings saved beforehand and put back afterwards: on a Rivers map a tap on a river's name opened its card in Overview and put a shown name away in Known, "Pick the name" offered no name already on the map in nine questions, and the quiz was answered in both directions with the Dora Baltea fact card in EN, DE and IT. Its signed APK replaced the previous one on the `Medium_Phone` emulator with the device offline, where the same Overview tap opened the Po's card and, on the first candidate, "Pick the name" and "Find on map" were answered too. The candidate HTML5 ZIP passed nested byte-range serving (HTTP 206), a run of 14 checks, both fixes, a reload and the manual pictures in EN (36), DE (13) and IT (13). Final artifacts were rebuilt from the tag; the first build stopped once in the NSIS step on an I/O error and went through when run again, and all six uploaded SHA-256 digests match. The MSI was built but not installed; no physical phone (so #372 stays open), participant pilot or live deployment check is claimed.
 
 ## v1.4.0 — 2026-12-19 — Rivers and a clearer first round
 
@@ -69,7 +69,7 @@ Under the hood:
 
 Release scope and verification:
 
-- Published from reviewed tag `v1.4.0` / `34aa268e81f1785f8a5b2454f84558020602426d`: [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.4.0), [milestone #377](https://github.com/diegoami/Geoclick2027/issues/377). MiniMax-M4 recorded AGREE on `b48a358` in round 1 and deepseek-v4.1-flash AGREE on the candidate in round 2, after #384 to #390 fixed #378 to #382 and took some of the review's nits; #383 remained out of scope. The tag-push gates passed again. The candidate's setup installed on Windows over v1.3.1 and answered Italy — Rivers in both directions, with the Dora Baltea fact card in EN, DE and IT and no request outside the app. Its signed APK updated v1.3.1 in place on the `Medium_Phone` emulator with the device offline, with the same answers and fact cards in three languages. The candidate HTML5 ZIP passed nested byte-range serving (HTTP 206), the Rivers quiz, a reload and the manual pictures in EN, DE and IT. Final artifacts were rebuilt from the tag and all six uploaded SHA-256 digests match. The MSI was built but not installed; no physical phone (so #372 stays open), participant pilot or live deployment check is claimed.
+- Published from reviewed tag `v1.4.0` / `34aa268e81f1785f8a5b2454f84558020602426d`: [release](https://github.com/opengameslab/Geoclick2027/releases/tag/v1.4.0), [milestone #377](https://github.com/opengameslab/Geoclick2027/issues/377). MiniMax-M4 recorded AGREE on `b48a358` in round 1 and deepseek-v4.1-flash AGREE on the candidate in round 2, after #384 to #390 fixed #378 to #382 and took some of the review's nits; #383 remained out of scope. The tag-push gates passed again. The candidate's setup installed on Windows over v1.3.1 and answered Italy — Rivers in both directions, with the Dora Baltea fact card in EN, DE and IT and no request outside the app. Its signed APK updated v1.3.1 in place on the `Medium_Phone` emulator with the device offline, with the same answers and fact cards in three languages. The candidate HTML5 ZIP passed nested byte-range serving (HTTP 206), the Rivers quiz, a reload and the manual pictures in EN, DE and IT. Final artifacts were rebuilt from the tag and all six uploaded SHA-256 digests match. The MSI was built but not installed; no physical phone (so #372 stays open), participant pilot or live deployment check is claimed.
 
 ## v1.3.1 — 2026-12-15 — Clearer first play for public launch
 
@@ -89,7 +89,7 @@ Release scope and verification:
 - The owner accepted the desktop/phone-sized tutorial walkthrough. All four local gates passed on the documentation and tutorial branches; focused manual/tutorial checks also passed.
 - The first full-suite run on #353 had one unrelated AccountDialog click timeout; its five tests passed in isolation and the full gates passed on retry. No unrelated code changed.
 - The first-time-player pilot #347 is deliberately deferred until after this release by the owner and remains open. Firebase completion, new maps, gameplay balancing, native features and cosmetic redesign are not part of this patch.
-- Published from reviewed tag `v1.3.1` / `8681e9b9d60b57bd449cd624717c03655881059a`: [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.3.1), [milestone #355](https://github.com/diegoami/Geoclick2027/issues/355). MiniMax-M4 recorded exact-SHA AGREE in both review rounds; #356 was corrected before the second round, and #358 remained OUT OF SCOPE. The tag-push gates passed again. The candidate at the same commit installed on Windows and drew USA States; its signed APK installed on the Medium_Phone `android-37.1` emulator and drew Oceania Countries. The candidate HTML5 ZIP passed nested HTTP byte-range serving, Italy quiz answer/reload and every EN/DE/IT manual image URL. Final artifacts were rebuilt from the tag and all seven uploaded SHA-256 digests match. MSI was built but not separately installed; no physical-phone or live cloud/account acceptance is claimed.
+- Published from reviewed tag `v1.3.1` / `8681e9b9d60b57bd449cd624717c03655881059a`: [release](https://github.com/opengameslab/Geoclick2027/releases/tag/v1.3.1), [milestone #355](https://github.com/opengameslab/Geoclick2027/issues/355). MiniMax-M4 recorded exact-SHA AGREE in both review rounds; #356 was corrected before the second round, and #358 remained OUT OF SCOPE. The tag-push gates passed again. The candidate at the same commit installed on Windows and drew USA States; its signed APK installed on the Medium_Phone `android-37.1` emulator and drew Oceania Countries. The candidate HTML5 ZIP passed nested HTTP byte-range serving, Italy quiz answer/reload and every EN/DE/IT manual image URL. Final artifacts were rebuilt from the tag and all seven uploaded SHA-256 digests match. MSI was built but not separately installed; no physical-phone or live cloud/account acceptance is claimed.
 
 ## v1.3.0 — 2026-11-07 — Experimental accounts and quieter maps
 
@@ -101,7 +101,7 @@ For players:
 - **Choose what to import:** review this device's guest progress before adding it to an account. Existing account progress wins conflicts and the guest original is preserved. Remembered sign-in is optional.
 - **Quieter Known view:** remove the “Nothing known yet” introduction completely.
 - **Version at the very top right:** version/build sits above zoom controls and map navigation, including at enlarged text sizes and when portable-build map styles load after the layout.
-- **Another browser entry point:** [play on GitHub Pages](https://diegoami.github.io/Geoclick2027/) alongside the existing Netlify site. Release descriptions link to both. Translated manual images resolve correctly both in standalone files and inside the portable app.
+- **Another browser entry point:** [play on GitHub Pages](https://opengameslab.github.io/Geoclick2027/) alongside the existing Netlify site. Release descriptions link to both. Translated manual images resolve correctly both in standalone files and inside the portable app.
 
 Experimental account limits and release scope:
 
@@ -110,7 +110,7 @@ Experimental account limits and release scope:
 - The current cloud transport scans full history and stops synchronization beyond its 10,000-event limit; pending local progress is retained. History/read-cost/quota work (#332, PRs #333/#335) remains open. Firebase is experimental, not declared complete under plan #311.
 - The detailed city-map batch and related home controls in PR #330, the hide-version follow-up in PR #331, and planned gameplay changes remain outside this release.
 
-Published from reviewed tag `v1.3.0` / `956ae35b1102fad1bf789759563c88e8c249e116`: [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.3.0), [milestone #339](https://github.com/diegoami/Geoclick2027/issues/339). MiniMax-M3 agreed with the exact SHA, with no MUST-FIX findings; the tag-push gates passed again. Windows setup installed in the normal per-user directory and USA States visibly drew. The signed APK installed on API 36 and Germany States visibly drew. The final HTML5 ZIP passed nested-folder byte-range serving, map/quiz/reload, 100%/300% version spacing and every EN/DE/IT manual image, with no page or asset errors. All seven uploaded SHA-256 digests match the local artifacts. MSI was not separately installed; no physical-phone or live cloud acceptance is claimed. Published downloads are guest-only, without Firebase configuration. Review finding #342 is a non-blocking developer-documentation correction landing after the immutable release tag.
+Published from reviewed tag `v1.3.0` / `956ae35b1102fad1bf789759563c88e8c249e116`: [release](https://github.com/opengameslab/Geoclick2027/releases/tag/v1.3.0), [milestone #339](https://github.com/opengameslab/Geoclick2027/issues/339). MiniMax-M3 agreed with the exact SHA, with no MUST-FIX findings; the tag-push gates passed again. Windows setup installed in the normal per-user directory and USA States visibly drew. The signed APK installed on API 36 and Germany States visibly drew. The final HTML5 ZIP passed nested-folder byte-range serving, map/quiz/reload, 100%/300% version spacing and every EN/DE/IT manual image, with no page or asset errors. All seven uploaded SHA-256 digests match the local artifacts. MSI was not separately installed; no physical-phone or live cloud acceptance is claimed. Published downloads are guest-only, without Firebase configuration. Review finding #342 is a non-blocking developer-documentation correction landing after the immutable release tag.
 
 ## v1.2.1 — 2026-10-31 — Desktop zoom and steady world colors
 
@@ -126,12 +126,12 @@ For players:
 
 Under the hood:
 
-- Fixes #295 and implements the owner-approved color choice in #296, merged in [PR #297](https://github.com/diegoami/Geoclick2027/pull/297).
+- Fixes #295 and implements the owner-approved color choice in #296, merged in [PR #297](https://github.com/opengameslab/Geoclick2027/pull/297).
 - **Developer feasibility work:** the isolated Firebase Google-login/progress-sharing spike (#302) is included in the source repository. Browser sample sharing was tried by the owner; the shipped game still stores progress locally. Native login and production synchronization are follow-up work.
 
-Release tracking: [milestone #304](https://github.com/diegoami/Geoclick2027/issues/304) records the exact candidate, independent review and pre-tag installer/device checks. PR #297 records the earlier isolated native keyboard-zoom and world-color checks; those are separate from final release-installer verification.
+Release tracking: [milestone #304](https://github.com/opengameslab/Geoclick2027/issues/304) records the exact candidate, independent review and pre-tag installer/device checks. PR #297 records the earlier isolated native keyboard-zoom and world-color checks; those are separate from final release-installer verification.
 
-Published 2026-11-01 from reviewed tag `v1.2.1` / `b613daa52b2073fa588bba1c69484cc768d96fe6`: Windows setup and MSI, signed Android APK and portable HTML5 ZIP. Windows setup installed and USA States drew; native keyboard page zoom passed. Android API 36 emulator drew Germany States after offline restart. The final ZIP passed nested-folder map/quiz/reload and EN/DE/IT manual/image checks. Uploaded hashes verified. MSI was not separately installed; no physical-phone test. Physical Ctrl+wheel was owner-tested on earlier candidate b7615b4. See [the release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.2.1) and milestone #304 for exact evidence.
+Published 2026-11-01 from reviewed tag `v1.2.1` / `b613daa52b2073fa588bba1c69484cc768d96fe6`: Windows setup and MSI, signed Android APK and portable HTML5 ZIP. Windows setup installed and USA States drew; native keyboard page zoom passed. Android API 36 emulator drew Germany States after offline restart. The final ZIP passed nested-folder map/quiz/reload and EN/DE/IT manual/image checks. Uploaded hashes verified. MSI was not separately installed; no physical-phone test. Physical Ctrl+wheel was owner-tested on earlier candidate b7615b4. See [the release](https://github.com/opengameslab/Geoclick2027/releases/tag/v1.2.1) and milestone #304 for exact evidence.
 
 Not covered:
 
@@ -142,7 +142,7 @@ Deliberately deferred: visible main-window − / + widget-zoom controls (#298), 
 **Choose readable text sizes and interface colors, with quieter map controls and a clearer quiz.**
 
 Appearance and toolbar changes: proposal #284, PR #285. Includes the resumed-round fix in #277.
-Tag `v1.2.0` on `1904731`; [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.2.0).
+Tag `v1.2.0` on `1904731`; [release](https://github.com/opengameslab/Geoclick2027/releases/tag/v1.2.0).
 
 For players:
 
@@ -163,7 +163,7 @@ Under the hood:
 
 What shipped, and what was tried:
 
-- **Review:** [Milestone #287](https://github.com/diegoami/Geoclick2027/issues/287). Round one (DeepSeek V4.1 Flash) blocked 9355929 on #289; #288/#290/#291 were also addressed in owner-approved #292. Round two (GLM-5.3-Flash) agreed with exactly `1904731d521af673a35600108f42b9911b523097`. #293 was rebutted against the actual quiz DOM: the Known-only plain-name rule does not suppress the quiz's dotted underline.
+- **Review:** [Milestone #287](https://github.com/opengameslab/Geoclick2027/issues/287). Round one (DeepSeek V4.1 Flash) blocked 9355929 on #289; #288/#290/#291 were also addressed in owner-approved #292. Round two (GLM-5.3-Flash) agreed with exactly `1904731d521af673a35600108f42b9911b523097`. #293 was rebutted against the actual quiz DOM: the Known-only plain-name rule does not suppress the quiz's dotted underline.
 - **Built from the reviewed tag:** Windows MSI and setup, the signed Android APK (current key, `CN=Diego, OU=Amicabile`), and the HTML5 ZIP. All 221 maps and complete authored fact coverage verified. Every published asset's SHA256 matches its packaged local artifact.
 - **Windows tested:** the final setup installed successfully into the explicit per-user Geoclick directory; the installed app reports `v1.2.0 · 1904731`. North America — Countries visibly draws, Name places works, and Ocean / 115% text previews work without page errors. MSI was built but not separately installed.
 - **HTML5 tested:** final ZIP extracted to a fresh nested folder, served over HTTP with real byte-range support. Italy's quiz, reload, Name places, and all three translated manuals and their images pass without page or asset errors.
@@ -175,7 +175,7 @@ What shipped, and what was tried:
 **Known fades slowly instead of collapsing, every round says what it changed, and the quiz can be played by tapping, by naming places, or as a short practice round.**
 
 Plan #270. Gameplay in #272, the Bolivia and Cuba maps in #271.
-Tag `v1.1.0` on `0f19f24`; [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.1.0).
+Tag `v1.1.0` on `0f19f24`; [release](https://github.com/opengameslab/Geoclick2027/releases/tag/v1.1.0).
 
 For players:
 
@@ -195,7 +195,7 @@ Under the hood:
 
 What shipped, and what was tried:
 
-- **Review:** an independent model (GPT-6, in Codex) reviewed [Milestone v1.1.0 (#275)](https://github.com/diegoami/Geoclick2027/issues/275) in one round: AGREE on `0f19f24`. #276 (SHOULD): a resumed round's score panel lost the mix-ups made before the trip away; fixed after the tag in #277, for the next release.
+- **Review:** an independent model (GPT-6, in Codex) reviewed [Milestone v1.1.0 (#275)](https://github.com/opengameslab/Geoclick2027/issues/275) in one round: AGREE on `0f19f24`. #276 (SHOULD): a resumed round's score panel lost the mix-ups made before the trip away; fixed after the tag in #277, for the next release.
 - **Tagged before the installer checks**, by the owner's choice; they followed the tag.
 - **Built from the tag:** the Windows `.msi` and `-setup.exe`, the signed Android APK (current key, `CN=Diego, OU=Amicabile`) and the HTML5 ZIP (221 maps).
 - **Tried:** the Windows setup installed over 1.0.0; maps draw, Name places works, Cuba and Bolivia open. The HTML5 ZIP served from a nested folder: Bolivia's quiz, a reload, and the three manuals.
@@ -206,7 +206,7 @@ What shipped, and what was tried:
 **Explore 217 maps, learn with facts in English, German and Italian, and play in a browser or with the Windows and Android apps.**
 
 Proposals #241 and #244. Release preparation in PRs #243 and #245.
-Tag `v1.0.0` on `099752e`; [release](https://github.com/diegoami/Geoclick2027/releases/tag/v1.0.0).
+Tag `v1.0.0` on `099752e`; [release](https://github.com/opengameslab/Geoclick2027/releases/tag/v1.0.0).
 
 For players:
 
@@ -245,7 +245,7 @@ For the project:
 - The wrapper resolves the vitest binary from the repo root's hoisted `node_modules`, not the workspace's local one, so the gate is green on Windows again (Luna's review of #235).
 - The wrapper's JSON output is excluded from prettier via `/rendered/` in `app/.prettierignore`, mirroring the rule eslint gets from `includeIgnoreFile` (#235).
 
-Not done, and said plainly: six of the new towns maps came in below the 20-target floor because Natural Earth has no more places in those countries at 50 000 (Austria 9, Belgium 10, Bulgaria 18, Croatia 10, Czechia 12, Ireland 15); they move to v0.21 with a Wikidata CountrySpec ([#236](https://github.com/diegoami/Geoclick2027/issues/236)). The Denmark/Norway/Serbia "thin" towns maps and the German/Italian manual are also in v0.21 (proposal #204, #236). No facts for the new maps yet; maps without authored facts still show the no-facts notice. The `AGENTS.md` "28 files" line was not corrected in this release; the actual count is 189.
+Not done, and said plainly: six of the new towns maps came in below the 20-target floor because Natural Earth has no more places in those countries at 50 000 (Austria 9, Belgium 10, Bulgaria 18, Croatia 10, Czechia 12, Ireland 15); they move to v0.21 with a Wikidata CountrySpec ([#236](https://github.com/opengameslab/Geoclick2027/issues/236)). The Denmark/Norway/Serbia "thin" towns maps and the German/Italian manual are also in v0.21 (proposal #204, #236). No facts for the new maps yet; maps without authored facts still show the no-facts notice. The `AGENTS.md` "28 files" line was not corrected in this release; the actual count is 189.
 
 ## v0.19.0 — 2026-10-05 — A user manual, facts for the new maps, four more countries
 
@@ -540,7 +540,7 @@ Not in this release:
 What shipped, and what was tried:
 
 - **Review:** an independent model (GPT-6 Luna, in OpenCode) reviewed
-  [Milestone v0.13.0 (#78)](https://github.com/diegoami/Geoclick2027/issues/78)
+  [Milestone v0.13.0 (#78)](https://github.com/opengameslab/Geoclick2027/issues/78)
   in two rounds.
   - Round 1: BLOCK on `4c4404d`. #80 (MUST-FIX): a remembered Europe view
     let the tutorial skip "Choose Europe"; fixed in #82. #81 (SHOULD): the
@@ -647,7 +647,7 @@ Not in this release:
 What shipped, and what was tried:
 
 - **Review:** an independent model (GPT-6 Luna, in OpenCode) reviewed
-  [Milestone v0.12.0 (#65)](https://github.com/diegoami/Geoclick2027/issues/65)
+  [Milestone v0.12.0 (#65)](https://github.com/opengameslab/Geoclick2027/issues/65)
   in two rounds. Round 1: AGREE on `0874412`, no issues. The installer
   check of `v0.12.0-beta.1` then found #66: the version badge covered
   Explore's Known legend, a regression from #47. It was fixed in #67, and
@@ -759,7 +759,7 @@ Not in this release:
 What shipped, and what was tried:
 
 - **Review:** an independent model (DeepSeek V4 Pro, in OpenCode) reviewed
-  `v0.10.0..133dbc8` on [Milestone v0.11.0 (#45)](https://github.com/diegoami/Geoclick2027/issues/45):
+  `v0.10.0..133dbc8` on [Milestone v0.11.0 (#45)](https://github.com/opengameslab/Geoclick2027/issues/45):
   round 1, AGREE, no issues, two nits for the next release. The tag sits on
   exactly that commit.
 - **Beta:** `v0.11.0-beta.1` on `909fe78` (the candidate plus the version
@@ -1519,7 +1519,7 @@ For players:
   with the pin, instead of a white one.
 - **The desktop and Android apps can be downloaded by anyone.** The home
   page links to the public
-  [releases page](https://github.com/diegoami/Geoclick2027/releases/latest):
+  [releases page](https://github.com/opengameslab/Geoclick2027/releases/latest):
   a Windows installer (`-setup.exe` or `.msi`) and an Android `.apk`.
 
 Under the hood:
@@ -1535,7 +1535,7 @@ Under the hood:
 - `scripts/publish-release.mjs` originally uploaded them to a separate
   public downloads repository holding only a README and releases (FT-08).
   For v1.0 the owner moved downloads into the public source repository,
-  `diegoami/Geoclick2027`. Publishing is a dry run unless given `--confirm`.
+  `opengameslab/Geoclick2027`. Publishing is a dry run unless given `--confirm`.
 - The README links to the live web app (FT-01).
 - `*.browser.test.ts` runs plain-TypeScript tests that need a real DOM in
   Chromium.

@@ -3,7 +3,7 @@
 > **Scope agreed** by the owner on 2026-09-27: **#87 plus the two loose
 > ends v0.13.0 left** — the start screen's country rows in English, and the
 > user manual's tutorial section. Proposed on
-> [#93](https://github.com/diegoami/Geoclick2027/issues/93); the open
+> [#93](https://github.com/opengameslab/Geoclick2027/issues/93); the open
 > questions there take the recommended answers unless the owner says
 > otherwise. Nothing is built yet.
 >
@@ -13,7 +13,7 @@
 ## Why
 
 v0.13.0 shipped the world-map start screen (#58). Its release review left a
-SHOULD finding, [#87](https://github.com/diegoami/Geoclick2027/issues/87),
+SHOULD finding, [#87](https://github.com/opengameslab/Geoclick2027/issues/87),
 and the release did not finish two smaller things: the deeper FT-81 (#71)
 language work reached the map but not the start screen's list, and the user
 manual's tutorial section still describes the tutorial as it was before

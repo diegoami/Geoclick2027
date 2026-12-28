@@ -27,7 +27,7 @@ def entities(ids, props):
             "maxlag": 5,
         })
         request = Request(API + "?" + query, headers={
-            "User-Agent": "GeoclickRiverFacts/1.0 (https://github.com/diegoami/Geoclick2027)"
+            "User-Agent": "GeoclickRiverFacts/1.0 (https://github.com/opengameslab/Geoclick2027)"
         })
         for attempt in range(3):
             try:

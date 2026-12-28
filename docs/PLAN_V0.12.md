@@ -1,6 +1,6 @@
 # v0.12.0 — Facts for the new maps, and one style for region names (planned 2026-09-25)
 
-> **Agreed** on [#46](https://github.com/diegoami/Geoclick2027/issues/46),
+> **Agreed** on [#46](https://github.com/opengameslab/Geoclick2027/issues/46),
 > 2026-09-25, with the recommended answer to all five questions (below).
 > Nothing is built yet. The three tablet-play fixes of PR #47 are already on
 > `main` and ship in this release too (CHANGELOG, `## Unreleased`).
