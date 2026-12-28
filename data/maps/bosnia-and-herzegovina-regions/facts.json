@@ -1,0 +1,171 @@
+{
+	"brcko-district": {
+		"kind": "region",
+		"borders": [
+			"Federation of Bosnia and Herzegovina",
+			"Republika Srpska"
+		],
+		"coastal": false,
+		"position": "north-east",
+		"hooks": {
+			"en": [
+				"Brčko District takes its name from the city of Brčko on the Sava River.",
+				"The district has its own local government under the sovereignty of Bosnia and Herzegovina.",
+				"The district was established in 2000 after arbitration provided for by the Dayton peace agreement."
+			],
+			"it": [
+				"Il distretto di Brčko prende il nome dalla città di Brčko sul fiume Sava.",
+				"Il distretto ha un proprio governo locale sotto la sovranità della Bosnia ed Erzegovina.",
+				"Il distretto è stato stabilito nel 2000 dopo arbitrato previsto dal accordo di pace Dayton."
+			],
+			"de": [
+				"Der Bezirk Brčko hat seinen Namen von der Stadt Brčko an der Sava.",
+				"Der Bezirk hat eine eigene lokale Regierung unter der Souveränität von Bosnien und Herzegowina.",
+				"Der Bezirk wurde im Jahr 2000 nach einem Schiedsverfahren nach dem Dayton-Friedensabkommen gegründet."
+			],
+			"es": [
+				"El distrito de Brčko toma su nombre de la ciudad de Brčko en el río Sava.",
+				"El distrito tiene su propio gobierno local bajo la soberanía de Bosnia y Herzegovina.",
+				"El distrito se estableció en 2000 después del arbitraje previsto en el acuerdo de paz de Dayton."
+			],
+			"fr": [
+				"Le district de Brčko tire son nom de la ville de Brčko sur la rivière Sava.",
+				"Le district a son propre gouvernement local sous la souveraineté de la Bosnie-Herzégovine.",
+				"Le district a été créé en 2000 après arbitrage prévu par l'accord de paix de Dayton."
+			],
+			"pt": [
+				"Brčko é um município da Alemanha localizado no distrito de Sava.",
+				"O distrito tem seu próprio governo local sob a soberania da Bósnia e Herzegovina.",
+				"O distrito foi criado em 2000 após a arbitragem prevista pelo acordo de paz de Dayton."
+			],
+			"pl": [
+				"Brčko District pochodzi z miasta Brčko nad rzeką Sava.",
+				"Okręg posiada własny samorząd lokalny pod zwierzchnictwem Bośni i Hercegowiny.",
+				"Okręg został ustanowiony w 2000 r. po arbitrażu przewidzianym w umowie pokojowej z Dayton."
+			],
+			"uk": [
+				"Округ Брчко названо на честь міста Брчко на річці Саві.",
+				"Округ має власне місцеве самоврядування під суверенітетом Боснії і Герцеговини.",
+				"Округ утворили 2000 року після арбітражу, передбаченого Дейтонською мирною угодою."
+			]
+		}
+	},
+	"federation-of-bosnia-and-herzegovina": {
+		"kind": "region",
+		"borders": [
+			"Brčko District",
+			"Republika Srpska"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Sarajevo",
+			"nameDe": "Sarajevo",
+			"nameIt": "Sarajevo",
+			"population": 696731
+		},
+		"peak": {
+			"name": "Troglav",
+			"elevation": 1913
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"The Federation of Bosnia and Herzegovina is named for the country of which it is an entity.",
+				"It is divided into ten cantons.",
+				"In Mostar the Old Bridge spans the Neretva River and forms part of a UNESCO World Heritage site."
+			],
+			"it": [
+				"La Federazione della Bosnia-Erzegovina è chiamata per il paese di cui è un’entità.",
+				"È diviso in dieci cantoni.",
+				"A Mostar il Ponte Vecchio attraversa il fiume Neretva e fa parte di un sito Patrimonio Mondiale dell’UNESCO."
+			],
+			"de": [
+				"Die Föderation von Bosnien und Herzegowina ist nach dem Land benannt, dessen Entität sie ist.",
+				"Sie ist in zehn Kantone unterteilt.",
+				"In Mostar überspannt die Alte Brücke den Fluss Neretva und ist Teil eines UNESCO-Weltkulturerbes."
+			],
+			"es": [
+				"La Federación de Bosnia y Herzegovina tiene el nombre del país del que es una entidad.",
+				"Está dividido en diez cantones.",
+				"En Mostar el Puente Viejo abarca el río Neretva y forma parte de un sitio de la UNESCO Patrimonio de la Humanidad."
+			],
+			"fr": [
+				"La Fédération de Bosnie-Herzégovine est nommée pour le pays dont elle est une entité.",
+				"Il est divisé en dix cantons.",
+				"À Mostar, le Vieux Pont s'étend sur la Neretva et fait partie d'un site classé au patrimoine mondial de l'UNESCO."
+			],
+			"pt": [
+				"A Federação da Bósnia e Herzegovina é nomeada em nome do país de que é uma entidade.",
+				"Está dividido em dez cantões.",
+				"Em Mostar, a Ponte Velha atravessa o rio Neretva e faz parte de um Patrimônio Mundial da UNESCO."
+			],
+			"pl": [
+				"Federacja Bośni i Hercegowiny jest nazwana dla kraju, którego jest podmiotem.",
+				"Jest podzielony na dziesięć kantonów.",
+				"W Mostarze Stary Most rozciąga się na rzece Neretva i stanowi część światowego dziedzictwa UNESCO."
+			],
+			"uk": [
+				"Федерація Боснії і Герцеговини має назву країни, до складу якої входить.",
+				"Вона поділяється на десять кантонів.",
+				"Старий міст у Мостарі перетинає Неретву й входить до пам’ятки Світової спадщини ЮНЕСКО."
+			]
+		}
+	},
+	"republika-srpska": {
+		"kind": "region",
+		"borders": [
+			"Brčko District",
+			"Federation of Bosnia and Herzegovina"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Banja Luka",
+			"nameDe": "Banja Luka",
+			"nameIt": "Banja Luka",
+			"population": 221738
+		},
+		"position": "centre",
+		"hooks": {
+			"en": [
+				"Republika Srpska is the name of one of the two entities of Bosnia and Herzegovina.",
+				"The entity government is based in Banja Luka.",
+				"The Drina follows much of the eastern border with Serbia."
+			],
+			"it": [
+				"Republika Srpska è il nome di una delle due entità della Bosnia ed Erzegovina.",
+				"Il governo dell’entità si basa su Banja Luka.",
+				"La Drina segue gran parte del confine orientale con la Serbia."
+			],
+			"de": [
+				"Republika Srpska ist der Name einer der beiden Einheiten von Bosnien und Herzegowina.",
+				"Die Entität Regierung hat ihren Sitz in Banja Luka.",
+				"Die Drina folgt einem Großteil der östlichen Grenze zu Serbien."
+			],
+			"es": [
+				"La República Srpska es el nombre de una de las dos entidades de Bosnia y Herzegovina.",
+				"El gobierno de la entidad se basa en Banja Luka.",
+				"La Drina sigue gran parte de la frontera oriental con Serbia."
+			],
+			"fr": [
+				"La Republika Srpska est l'une des deux entités de Bosnie-Herzégovine.",
+				"Le gouvernement de l'entité est basé à Banja Luka.",
+				"La Drina suit une grande partie de la frontière orientale avec la Serbie."
+			],
+			"pt": [
+				"Republika Srpska é o nome de uma das duas entidades da Bósnia e Herzegovina.",
+				"O governo da entidade está baseado em Banja Luka.",
+				"A Drina segue grande parte da fronteira oriental com a Sérvia."
+			],
+			"pl": [
+				"Republika Srpska to nazwa jednego z dwóch podmiotów Bośni i Hercegowiny.",
+				"Rząd jednostki ma siedzibę w Banja Luce.",
+				"Drina śledzi większość wschodnich granic z Serbią."
+			],
+			"uk": [
+				"Республіка Сербська — одна з двох адміністративно-політичних одиниць Боснії і Герцеговини.",
+				"Уряд цієї частини країни працює в Баня-Луці.",
+				"Річка Дрина тече вздовж значної частини східного кордону із Сербією."
+			]
+		}
+	}
+}

@@ -1,0 +1,177 @@
+{
+	"west": {
+		"kind": "region",
+		"borders": [
+			"East",
+			"South"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Tripoli",
+			"nameDe": "Tripolis",
+			"nameIt": "Tripoli",
+			"population": 2189000
+		},
+		"position": "north-west",
+		"hooks": {
+			"en": [
+				"West is the designation in the humanitarian boundary dataset for the region that includes Tripoli.",
+				"The Jebel Nafusa escarpment rises above the plains southwest of the capital.",
+				"The ruins of Sabratha stand on the Mediterranean coast west of Tripoli."
+			],
+			"it": [
+				"West è la denominazione nel dataset di confine umanitario per la regione che comprende Tripoli.",
+				"L’escarpemento di Jebel Nafusa sorge sopra le pianure a sud-ovest della capitale.",
+				"Le rovine di Sabratha si trovano sulla costa mediterranea ad ovest di Tripoli."
+			],
+			"de": [
+				"West ist die Bezeichnung im humanitären Grenzdatensatz für die Region, die Tripolis einschließt.",
+				"Die Jebel Nafusa Steillage erhebt sich über den Ebenen südwestlich der Hauptstadt.",
+				"Die Ruinen von Sabratha liegen an der Mittelmeerküste westlich von Tripolis."
+			],
+			"es": [
+				"El oeste es la designación en el conjunto de datos de límites humanitarios para la región que incluye Trípoli.",
+				"El escarpamiento Jebel Nafusa se eleva por encima de las llanuras al suroeste de la capital.",
+				"Las ruinas de Sabratha se sitúan en la costa mediterránea al oeste de Trípoli."
+			],
+			"fr": [
+				"L'ouest est la désignation dans l'ensemble de données sur les frontières humanitaires pour la région qui comprend Tripoli.",
+				"L'escarpement de Jebel Nafusa s'élève au-dessus des plaines au sud-ouest de la capitale.",
+				"Les ruines de Sabratha se dressent sur la côte méditerranéenne à l'ouest de Tripoli."
+			],
+			"pt": [
+				"Oeste é a designação no conjunto de dados de fronteira humanitária para a região que inclui Trípoli.",
+				"A escarpa Jebel Nafusa sobe acima das planícies a sudoeste da capital.",
+				"As ruínas de Sabratha ficam na costa mediterrânea a oeste de Trípoli."
+			],
+			"pl": [
+				"West jest wyznaczeniem w zbiorze danych dotyczących granic humanitarnych dla regionu, który obejmuje Trypolis.",
+				"Eskarpa Jebel Nafusa wznosi się nad równinami na południowy zachód od stolicy.",
+				"Ruiny Sabrathy stoją na wybrzeżu Morza Śródziemnego na zachód od Trypolisu."
+			],
+			"uk": [
+				"Захід — назва регіону, до якого гуманітарний набір даних відносить Триполі.",
+				"Уступ гір Нафуса здіймається над рівнинами на південний захід від столиці.",
+				"Руїни Сабрати стоять на середземноморському узбережжі на захід від Триполі."
+			]
+		}
+	},
+	"east": {
+		"kind": "region",
+		"borders": [
+			"South",
+			"West"
+		],
+		"coastal": true,
+		"largestCity": {
+			"name": "Banghazi",
+			"nameDe": "Bengasi",
+			"nameIt": "Bengasi",
+			"population": 1180000
+		},
+		"peak": {
+			"name": "Pic Bette",
+			"elevation": 2266
+		},
+		"position": "east",
+		"hooks": {
+			"en": [
+				"East is the designation in the humanitarian boundary dataset for the region that includes Benghazi and Tobruk.",
+				"Much of historical Cyrenaica lies in this part of Libya.",
+				"The Jabal al Akhdar uplands rise behind the Mediterranean coast."
+			],
+			"it": [
+				"L’Oriente è la denominazione nel dataset umanitario di confine per la regione che comprende Bengasi e Tobruk.",
+				"Gran parte della storica Cirenaica si trova in questa parte della Libia.",
+				"I monti Jabal al Akhdar si innalzano dietro la costa mediterranea."
+			],
+			"de": [
+				"Ost ist die Bezeichnung im humanitären Grenzdatensatz für die Region, die Bengasi und Tobruk umfasst.",
+				"Ein Großteil der historischen Cyrenaica liegt in diesem Teil Libyens.",
+				"Die Jabal al Akhdar Hochland erheben sich hinter der Mittelmeerküste."
+			],
+			"es": [
+				"Este es el conjunto de datos de límites humanitarios para la región que incluye a Benghazi y Tobruk.",
+				"Gran parte de la histórica Cyrenaica se encuentra en esta parte de Libia.",
+				"Las tierras altas de Jabal al Akhdar se elevan detrás de la costa mediterránea."
+			],
+			"fr": [
+				"L'est est la désignation dans l'ensemble de données sur les frontières humanitaires pour la région qui comprend Benghazi et Tobruk.",
+				"Une grande partie de l'histoire de Cyrénaïque réside dans cette partie de la Libye.",
+				"Les hauts plateaux de Jabal al Akhdar se dressent derrière la côte méditerranéenne."
+			],
+			"pt": [
+				"Leste é a designação no conjunto de dados de fronteira humanitária para a região que inclui Benghazi e Tobruk.",
+				"Grande parte da região histórica da Cirenaica fica nessa parte da Líbia.",
+				"As terras altas de Jabal al Akhdar se elevam atrás da costa mediterrânea."
+			],
+			"pl": [
+				"Wschód jest wyznaczeniem w zbiorze danych dotyczących granic humanitarnych dla regionu obejmującego Benghazi i Tobruk.",
+				"W tej części Libii znajduje się wiele historycznych Cyrenaica.",
+				"Jabal al Akhdar wznosi się za wybrzeżem Morza Śródziemnego."
+			],
+			"uk": [
+				"Схід — назва регіону, до якого гуманітарний набір даних відносить Бенгазі й Тобрук.",
+				"У цій частині Лівії лежить більша частина історичної Киренаїки.",
+				"За середземноморським узбережжям здіймаються височини Ель-Джабаль-ель-Ахдар."
+			]
+		}
+	},
+	"south": {
+		"kind": "region",
+		"borders": [
+			"East",
+			"West"
+		],
+		"coastal": false,
+		"largestCity": {
+			"name": "Sabha",
+			"nameDe": "Sabha",
+			"nameIt": "Sebha",
+			"population": 100249
+		},
+		"position": "west",
+		"hooks": {
+			"en": [
+				"South is the designation in the humanitarian boundary dataset for the region around Sabha and the Fezzan oases.",
+				"The Murzuq Sand Sea spreads across a large part of the southwest.",
+				"The Acacus Mountains in the far southwest hold rock art from several prehistoric periods."
+			],
+			"it": [
+				"Sud è la denominazione nel dataset di confine umanitario per la regione intorno Sabha e le oasi Fezzan.",
+				"Il Mar di sabbia Murzuq si estende su una gran parte del sud-ovest.",
+				"Le montagne dell’Acacus, nell’estremo sud-ovest, conservano l’arte rocciosa da diversi periodi preistorici."
+			],
+			"de": [
+				"Süd ist die Bezeichnung im humanitären Grenzdatensatz für die Region um Sabha und die Fezzan-Oasen.",
+				"Das Murzuq Sandmeer erstreckt sich über einen großen Teil des Südwestens.",
+				"Die Acacus Mountains im äußersten Südwesten halten Rockkunst aus mehreren prähistorischen Perioden."
+			],
+			"es": [
+				"Sur es la designación en el conjunto de datos de límites humanitarios para la región alrededor de Sabha y los oasis de Fezzan.",
+				"El Mar de la Arena de Murzuq se extiende a través de una gran parte del suroeste.",
+				"Las montañas de Acacus en el lejano suroeste mantienen el arte de roca de varios períodos prehistóricos."
+			],
+			"fr": [
+				"Le sud est la désignation dans l'ensemble de données de la frontière humanitaire pour la région autour de Sabha et les oasis de Fezzan.",
+				"La mer de sable de Murzuq s'étend sur une grande partie du sud-ouest.",
+				"Les montagnes Acacus, au sud-ouest, abritent l'art rupestre de plusieurs périodes préhistoriques."
+			],
+			"pt": [
+				"Sul é a designação no conjunto de dados de fronteira humanitária para a região em torno de Sabha e o oásis de Fezzan.",
+				"O Mar de Areia Murzuq se espalha por uma grande parte do sudoeste.",
+				"As montanhas de Acacus, no extremo sudoeste, possuem arte rupestre de vários períodos pré-históricos."
+			],
+			"pl": [
+				"Południe jest wyznacznikiem w zbiorze danych dotyczących granic humanitarnych dla regionu wokół Sabha i oazy Fezzan.",
+				"Morze Piaskowe Murzuq rozprzestrzenia się na dużą część południowo-zachodniego wybrzeża.",
+				"Góry Acacus w dalekosiężnym południowo-zachodnim świecie posiadają sztukę rockową z kilku prehistorycznych okresów."
+			],
+			"uk": [
+				"Південь — назва регіону навколо Сабхи й оаз Феццану в гуманітарному наборі даних.",
+				"Велике піщане море Марзук займає значну частину південного заходу.",
+				"У горах Акакус на крайньому південному заході збереглися наскельні малюнки кількох доісторичних епох."
+			]
+		}
+	}
+}

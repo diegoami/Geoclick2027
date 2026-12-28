@@ -294,6 +294,26 @@
 		]
 	},
 	{
+		"id": "albania-counties",
+		"country": "Albania",
+		"targetCount": 12,
+		"targetType": "county",
+		"targetIds": [
+			"shkoder",
+			"kukes",
+			"lezhe",
+			"diber",
+			"durres",
+			"tirane",
+			"elbasan",
+			"fier",
+			"berat",
+			"korce",
+			"gjirokaster",
+			"vlore"
+		]
+	},
+	{
 		"id": "algeria-towns-100k",
 		"country": "Algeria",
 		"targetCount": 34,
@@ -986,6 +1006,17 @@
 			"sucre",
 			"potosi",
 			"tarija"
+		]
+	},
+	{
+		"id": "bosnia-and-herzegovina-regions",
+		"country": "Bosnia and Herzegovina",
+		"targetCount": 3,
+		"targetType": "region",
+		"targetIds": [
+			"brcko-district",
+			"federation-of-bosnia-and-herzegovina",
+			"republika-srpska"
 		]
 	},
 	{
@@ -5763,6 +5794,17 @@
 		]
 	},
 	{
+		"id": "libya-regions",
+		"country": "Libya",
+		"targetCount": 3,
+		"targetType": "region",
+		"targetIds": [
+			"west",
+			"east",
+			"south"
+		]
+	},
+	{
 		"id": "lithuania-counties",
 		"country": "Lithuania",
 		"targetCount": 10,
@@ -5962,6 +6004,36 @@
 			"oaxaca",
 			"acapulco",
 			"tuxtla-gutierrez"
+		]
+	},
+	{
+		"id": "mongolia-provinces",
+		"country": "Mongolia",
+		"targetCount": 22,
+		"targetType": "province",
+		"targetIds": [
+			"hovsgol",
+			"uvs",
+			"selenge",
+			"darhan-uul",
+			"orhon",
+			"bulgan",
+			"bayan-olgiy",
+			"dzavhan",
+			"dornod",
+			"arhangay",
+			"ulaanbaatar",
+			"tov",
+			"hentiy",
+			"govi-sumber",
+			"hovd",
+			"suhbaatar",
+			"ovorhangay",
+			"dundgovi",
+			"govi-altay",
+			"bayanhongor",
+			"dornogovi",
+			"omnogovi"
 		]
 	},
 	{
@@ -8934,6 +9006,28 @@
 		]
 	},
 	{
+		"id": "syria-governorates",
+		"country": "Syria",
+		"targetCount": 14,
+		"targetType": "governorate",
+		"targetIds": [
+			"al-hasakah",
+			"aleppo",
+			"raqqa",
+			"idlib",
+			"latakia",
+			"hama",
+			"deir-ez-zor",
+			"tartus",
+			"homs",
+			"damascus",
+			"rif-dimashq",
+			"quneitra",
+			"daraa",
+			"as-suwayda"
+		]
+	},
+	{
 		"id": "taiwan-counties-and-cities",
 		"country": "Taiwan",
 		"targetCount": 22,
@@ -9175,6 +9269,38 @@
 			"hat-yai",
 			"pattani",
 			"yala"
+		]
+	},
+	{
+		"id": "tunisia-governorates",
+		"country": "Tunisia",
+		"targetCount": 24,
+		"targetType": "governorate",
+		"targetIds": [
+			"bizerte",
+			"ariana",
+			"tunis",
+			"manouba",
+			"beja",
+			"nabeul",
+			"jendouba",
+			"ben-arous",
+			"zaghouan",
+			"el-kef",
+			"siliana",
+			"sousse",
+			"monastir",
+			"kairouan",
+			"mahdia",
+			"kasserine",
+			"sidi-bouzid",
+			"sfax",
+			"gafsa",
+			"tozeur",
+			"gabes",
+			"kebili",
+			"medenine",
+			"tataouine"
 		]
 	},
 	{

@@ -3,7 +3,8 @@
 		"Name-facts for Albania (FT-72, docs/PLAN_V0.12.md). See italy.json for the rules.",
 		"Begun with the towns on the continent maps, each as a \"city\" entry so that a region",
 		"of the same id, written later, never shows a town's sentences.",
-		"v1.0 whole-catalogue completion (#244): sourced EN/IT/DE sets, with references under _sources by ID and kind."
+		"v1.0 whole-catalogue completion (#244): sourced EN/IT/DE sets, with references under _sources by ID and kind.",
+		"Authored name and geography facts for the first-level divisions. Entries apply to region targets."
 	],
 	"durres": {
 		"city": {
@@ -21,6 +22,73 @@
 				"Das antike Epidamnos, später Dyrrachium, um 627 v. Chr. von griechischen Kolonisten gegründet.",
 				"Die Via Egnatia, die römische Straße nach Byzanz, begann hier.",
 				"Ihr römisches Amphitheater, eines der größten des Balkans, wurde erst 1966 unter Häusern wiederentdeckt."
+			],
+			"es": [
+				"Epidamnos antiguo, más tarde Dyrrachium, fundado por colonos griegos alrededor del 627 a.C.",
+				"La Vía Egnatia, el camino romano a Bizancio, comenzó aquí.",
+				"Su anfiteatro romano, uno de los más grandes de los Balcanes, fue encontrado de nuevo sólo en 1966, bajo casas."
+			],
+			"fr": [
+				"Ancien Epidamnos, plus tard Dyrrachium, fondé par des colons grecs vers 627 av. J.-C.",
+				"La Via Egnatia, la route romaine vers Byzance, a commencé ici.",
+				"Son amphithéâtre romain, l'un des plus grands des Balkans, n'a été retrouvé qu'en 1966, sous des maisons."
+			],
+			"pt": [
+				"Antigo Epidamnos, mais tarde Dyrrachium, fundada por colonos gregos em torno de 627 a.C.",
+				"A Via Egnatia, a estrada romana para Bizâncio, começou aqui.",
+				"Seu anfiteatro romano, um dos maiores dos Balcãs, foi encontrado novamente apenas em 1966, sob casas."
+			],
+			"pl": [
+				"Starożytny Epidamnos, później Dyrrachium, założony przez greckich kolonistów około 627 p.n.e.",
+				"Tutaj rozpoczęła się droga do Bizancjum Via Egnatia.",
+				"Jego rzymski amfiteatr, jeden z największych na Bałkanach, został ponownie znaleziony dopiero w 1966 roku, pod domami."
+			],
+			"uk": [
+				"Стародавні епідамнос, пізніше Діррахіум, заснований грецькими колоністами близько 627 р. до н.е.",
+				"Тут почалася Via Egnatia, римська дорога до Візантії.",
+				"Його римський амфітеатр, один з найбільших на Балканах, був знайдений знову лише в 1966 році під будинками."
+			]
+		},
+		"region": {
+			"en": [
+				"Durrës was called Epidamnos in Greek antiquity and Dyrrhachium in Roman times.",
+				"A Roman amphitheatre survives in the city centre.",
+				"The port was the western starting point of one branch of the Via Egnatia."
+			],
+			"it": [
+				"Durazzo si chiamava Epidamno nell’antichità greca e Dyrrachium in epoca romana.",
+				"Nel centro della città si conserva un anfiteatro romano.",
+				"Dal porto partiva uno dei rami occidentali della Via Egnazia."
+			],
+			"de": [
+				"Durrës hieß in der griechischen Antike Epidamnos und in der Römerzeit Dyrrhachium.",
+				"Im Stadtzentrum ist ein römisches Amphitheater erhalten.",
+				"Am Hafen begann im Westen einer der Zweige der Via Egnatia."
+			],
+			"es": [
+				"Durrës fue llamado Epidamnos en la antigüedad griega y el Dyrrhachium en tiempos romanos.",
+				"Un anfiteatro romano sobrevive en el centro de la ciudad.",
+				"El puerto era el punto de partida occidental de una rama de la Vía Egnatia."
+			],
+			"fr": [
+				"Durrës a été appelé Epidamnos dans l'antiquité grecque et la Dyrrachium à l'époque romaine.",
+				"Un amphithéâtre romain survit dans le centre-ville.",
+				"Le port était le point de départ ouest d'une branche de la Via Egnatia."
+			],
+			"pt": [
+				"Durrës se chamava Epidamnos na Antiguidade grega e Dyrrhachium na época romana.",
+				"Um anfiteatro romano sobrevive no centro da cidade.",
+				"O porto foi o ponto de partida ocidental de um ramo da Via Egnatia."
+			],
+			"pl": [
+				"Durrës nazywany był Epidamnos w greckiej starożytności, a Dyrrrhachium w czasach rzymskich.",
+				"W centrum miasta przetrwa rzymski amfiteatr.",
+				"Port był zachodnim punktem wyjścia jednej gałęzi Via Egnatia."
+			],
+			"uk": [
+				"Дуррес називався Епідамнос у грецькій старовині та Діррахіум у римські часи.",
+				"Римський амфітеатр виживає в центрі міста.",
+				"Порт був західною відправною точкою однієї гілки Via Egnatia."
 			]
 		}
 	},
@@ -40,6 +108,73 @@
 				"Elbasan steht an der Stelle des römischen Scampa, einer Station an der Via Egnatia.",
 				"Elbasans Festung wurde 1466 vom osmanischen Sultan Mehmed II. wiederaufgebaut.",
 				"Elbasan feiert am 14. März den Sommertag mit Ballokume, einem traditionellen süßen Gebäck."
+			],
+			"es": [
+				"Elbasan se encuentra en el sitio de la Scampa Romana, una estación en la Via Egnatia.",
+				"La fortaleza de Elbasan fue reconstruida por el sultán otomano Mehmed II en 1466.",
+				"Elbasan celebra el Día del Verano el 14 de marzo con toga de bolas, galletas dulces tradicionales."
+			],
+			"fr": [
+				"Elbasan se dresse sur le site de la Scampa romaine, une station sur la Via Egnatia.",
+				"La forteresse d'Elbasan fut reconstruite par le sultan ottoman Mehmed II en 1466.",
+				"Elbasan célèbre le 14 mars le jour d'été avec des boules de fumée, des biscuits sucrés traditionnels."
+			],
+			"pt": [
+				"Elbasan fica no local de Roman Scampa, uma estação na Via Egnatia.",
+				"A fortaleza de Elbasan foi reconstruída pelo sultão otomano Mehmed II em 1466.",
+				"Elbasan celebra o Dia de Verão em 14 de março com ballokume, biscoitos doces tradicionais."
+			],
+			"pl": [
+				"Elbasan stoi na miejscu Roman Scampa, stacji na Via Egnatia.",
+				"Forteca Elbasan została odbudowana przez osmański sułtan Mehmed II w 1466 roku.",
+				"Elbasan obchodzi Dzień Letni 14 marca z Baglobume, tradycyjne słodkie herbatniki."
+			],
+			"uk": [
+				"Ельбасан стоїть на місці Романа Скампа, станції на Via Egnatia.",
+				"Фортеця Ельбасана була відбудована османським султаном Мехмедом II в 1466 році.",
+				"Ельбасан святкує Літній день 14 березня з балокуме, традиційним солодким печивом."
+			]
+		},
+		"region": {
+			"en": [
+				"The name Elbasan is associated with the Ottoman fortress built at the site in the fifteenth century.",
+				"The earlier Roman settlement of Scampis stood on the Via Egnatia.",
+				"The Shkumbin valley is often cited as the rough boundary between the Gheg and Tosk dialect areas."
+			],
+			"it": [
+				"Il nome Elbasan è legato alla fortezza ottomana costruita sul luogo nel Quattrocento.",
+				"Il precedente insediamento romano di Scampis sorgeva sulla Via Egnazia.",
+				"La valle dello Shkumbin è spesso indicata come confine approssimativo tra le aree dialettali del ghego e del tosco."
+			],
+			"de": [
+				"Der Name Elbasan ist mit der osmanischen Festung verbunden, die hier im 15. Jahrhundert errichtet wurde.",
+				"Die frühere römische Siedlung Scampis lag an der Via Egnatia.",
+				"Das Tal des Shkumbin gilt als ungefähre Grenze zwischen dem gegischen und dem toskischen Dialektgebiet."
+			],
+			"es": [
+				"El nombre Elbasan está asociado con la fortaleza otomana construida en el lugar en el siglo XV.",
+				"El asentamiento romano anterior de Scampis se mantuvo en la Vía Egnatia.",
+				"El valle de Shkumbin es a menudo citado como el límite áspero entre las áreas del dialecto de Gheg y Tosk."
+			],
+			"fr": [
+				"Le nom Elbasan est associé à la forteresse ottomane construite sur le site au XVe siècle.",
+				"La première colonie romaine de Scampis se trouvait sur la Via Egnatia.",
+				"La vallée de Shkumbin est souvent citée comme la limite approximative entre les régions de Gheg et de Tosk."
+			],
+			"pt": [
+				"O nome Elbasan é associado à fortaleza otomana construída no local no século XV.",
+				"O antigo assentamento romano de Scampis estava na Via Egnatia.",
+				"O vale do rio Shkumbin costuma ser apontado como o limite aproximado entre as áreas dos dialetos guegue e tosco."
+			],
+			"pl": [
+				"Nazwa Elbasan kojarzona jest z twierdzą otomańską, wybudowaną na miejscu w XV wieku.",
+				"Wcześniejsze rzymskie osiedle w Scampis znajdowało się na Via Egnatia.",
+				"Dolina Shkumbin jest często wymieniana jako szorstka granica między obszarem dialektu Gheg i Tosk."
+			],
+			"uk": [
+				"Назва Ельбасан пов’язана з османською фортецею, побудованою на місці в п’ятнадцятому столітті.",
+				"Раніше римське поселення Скампіса стояло на Via Egnatia.",
+				"Шкумбінова долина часто називають грубою межею між діалектними областями Геге і Тоск."
 			]
 		}
 	},
@@ -59,6 +194,73 @@
 				"Das antike Scodra, Hauptstadt des letzten illyrischen Königs Gentius, den Rom 168 v. Chr. besiegte.",
 				"Die Burg Rozafa auf dem Hügel darüber hat die Legende von einer jungen Mutter, die in ihre Fundamente eingemauert wurde.",
 				"Ihr See ist der größte des Balkans."
+			],
+			"es": [
+				"Escodra antigua, capital del último rey de Illyria, Gentius, a quien Roma venció en 168 A.C.",
+				"El castillo de Rozafa, sobre la colina que está encima, tiene una leyenda de una madre joven amurallada en sus fundaciones.",
+				"Su lago es el más grande de los Balcanes."
+			],
+			"fr": [
+				"L’ancienne Scodra était la capitale du dernier roi illyrien, Gentius, que Rome a vaincu en 168 av. J.-C.",
+				"Le château de Rozafa, sur la colline au-dessus, a une légende d'une jeune mère enfermée dans ses fondations.",
+				"Son lac est le plus grand des Balkans."
+			],
+			"pt": [
+				"Scodra antiga, capital do último rei Ilírico, Gentius, a quem Roma derrotou em 168 a.C.",
+				"O castelo de Rozafa, na colina acima dele, tem uma lenda de uma jovem mãe murada em suas fundações.",
+				"O lago é o maior dos Balcãs."
+			],
+			"pl": [
+				"Starożytna Scodra, stolica ostatniego króla Iliryjskiego, Gentiusa, którego Rzym pokonał w 168 p.n.e.",
+				"Zamek Rozafa, na wzgórzu nad nim, ma legendę o młodej matce zamurowanej na fundamentach.",
+				"Jezioro jest największe na Bałkanach."
+			],
+			"uk": [
+				"Стародавня Скодра, столиця останнього іллірійського царя, Гентія, якого Рим переміг у 168 р. до н. е.",
+				"Замок Розафа, на пагорбі над ним, має легенду про молоду матір, замуровану в її фундамент.",
+				"Озеро є найбільшим на Балканах."
+			]
+		},
+		"region": {
+			"en": [
+				"The county takes its name from Shkodër, known in antiquity as Scodra.",
+				"Rozafa Castle stands above the rivers near the city.",
+				"Lake Shkodër is shared by Albania and Montenegro."
+			],
+			"it": [
+				"La contea prende il nome da Scutari, nota nell’antichità come Scodra.",
+				"Il castello di Rozafa sorge sopra i fiumi vicino alla città.",
+				"Il lago di Scutari è condiviso dall’Albania e dal Montenegro."
+			],
+			"de": [
+				"Der Kreis ist nach Shkodër benannt, das in der Antike Scodra hieß.",
+				"Die Burg Rozafa thront über den Flüssen bei der Stadt.",
+				"Der Skutarisee gehört zu Albanien und Montenegro."
+			],
+			"es": [
+				"El condado toma su nombre de Shkodër, conocido en la antigüedad como Scodra.",
+				"El castillo de Rozafa se encuentra sobre los ríos cerca de la ciudad.",
+				"El lago Shkodër es compartido por Albania y Montenegro."
+			],
+			"fr": [
+				"Le comté tire son nom de Shkodër, connue dans l’Antiquité sous le nom de Scodra.",
+				"Le château de Rozafa se dresse au-dessus des rivières près de la ville.",
+				"Le lac Shkodër est partagé par l'Albanie et le Monténégro."
+			],
+			"pt": [
+				"O condado leva o nome de Shkodër, conhecida na Antiguidade como Scodra.",
+				"O Castelo de Rozafa fica acima dos rios perto da cidade.",
+				"O Lago Shkodër é compartilhado pela Albânia e Montenegro."
+			],
+			"pl": [
+				"Hrabstwo nosi nazwę Shkodër, znany w starożytności jako Scodra.",
+				"Zamek Rozafa stoi nad rzekami w pobliżu miasta.",
+				"Jezioro Shkodër jest wspólne przez Albanię i Czarnogórę."
+			],
+			"uk": [
+				"Округ бере свою назву від Шкодера, відомого в античності як Скодра.",
+				"Замок Розафа стоїть над річками поблизу міста.",
+				"Озеро Шкодер поділяється Албанією та Чорногорією."
 			]
 		}
 	},
@@ -78,6 +280,31 @@
 				"Woher der Name kommt, ist ungewiss; sie wuchs zu einer Stadt, nachdem ein osmanischer General, Sulejman Pascha, hier 1614 eine Moschee und einen Basar baute.",
 				"Sie ist erst seit 1920 die Hauptstadt.",
 				"Ab 2000 ließ ihr Bürgermeister Edi Rama, ein Maler, ihre grauen kommunistischen Wohnblöcke in leuchtenden Farben anstreichen."
+			],
+			"es": [
+				"De donde proviene el nombre es incierto; se convirtió en una ciudad después de un general otomano, Sulejman Pasha, construyó una mezquita y un bazar aquí en 1614.",
+				"Ha sido la capital sólo desde 1920.",
+				"A partir del año 2000 su alcalde Edi Rama, pintor, tenía sus bloques comunistas grises pintados de colores brillantes."
+			],
+			"fr": [
+				"D'où vient le nom est incertain; il a grandi en une ville après un général ottoman, Sulejman Pacha, construit une mosquée et un bazar ici en 1614.",
+				"Elle n'est la capitale que depuis 1920.",
+				"Dès 2000, son maire Edi Rama, peintre, a peint ses blocs communistes gris dans des couleurs vives."
+			],
+			"pt": [
+				"De onde vem o nome, é incerto; cresceu em uma cidade depois que um general otomano, Sulejman Pasha, construiu uma mesquita e um bazar aqui em 1614.",
+				"É a capital apenas desde 1920.",
+				"A partir de 2000 seu prefeito Edi Rama, pintor, teve seus blocos comunistas cinzentos pintados em cores brilhantes."
+			],
+			"pl": [
+				"Tam skąd pochodzi nazwa jest niepewna; w 1614 roku wyrosła na miasto po generale Osmańskim, Sulejmanie Pasza, zbudowanym tu meczetem i bazarem.",
+				"To stolica dopiero od 1920 roku.",
+				"Od 2000 roku jego burmistrz Edi Rama, malarz, miał szare komunistyczne bloki malowane w jasnych kolorach."
+			],
+			"uk": [
+				"Звідки походить назва, невідомо, вона перетворилася в місто після того, як османський генерал Сулейман-паша побудував мечеть і базар тут в 1614 році.",
+				"Столиця є лише з 1920 року.",
+				"З 2000 року його мер Еді Рама, художник, мав свої сірі комуністичні блоки, пофарбовані в яскраві кольори."
 			]
 		}
 	},
@@ -86,6 +313,408 @@
 			"https://elbasani.gov.al/trashegimia-kulturore/",
 			"https://www.akt.gov.al/en/attractions/Elbasan-Castle/",
 			"https://akt.gov.al/en/cities/elbasan/"
+		],
+		"regions": [
+			"Natural Earth, 1:10m Admin 1 and populated places: https://www.naturalearthdata.com/",
+			"UNESCO, Historic Centres of Berat and Gjirokastra: https://whc.unesco.org/en/list/569/",
+			"UNESCO, Butrint: https://whc.unesco.org/en/list/570/",
+			"Encyclopaedia Britannica, Albania: https://www.britannica.com/place/Albania"
 		]
+	},
+	"kukes": {
+		"region": {
+			"en": [
+				"The county is named for the town of Kukës.",
+				"The old town was submerged when the Fierza reservoir was created in the 1970s.",
+				"The modern town stands near the meeting of the Black and White Drin."
+			],
+			"it": [
+				"La contea prende il nome dalla città di Kukës.",
+				"La vecchia città fu sommersa quando negli anni Settanta fu creato il bacino di Fierza.",
+				"La città moderna sorge presso la confluenza del Drin Nero e del Drin Bianco."
+			],
+			"de": [
+				"Der Kreis ist nach der Stadt Kukës benannt.",
+				"Die alte Stadt wurde beim Bau des Fierza-Stausees in den 1970er-Jahren überflutet.",
+				"Die heutige Stadt liegt nahe dem Zusammenfluss des Schwarzen und des Weißen Drin."
+			],
+			"es": [
+				"El condado es nombrado para la ciudad de Kukës.",
+				"La ciudad antigua quedó sumergida cuando se creó el embalse de Fierza en la década de 1970.",
+				"La ciudad moderna se encuentra cerca de la reunión del Drin Negro y Blanco."
+			],
+			"fr": [
+				"Le comté est nommé en l'honneur de la ville de Kukës.",
+				"La vieille ville fut submergée lorsque le réservoir de Fierza fut créé dans les années 1970.",
+				"La ville moderne se trouve près de la réunion du Drin Noir et Blanc."
+			],
+			"pt": [
+				"O condado leva o nome da cidade de Kukës.",
+				"A cidade antiga foi submersa quando o reservatório Fierza foi criado na década de 1970.",
+				"A cidade moderna fica perto da reunião do Drin Preto e Branco."
+			],
+			"pl": [
+				"Hrabstwo nazwane jest miastem Kukës.",
+				"Stare miasto zostało zalane, gdy w latach 70. XX wieku utworzono zbiornik Fierza.",
+				"Nowoczesne miasto stoi w pobliżu spotkania Czarnych i Białych Dryn."
+			],
+			"uk": [
+				"Округ названий на честь міста Кукес.",
+				"Старе місто було затоплено, коли в 1970-х роках було створено водосховище Ф’єрца.",
+				"Сучасне місто стоїть біля зустрічі Чорно-Білого Дрінів."
+			]
+		}
+	},
+	"lezhe": {
+		"region": {
+			"en": [
+				"Lezhë was known as Lissus in antiquity.",
+				"In 1444 the League of Lezhë brought together Albanian nobles under Skanderbeg.",
+				"The town has a memorial at the site where Skanderbeg was buried."
+			],
+			"it": [
+				"Nell’antichità Lezhë era nota come Lissus.",
+				"Nel 1444 la Lega di Lezhë riunì i nobili albanesi sotto la guida di Scanderbeg.",
+				"La città ospita un memoriale nel luogo in cui fu sepolto Scanderbeg."
+			],
+			"de": [
+				"Lezhë war in der Antike als Lissus bekannt.",
+				"1444 vereinte die Liga von Lezhë albanische Adlige unter Skanderbeg.",
+				"In der Stadt erinnert eine Gedenkstätte an den Ort seiner Bestattung."
+			],
+			"es": [
+				"Lezhë era conocido como Lissus en la antigüedad.",
+				"En 1444 la Liga de Lezhë reunió a nobles albaneses bajo Skanderbeg.",
+				"La ciudad tiene un monumento en el sitio donde se enterró Skanderbeg."
+			],
+			"fr": [
+				"Lezhë était connu comme Lissus dans l'antiquité.",
+				"En 1444, la Ligue de Lezhë réunit des nobles albanais sous Skanderbeg.",
+				"La ville a un mémorial sur le site où Skanderbeg a été enterré."
+			],
+			"pt": [
+				"Lezhë era conhecido como Lissus na antiguidade.",
+				"Em 1444, a Liga de Lezhë reuniu nobres albaneses sob Skanderbeg.",
+				"A cidade tem um memorial no local onde Skanderbeg foi enterrado."
+			],
+			"pl": [
+				"Lezhë był znany jako Lissus w starożytności.",
+				"W 1444 Liga Leżë zebrała albańskich szlachty pod Skanderbeg.",
+				"Miasto ma pomnik w miejscu, gdzie pochowano Skanderbega."
+			],
+			"uk": [
+				"Леже був відомий як Лісс в античності.",
+				"У 1444 році Ліга Леже зібрала албанських дворян під керівництвом Скандербега.",
+				"У місті є меморіал на місці, де похований Скандербег."
+			]
+		}
+	},
+	"diber": {
+		"region": {
+			"en": [
+				"Dibër is also the name of a historical region that extends across the border with North Macedonia.",
+				"Mount Korab lies on that border and is the highest point of both countries.",
+				"The Black Drin flows through the county on its way north toward Kukës."
+			],
+			"it": [
+				"Dibër è anche il nome di una regione storica che si estende oltre il confine con la Macedonia del Nord.",
+				"Sul confine sorge il monte Korab, la cima più alta di entrambi i Paesi.",
+				"Il Drin Nero attraversa la contea dirigendosi a nord verso Kukës."
+			],
+			"de": [
+				"Dibër heißt auch eine historische Region, die sich über die Grenze zu Nordmazedonien erstreckt.",
+				"Der Korab liegt an dieser Grenze und ist der höchste Berg beider Länder.",
+				"Der Schwarze Drin durchquert den Kreis auf seinem Weg nach Norden Richtung Kukës."
+			],
+			"es": [
+				"Dibër es también el nombre de una región histórica que se extiende a través de la frontera con Macedonia del Norte.",
+				"El monte Korab está en esa frontera y es el punto más alto de ambos países.",
+				"El Drin Negro fluye por el condado en su camino hacia Kukës."
+			],
+			"fr": [
+				"Dibër est également le nom d'une région historique qui s'étend à travers la frontière avec la Macédoine du Nord.",
+				"Le mont Korab est à cette frontière et est le point le plus élevé des deux pays.",
+				"Le Drin noir traverse le comté en direction du nord vers Kukës."
+			],
+			"pt": [
+				"Dibër é também o nome de uma região histórica que se estende através da fronteira com o Norte da Macedónia.",
+				"O Monte Korab está naquela fronteira e é o ponto mais alto de ambos os países.",
+				"O Drin Negro flui pelo condado em seu caminho para o norte em direção a Kukës."
+			],
+			"pl": [
+				"Dibër to także nazwa historycznego regionu, który rozciąga się przez granicę z Północną Macedonią.",
+				"Góra Korab leży na tej granicy i jest najwyższym punktem obu krajów.",
+				"Czarna Dryna płynie przez hrabstwo w drodze na północ w kierunku Kukës."
+			],
+			"uk": [
+				"Дібер також є назвою історичного регіону, що простягається через кордон з Північною Македонією.",
+				"Гора Кораб лежить на цьому кордоні і є найвищою точкою обох країн.",
+				"Чорний Дрин протікає через графство на північ до Кукеса."
+			]
+		}
+	},
+	"tirane": {
+		"region": {
+			"en": [
+				"The county is named for Tirana, the capital of Albania.",
+				"Tirana became the seat of government following the Congress of Lushnjë in 1920.",
+				"Mount Dajti rises immediately east of the capital."
+			],
+			"it": [
+				"La contea prende il nome da Tirana, capitale dell’Albania.",
+				"Tirana divenne sede del governo dopo il Congresso di Lushnjë del 1920.",
+				"Il monte Dajti si innalza subito a est della capitale."
+			],
+			"de": [
+				"Der Kreis ist nach Tirana, der Hauptstadt Albaniens, benannt.",
+				"Nach dem Kongress von Lushnjë im Jahr 1920 wurde Tirana Regierungssitz.",
+				"Unmittelbar östlich der Hauptstadt erhebt sich der Berg Dajti."
+			],
+			"es": [
+				"El condado es nombrado por Tirana, la capital de Albania.",
+				"Tirana se convirtió en el asiento del gobierno tras el Congreso de Lushnjë en 1920.",
+				"El monte Dajti se levanta inmediatamente al este de la capital."
+			],
+			"fr": [
+				"Le comté est nommé en l'honneur de Tirana, la capitale de l'Albanie.",
+				"Tirana devint le siège du gouvernement après le Congrès de Lushnjë en 1920.",
+				"Le mont Dajti se lève immédiatement à l'est de la capitale."
+			],
+			"pt": [
+				"O condado leva o nome de Tirana, capital da Albânia.",
+				"Tirana tornou-se a sede do governo após o Congresso de Lushnjë em 1920.",
+				"O monte Dajti sobe imediatamente a leste da capital."
+			],
+			"pl": [
+				"Hrabstwo to Tirana, stolica Albanii.",
+				"Tirana stała się siedzibą rządu po Kongresie Lushnjë w 1920 roku.",
+				"Góra Dajti wznosi się na wschód od stolicy."
+			],
+			"uk": [
+				"Округ названий на честь Тирани, столиці Албанії.",
+				"Тирана стала місцем уряду після Лушнджо в 1920 році.",
+				"Гора Даджті піднімається відразу на схід від столиці."
+			]
+		}
+	},
+	"fier": {
+		"region": {
+			"en": [
+				"The county is named for the city of Fier.",
+				"The ruins of ancient Apollonia lie near Pojan, to the west of Fier.",
+				"The coastal national park at Divjakë includes the Karavasta Lagoon."
+			],
+			"it": [
+				"La contea prende il nome dalla città di Fier.",
+				"Le rovine dell’antica Apollonia si trovano presso Pojan, a ovest di Fier.",
+				"Il parco nazionale costiero di Divjakë comprende la laguna di Karavasta."
+			],
+			"de": [
+				"Der Kreis ist nach der Stadt Fier benannt.",
+				"Die Ruinen des antiken Apollonia liegen bei Pojan, westlich von Fier.",
+				"Zum Küstennationalpark von Divjakë gehört die Karavasta-Lagune."
+			],
+			"es": [
+				"El condado es nombrado para la ciudad de Fier.",
+				"Las ruinas de la antigua Apolonia se encuentran cerca de Pojan, al oeste de Fier.",
+				"El parque nacional costero de Divjakë incluye la Laguna de Karavasta."
+			],
+			"fr": [
+				"Le comté est nommé en l'honneur de la ville de Fier.",
+				"Les ruines de l'ancienne Apollonia se trouvent près de Pojan, à l'ouest de Fier.",
+				"Le parc national côtier de Divjakë comprend la lagune Karavasta."
+			],
+			"pt": [
+				"O condado leva o nome da cidade de Fier.",
+				"As ruínas da antiga Apollonia encontram-se perto de Pojan, a oeste de Fier.",
+				"O parque nacional costeiro em Divjakë inclui a Lagoa Karavasta."
+			],
+			"pl": [
+				"Hrabstwo nazwano miastem Fier.",
+				"Ruiny starożytnej Apollonii leżą w pobliżu Pojana, na zachód od Fier.",
+				"W nadmorskim parku narodowym w Divjakë znajduje się Laguna Karavasta."
+			],
+			"uk": [
+				"Округ названий на честь міста Фієр.",
+				"Руїни стародавньої Аполлонія лежать поблизу Поджана, на захід від Ф’є.",
+				"Прибережний національний парк в Дивяке включає в себе лагугу Караваста."
+			]
+		}
+	},
+	"berat": {
+		"region": {
+			"en": [
+				"Berat is often called the city of a thousand windows for the houses on its slopes.",
+				"Its historic centre shares a UNESCO World Heritage listing with Gjirokastër.",
+				"The Osum River separates the historic quarters of Gorica and Mangalem."
+			],
+			"it": [
+				"Berat è spesso chiamata la città dalle mille finestre per le case sui pendii.",
+				"Il suo centro storico è Patrimonio dell’umanità dell’UNESCO insieme a quello di Argirocastro.",
+				"Il fiume Osum separa i quartieri storici di Gorica e Mangalem."
+			],
+			"de": [
+				"Wegen der Häuser an den Hängen wird Berat oft Stadt der tausend Fenster genannt.",
+				"Seine Altstadt gehört zusammen mit der von Gjirokastër zum UNESCO-Welterbe.",
+				"Der Fluss Osum trennt die historischen Viertel Gorica und Mangalem."
+			],
+			"es": [
+				"Berat es a menudo llamada la ciudad de mil ventanas para las casas en sus laderas.",
+				"Su centro histórico comparte un listado de la UNESCO Patrimonio Mundial con Gjirokastër.",
+				"El río Osum separa los barrios históricos de Gorica y Mangalem."
+			],
+			"fr": [
+				"Berat est souvent appelé la ville de mille fenêtres pour les maisons sur ses pentes.",
+				"Son centre historique partage avec Gjirokastër une liste du patrimoine mondial de l'UNESCO.",
+				"La rivière Osum sépare les quartiers historiques de Gorica et de Mangalem."
+			],
+			"pt": [
+				"Berat é muitas vezes chamada de cidade de mil janelas para as casas em suas encostas.",
+				"Seu centro histórico compartilha uma lista de Patrimônio Mundial da UNESCO com Gjirokastër.",
+				"O rio Osum separa os bairros históricos de Gorica e Mangalem."
+			],
+			"pl": [
+				"Berat jest często nazywany miastem tysiąca okien dla domów na jego stokach.",
+				"Jego zabytkowy ośrodek posiada listę światowego dziedzictwa UNESCO w Gjirokastër.",
+				"Rzeka Osum oddziela zabytkową część Gorica i Mangalem."
+			],
+			"uk": [
+				"Берат часто називають містом тисячі вікон для будинків на його схилах.",
+				"Його історичний центр поділяє список Всесвітньої спадщини ЮНЕСКО з Джирокастером.",
+				"Річка Осум розділяє історичні квартали Гориці та Мангалема."
+			]
+		}
+	},
+	"korce": {
+		"region": {
+			"en": [
+				"Korçë County takes its name from its main city.",
+				"The city’s first Albanian-language school opened in 1887.",
+				"The county reaches the Prespa lakes near the borders with Greece and North Macedonia."
+			],
+			"it": [
+				"La contea di Korçë prende il nome dal suo capoluogo.",
+				"La prima scuola in lingua albanese della città aprì nel 1887.",
+				"La contea si estende fino ai laghi di Prespa, vicino ai confini con la Grecia e la Macedonia del Nord."
+			],
+			"de": [
+				"Der Kreis Korçë ist nach seiner Hauptstadt benannt.",
+				"Die erste albanischsprachige Schule der Stadt wurde 1887 eröffnet.",
+				"Der Kreis reicht bis zu den Prespaseen nahe der Grenze zu Griechenland und Nordmazedonien."
+			],
+			"es": [
+				"El condado de Korçë toma su nombre de su ciudad principal.",
+				"La primera escuela de lengua albanesa de la ciudad abrió sus puertas en 1887.",
+				"El condado llega a los lagos Prespa cerca de las fronteras con Grecia y Macedonia del Norte."
+			],
+			"fr": [
+				"Le comté de Korçë tire son nom de sa ville principale.",
+				"La première école de langue albanaise de la ville a ouvert ses portes en 1887.",
+				"Le comté atteint les lacs Prespa près des frontières avec la Grèce et la Macédoine du Nord."
+			],
+			"pt": [
+				"O condado de Korçë leva o nome de sua principal cidade.",
+				"A primeira escola de língua albanesa da cidade foi inaugurada em 1887.",
+				"O condado se estende até os lagos Prespa, perto das fronteiras com a Grécia e a Macedônia do Norte."
+			],
+			"pl": [
+				"Hrabstwo Korçë pochodzi z głównego miasta.",
+				"Pierwsza szkoła języka Albańskiego w mieście została otwarta w 1887 roku.",
+				"Hrabstwo dociera do jezior Prespa w pobliżu granic z Grecją i Północną Macedonią."
+			],
+			"uk": [
+				"Округ Корче бере свою назву від свого головного міста.",
+				"Перша албансько-мовна школа відкрилася в 1887 році.",
+				"Округ досягає озер Преспа поблизу кордонів з Грецією та Північною Македонією."
+			]
+		}
+	},
+	"gjirokaster": {
+		"region": {
+			"en": [
+				"The Greek form Argyrokastro refers to a silver castle.",
+				"The city’s historic centre is part of a UNESCO World Heritage site.",
+				"Its stone houses climb the slopes above the Drino valley."
+			],
+			"it": [
+				"La forma greca Argyrokastro significa «castello d’argento».",
+				"Il centro storico della città fa parte di un sito Patrimonio dell’umanità dell’UNESCO.",
+				"Le case di pietra risalgono i pendii sopra la valle del Drino."
+			],
+			"de": [
+				"Die griechische Namensform Argyrokastro bedeutet „silberne Burg“.",
+				"Die Altstadt gehört zum UNESCO-Welterbe.",
+				"Ihre Steinhäuser ziehen sich die Hänge über dem Drino-Tal hinauf."
+			],
+			"es": [
+				"La forma griega Argyrokastro se refiere a un castillo de plata.",
+				"El centro histórico de la ciudad forma parte de un sitio del Patrimonio Mundial de la UNESCO.",
+				"Sus casas de piedra suben por las laderas sobre el valle de Drino."
+			],
+			"fr": [
+				"La forme grecque Argyrokastro se réfère à un château d'argent.",
+				"Le centre historique de la ville fait partie d'un site classé au patrimoine mondial de l'UNESCO.",
+				"Ses maisons en pierre grimpent les pentes au-dessus de la vallée de Drino."
+			],
+			"pt": [
+				"A forma grega Argyrokastro refere-se a um castelo de prata.",
+				"O centro histórico da cidade faz parte de um sítio inscrito na Lista do Patrimônio Mundial da UNESCO.",
+				"Suas casas de pedra subir as encostas acima do vale de Drino."
+			],
+			"pl": [
+				"Grecka forma Argyrokastro odnosi się do srebrnego zamku.",
+				"Historyczne centrum miasta jest częścią światowego dziedzictwa UNESCO.",
+				"Kamienne domy wspinają się na zbocze nad doliną Drino."
+			],
+			"uk": [
+				"Грецька форма Аргірокастро відноситься до срібного замку.",
+				"Історичний центр міста є частиною Всесвітньої спадщини ЮНЕСКО.",
+				"Його кам’яні будинки піднімаються на схили над долиною Дріно."
+			]
+		}
+	},
+	"vlore": {
+		"region": {
+			"en": [
+				"Vlorë was known as Aulon in antiquity.",
+				"Albania declared independence in the city in 1912.",
+				"The archaeological site of Butrint in the county’s south is a UNESCO World Heritage site."
+			],
+			"it": [
+				"Nell’antichità Valona era nota come Aulon.",
+				"Nel 1912 l’Albania proclamò l’indipendenza in questa città.",
+				"Il sito archeologico di Butrinto, nel sud della contea, è Patrimonio dell’umanità dell’UNESCO."
+			],
+			"de": [
+				"Vlorë hieß in der Antike Aulon.",
+				"1912 wurde in der Stadt die Unabhängigkeit Albaniens erklärt.",
+				"Die archäologische Stätte Butrint im Süden des Kreises gehört zum UNESCO-Welterbe."
+			],
+			"es": [
+				"Vlorë era conocido como Aulon en antigüedad.",
+				"Albania declaró la independencia en la ciudad en 1912.",
+				"El sitio arqueológico de Butrint en el sur del condado es un sitio de la UNESCO Patrimonio de la Humanidad."
+			],
+			"fr": [
+				"Vlorë était connu comme Aulon dans l'antiquité.",
+				"L'Albanie a déclaré son indépendance dans la ville en 1912.",
+				"Le site archéologique de Butrint dans le comté de , sud est un site du patrimoine mondial de l'UNESCO."
+			],
+			"pt": [
+				"Vlorë era conhecido como Aulon na antiguidade.",
+				"A Albânia declarou independência na cidade em 1912.",
+				"O sítio arqueológico de Butrint, no sul do condado, faz parte do Patrimônio Mundial da UNESCO."
+			],
+			"pl": [
+				"Vlorë był znany jako Aulon w starożytności.",
+				"Albania ogłosiła niepodległość w mieście w 1912 roku.",
+				"Archeologiczne miejsce Butrint na południu hrabstwa jest miejscem światowego dziedzictwa UNESCO."
+			],
+			"uk": [
+				"Влоре була відома як Аулон в античності.",
+				"Албанія проголосила незалежність у місті в 1912 році.",
+				"Археологічний пам’єкт Бутрінт в півдні графства є об’єктом Всесвітньої спадщини ЮНЕСКО."
+			]
+		}
 	}
 }

@@ -2,7 +2,8 @@
 	"_note": [
 		"Name-facts for Mongolia (FT-72, docs/PLAN_V0.12.md). See italy.json for the rules.",
 		"Begun with the towns on the continent maps, each as a \"city\" entry so that a region",
-		"of the same id, written later, never shows a town's sentences."
+		"of the same id, written later, never shows a town's sentences.",
+		"Authored name and geography facts for the first-level divisions. Entries apply to region targets."
 	],
 	"ulaanbaatar": {
 		"city": {
@@ -20,6 +21,1005 @@
 				"„Roter Held“, ein 1924 vergebener Name.",
 				"Die kälteste Hauptstadt der Welt, gemessen an der Durchschnittstemperatur.",
 				"Sie entstand als wandernde Klosterstadt und ließ sich erst 1778 hier nieder."
+			],
+			"es": [
+				"\"Héroe Rojo\", un nombre dado en 1924.",
+				"El capital nacional más frío del mundo, por temperatura media.",
+				"Comenzó como un pueblo monasterio en movimiento, y se estableció aquí sólo en 1778."
+			],
+			"fr": [
+				"\"Héro rouge\", un nom donné en 1924.",
+				"La capitale nationale la plus froide du monde, par la température moyenne.",
+				"Elle commença comme une ville de monastère en mouvement, et s'installa ici seulement en 1778."
+			],
+			"pt": [
+				"\"Herói Vermelho\", um nome dado em 1924.",
+				"A capital nacional mais fria do mundo, por temperatura média.",
+				"Começou como uma cidade de mosteiro em movimento, e se estabeleceu aqui apenas em 1778."
+			],
+			"pl": [
+				"\"Red Hero\", imię nadane w 1924.",
+				"Najzimniejszy stolica narodowy na świecie, średnia temperatura.",
+				"Zaczęło się od ruchomego miasta klasztornego i osiedliło się tu dopiero w 1778 roku."
+			],
+			"uk": [
+				"«Червоний герой», ім’я, дане в 1924 році.",
+				"Найхолодніша національна столиця в світі, за середньою температурою.",
+				"Почалося це як рухом монастирське місто, і оселився тут лише в 1778 році."
+			]
+		},
+		"region": {
+			"en": [
+				"Ulaanbaatar means red hero in Mongolian.",
+				"The Tuul River flows through the capital.",
+				"The capital has its own administrative territory and is surrounded by Töv Province."
+			],
+			"it": [
+				"Ulaanbaatar significa «eroe rosso» in mongolo.",
+				"Il fiume Tuul attraversa la capitale.",
+				"La capitale ha un territorio amministrativo proprio ed è circondata dalla provincia di Töv."
+			],
+			"de": [
+				"Ulaanbaatar bedeutet auf Mongolisch „roter Held“.",
+				"Durch die Hauptstadt fließt der Tuul.",
+				"Die Hauptstadt hat ein eigenes Verwaltungsgebiet und wird von der Provinz Töv umschlossen."
+			],
+			"es": [
+				"Ulaanbaatar significa héroe rojo en mongol.",
+				"El río Tuul fluye por la capital.",
+				"La capital tiene su propio territorio administrativo y está rodeada por la provincia de Töv."
+			],
+			"fr": [
+				"Oulan-Bator signifie héros rouge en mongol.",
+				"La rivière Tuul coule dans la capitale.",
+				"La capitale a son propre territoire administratif et est entourée par la province de Töv."
+			],
+			"pt": [
+				"Ulaanbaatar significa herói vermelho em mongol.",
+				"O rio Tuul flui pela capital.",
+				"A capital tem seu próprio território administrativo e está cercada pela província de Töv."
+			],
+			"pl": [
+				"Ulaanbaatar oznacza czerwonego bohatera w Mongolii.",
+				"Rzeka Tuul przepływa przez stolicę.",
+				"Stolica ma własne terytorium administracyjne i jest otoczona przez prowincję Töv."
+			],
+			"uk": [
+				"Уланбатар означає червоний герой монгольською.",
+				"Річка Туул протікає через столицю.",
+				"Столиця має власну адміністративну територію і оточена провінцією Тьов."
+			]
+		}
+	},
+	"_sources": {
+		"regions": [
+			"Natural Earth, 1:10m Admin 1 and populated places: https://www.naturalearthdata.com/",
+			"UNESCO, Uvs Nuur Basin: https://whc.unesco.org/en/list/769/",
+			"UNESCO, Orkhon Valley Cultural Landscape: https://whc.unesco.org/en/list/1081/",
+			"Encyclopaedia Britannica, Mongolia: https://www.britannica.com/place/Mongolia"
+		]
+	},
+	"hovsgol": {
+		"region": {
+			"en": [
+				"The province is named for Lake Khövsgöl.",
+				"The lake drains into the Eg River, part of the river system that feeds Lake Baikal.",
+				"Mörön is the provincial centre."
+			],
+			"it": [
+				"La provincia prende il nome dal lago Khövsgöl.",
+				"Il lago defluisce nel fiume Eg, che fa parte del sistema fluviale che alimenta il lago Bajkal.",
+				"Mörön è il capoluogo della provincia."
+			],
+			"de": [
+				"Die Provinz ist nach dem Chöwsgöl-See benannt.",
+				"Der See entwässert in den Eg, der zum Flusssystem des Baikalsees gehört.",
+				"Mörön ist die Provinzhauptstadt."
+			],
+			"es": [
+				"La provincia es nombrada para el lago Khövsgöl.",
+				"El lago se desagüe en el río Eg, parte del sistema fluvial que alimenta el lago Baikal.",
+				"Mörön es el centro provincial."
+			],
+			"fr": [
+				"La province est nommée en l'honneur du lac Khövsgöl.",
+				"Le lac s'écoule dans la rivière Eg, une partie du réseau fluvial qui alimente le lac Baikal.",
+				"Mörön est le centre provincial."
+			],
+			"pt": [
+				"A província é nomeada em homenagem ao Lago Khövsgöl.",
+				"O lago drena para o rio Eg, parte do sistema fluvial que alimenta o Lago Baikal.",
+				"Mörön é a capital da província."
+			],
+			"pl": [
+				"Prowincja jest nazwana dla jeziora Khövsgöl.",
+				"Jezioro wpada do rzeki Eg, części systemu rzeki, która karmi jezioro Baikal.",
+				"Mörön jest centrum prowincji."
+			],
+			"uk": [
+				"Провінція названа на честь озера Хьовшгол.",
+				"Озеро стікає в річку Ег, частину річкової системи, що живить озеро Байкал.",
+				"Мерон — провінційний центр."
+			]
+		}
+	},
+	"uvs": {
+		"region": {
+			"en": [
+				"Uvs Province takes its name from Uvs Lake, on the border with Russia.",
+				"The salty lake has no outlet to the sea.",
+				"Its basin is a World Heritage site shared by Mongolia and Russia."
+			],
+			"it": [
+				"La provincia di Uvs prende il nome dal lago Uvs, sul confine con la Russia.",
+				"Il lago salato non ha sbocco al mare.",
+				"Il suo bacino è un sito Patrimonio dell’umanità condiviso tra Mongolia e Russia."
+			],
+			"de": [
+				"Die Provinz Uws ist nach dem Uws-See an der russischen Grenze benannt.",
+				"Der Salzsee hat keinen Abfluss zum Meer.",
+				"Sein Becken gehört in der Mongolei und in Russland zum Welterbe."
+			],
+			"es": [
+				"La provincia de Uvs toma su nombre desde el Lago Uvs, en la frontera con Rusia.",
+				"El lago salado no tiene salida al mar.",
+				"Su cuenca es un sitio del Patrimonio Mundial compartido por Mongolia y Rusia."
+			],
+			"fr": [
+				"La province d'Uvs tire son nom du lac d'Uvs, à la frontière avec la Russie.",
+				"Le lac salé n'a pas de sortie vers la mer.",
+				"Son bassin est un site du patrimoine mondial partagé par la Mongolie et la Russie."
+			],
+			"pt": [
+				"Uvs Province leva seu nome do lago Uvs, na fronteira com a Rússia.",
+				"O lago salgado não tem saída para o mar.",
+				"Sua bacia é um Patrimônio Mundial da Humanidade compartilhado pela Mongólia e Rússia."
+			],
+			"pl": [
+				"Prowincja Uvs ma swoją nazwę od jeziora Uvs, na granicy z Rosją.",
+				"W słonym jeziorze nie ma ujścia do morza.",
+				"Jego basen jest miejscem światowego dziedzictwa, które dzieli Mongolia i Rosja."
+			],
+			"uk": [
+				"Провінція Увс бере свою назву від озера Увс, на кордоні з Росією.",
+				"Солоне озеро не має виходу до моря.",
+				"Його басейн є об’єктом Всесвітньої спадщини, яким поділяють Монголія та Росія."
+			]
+		}
+	},
+	"selenge": {
+		"region": {
+			"en": [
+				"The province is named for the Selenge River.",
+				"The Orkhon meets the Selenge near the provincial centre of Sükhbaatar.",
+				"From northern Mongolia the Selenge flows into Russia and eventually reaches Lake Baikal."
+			],
+			"it": [
+				"La provincia prende il nome dal fiume Selenge.",
+				"L’Orkhon confluisce nella Selenge vicino al capoluogo Sükhbaatar.",
+				"Dalla Mongolia settentrionale la Selenge entra in Russia e raggiunge infine il lago Bajkal."
+			],
+			"de": [
+				"Die Provinz ist nach dem Fluss Selenga benannt.",
+				"Nahe der Provinzhauptstadt Süchbaatar mündet der Orchon in die Selenga.",
+				"Aus der nördlichen Mongolei fließt die Selenga nach Russland und schließlich in den Baikalsee."
+			],
+			"es": [
+				"La provincia es nombrada para el río Selenge.",
+				"El Orkhon se encuentra en el Selenge cerca del centro provincial de Sükhbaatar.",
+				"Desde el norte de Mongolia el Selenge fluye hacia Rusia y finalmente llega al lago Baikal."
+			],
+			"fr": [
+				"La province est nommée en l'honneur de la rivière Selenge.",
+				"L'Orkhon rencontre le Selenge près du centre provincial de Sükhbaatar.",
+				"Du nord de la Mongolie, le Selenge se jette en Russie et finit par atteindre le lac Baikal."
+			],
+			"pt": [
+				"A província é nomeada em homenagem ao rio Selenge.",
+				"O Orkhon encontra o Selenge perto do centro provincial de Sükhbaatar.",
+				"Do norte da Mongólia, o Selenge flui para a Rússia e, eventualmente, chega ao Lago Baikal."
+			],
+			"pl": [
+				"Prowincja jest nazwana rzeką Selenge.",
+				"Orkhon spotyka się z Selenge w pobliżu centrum prowincji Sükhbaatar.",
+				"Z północnej Mongolii Selenge płynie do Rosji i ostatecznie dociera do jeziora Baikal."
+			],
+			"uk": [
+				"Провінція названа на честь річки Селенге.",
+				"Орхон зустрічає Селенге поблизу провінційного центру Сьохбатар.",
+				"З північної Монголії Селенге впадає в Росію і в кінцевому підсумку досягає Байкальського озера."
+			]
+		}
+	},
+	"darhan-uul": {
+		"region": {
+			"en": [
+				"Darhan-Uul combines the city name Darkhan and the Mongolian word uul, meaning mountain.",
+				"Darkhan was founded in 1961 as an industrial city.",
+				"The small province is surrounded by Selenge."
+			],
+			"it": [
+				"Darhan-Uul unisce il nome della città di Darkhan alla parola mongola uul, che significa «montagna».",
+				"Darkhan fu fondata nel 1961 come città industriale.",
+				"La piccola provincia è circondata da quella di Selenge."
+			],
+			"de": [
+				"Darhan-Uul verbindet den Stadtnamen Darchan mit dem mongolischen Wort uul für „Berg“.",
+				"Darchan wurde 1961 als Industriestadt gegründet.",
+				"Die kleine Provinz ist vollständig von Selenge umgeben."
+			],
+			"es": [
+				"Darhan-Uul combina el nombre de la ciudad Darkhan y la palabra uul mongo, que significa montaña.",
+				"Darkhan fue fundada en 1961 como una ciudad industrial.",
+				"La pequeña provincia está rodeada de Selenge."
+			],
+			"fr": [
+				"Darhan-Uul combine le nom de ville Darkhan et le mot mongol uul, qui signifie montagne.",
+				"Darkhan a été fondée en 1961 comme ville industrielle.",
+				"La petite province est entourée de Selenge."
+			],
+			"pt": [
+				"Darhan-Uul combina o nome da cidade Darkhan e a palavra mongol uul, que significa montanha.",
+				"Darkhan foi fundada em 1961 como uma cidade industrial.",
+				"A pequena província está rodeada por Selenge."
+			],
+			"pl": [
+				"Darhan- Uul łączy nazwę miasta Darkhan i mongolskie słowo uul, co oznacza górę.",
+				"Darkhan został założony w 1961 roku jako miasto przemysłowe.",
+				"Mała prowincja jest otoczona przez Selenge."
+			],
+			"uk": [
+				"Дархан-Уул поєднує в собі назву міста Даркхан і монгольське слово uul, що означає гора.",
+				"Даркхан був заснований в 1961 році як промислове місто.",
+				"Невелика провінція оточена Селенге."
+			]
+		}
+	},
+	"orhon": {
+		"region": {
+			"en": [
+				"Orhon is another spelling of Orkhon, the name of a major Mongolian river.",
+				"The provincial centre, Erdenet, grew around a copper and molybdenum mine.",
+				"Orhon lies between the provinces of Bulgan and Selenge."
+			],
+			"it": [
+				"Orhon è una variante di Orkhon, il nome di un importante fiume mongolo.",
+				"Il capoluogo Erdenet è cresciuto attorno a una miniera di rame e molibdeno.",
+				"Orhon si trova tra le province di Bulgan e Selenge."
+			],
+			"de": [
+				"Orhon ist eine Schreibweise von Orchon, dem Namen eines bedeutenden mongolischen Flusses.",
+				"Die Provinzhauptstadt Erdenet wuchs um ein Kupfer- und Molybdänbergwerk.",
+				"Orhon liegt zwischen den Provinzen Bulgan und Selenge."
+			],
+			"es": [
+				"Orhon es otra deletreación de Orkhon, el nombre de un importante río mongol.",
+				"El centro provincial, Erdenet, creció alrededor de una mina de cobre y molibdeno.",
+				"Orhon se encuentra entre las provincias de Bulgan y Selenge."
+			],
+			"fr": [
+				"Orhon est une autre orthographe d'Orkhon, le nom d'une rivière mongol.",
+				"Le centre provincial, Erdenet, a grandi autour d'une mine de cuivre et de molybdène.",
+				"Orhon se trouve entre les provinces de Bulgan et Selenge."
+			],
+			"pt": [
+				"Orhon é outra grafia de Orkhon, o nome de um grande rio mongol.",
+				"O centro provincial, Erdenet, cresceu em torno de uma mina de cobre e molibdênio.",
+				"Orhon está entre as províncias de Bulgan e Selenge."
+			],
+			"pl": [
+				"Orhon to kolejna pisownia Orkhona, nazwy wielkiej rzeki Mongołów.",
+				"Wojewódzkie centrum Erdenet, rosło wokół kopalni miedzi i molibdenu.",
+				"Orhon leży między prowincjami Bulgan i Selenge."
+			],
+			"uk": [
+				"Орхон — ще одне написання Орхон, назва великої монгольської річки.",
+				"Провінційний центр Ерденет виріс навколо мідного і молібденового шахти.",
+				"Орхон лежить між провінціями Булган і Селенге."
+			]
+		}
+	},
+	"bulgan": {
+		"region": {
+			"en": [
+				"The province and its administrative centre are both called Bulgan.",
+				"Uran Togoo is an extinct volcano in the province’s north.",
+				"Bulgan borders Khövsgöl to the west and Selenge to the east."
+			],
+			"it": [
+				"La provincia e il suo capoluogo si chiamano entrambi Bulgan.",
+				"Nella parte settentrionale della provincia sorge l’Uran Togoo, un vulcano spento.",
+				"Bulgan confina a ovest con Khövsgöl e a est con Selenge."
+			],
+			"de": [
+				"Die Provinz und ihre Hauptstadt heißen beide Bulgan.",
+				"Im Norden der Provinz liegt der erloschene Vulkan Uran Togoo.",
+				"Bulgan grenzt im Westen an Chöwsgöl und im Osten an Selenge."
+			],
+			"es": [
+				"La provincia y su centro administrativo se llaman Bulgan.",
+				"Urano Togoo es un volcán extinto en el norte de la provincia.",
+				"Bulgan limita con Khövsgöl al oeste y Selenge al este."
+			],
+			"fr": [
+				"La province et son centre administratif s'appellent tous deux Bulgan.",
+				"Uran Togoo est un volcan de la province du Togo.",
+				"Bulgan borde Khövsgöl à l'ouest et Selenge à l'est."
+			],
+			"pt": [
+				"A província e seu centro administrativo são ambos chamados Bulgan.",
+				"Uran Togoo é um vulcão extinto no norte da província.",
+				"Bulgan faz fronteira com Khövsgöl a oeste e Selenge a leste."
+			],
+			"pl": [
+				"Zarówno prowincja, jak i jej centrum administracyjne nazywane są Bulgan.",
+				"Uran Togoo to wymarły wulkan na północy prowincji.",
+				"Bulgan graniczy z Khövsgöl na zachodzie, a Selenge na wschodzie."
+			],
+			"uk": [
+				"Провінція та її адміністративний центр називаються Булган.",
+				"Уран Тогоо — згаслий вулкан в півночі провінції.",
+				"Булган межує з Хьювшголом на заході і Селенге на сході."
+			]
+		}
+	},
+	"bayan-olgiy": {
+		"region": {
+			"en": [
+				"Ölgii, the provincial centre, gives Bayan-Ölgii part of its name.",
+				"Many inhabitants of this western province are ethnic Kazakhs.",
+				"The Altai Tavan Bogd massif rises near the meeting of Mongolia, Russia and China."
+			],
+			"it": [
+				"Ölgii, il capoluogo, dà alla provincia di Bayan-Ölgii una parte del suo nome.",
+				"Molti abitanti di questa provincia occidentale sono di etnia kazaka.",
+				"Il massiccio dell’Altai Tavan Bogd si innalza vicino al punto d’incontro tra Mongolia, Russia e Cina."
+			],
+			"de": [
+				"Ölgii, die Provinzhauptstadt, gibt Bayan-Ölgii einen Teil seines Namens.",
+				"Viele Einwohner dieser westlichen Provinz sind ethnische Kasachen.",
+				"Das Altai-Tawan-Bogd-Massiv erhebt sich nahe dem Dreiländereck der Mongolei, Russlands und Chinas."
+			],
+			"es": [
+				"Ölgii, el centro provincial, da parte de su nombre a Bayan-Ölgii.",
+				"Muchos habitantes de esta provincia occidental son kazajos étnicos.",
+				"El macizo de Altai Tavan Bogd se eleva cerca de la reunión de Mongolia, Rusia y China."
+			],
+			"fr": [
+				"Ölgii, le centre provincial, donne une partie de son nom à Bayan-Ölgii.",
+				"De nombreux habitants de cette province occidentale sont des Kazakhs de souche.",
+				"Le massif de la Bogues de Tavan Altaï se lève près de la réunion de la Mongolie, de la Russie et de la Chine."
+			],
+			"pt": [
+				"Ölgii, o centro provincial, dá a Bayan-Ölgii parte do seu nome.",
+				"Muitos habitantes desta província ocidental são cazaques étnicos.",
+				"O maciço Altai Tavan Bogd se ergue perto do encontro da Mongólia, Rússia e China."
+			],
+			"pl": [
+				"Ölgii, ośrodek prowincji, nadaje Bayan- Ölgii część nazwy.",
+				"Wielu mieszkańców tej zachodniej prowincji to mieszkańcy etniczni.",
+				"Masyw Altai Tavan Bogd wznosi się w pobliżu spotkania Mongolii, Rosji i Chin."
+			],
+			"uk": [
+				"Ульгі, провінційний центр, дає Баян-Ольгію частину своєї назви.",
+				"Багато жителів цієї західної провінції є етнічними казахами.",
+				"Масив Алтая Таван Богд піднімається біля зустрічі Монголії, Росії та Китаю."
+			]
+		}
+	},
+	"dzavhan": {
+		"region": {
+			"en": [
+				"Dzavhan is also written Zavkhan, the name of a river in western Mongolia.",
+				"Uliastai is the provincial centre.",
+				"Otgontenger, the highest peak of the Khangai Mountains, is in this province."
+			],
+			"it": [
+				"Dzavhan si scrive anche Zavkhan, il nome di un fiume della Mongolia occidentale.",
+				"Il capoluogo è Uliastai.",
+				"In questa provincia sorge l’Otgontenger, la cima più alta dei monti Khangai."
+			],
+			"de": [
+				"Dzavhan wird auch Zavkhan geschrieben, wie der gleichnamige Fluss in der westlichen Mongolei.",
+				"Uliastai ist die Provinzhauptstadt.",
+				"In der Provinz liegt der Otgontenger, der höchste Gipfel des Changai-Gebirges."
+			],
+			"es": [
+				"Dzavhan también está escrito Zavkhan, el nombre de un río en el oeste de Mongolia.",
+				"Uliastai es el centro provincial.",
+				"Otgontenger, el pico más alto de las montañas Khangai, está en esta provincia."
+			],
+			"fr": [
+				"Dzavhan est également écrit Zavkhan, le nom d'une rivière dans l'ouest de la Mongolie.",
+				"Uliastai est le centre provincial.",
+				"Otgontenger, le plus haut sommet des monts Khangai, se trouve dans cette province."
+			],
+			"pt": [
+				"Dzavhan também está escrito Zavkhan, o nome de um rio na Mongólia ocidental.",
+				"Uliastai é a capital da província.",
+				"Otgontenger, o pico mais alto das Montanhas Khangai, está nesta província."
+			],
+			"pl": [
+				"Dzavhan jest również napisane Zavkhan, nazwa rzeki w zachodniej Mongolii.",
+				"Uliastai jest centrum prowincji.",
+				"Ottontenger, najwyższy szczyt gór Khangai, znajduje się w tej prowincji."
+			],
+			"uk": [
+				"Дзавхан також написаний Завхан, назва річки в західній Монголії.",
+				"Уліастаї — провінційний центр.",
+				"Отгонтенгер, найвища вершина гір Хангай, знаходиться в цій провінції."
+			]
+		}
+	},
+	"dornod": {
+		"region": {
+			"en": [
+				"Dornod means east in Mongolian.",
+				"Choibalsan, the provincial centre, stands on the Kherlen River.",
+				"Battles between Soviet and Mongolian forces and Japanese forces took place near the Khalkhin Gol in 1939."
+			],
+			"it": [
+				"Dornod significa «est» in mongolo.",
+				"Choibalsan, il capoluogo, sorge sul fiume Kherlen.",
+				"Nel 1939 nei pressi del Khalkhin Gol si affrontarono le forze sovietico-mongole e quelle giapponesi."
+			],
+			"de": [
+				"Dornod bedeutet auf Mongolisch „Osten“.",
+				"Die Provinzhauptstadt Tschoibalsan liegt am Cherlen.",
+				"1939 kämpften am Chalchin Gol sowjetische und mongolische Truppen gegen japanische Truppen."
+			],
+			"es": [
+				"Dornod significa al este en Mongolia.",
+				"Choibalsan, el centro provincial, se encuentra en el río Kherlen.",
+				"Las batallas entre las fuerzas soviéticas y mongolas y las fuerzas japonesas tuvieron lugar cerca del Khalkhin Gol en 1939."
+			],
+			"fr": [
+				"Dornod signifie l'est en mongol.",
+				"Choibalsan, le centre provincial, se trouve sur la rivière Kherlen.",
+				"Des combats entre les forces soviétiques et mongoles et les forces japonaises ont eu lieu près du Khalkhin Gol en 1939."
+			],
+			"pt": [
+				"Dornod significa leste em mongol.",
+				"Choibalsan, o centro provincial, fica no rio Kherlen.",
+				"As batalhas entre as forças soviéticas e mongóis e as forças japonesas ocorreram perto do Gol Khalkhin em 1939."
+			],
+			"pl": [
+				"Dornod znaczy wschód po Mongolii.",
+				"Choibalsan, ośrodek prowincji, stoi nad rzeką Kherlen.",
+				"W 1939 roku w pobliżu Khalkhin Gol miały miejsce bitwy między siłami radzieckimi i mongolskimi a siłami japońskimi."
+			],
+			"uk": [
+				"Дорнод означає схід монгольською.",
+				"Чойбалсан, провінційний центр, стоїть на річці Херлен.",
+				"Бої між радянськими і монгольськими військами і японськими військами відбувалися поблизу Халхін-Голу в 1939 році."
+			]
+		}
+	},
+	"arhangay": {
+		"region": {
+			"en": [
+				"Arkhangai refers to the northern side of the Khangai Mountains.",
+				"Tsetserleg is the provincial centre.",
+				"The extinct Khorgo volcano stands near Terkhiin Tsagaan Lake."
+			],
+			"it": [
+				"Il nome Arkhangai indica il versante settentrionale dei monti Khangai.",
+				"Il capoluogo è Tsetserleg.",
+				"Il vulcano spento Khorgo sorge vicino al lago Terkhiin Tsagaan."
+			],
+			"de": [
+				"Der Name Archangai bezeichnet die Nordseite des Changai-Gebirges.",
+				"Tsetserleg ist die Provinzhauptstadt.",
+				"Der erloschene Vulkan Khorgo liegt nahe dem See Terkhiin Tsagaan."
+			],
+			"es": [
+				"Arkhangai se refiere al lado norte de las montañas Khangai.",
+				"Tsetserleg es el centro provincial.",
+				"El volcán Khorgo extinto se encuentra cerca del lago Terkhiin Tsagaan."
+			],
+			"fr": [
+				"Arkhangai fait référence au côté nord des montagnes de Khangai.",
+				"Tsetserleg est le centre provincial.",
+				"Le volcan Khorgo disparu se trouve près du lac Terkhiin Tsagaan."
+			],
+			"pt": [
+				"Arkhangai refere-se ao lado norte das Montanhas Khangai.",
+				"Tsetserleg é a capital da província.",
+				"O extinto vulcão Khorgo fica perto do Lago Terkhiin Tsagaan."
+			],
+			"pl": [
+				"Arkhangai odnosi się do północnej części gór Khangajów.",
+				"Tsetserleg jest centrum prowincji.",
+				"Wymarły wulkan Khorgo stoi w pobliżu jeziora Terkhiin Tsagaan."
+			],
+			"uk": [
+				"Архангаї відноситься до північної сторони гір Хангай.",
+				"Цецерлег — провінційний центр.",
+				"Згаслий вулкан Хорго стоїть біля озера Теркхінь Цаган."
+			]
+		}
+	},
+	"tov": {
+		"region": {
+			"en": [
+				"Töv means centre in Mongolian.",
+				"Zuunmod, the provincial centre, lies south of Ulaanbaatar.",
+				"The Bogd Khan mountain lies between Zuunmod and the capital."
+			],
+			"it": [
+				"Töv significa «centro» in mongolo.",
+				"Zuunmod, il capoluogo, si trova a sud di Ulaanbaatar.",
+				"Il monte Bogd Khan si trova tra Zuunmod e la capitale."
+			],
+			"de": [
+				"Töv bedeutet auf Mongolisch „Mitte“.",
+				"Die Provinzhauptstadt Zuunmod liegt südlich von Ulaanbaatar.",
+				"Zwischen Zuunmod und der Hauptstadt erhebt sich der Bogd Khan Uul."
+			],
+			"es": [
+				"Töv significa centro en mongol.",
+				"Zuunmod, el centro provincial, se encuentra al sur de Ulaanbaatar.",
+				"La montaña Bogd Khan está entre Zuunmod y la capital."
+			],
+			"fr": [
+				"Töv signifie centre en mongol.",
+				"Zuunmod, le centre provincial, se trouve au sud d'Oulan-Bator.",
+				"La montagne de Bogd Khan se trouve entre Zuunmod et la capitale."
+			],
+			"pt": [
+				"Töv significa centro em mongol.",
+				"Zuunmod, o centro provincial, fica ao sul de Ulaanbaatar.",
+				"A montanha Bogd Khan fica entre Zuunmod e a capital."
+			],
+			"pl": [
+				"Töv oznacza centrum w Mongolii.",
+				"Zuunmod, ośrodek prowincji, leży na południe od Ulaanbaatar.",
+				"Góra Bogd Khan leży między Zuunmodem a stolicą."
+			],
+			"uk": [
+				"T?v означає центр монгольської.",
+				"Зуунмод, провінційний центр, лежить на південь від Уланбаара.",
+				"Гора Богд-хан лежить між Зуунмод і столицею."
+			]
+		}
+	},
+	"hentiy": {
+		"region": {
+			"en": [
+				"Khentii Province takes its name from the Khentii Mountains.",
+				"The provincial centre Öndörkhaan was renamed Chinggis in 2013.",
+				"The Onon River rises in the Khentii Mountains."
+			],
+			"it": [
+				"La provincia di Khentii prende il nome dall’omonima catena montuosa.",
+				"Nel 2013 il capoluogo Öndörkhaan ha cambiato nome in Chinggis.",
+				"Il fiume Onon nasce nei monti Khentii."
+			],
+			"de": [
+				"Die Provinz Chentii ist nach dem Chentii-Gebirge benannt.",
+				"Die Provinzhauptstadt Öndörkhaan wurde 2013 in Chinggis umbenannt.",
+				"Der Onon entspringt im Chentii-Gebirge."
+			],
+			"es": [
+				"La provincia de Khentii toma su nombre de las montañas de Khentii.",
+				"El centro provincial Öndörkhaan fue renombrado Chinggis en 2013.",
+				"El río Onon se eleva en las montañas Khentii."
+			],
+			"fr": [
+				"La province de Khentii tire son nom des montagnes de Khentii.",
+				"Le centre provincial Öndörkhaan a été renommé Chinggis en 2013.",
+				"La rivière Onon se dresse dans les montagnes Khentii."
+			],
+			"pt": [
+				"Khentii é uma província da Alemanha localizada no estado americano de Califórnia, no Condado de Khentii.",
+				"O centro provincial Öndörkhaan foi renomeado Chinggis em 2013.",
+				"O rio Onon sobe nas montanhas Khentii."
+			],
+			"pl": [
+				"Prowincja Khentii nosi nazwę z gór Khentii.",
+				"W 2013 r. nazwę centrum prowincji Öndörkhaan zmieniono na Chinggis.",
+				"Rzeka Onon wznosi się w górach Khentii."
+			],
+			"uk": [
+				"Провінція Хентій бере свою назву від гір Хентій.",
+				"Провінційний центр Ондюркхан був перейменований в Чингіс в 2013 році.",
+				"Річка Онон піднімається в горах Хентії."
+			]
+		}
+	},
+	"govi-sumber": {
+		"region": {
+			"en": [
+				"Govi in the name is the Mongolian form of Gobi.",
+				"Choir is the centre of Govisümber Province.",
+				"The Trans-Mongolian Railway runs through Choir on its way between Ulaanbaatar and China."
+			],
+			"it": [
+				"Govi, nel nome della provincia, è la forma mongola di Gobi.",
+				"Choir è il capoluogo della provincia di Govisümber.",
+				"La ferrovia Transmongolica passa per Choir nel suo percorso tra Ulaanbaatar e la Cina."
+			],
+			"de": [
+				"Govi im Namen ist die mongolische Form von Gobi.",
+				"Choir ist die Hauptstadt der Provinz Govisümber.",
+				"Auf dem Weg von Ulaanbaatar nach China fährt die Transmongolische Eisenbahn durch Choir."
+			],
+			"es": [
+				"Govi en nombre es la forma mongol de Gobi.",
+				"El coro es el centro de la provincia de Govisümber.",
+				"El ferrocarril Trans-Mongolian corre por el Coro en su camino entre Ulaanbaatar y China."
+			],
+			"fr": [
+				"Govi au nom est la forme mongole de Gobi.",
+				"Choir est le centre de la province de Govisümber.",
+				"Le Chemin de fer transmongolien traverse le Choir sur son chemin entre Oulan-Bator et la Chine."
+			],
+			"pt": [
+				"Govi em nome é a forma mongol de Gobi.",
+				"O Coro é o centro da província de Govisümber.",
+				"A Ferrovia Trans-Mongol passa pelo Coro a caminho de Ulaanbaatar e da China."
+			],
+			"pl": [
+				"Govi w imieniu jest mongolską formą Gobi.",
+				"Chór jest centrum prowincji Govisüber.",
+				"Transmongolska kolej przebiega przez Chór w drodze między Ulaanbaatarem a Chinami."
+			],
+			"uk": [
+				"Гові в назві — монгольська форма Гобі.",
+				"Хор є центром провінції Говісюмбер.",
+				"Трансмонгольська залізниця проходить через Хор на шляху між Уланбаатаром і Китаєм."
+			]
+		}
+	},
+	"hovd": {
+		"region": {
+			"en": [
+				"The province shares the name Khovd with a city and a river in western Mongolia.",
+				"Khovd city is also known as Jargalant.",
+				"Khar-Us Lake lies to the east of the city."
+			],
+			"it": [
+				"La provincia condivide il nome Khovd con una città e un fiume della Mongolia occidentale.",
+				"La città di Khovd è nota anche come Jargalant.",
+				"Il lago Khar-Us si trova a est della città."
+			],
+			"de": [
+				"Die Provinz teilt den Namen Chowd mit einer Stadt und einem Fluss in der westlichen Mongolei.",
+				"Die Stadt Chowd wird auch Jargalant genannt.",
+				"Östlich der Stadt liegt der Char-Us-See."
+			],
+			"es": [
+				"La provincia comparte el nombre de Khovd con una ciudad y un río en el oeste de Mongolia.",
+				"Khovd ciudad es también conocida como Jargalant.",
+				"El lago Khar-Us está al este de la ciudad."
+			],
+			"fr": [
+				"La province partage le nom de Khovd avec une ville et une rivière dans l'ouest de la Mongolie.",
+				"Khovd est également connu sous le nom de Jargalant.",
+				"Le lac Khar-Us se trouve à l'est de la ville."
+			],
+			"pt": [
+				"A província compartilha o nome Khovd com uma cidade e um rio na Mongólia Ocidental.",
+				"A cidade de Khovd também é conhecida como Jargalant.",
+				"O Lago Khar-Us fica a leste da cidade."
+			],
+			"pl": [
+				"Prowincja dzieli nazwę Khovd z miastem i rzeką w zachodniej Mongolii.",
+				"Miasto Khovd znane jest również jako Jargalant.",
+				"Jezioro Charus leży na wschodzie miasta."
+			],
+			"uk": [
+				"Провінція поділяє назву Ховд з містом і річкою в західній Монголії.",
+				"Місто Ховд також відоме як Джаргалант.",
+				"Озеро Хар-Ус лежить на схід від міста."
+			]
+		}
+	},
+	"suhbaatar": {
+		"region": {
+			"en": [
+				"The province is named for the revolutionary leader Damdin Sükhbaatar.",
+				"Baruun-Urt is the provincial centre.",
+				"The Dariganga area in the south is known for its volcanic cones."
+			],
+			"it": [
+				"La provincia prende il nome dal rivoluzionario Damdin Sükhbaatar.",
+				"Il capoluogo è Baruun-Urt.",
+				"La zona di Dariganga, a sud, è nota per i suoi coni vulcanici."
+			],
+			"de": [
+				"Die Provinz ist nach dem Revolutionär Damdin Süchbaatar benannt.",
+				"Baruun-Urt ist die Provinzhauptstadt.",
+				"Die Region Dariganga im Süden ist für ihre Vulkankegel bekannt."
+			],
+			"es": [
+				"La provincia es nombrada para el líder revolucionario Damdin Sükhbaatar.",
+				"Baruun-Urt es el centro provincial.",
+				"La zona de Dariganga en el sur es conocida por sus conos volcánicos."
+			],
+			"fr": [
+				"La province est nommée en l'honneur du leader révolutionnaire Damdin Sükhbaatar.",
+				"Baruun-Urt est le centre provincial.",
+				"La région de Dariganga au sud est connue pour ses cônes volcaniques."
+			],
+			"pt": [
+				"A província é nomeada em homenagem ao líder revolucionário Damdin Sükhbaatar.",
+				"Baruun-Urt é o centro provincial.",
+				"A área de Dariganga no sul é conhecida por seus cones vulcânicos."
+			],
+			"pl": [
+				"Prowincja została nazwana na cześć rewolucyjnego przywódcy Damdina Sükhbaatar.",
+				"Baruun- Urt jest centrum prowincji.",
+				"Obszar Darigangi na południu znany jest ze swoich wulkanicznych stożków."
+			],
+			"uk": [
+				"Провінція названа на честь революційного лідера Дамдіна Сухбаара.",
+				"Баруун-Урт — провінційний центр.",
+				"Район Даріганга на півдні відомий своїми вулканічними конусами."
+			]
+		}
+	},
+	"ovorhangay": {
+		"region": {
+			"en": [
+				"Övörkhangai refers to the southern side of the Khangai Mountains.",
+				"Arvaikheer is the provincial centre.",
+				"The Erdene Zuu monastery at Kharkhorin stands near the site of the former imperial capital Karakorum."
+			],
+			"it": [
+				"Il nome Övörkhangai indica il versante meridionale dei monti Khangai.",
+				"Il capoluogo è Arvaikheer.",
+				"Il monastero di Erdene Zuu, a Kharkhorin, sorge vicino al sito di Karakorum, un tempo capitale imperiale."
+			],
+			"de": [
+				"Der Name Öwörchangai bezeichnet die Südseite des Changai-Gebirges.",
+				"Arwaicheer ist die Provinzhauptstadt.",
+				"Das Kloster Erdene Dsuu in Charchorin liegt nahe der einstigen Reichshauptstadt Karakorum."
+			],
+			"es": [
+				"Övörkhangai se refiere al lado sur de las montañas Khangai.",
+				"Arvaikheer es el centro provincial.",
+				"El monasterio de Erdene Zuu en Kharkhorin se encuentra cerca del sitio de la antigua capital imperial Karakorum."
+			],
+			"fr": [
+				"Övörkhangai se réfère à la partie sud des montagnes de Khangai.",
+				"Arvaikheer est le centre provincial.",
+				"Le monastère Erdene Zuu à Kharkhorin se trouve près du site de l'ancienne capitale impériale Karakorum."
+			],
+			"pt": [
+				"Övörkhangai refere-se ao lado sul das Montanhas Khangai.",
+				"Arvaikheer é a capital da província.",
+				"O mosteiro de Erdene Zuu em Kharkhorin fica perto do local da antiga capital imperial Karakorum."
+			],
+			"pl": [
+				"Övörkhangai odnosi się do południowej strony gór Khangai.",
+				"Arvaikheer jest centrum prowincji.",
+				"Klasztor Erdene Zuu w Charkhorin znajduje się w pobliżu byłego stolicy cesarskiej Karakorum."
+			],
+			"uk": [
+				"Овюрханхаї відноситься до південної сторони гір Хангай.",
+				"Арвайхьєр — провінційний центр.",
+				"Монастир Ердене Зу в Хархорорі стоїть біля місця колишньої імператорської столиці Каракоруму."
+			]
+		}
+	},
+	"dundgovi": {
+		"region": {
+			"en": [
+				"Dundgovi means middle Gobi.",
+				"Mandalgovi is the provincial centre.",
+				"The layered cliffs of Tsagaan Suvarga are a landmark in the province’s south."
+			],
+			"it": [
+				"Dundgovi significa «Gobi centrale».",
+				"Il capoluogo è Mandalgovi.",
+				"Le pareti stratificate di Tsagaan Suvarga sono un punto di riferimento nel sud della provincia."
+			],
+			"de": [
+				"Dundgovi bedeutet „mittlere Gobi“.",
+				"Mandalgovi ist die Provinzhauptstadt.",
+				"Die geschichteten Felswände von Tsagaan Suvarga sind ein Wahrzeichen im Süden der Provinz."
+			],
+			"es": [
+				"Dundgovi significa el medio Gobi.",
+				"Mandalgovi es el centro provincial.",
+				"Los acantilados estratos de Tsagaan Suvarga son un hito en el sur de la provincia."
+			],
+			"fr": [
+				"Dundgovi veut dire Gobi moyen.",
+				"Mandalgovi est le centre provincial.",
+				"Les falaises en couches de Tsagaan Suvarga sont un point de repère dans la province du sud."
+			],
+			"pt": [
+				"Dundgovi significa meio Gobi.",
+				"Mandalgovi é o centro provincial.",
+				"As falésias em camadas de Tsagaan Suvarga são um marco no sul da província."
+			],
+			"pl": [
+				"Dundgovi znaczy środkowy Gobi.",
+				"Mandalgovi jest centrum prowincji.",
+				"Warstwowe klify Tsagaan Suvarga są punktem orientacyjnym na południu prowincji."
+			],
+			"uk": [
+				"Дандгові означає середній Гобі.",
+				"Мандалгові — провінційний центр.",
+				"Шаровані скелі Цагаан Суварга є визначною пам’яткою в південній провінції."
+			]
+		}
+	},
+	"govi-altay": {
+		"region": {
+			"en": [
+				"The province’s name combines Gobi and Altai.",
+				"Its administrative centre is called Altai.",
+				"The province extends south to the border with China."
+			],
+			"it": [
+				"Il nome della provincia unisce Gobi e Altai.",
+				"Il capoluogo si chiama Altai.",
+				"La provincia si estende verso sud fino al confine con la Cina."
+			],
+			"de": [
+				"Der Provinzname verbindet Gobi und Altai.",
+				"Ihre Hauptstadt heißt Altai.",
+				"Die Provinz reicht im Süden bis zur Grenze mit China."
+			],
+			"es": [
+				"El nombre de la provincia combina Gobi y Altai.",
+				"Su centro administrativo se llama Altai.",
+				"La provincia se extiende al sur a la frontera con China."
+			],
+			"fr": [
+				"Le nom de la province combine Gobi et Altai.",
+				"Son centre administratif s'appelle Altai.",
+				"La province s'étend vers le sud jusqu'à la frontière avec la Chine."
+			],
+			"pt": [
+				"O nome da província combina Gobi e Altai.",
+				"Seu centro administrativo é chamado Altai.",
+				"A província estende-se para o sul, até à fronteira com a China."
+			],
+			"pl": [
+				"Nazwa prowincji łączy Gobi i Altai.",
+				"Jego centrum administracyjne nazywa się Altai.",
+				"Prowincja rozciąga się na południe do granicy z Chinami."
+			],
+			"uk": [
+				"Назва провінції поєднує Гобі і Алтай.",
+				"Його адміністративний центр називається Алтай.",
+				"Провінція простягається на південь до кордону з Китаєм."
+			]
+		}
+	},
+	"bayanhongor": {
+		"region": {
+			"en": [
+				"The province shares its name with its centre, Bayankhongor.",
+				"It stretches from the Khangai highlands in the north into the Gobi in the south.",
+				"Ikh Bogd, a major peak of the Gobi Altai, rises in the province."
+			],
+			"it": [
+				"La provincia condivide il nome con il capoluogo Bayankhongor.",
+				"Dagli altopiani del Khangai a nord si estende fino al Gobi a sud.",
+				"Nella provincia sorge l’Ikh Bogd, una delle vette principali dell’Altai del Gobi."
+			],
+			"de": [
+				"Die Provinz teilt ihren Namen mit der Hauptstadt Bajanchongor.",
+				"Sie erstreckt sich vom Changai-Hochland im Norden bis in die Gobi im Süden.",
+				"In der Provinz liegt der Ich Bogd, einer der Hauptgipfel des Gobi-Altai."
+			],
+			"es": [
+				"La provincia comparte su nombre con su centro, Bayankhongor.",
+				"Se extiende desde las tierras altas de Khangai en el norte hasta el Gobi en el sur.",
+				"Ikh Bogd, un gran pico de la Gobi Altai, se eleva en la provincia."
+			],
+			"fr": [
+				"La province partage son nom avec son centre, Bayankhongor.",
+				"Elle s'étend des hautes terres de Khangai au nord jusqu'aux Gobi au sud.",
+				"Ikh Bogd, un pic majeur de l'Altaï de Gobi, monte dans la province."
+			],
+			"pt": [
+				"A província compartilha seu nome com seu centro, Bayankhongor.",
+				"Estende-se desde as terras altas de Khangai, no norte, até o Gobi, no sul.",
+				"Ikh Bogd, um dos principais picos do Gobi Altai, sobe na província."
+			],
+			"pl": [
+				"Prowincja dzieli się swoją nazwą z centrum Bayankhongor.",
+				"Rozciąga się od wyżyn Khangajów na północy do Gobi na południu.",
+				"Ikh Bogd, główny szczyt Gobi Altai, wznosi się w prowincji."
+			],
+			"uk": [
+				"Провінція має свою назву зі своїм центром Баянхонгонгором.",
+				"Він простягається від Хангайських високогір’їв на півночі в Гобі на півдні.",
+				"Іх Богд, велика вершина Гобі Алтай, піднімається в провінції."
+			]
+		}
+	},
+	"dornogovi": {
+		"region": {
+			"en": [
+				"Dornogovi means eastern Gobi.",
+				"The provincial centre Sainshand is a stop on the railway between Ulaanbaatar and China.",
+				"The Khamar monastery lies south of Sainshand."
+			],
+			"it": [
+				"Dornogovi significa «Gobi orientale».",
+				"Il capoluogo Sainshand è una fermata della ferrovia tra Ulaanbaatar e la Cina.",
+				"Il monastero di Khamar sorge a sud di Sainshand."
+			],
+			"de": [
+				"Dornogovi bedeutet „östliche Gobi“.",
+				"Die Provinzhauptstadt Sainschand ist eine Station der Eisenbahn zwischen Ulaanbaatar und China.",
+				"Südlich von Sainschand liegt das Kloster Khamar."
+			],
+			"es": [
+				"Dornogovi significa Gobi oriental.",
+				"El centro provincial Sainshand es una parada en el ferrocarril entre Ulaanbaatar y China.",
+				"El monasterio de Khamar está al sur de Sainshand."
+			],
+			"fr": [
+				"Dornogovi signifie Gobi Est.",
+				"Le centre provincial de Sainshand est un arrêt ferroviaire entre Oulan-Bator et la Chine.",
+				"Le monastère Khamar se trouve au sud de Sainshand."
+			],
+			"pt": [
+				"Dornogovi significa Gobi oriental.",
+				"O centro provincial Sainshand é uma paragem na estrada de ferro entre Ulaanbaatar e China.",
+				"O mosteiro de Khamar fica ao sul de Sainshand."
+			],
+			"pl": [
+				"Dornogovi oznacza wschodniego Gobiego.",
+				"Prowincji centrum Sainshand jest przystankiem na linii kolejowej między Ulaanbaatar i Chiny.",
+				"Klasztor Khamar leży na południe od Sainshand."
+			],
+			"uk": [
+				"Дорногові означає східний Гобі.",
+				"Провінційний центр Сайнханда є зупинкою на залізниці між Уланбаатар і Китаєм.",
+				"Хамарський монастир лежить на південь від Сайншанда."
+			]
+		}
+	},
+	"omnogovi": {
+		"region": {
+			"en": [
+				"Ömnögovi means southern Gobi.",
+				"Dalanzadgad is the provincial centre.",
+				"Fossil dinosaur eggs were discovered at the province’s Flaming Cliffs in 1923."
+			],
+			"it": [
+				"Ömnögovi significa «Gobi meridionale».",
+				"Il capoluogo è Dalanzadgad.",
+				"Nel 1923 furono scoperte uova fossili di dinosauro presso le rupi fiammeggianti della provincia."
+			],
+			"de": [
+				"Ömnögovi bedeutet „südliche Gobi“.",
+				"Dalandsadgad ist die Provinzhauptstadt.",
+				"1923 wurden an den Flammenden Klippen der Provinz fossile Dinosauriereier entdeckt."
+			],
+			"es": [
+				"Ömnögovi significa el sur de Gobi.",
+				"Dalanzadgad es el centro provincial.",
+				"Los huevos de dinosaurio de fósiles fueron descubiertos en los acantilados de Llamamiento de la provincia en 1923."
+			],
+			"fr": [
+				"Ömnögovi signifie sud de Gobi.",
+				"Dalanzadgad est le centre provincial.",
+				"Des oeufs de dinosaures fossiles ont été découverts dans la province de Flaming Cliffs en 1923."
+			],
+			"pt": [
+				"Ömnögovi significa sul de Gobi.",
+				"Dalanzadgad é a capital da província.",
+				"Os ovos de dinossauro fóssil foram descobertos nas falésias flamejantes da província em 1923."
+			],
+			"pl": [
+				"Ömnögovi oznacza południowe Gobi.",
+				"Dalanzadgad jest centrum prowincji.",
+				"W 1923 roku odkryto jaja dinozaurów kokosowych w Płonących Klifach prowincji."
+			],
+			"uk": [
+				"Омнегові означає південні Гобі.",
+				"Даланзадгад — провінційний центр.",
+				"Яйця викопних динозаврів були виявлені в провінції Фламін Кліффс в 1923 році."
 			]
 		}
 	}

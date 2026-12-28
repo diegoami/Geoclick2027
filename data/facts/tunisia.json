@@ -2,7 +2,8 @@
 	"_note": [
 		"Name-facts for Tunisia (FT-72, docs/PLAN_V0.12.md). See italy.json for the rules.",
 		"Begun with the towns on the continent maps, each as a \"city\" entry so that a region",
-		"of the same id, written later, never shows a town's sentences."
+		"of the same id, written later, never shows a town's sentences.",
+		"First-level division entries are separate from authored city facts."
 	],
 	"tunis": {
 		"city": {
@@ -20,6 +21,73 @@
 				"Sie stieg nach der arabischen Eroberung auf, als ihre große Nachbarin Karthago in Ruinen lag.",
 				"Ihre Medina mit rund 700 Denkmälern ist ein UNESCO-Welterbe.",
 				"Die Zitouna-Moschee im Herzen ihrer Medina wurde im 8. Jahrhundert gegründet."
+			],
+			"es": [
+				"Se levantó después de la conquista árabe, cuando su gran vecino Carthage quedó en ruinas.",
+				"Su medina, con unos 700 monumentos, es un sitio de la UNESCO.",
+				"La Mezquita de Zitouna, en el corazón de su medina, fue fundada en el siglo 8."
+			],
+			"fr": [
+				"Elle s'est levée après la conquête arabe, quand son grand voisin Carthage a été laissé en ruines.",
+				"Sa médina, avec quelque 700 monuments, est un site de l'UNESCO.",
+				"La mosquée Zitouna, au cœur de sa médina, a été fondée au 8ème siècle."
+			],
+			"pt": [
+				"Ele subiu após a conquista árabe, quando seu grande vizinho Cartago foi deixado em ruínas.",
+				"A sua medina, com cerca de 700 monumentos, é um sítio da UNESCO.",
+				"A Mesquita Zitouna, no coração da medina, foi fundada no século VIII."
+			],
+			"pl": [
+				"Wstał po podboju arabskim, kiedy jego wielki sąsiad Carthage został w ruinach.",
+				"Jego medyna, z około 700 zabytków, jest miejscem UNESCO.",
+				"Meczet Zitouna w sercu medyny założono w VIII wieku."
+			],
+			"uk": [
+				"Він піднявся після арабського завоювання, коли його великий сусід Карфаген залишився в руїнах.",
+				"Його медина, що має близько 700 пам’ятників, є місцем ЮНЕСКО.",
+				"Мечеть Зітуна, в самому серці її медини, була заснована в 8 столітті."
+			]
+		},
+		"region": {
+			"en": [
+				"The governorate shares its name with Tunis, the capital of Tunisia.",
+				"The old medina of Tunis is a UNESCO World Heritage site.",
+				"The ruins of Carthage are on the shore of the Gulf of Tunis, northeast of the centre."
+			],
+			"it": [
+				"Il governatorato condivide il suo nome con Tunisi, capitale della Tunisia.",
+				"La vecchia medina di Tunisi è un sito Patrimonio Mondiale dell’UNESCO.",
+				"Le rovine di Cartagine si trovano sulla riva del Golfo di Tunisi, a nord-est del centro."
+			],
+			"de": [
+				"Das Gouvernement teilt seinen Namen mit Tunis, der Hauptstadt Tunesiens.",
+				"Die alte Medina von Tunis ist ein UNESCO-Weltkulturerbe.",
+				"Die Ruinen von Karthago liegen am Ufer des Golfs von Tunis, nordöstlich des Zentrums."
+			],
+			"es": [
+				"La provincia comparte su nombre con Túnez, capital de Túnez.",
+				"La antigua medina de Túnez es un sitio de la UNESCO Patrimonio de la Humanidad.",
+				"Las ruinas de Cartago están a la orilla del Golfo de Túnez, al noreste del centro."
+			],
+			"fr": [
+				"Le gouvernorat partage son nom avec Tunis, la capitale de la Tunisie.",
+				"L'ancienne médina de Tunis est un site classé au patrimoine mondial de l'UNESCO.",
+				"Les ruines de Carthage sont situées sur la rive du golfe de Tunis, au nord-est du centre."
+			],
+			"pt": [
+				"A província partilha o seu nome com Túnis, capital da Tunísia.",
+				"A antiga medina de Túnis faz parte do Patrimônio Mundial da UNESCO.",
+				"As ruínas de Cartago estão na costa do Golfo de Tunes, a nordeste do centro."
+			],
+			"pl": [
+				"Gubernatorstwo nosi tę samą nazwę co Tunis, stolica Tunezji.",
+				"Stara medyna Tunisu jest miejscem światowego dziedzictwa UNESCO.",
+				"Ruiny Kartaginy znajdują się na brzegu Zatoki Tunis, na północny wschód od centrum."
+			],
+			"uk": [
+				"Губернаторство має спільну назву з Тунісом, столицею країни.",
+				"Стара медина Туніса входить до списку Світової спадщини ЮНЕСКО.",
+				"Руїни Карфагена лежать на березі Туніської затоки на північний схід від центру."
 			]
 		}
 	},
@@ -39,6 +107,73 @@
 				"Das mittelalterliche Sfax entstand am Standort des antiken Taparura.",
 				"Seine ummauerte Medina wurde im neunten Jahrhundert von den Aghlabiden gegründet.",
 				"Seine Kasbah wurde zu einem Museum traditioneller Architektur."
+			],
+			"es": [
+				"El Sfax medieval creció en el sitio de la antigua Taparura.",
+				"Su medina amurallada fue fundada por los aghlabids en el siglo IX.",
+				"Su kasbah se convirtió en un museo de arquitectura tradicional."
+			],
+			"fr": [
+				"Le Sfax médiéval a grandi sur le site de l'ancienne Taparura.",
+				"Sa médina murée a été fondée par les Aghlabides au IXe siècle.",
+				"Sa kasbah est devenue un musée d'architecture traditionnelle."
+			],
+			"pt": [
+				"O Sfax medieval cresceu no local da antiga Taparura.",
+				"Sua medina murada foi fundada pelos Aghlabids no século IX.",
+				"Sua kasbah tornou-se um museu de arquitetura tradicional."
+			],
+			"pl": [
+				"Średniowieczny Sfax wyrósł na miejscu starożytnej Taparary.",
+				"Jego murowany medyna jestem założony przez Aghlabids w dziewiąty stulecie.",
+				"Jego kasba stała się muzeum tradycyjnej architektury."
+			],
+			"uk": [
+				"Середньовічний Сфакс виріс на місці стародавньої Тапарури.",
+				"Його мурована медіна була заснована Аглабідами в IX столітті.",
+				"Його касба став музеєм традиційної архітектури."
+			]
+		},
+		"region": {
+			"en": [
+				"The governorate takes its name from Sfax, a Mediterranean port.",
+				"The stone walls of the medina enclose much of the old city.",
+				"The Kerkennah Islands lie offshore in the Gulf of Gabès."
+			],
+			"it": [
+				"Il governatorato prende il nome da Sfax, un porto mediterraneo.",
+				"Le mura in pietra della medina racchiudono gran parte della città vecchia.",
+				"Le isole Kerkennah si trovano al largo nel Golfo di Gabès."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von Sfax, einem Mittelmeerhafen.",
+				"Die Steinmauern der Medina umschließen einen Großteil der Altstadt.",
+				"Die Kerkennah-Inseln liegen vor der Küste im Golf von Gabès."
+			],
+			"es": [
+				"La provincia toma su nombre de Sfax, un puerto mediterráneo.",
+				"Las paredes de piedra de la medina encierran gran parte de la ciudad vieja.",
+				"Las Islas Kerkennah se encuentran en el Golfo de Gabès."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom de Sfax, un port méditerranéen.",
+				"Les murs de pierre de la médina enferment une grande partie de la vieille ville.",
+				"Les îles Kerkennah se trouvent au large du golfe de Gabès."
+			],
+			"pt": [
+				"A província leva o seu nome de Sfax, um porto mediterrâneo.",
+				"As paredes de pedra da Medina encerram grande parte da cidade velha.",
+				"As Ilhas Kerkennah situam-se no golfo de Gabès."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Safakisu, portu nad Morzem Śródziemnym.",
+				"Kamienne ściany medyny otaczają wiele starego miasta.",
+				"Wyspy Kerkennah leżą na morzu w Zatoce Gabès."
+			],
+			"uk": [
+				"Губернаторство названо на честь Сфакса, середземноморського порту.",
+				"Кам’яні мури медини оточують значну частину старого міста.",
+				"Острови Керкенна лежать неподалік від узбережжя в затоці Габес."
 			]
 		}
 	},
@@ -46,6 +181,979 @@
 		"sfax": {
 			"city": [
 				"https://en.wikipedia.org/wiki/Sfax"
+			]
+		},
+		"regions": {
+			"source": "https://www.geoboundaries.org/",
+			"heritage": "https://whc.unesco.org/en/statesparties/tn",
+			"geography": "https://www.britannica.com/place/Tunisia"
+		}
+	},
+	"bizerte": {
+		"region": {
+			"en": [
+				"The governorate takes its name from the port city of Bizerte.",
+				"A channel links Lake Bizerte with the Mediterranean at the city.",
+				"Ichkeul National Park lies inland and provides a wintering site for migratory birds."
+			],
+			"it": [
+				"Il governatorato prende il nome dalla città portuale di Bizerte.",
+				"Un canale collega il lago Bizerte con il Mediterraneo in città.",
+				"Il Parco Nazionale di Ichkeul si trova nell’entroterra e fornisce un sito di svernamento per gli uccelli migratori."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von der Hafenstadt Bizerte.",
+				"Ein Kanal verbindet den Bizerte-See mit dem Mittelmeer in der Stadt.",
+				"Der Ichkeul Nationalpark liegt im Landesinneren und bietet einen Winterplatz für Zugvögel."
+			],
+			"es": [
+				"La provincia toma su nombre de la ciudad portuaria de Bizerte.",
+				"Un canal conecta el lago Bizerte con el Mediterráneo en la ciudad.",
+				"El Parque Nacional Ichkeul se encuentra en el interior y ofrece un lugar de invernación para aves migratorias."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom de la ville portuaire de Bizerte.",
+				"Un canal relie le lac Bizerte à la Méditerranée à la ville.",
+				"Le parc national Ichkeul se trouve à l'intérieur du pays et offre un lieu d'hivernage aux oiseaux migrateurs."
+			],
+			"pt": [
+				"O governadorado leva o nome da cidade portuária de Bizerte.",
+				"Um canal liga o Lago Bizerte com o Mediterrâneo na cidade.",
+				"O Parque Nacional Ichkeul fica no interior e oferece um local de inverno para aves migratórias."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę miasta portowego Bizerta.",
+				"Kanał łączy jezioro Bizerte z śródziemnomorskim w mieście.",
+				"Park Narodowy Ichkeul leży w głębi lądu i zapewnia miejsce zimowania dla ptaków migrujących."
+			],
+			"uk": [
+				"Губернаторство названо на честь портового міста Бізерта.",
+				"У місті канал сполучає озеро Бізерта із Середземним морем.",
+				"У глибині суходолу лежить національний парк Ішкель, де зимують перелітні птахи."
+			]
+		}
+	},
+	"ariana": {
+		"region": {
+			"en": [
+				"The governorate is named for Ariana, a city on the northern edge of the Tunis urban area.",
+				"The Ariana salt basin is a shallow wetland near the city.",
+				"The governorate includes towns such as Raoued and Sidi Thabet."
+			],
+			"it": [
+				"Il governatorato è chiamato per Ariana, una città sul bordo settentrionale della zona urbana di Tunisi.",
+				"Il bacino di sale Ariana è una bassa zona umida vicino alla città.",
+				"Il governatorato comprende città come Raoued e Sidi Thabet."
+			],
+			"de": [
+				"Das Gouvernement ist nach Ariana benannt, einer Stadt am nördlichen Rand des Stadtgebiets von Tunis.",
+				"Das Ariana Salzbecken ist ein flaches Feuchtgebiet in der Nähe der Stadt.",
+				"Das Gouvernement umfasst Städte wie Raoued und Sidi Thabet."
+			],
+			"es": [
+				"La provincia es nombrada por Ariana, una ciudad en el borde norte de la zona urbana de Túnez.",
+				"La cuenca de Ariana es un humedal poco profundo cerca de la ciudad.",
+				"La provincia incluye ciudades como Raoued y Sidi Thabet."
+			],
+			"fr": [
+				"Le gouvernorat est nommé pour Ariana, une ville située à la limite nord de la zone urbaine de Tunis.",
+				"Le bassin salé d'Ariana est une zone humide peu profonde près de la ville.",
+				"Le gouvernorat comprend des villes comme Raoued et Sidi Thabet."
+			],
+			"pt": [
+				"A província é nomeada em homenagem a Ariana, uma cidade na borda norte da área urbana de Tunis.",
+				"A bacia de sal de Ariana é uma zona húmida rasa perto da cidade.",
+				"A província inclui cidades como Raoued e Sidi Thabet."
+			],
+			"pl": [
+				"Nazwa gubernatorstwa pochodzi od Ariany, miasta na północnym skraju aglomeracji Tunisu.",
+				"Dorzecze soli Ariana jest płytką mokradłem w pobliżu miasta.",
+				"W skład rządu wchodzą miasta takie jak Raoued i Sidi Thabet."
+			],
+			"uk": [
+				"Губернаторство названо на честь Аріани, міста на північній околиці агломерації Туніса.",
+				"Поруч із містом лежить мілководна солона водойма Аріана.",
+				"До губернаторства належать такі міста, як Рауаед і Сіді-Табет."
+			]
+		}
+	},
+	"manouba": {
+		"region": {
+			"en": [
+				"Manouba Governorate takes its name from the city of Manouba.",
+				"It extends west from the urban area around Tunis.",
+				"Tebourba lies in the Medjerda valley, on one of the main rivers of northern Tunisia."
+			],
+			"it": [
+				"Il Governatorato di Manouba prende il nome dalla città di Manouba.",
+				"Si estende a ovest dalla zona urbana intorno a Tunisi.",
+				"Tebourba si trova nella valle di Medjerda, su uno dei principali fiumi del nord della Tunisia."
+			],
+			"de": [
+				"Das Gouvernement Manouba hat seinen Namen von der Stadt Manouba.",
+				"Es erstreckt sich nach Westen aus dem Stadtgebiet um Tunis.",
+				"Tebourba liegt im Medjerda-Tal, an einem der wichtigsten Flüsse im Norden Tunesiens."
+			],
+			"es": [
+				"La provincia de Manouba toma su nombre de la ciudad de Manouba.",
+				"Se extiende al oeste de la zona urbana alrededor de Túnez.",
+				"Tebourba se encuentra en el valle de Medjerda, en uno de los principales ríos del norte de Túnez."
+			],
+			"fr": [
+				"Le gouvernorat de Manouba tire son nom de la ville de Manouba.",
+				"Il s'étend à l'ouest de la zone urbaine autour de Tunis.",
+				"Tebourba se trouve dans la vallée de Medjerda, sur l'un des principaux fleuves du nord de la Tunisie."
+			],
+			"pt": [
+				"O governadorado de Manouba leva o nome da cidade de Manouba.",
+				"Estende-se a oeste da área urbana em torno de Tunis.",
+				"Tebourba fica no vale de Medjerda, em um dos principais rios do norte da Tunísia."
+			],
+			"pl": [
+				"Gubernatorstwo Manuba nosi nazwę miasta Manuba.",
+				"Rozciąga się na zachód od obszaru miejskiego wokół Tunisu.",
+				"Tebourba leży w dolinie Medjerda, na jednej z głównych rzek północnej Tunezji."
+			],
+			"uk": [
+				"Губернаторство Мануба названо на честь міста Мануба.",
+				"Воно простягається на захід від столичної агломерації.",
+				"Тебурба лежить у долині Меджерди, однієї з головних річок північного Тунісу."
+			]
+		}
+	},
+	"beja": {
+		"region": {
+			"en": [
+				"The city of Béja was known as Vaga in antiquity.",
+				"Gentler hills around Béja are an important grain-growing area.",
+				"The Roman ruins of Dougga are near Téboursouk in the governorate."
+			],
+			"it": [
+				"La città di Béja era conosciuta come Vaga nell’antichità.",
+				"Le colline più belle intorno a Béja sono un’importante zona a crescita di grano.",
+				"Le rovine romane di Dougga sono vicino a Téboursouk nel governatorato."
+			],
+			"de": [
+				"Die Stadt Béja war in der Antike als Vaga bekannt.",
+				"Sanfter Hügel rund um Béja sind ein wichtiges Getreideanbaugebiet.",
+				"Die römischen Ruinen von Dougga liegen in der Nähe von Téboursouk im Gouvernement."
+			],
+			"es": [
+				"La ciudad de Béja era conocida como Vaga en antigüedad.",
+				"Las colinas de Gentler alrededor de Béja son una importante zona de cultivo de granos.",
+				"Las ruinas romanas de Dougga están cerca de Téboursouk en la provincia."
+			],
+			"fr": [
+				"La ville de Béja était connue sous le nom de Vaga dans l'Antiquité.",
+				"Les collines plus douces autour de Béja sont une importante zone de culture céréalière.",
+				"Les ruines romaines de Dougga sont près de Téboursouk dans le gouvernorat."
+			],
+			"pt": [
+				"A cidade de Béja era conhecida como Vaga na antiguidade.",
+				"As colinas Gentler em torno de Béja são uma área de cultivo de grãos importante.",
+				"As ruínas romanas de Dougga estão perto de Téboursouk na província."
+			],
+			"pl": [
+				"Miasto Béja było znane jako Vaga w starożytności.",
+				"GENTLER Hills wokół Béja są ważnym obszarem uprawy ziaren.",
+				"Rzymskie ruiny Douggi są w pobliżu Téboursouk w gubernatoracie."
+			],
+			"uk": [
+				"У давнину місто Беджа називали Вагою.",
+				"Пологі пагорби навколо Беджі — важливий район вирощування зерна.",
+				"Римські руїни Дугги лежать біля Тебурсюка в цьому губернаторстві."
+			]
+		}
+	},
+	"nabeul": {
+		"region": {
+			"en": [
+				"Nabeul is the modern name of ancient Neapolis, Greek for new city.",
+				"Much of the governorate occupies the Cap Bon peninsula.",
+				"The remains of the Punic town of Kerkouane lie near the eastern coast."
+			],
+			"it": [
+				"Nabeul è il nome moderno di Neapolis antico, greco per la nuova città.",
+				"Gran parte del governatorato occupa la penisola di Cap Bon.",
+				"I resti della città punica di Kerkouane si trovano vicino alla costa orientale."
+			],
+			"de": [
+				"Nabeul ist der moderne Name des alten Neapolis, Griechisch für neue Stadt.",
+				"Ein Großteil des Gouvernements nimmt die Halbinsel Cap Bon ein.",
+				"Die Überreste der punischen Stadt Kerkouane liegen nahe der Ostküste."
+			],
+			"es": [
+				"Nabeul es el nombre moderno de la antigua Neapolis, griega para la nueva ciudad.",
+				"Gran parte de la provincia ocupa la península Cap Bon.",
+				"Los restos de la ciudad púnica de Kerkouane se encuentran cerca de la costa oriental."
+			],
+			"fr": [
+				"Nabeul est le nom moderne de l'ancienne Neapolis, grecque pour la nouvelle ville.",
+				"Une grande partie du gouvernorat occupe la péninsule du Cap Bon.",
+				"Les vestiges de la ville de Kerkouane, à la Punique, se trouvent près de la côte orientale."
+			],
+			"pt": [
+				"Nabeul é o nome moderno da antiga Neápolis, grega para nova cidade.",
+				"Grande parte do governadorado ocupa a península do Cabo Bon.",
+				"Os restos da cidade púnica de Kerkouane ficam perto da costa oriental."
+			],
+			"pl": [
+				"Nabeul to nowoczesna nazwa starożytnego Neapolu, greckiego nowego miasta.",
+				"Znaczna część gubernatorstwa leży na półwyspie Cap Bon.",
+				"Pozostałości Punic miasta Kerkouane leżą w pobliżu wschodniego wybrzeża."
+			],
+			"uk": [
+				"Набуль — сучасна назва стародавнього Неаполя, що з грецької означає «нове місто».",
+				"Значна частина губернаторства лежить на півострові Кап-Бон.",
+				"Рештки пунічного міста Керкуан лежать біля східного узбережжя."
+			]
+		}
+	},
+	"jendouba": {
+		"region": {
+			"en": [
+				"The governorate is named for its main city, Jendouba.",
+				"The ruins of Bulla Regia are known for houses with underground rooms.",
+				"Tabarka sits on the Mediterranean coast in the north of the governorate."
+			],
+			"it": [
+				"Il governatorato è chiamato per la sua città principale, Jendouba.",
+				"Le rovine di Bulla Regia sono conosciute per le case con camere sotterranee.",
+				"Tabarka si trova sulla costa mediterranea nel nord del governatorato."
+			],
+			"de": [
+				"Das Gouvernement ist nach seiner Hauptstadt Jendouba benannt.",
+				"Die Ruinen von Bulla Regia sind für Häuser mit unterirdischen Räumen bekannt.",
+				"Tabarka liegt an der Mittelmeerküste im Norden des Gouvernements."
+			],
+			"es": [
+				"La provincia es nombrada por su ciudad principal, Jendouba.",
+				"Las ruinas de Bulla Regia son conocidas por casas con habitaciones subterráneas.",
+				"Tabarka se encuentra en la costa mediterránea en el norte de la provincia."
+			],
+			"fr": [
+				"Le gouvernorat est nommé pour sa ville principale, Jendouba.",
+				"Les ruines de Bulla Regia sont connues pour les maisons avec des chambres souterraines.",
+				"Tabarka est située sur la côte méditerranéenne au nord du gouvernorat."
+			],
+			"pt": [
+				"O nome da província é dado em homenagem à sua principal cidade, Jendouba.",
+				"As ruínas de Bulla Regia são conhecidas por casas com quartos subterrâneos.",
+				"Tabarka fica na costa mediterrânea, ao norte da província."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę swojego głównego miasta, Dżunduby.",
+				"Ruiny Bulla Regia znane są z domów z podziemnymi pokojami.",
+				"Tabarka leży na śródziemnomorskim wybrzeżu w północnej części gubernatorstwa."
+			],
+			"uk": [
+				"Губернаторство названо на честь його головного міста Джендуби.",
+				"Руїни Булла-Регія відомі будинками з підземними кімнатами.",
+				"Табарка лежить на середземноморському узбережжі на півночі губернаторства."
+			]
+		}
+	},
+	"ben-arous": {
+		"region": {
+			"en": [
+				"The governorate takes its name from Ben Arous, south of Tunis.",
+				"Radès is a port on the southern side of the Lake of Tunis.",
+				"The Bou Kornine massif rises behind the coastal town of Hammam-Lif."
+			],
+			"it": [
+				"Il governatorato prende il nome da Ben Arous, a sud di Tunisi.",
+				"Radès è un porto sul lato meridionale del lago di Tunisi.",
+				"Il massiccio di Bou Kornine sorge dietro la città costiera di Hammam-Lif."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von Ben Arous, südlich von Tunis.",
+				"Radès ist ein Hafen auf der Südseite des Tunissees.",
+				"Das Bou Kornine Massiv erhebt sich hinter der Küstenstadt Hammam-Lif."
+			],
+			"es": [
+				"La provincia toma su nombre de Ben Arous, al sur de Túnez.",
+				"Radès es un puerto en el lado sur del lago de Túnez.",
+				"El macizo Bou Kornine se levanta detrás de la ciudad costera de Hammam-Lif."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom de Ben Arous, au sud de Tunis.",
+				"Radès est un port situé sur la rive sud du lac de Tunis.",
+				"Le massif de Bou Kornine se dresse derrière la ville côtière de Hammam-Lif."
+			],
+			"pt": [
+				"O governadorado leva o nome de Ben Arous, ao sul de Túnis.",
+				"Radès é um porto localizado no lado sul do lago de Tunis.",
+				"O maciço Bou Kornine se ergue atrás da cidade costeira de Hammam-Lif."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Bin Arus, miasta położonego na południe od Tunisu.",
+				"Radès to port po południowej stronie jeziora Tunis.",
+				"Masyw Bou Kornine wznosi się za nadmorskim miastem Hammam- Lif."
+			],
+			"uk": [
+				"Губернаторство названо на честь Бен-Аруса, міста на південь від Туніса.",
+				"Радес — порт на південному березі Туніського озера.",
+				"Масив Бу-Корнін височіє за прибережним містом Хаммам-Ліф."
+			]
+		}
+	},
+	"zaghouan": {
+		"region": {
+			"en": [
+				"The governorate is named for Zaghouan, at the foot of the mountain of the same name.",
+				"A Roman aqueduct carried spring water from Zaghouan toward Carthage.",
+				"The Temple of Water stands near the start of that aqueduct."
+			],
+			"it": [
+				"Il governatorato è chiamato per Zaghouan, ai piedi della montagna dello stesso nome.",
+				"Un acquedotto romano portava l’acqua di sorgente da Zaghouan verso Cartagine.",
+				"Il Tempio dell’acqua si trova vicino all’inizio di quell’acquedotto."
+			],
+			"de": [
+				"Das Gouvernement ist nach Zaghouan benannt, am Fuße des gleichnamigen Berges.",
+				"Ein römisches Aquädukt trug Quellwasser aus Zaghouan in Richtung Karthago.",
+				"Der Wassertempel steht nahe dem Anfang dieses Aquädukts."
+			],
+			"es": [
+				"La provincia es nombrada por Zaghouan, al pie de la montaña del mismo nombre.",
+				"Un acueducto romano llevaba agua de primavera de Zaghouan hacia Carthage.",
+				"El Templo del Agua se encuentra cerca del comienzo de ese acueducto."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de Zaghouan, au pied de la montagne du même nom.",
+				"Un aqueduc romain transportait de l'eau de source de Zaghouan vers Carthage.",
+				"Le Temple de l'Eau se tient près du début de cet aqueduc."
+			],
+			"pt": [
+				"O governadorado leva o nome de Zaghouan, que fica ao pé da montanha de mesmo nome.",
+				"Um aqueduto romano levava água de fonte de Zaghouan para Cartago.",
+				"O Templo da Água fica perto do início desse aqueduto."
+			],
+			"pl": [
+				"Nazwa gubernatorstwa pochodzi od miasta Zagwan, leżącego u podnóża góry o tej samej nazwie.",
+				"Rzymski akwedukt przewoził wodę źródlaną z Zaghouan w kierunku Kartaginy.",
+				"Świątynia Wody stoi blisko początku akweduktu."
+			],
+			"uk": [
+				"Губернаторство названо на честь Загуана, міста біля підніжжя однойменної гори.",
+				"Римський акведук доправляв джерельну воду із Загуана до Карфагена.",
+				"Біля початку акведука стоїть Храм води."
+			]
+		}
+	},
+	"el-kef": {
+		"region": {
+			"en": [
+				"The governorate takes its name from El Kef, also written Le Kef.",
+				"The city sits high above the plains of northwestern Tunisia.",
+				"An Ottoman kasbah crowns the hill above the old town."
+			],
+			"it": [
+				"Il governatorato prende il nome da El Kef, scritto anche Le Kef.",
+				"La città si trova sopra le pianure della Tunisia nord-occidentale.",
+				"Un kasbah ottomano corona la collina sopra la città vecchia."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von El Kef, auch Le Kef geschrieben.",
+				"Die Stadt liegt hoch über den Ebenen des nordwestlichen Tunesien.",
+				"Eine osmanische Kasbah krönt den Hügel über der Altstadt."
+			],
+			"es": [
+				"La provincia toma su nombre de El Kef, también escrito Le Kef.",
+				"La ciudad se encuentra sobre las llanuras del noroeste de Túnez.",
+				"Un kasbah otomano corona la colina sobre el casco antiguo."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom d'El Kef, écrit aussi Le Kef.",
+				"La ville est située au-dessus des plaines du nord-ouest de la Tunisie.",
+				"Une kasbah ottomane couronne la colline au-dessus de la vieille ville."
+			],
+			"pt": [
+				"O governadorado leva o nome de El Kef, também grafado Le Kef.",
+				"A cidade fica bem acima das planícies do noroeste da Tunísia.",
+				"Um kasbah otomano coroa a colina acima da cidade velha."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę miasta Al-Kaf, zapisywaną także Le Kef.",
+				"Miasto znajduje się wysoko nad równinami północno-zachodniej Tunezji.",
+				"Osmański kasbah koronuje wzgórze nad starym miastem."
+			],
+			"uk": [
+				"Губернаторство названо на честь Ель-Кефа, міста, назву якого також пишуть Le Kef.",
+				"Місто височіє над рівнинами північно-західного Тунісу.",
+				"На пагорбі над старим містом стоїть османська касба."
+			]
+		}
+	},
+	"siliana": {
+		"region": {
+			"en": [
+				"The governorate is named for the inland city of Siliana.",
+				"The ancient site of Makthar lies on a high plateau.",
+				"Kesra is a hill village in the governorate."
+			],
+			"it": [
+				"Il governatorato è chiamato per la città interna di Siliana.",
+				"L’antico sito di Makthar si trova su un altopiano.",
+				"Kesra è un villaggio collinare nel governatorato."
+			],
+			"de": [
+				"Das Gouvernement ist nach der Stadt Siliana im Landesinneren benannt.",
+				"Die antike Stätte von Makthar liegt auf einem hohen Plateau.",
+				"Kesra ist ein Bergdorf im Gouvernement."
+			],
+			"es": [
+				"La provincia es nombrada para la ciudad interior de Siliana.",
+				"El antiguo lugar de Makthar se encuentra en una meseta alta.",
+				"Kesra es un pueblo montañoso en la provincia."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de la ville intérieure de Siliana.",
+				"L'ancien site de Makthar se trouve sur un haut plateau.",
+				"Kesra est un village de collines du gouvernorat."
+			],
+			"pt": [
+				"A província é nomeada em homenagem à cidade de Siliana.",
+				"O antigo local de Makthar está num planalto alto.",
+				"Kesra é uma aldeia que fica no alto de uma colina do governadorado."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Siljany, miasta w głębi kraju.",
+				"Starożytne miejsce Makthar leży na wysokim płaskowyżu.",
+				"Kesra to wieś położona na wzgórzu w tym gubernatorstwie."
+			],
+			"uk": [
+				"Губернаторство названо на честь Сільяни, міста в глибині суходолу.",
+				"Руїни стародавнього Мактара лежать на високому плато.",
+				"Кесра — село на пагорбі в цьому губернаторстві."
+			]
+		}
+	},
+	"sousse": {
+		"region": {
+			"en": [
+				"Sousse was known in antiquity as Hadrumetum.",
+				"Its walled medina is a UNESCO World Heritage site.",
+				"The ribat near the old harbour formed part of the city’s coastal defences."
+			],
+			"it": [
+				"Sousse era conosciuto nell’antichità come Hadrumetum.",
+				"La sua medina murata è un sito Patrimonio Mondiale dell’UNESCO.",
+				"Il costolatto vicino al vecchio porto formava parte delle difese costiere della città."
+			],
+			"de": [
+				"Sousse war in der Antike als Hadrumetum bekannt.",
+				"Seine ummauerte Medina ist ein UNESCO-Weltkulturerbe.",
+				"Das Ribat in der Nähe des alten Hafens bildete einen Teil der Küstenverteidigung der Stadt."
+			],
+			"es": [
+				"Sousse era conocido en la antigüedad como Hadrumetum.",
+				"Su medina amurallada es un sitio del Patrimonio Mundial de la UNESCO.",
+				"La ribera cerca del antiguo puerto formaba parte de las defensas costeras de la ciudad."
+			],
+			"fr": [
+				"Sousse était connu dans l'Antiquité sous le nom d'Hadrumetum.",
+				"Sa médina murale est un site classé au patrimoine mondial de l'UNESCO.",
+				"Le ribat près du vieux port faisait partie des défenses côtières de la ville."
+			],
+			"pt": [
+				"Sousse era conhecida na antiguidade como Hadrumetum.",
+				"Sua medina murada é um Patrimônio Mundial da UNESCO.",
+				"O ribate perto do antigo porto fazia parte das defesas costeiras da cidade."
+			],
+			"pl": [
+				"Sousse był znany w starożytności jako Hadrumetum.",
+				"Jego murowany medyna jest miejscem światowego dziedzictwa UNESCO.",
+				"Rybat w pobliżu starego portu stanowił część przybrzeżnej obrony miasta."
+			],
+			"uk": [
+				"У давнину Сус називали Гадруметом.",
+				"Його укріплена медина входить до списку Світової спадщини ЮНЕСКО.",
+				"Рибат біля старого порту був частиною берегових укріплень міста."
+			]
+		}
+	},
+	"monastir": {
+		"region": {
+			"en": [
+				"The governorate takes its name from Monastir, a city on Tunisia’s Sahel coast.",
+				"A fortified ribat stands near Monastir’s seafront.",
+				"Habib Bourguiba, Tunisia’s first president, was born in the city."
+			],
+			"it": [
+				"Il governatorato prende il nome da Monastir, una città sulla costa tunisina Sahel.",
+				"Un costone fortificato si trova vicino al lungomare di Monastir.",
+				"Habib Bourguiba, primo presidente della Tunisia, è nato in città."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von Monastir, einer Stadt an der tunesischen Sahelküste.",
+				"Ein befestigtes Ribat steht in der Nähe von Monastirs Strandpromenade.",
+				"Habib Bourguiba, Tunesiens erster Präsident, wurde in der Stadt geboren."
+			],
+			"es": [
+				"La provincia toma su nombre de Monastir, una ciudad en la costa del Sahel de Túnez.",
+				"Una ribera fortificada se encuentra cerca de la costa de Monastir.",
+				"Habib Bourguiba, primer presidente de Túnez, nació en la ciudad."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom de Monastir, une ville sur la côte du Sahel en Tunisie.",
+				"Un ribat fortifié se tient près du front de mer de Monastir.",
+				"Habib Bourguiba, Tunisie, premier président, est né dans la ville."
+			],
+			"pt": [
+				"O governadorado leva o nome de Monastir, cidade no litoral da região tunisiana do Sahel.",
+				"Uma ribat fortificada fica perto da costa de Monastir.",
+				"Habib Bourguiba, o primeiro presidente da Tunísia, nasceu na cidade."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Monastyru, miasta na wybrzeżu tunezyjskiego Sahelu.",
+				"Umocniony rybat stoi w pobliżu nabrzeża Monastira.",
+				"Habib Bourguiba, pierwszy prezydent Tunezji, urodził się w mieście."
+			],
+			"uk": [
+				"Губернаторство названо на честь Монастіра, міста на узбережжі туніського Сахелю.",
+				"Біля набережної Монастіра стоїть укріплений рибат.",
+				"У цьому місті народився Хабіб Бургіба, перший президент Тунісу."
+			]
+		}
+	},
+	"kairouan": {
+		"region": {
+			"en": [
+				"The governorate takes its name from Kairouan, founded in the seventh century.",
+				"The Great Mosque is one of its best-known monuments.",
+				"The historic city is a UNESCO World Heritage site."
+			],
+			"it": [
+				"Il governatorato prende il nome da Kairouan, fondato nel VII secolo.",
+				"La Grande Moschea è uno dei suoi monumenti più noti.",
+				"La città storica è un patrimonio dell’umanità dell’UNESCO."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von Kairouan, gegründet im siebten Jahrhundert.",
+				"Die Große Moschee ist eines ihrer bekanntesten Denkmäler.",
+				"Die historische Stadt ist UNESCO-Weltkulturerbe."
+			],
+			"es": [
+				"La provincia toma su nombre de Kairouan, fundada en el siglo VII.",
+				"La Gran Mezquita es uno de sus monumentos más conocidos.",
+				"La ciudad histórica es un sitio de la UNESCO Patrimonio de la Humanidad."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom de Kairouan, fondé au VIIe siècle.",
+				"La Grande Mosquée est l'un de ses monuments les plus connus.",
+				"La ville historique est un site du patrimoine mondial de l'UNESCO."
+			],
+			"pt": [
+				"O governadorado leva o nome de Kairouan, cidade fundada no século VII.",
+				"A Grande Mesquita é um dos seus monumentos mais conhecidos.",
+				"A cidade histórica é um Patrimônio Mundial da UNESCO."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Kairuanu, miasta założonego w VII wieku.",
+				"Wielki Meczet jest jednym z jego najlepszych znanych zabytków.",
+				"Historyczne miasto jest miejscem światowego dziedzictwa UNESCO."
+			],
+			"uk": [
+				"Губернаторство названо на честь Кайруана, заснованого в VII столітті.",
+				"Велика мечеть — одна з найвідоміших його пам’яток.",
+				"Історичне місто входить до списку Світової спадщини ЮНЕСКО."
+			]
+		}
+	},
+	"mahdia": {
+		"region": {
+			"en": [
+				"Mahdia is named for the Fatimid caliph al-Mahdi.",
+				"Its old town occupies a narrow peninsula that projects into the Mediterranean.",
+				"The fortified gate called Skifa al-Kahla marks the entrance to the old town."
+			],
+			"it": [
+				"Mahdia è chiamato per il calibro Fatimid al-Mahdi.",
+				"Il suo centro storico occupa una stretta penisola che proietta nel Mediterraneo.",
+				"La porta fortificata chiamata Skifa al-Kahla segna l’ingresso del centro storico."
+			],
+			"de": [
+				"Mahdia ist nach dem Fatimiden-Kalifen al-Mahdi benannt.",
+				"Seine Altstadt nimmt eine schmale Halbinsel ein, die ins Mittelmeer hineinragt.",
+				"Das befestigte Tor namens Skifa al-Kahla markiert den Eingang zur Altstadt."
+			],
+			"es": [
+				"Mahdia es nombrado para el califa fatimí al-Mahdi.",
+				"Su casco antiguo ocupa una península estrecha que proyecta en el Mediterráneo.",
+				"La puerta fortificada llamada Skifa al-Kahla marca la entrada al casco antiguo."
+			],
+			"fr": [
+				"Mahdia est nommé pour le calife fatimide al-Mahdi.",
+				"Sa vieille ville occupe une péninsule étroite qui projette dans la Méditerranée.",
+				"La porte fortifiée appelée Skifa al-Kahla marque l'entrée de la vieille ville."
+			],
+			"pt": [
+				"Mahdia é nomeado em homenagem ao califa fatímida al-Mahdi.",
+				"Sua cidade velha ocupa uma península estreita que se projeta no Mediterrâneo.",
+				"O portão fortificado chamado Skifa al-Kahla marca a entrada para a cidade velha."
+			],
+			"pl": [
+				"Mahdia jest nazwany Fatimid kaliph al- Mahdi.",
+				"Stare miasto zajmuje wąski półwysep, który realizuje projekty na Morzu Śródziemnym.",
+				"Umocniona brama zwana Skifa al- Kahla oznacza wejście do starego miasta."
+			],
+			"uk": [
+				"Махдію названо на честь фатімідського халіфа аль-Махді.",
+				"Старе місто займає вузький півострів, що виступає в Середземне море.",
+				"Укріплена брама Скіфа-ель-Кахла веде до старого міста."
+			]
+		}
+	},
+	"kasserine": {
+		"region": {
+			"en": [
+				"The governorate is named for Kasserine, the site of ancient Cillium.",
+				"Jebel Chambi, the highest mountain in Tunisia, lies in the governorate.",
+				"Kasserine Pass was the site of a major battle in 1943."
+			],
+			"it": [
+				"Il governatorato è chiamato per Kasserine, il sito dell’antica Cillium.",
+				"Jebel Chambi, la montagna più alta della Tunisia, si trova nel governatorato.",
+				"Il Passo Kasserine fu il luogo di una battaglia importante nel 1943."
+			],
+			"de": [
+				"Das Gouvernement ist nach Kasserine, der Stätte des alten Cillium, benannt.",
+				"Jebel Chambi, der höchste Berg Tunesiens, liegt im Gouvernement.",
+				"Kasserine Pass war der Ort einer großen Schlacht im Jahr 1943."
+			],
+			"es": [
+				"La provincia es nombrada para Kasserine, el sitio del antiguo Cilio.",
+				"Jebel Chambi, la montaña más alta de Túnez, se encuentra en la provincia.",
+				"Kasserine Pass fue el lugar de una batalla importante en 1943."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de Kasserine, le site de l'ancien Cillium.",
+				"Jebel Chambi, la plus haute montagne de Tunisie, se trouve dans le gouvernorat.",
+				"Le col de Kasserine fut le lieu d'une bataille majeure en 1943."
+			],
+			"pt": [
+				"O governadorado leva o nome de Kasserine, onde ficava a antiga Cillium.",
+				"Jebel Chambi, a montanha mais alta da Tunísia, está na província.",
+				"Kasserine Pass foi o local de uma grande batalha em 1943."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Al-Kasrajn, miasta leżącego na miejscu starożytnego Cillium.",
+				"W tym gubernatorstwie leży Dżabal asz-Szanabi, najwyższy szczyt Tunezji.",
+				"Kasserine Pass było miejscem poważnej bitwy w 1943 roku."
+			],
+			"uk": [
+				"Губернаторство названо на честь Кассеріна, міста, що стоїть на місці стародавнього Циллія.",
+				"У губернаторстві лежить Джебель-Шамбі, найвища гора Тунісу.",
+				"На Кассерінському перевалі 1943 року відбулася велика битва."
+			]
+		}
+	},
+	"sidi-bouzid": {
+		"region": {
+			"en": [
+				"The governorate is named for the city of Sidi Bouzid.",
+				"Sidi is an honorific used in the Maghreb.",
+				"Protests that began in this city in December 2010 spread across Tunisia."
+			],
+			"it": [
+				"Il governatorato è chiamato per la città di Sidi Bouzid.",
+				"Sidi è un ornorifico usato nel Maghreb.",
+				"I test che hanno avuto inizio in questa città nel dicembre 2010 si sono diffusi in Tunisia."
+			],
+			"de": [
+				"Das Gouvernement ist nach der Stadt Sidi Bouzid benannt.",
+				"Sidi ist ein Ehrenwert, der im Maghreb verwendet wird.",
+				"Proteste, die im Dezember 2010 in dieser Stadt begannen, verbreiteten sich in ganz Tunesien."
+			],
+			"es": [
+				"La provincia es nombrada para la ciudad de Sidi Bouzid.",
+				"Sidi es un honorífico usado en el Magreb.",
+				"Las protestas que comenzaron en esta ciudad en diciembre de 2010 se extendieron por Túnez."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de la ville de Sidi Bouzid.",
+				"Sidi est un honneur utilisé au Maghreb.",
+				"Les manifestations qui ont commencé dans cette ville en décembre 2010 se sont répandues dans toute la Tunisie."
+			],
+			"pt": [
+				"O nome da província é dado em homenagem à cidade de Sidi Bouzid.",
+				"Sidi é um honorífico usado no Magrebe.",
+				"Protestos que começaram nesta cidade em dezembro de 2010 espalharam-se pela Tunísia."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę miasta Sidi Bu Zajd.",
+				"Sidi jest honorifikiem używanym w Maghrebie.",
+				"Protesty, które rozpoczęły się w tym mieście w grudniu 2010 roku rozprzestrzeniły się w całej Tunezji."
+			],
+			"uk": [
+				"Губернаторство названо на честь міста Сіді-Бузід.",
+				"«Сіді» — шанобливе звертання, поширене в Магрибі.",
+				"Протести, які почалися в цьому місті в грудні 2010 року, поширилися по всьому Тунісу."
+			]
+		}
+	},
+	"gafsa": {
+		"region": {
+			"en": [
+				"The city of Gafsa was called Capsa in antiquity.",
+				"Gafsa grew around an oasis in southwestern Tunisia.",
+				"Phosphate deposits near Métlaoui helped shape the economy of the surrounding area."
+			],
+			"it": [
+				"La città di Gafsa fu chiamata Capsa nell’antichità.",
+				"Gafsa è cresciuta intorno a un’oasi nel sud-ovest della Tunisia.",
+				"I depositi fosfati vicino a Métlaoui hanno contribuito a plasmare l’economia della zona circostante."
+			],
+			"de": [
+				"Die Stadt Gafsa wurde in der Antike Capsa genannt.",
+				"Gafsa wuchs um eine Oase im Südwesten Tunesiens herum.",
+				"Phosphatvorkommen in der Nähe von Métlaoui haben die Wirtschaft der Umgebung mitgeprägt."
+			],
+			"es": [
+				"La ciudad de Gafsa fue llamada Capsa en la antigüedad.",
+				"Gafsa creció alrededor de un oasis en el suroeste de Túnez.",
+				"Los depósitos de fosfato cerca de Métlaoui ayudaron a configurar la economía de los alrededores."
+			],
+			"fr": [
+				"La ville de Gafsa s'appelait Capsa dans l'Antiquité.",
+				"Gafsa a grandi autour d'une oasis dans le sud-ouest de la Tunisie.",
+				"Les gisements de phosphate près de Metlaoui ont contribué à façonner l'économie de la région environnante."
+			],
+			"pt": [
+				"A cidade de Gafsa foi chamada de Capsa na antiguidade.",
+				"Gafsa cresceu em torno de um oásis no sudoeste da Tunísia.",
+				"Depósitos de fosfato perto de Métlaoui ajudaram a moldar a economia da área circundante."
+			],
+			"pl": [
+				"Miasto Gafsa nazywano Capsa w starożytności.",
+				"Gafsa wyrosła wokół oazy w południowo-zachodniej Tunezji.",
+				"Złoża fosforanów w pobliżu Métlaoui pomogły kształtować gospodarkę otaczającego obszaru."
+			],
+			"uk": [
+				"У давнину місто Гафса називали Капсою.",
+				"Гафса виросла навколо оази на південному заході Тунісу.",
+				"Родовища фосфатів біля Метлауї вплинули на розвиток господарства цього району."
+			]
+		}
+	},
+	"tozeur": {
+		"region": {
+			"en": [
+				"The governorate takes its name from Tozeur, an oasis city in the Jérid.",
+				"Its traditional buildings are known for decorative brick patterns.",
+				"The city lies near the northern shore of the salt lake Chott el Jérid."
+			],
+			"it": [
+				"Il governatorato prende il nome da Tozeur, una città oasi nel Jérid.",
+				"I suoi edifici tradizionali sono noti per i modelli decorativi in mattoni.",
+				"La città si trova vicino alla riva settentrionale del lago di sale Chott el Jérid."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von Tozeur, einer Oasenstadt in der Jérid.",
+				"Seine traditionellen Gebäude sind für dekorative Ziegelmuster bekannt.",
+				"Die Stadt liegt nahe dem nördlichen Ufer des Salzsees Chott el Jérid."
+			],
+			"es": [
+				"La provincia toma su nombre de Tozeur, una ciudad de oasis en el Jérid.",
+				"Sus edificios tradicionales son conocidos por patrones decorativos de ladrillo.",
+				"La ciudad se encuentra cerca de la orilla norte del lago de sal Chott el Jérid."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom de Tozeur, une ville oasis du Jérid.",
+				"Ses bâtiments traditionnels sont connus pour leurs motifs en briques décoratives.",
+				"La ville se trouve près de la rive nord du lac salé Chott el Jérid."
+			],
+			"pt": [
+				"O governadorado leva o nome de Tozeur, cidade construída em um oásis na região de Jérid.",
+				"Seus edifícios tradicionais são conhecidos por padrões decorativos de tijolos.",
+				"A cidade fica perto da costa norte do lago Salt Chott el Jérid."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Tauzaru, miasta oazy w regionie Al-Dżarid.",
+				"Jego tradycyjne budynki słyną z dekoracyjnych wzorów ceglanych.",
+				"Miasto leży na północnym brzegu jeziora solnego Chott el Jérid."
+			],
+			"uk": [
+				"Губернаторство названо на честь Тозера, міста-оази в регіоні Джерід.",
+				"Його традиційні будівлі відомі декоративними візерунками з цегли.",
+				"Місто лежить біля північного берега солоного озера Шотт-ель-Джерід."
+			]
+		}
+	},
+	"gabes": {
+		"region": {
+			"en": [
+				"The governorate is named for Gabès, the site of ancient Tacape.",
+				"Its coastal oasis faces the Gulf of Gabès.",
+				"Inland, Matmata is known for houses dug into the ground around open courtyards."
+			],
+			"it": [
+				"Il governatorato è chiamato per Gabès, il sito dell’antica Tacape.",
+				"La sua oasi costiera si affaccia sul Golfo di Gabès.",
+				"Inland, Matmata è conosciuta per le case scavate nel terreno intorno a cortili aperti."
+			],
+			"de": [
+				"Das Gouvernement ist nach Gabès benannt, der Stätte des alten Tacape.",
+				"Seine Küstenoase liegt am Golf von Gabès.",
+				"Im Inland ist Matmata für Häuser bekannt, die in den Boden um offene Innenhöfe gegraben wurden."
+			],
+			"es": [
+				"La provincia es nombrada para Gabès, el sitio de la antigua Tacape.",
+				"Su oasis costero se enfrenta al Golfo de Gabès.",
+				"Por el interior, Matmata es conocida por casas excavadas en el suelo alrededor de patios abiertos."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de Gabès, le site de l'ancienne Tacape.",
+				"Son oasis côtier fait face au golfe de Gabès.",
+				"Intérieur, Matmata est connu pour les maisons creusées dans le sol autour des cours ouvertes."
+			],
+			"pt": [
+				"O nome da província é em homenagem a Gabès, o local da antiga Tacape.",
+				"O seu oásis costeiro enfrenta o Golfo de Gabès.",
+				"Na terra, Matmata é conhecido por casas cavadas no chão em torno de pátios abertos."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę miasta Kabis, leżącego na miejscu starożytnego Tacape.",
+				"Jego oaza przybrzeżna stoi przed Zatoką Gabès.",
+				"W głębi lądu Matmata jest znany z domów wykopanych w ziemi wokół otwartych dziedzińców."
+			],
+			"uk": [
+				"Губернаторство названо на честь Габеса, міста на місці стародавнього Такапе.",
+				"Його прибережна оаза виходить до затоки Габес.",
+				"У глибині суходолу Матмата відома будинками, викопаними в ґрунті навколо відкритих дворів."
+			]
+		}
+	},
+	"kebili": {
+		"region": {
+			"en": [
+				"The governorate takes its name from Kébili, an oasis town in southern Tunisia.",
+				"Douz lies near the northern edge of the Grand Erg Oriental sand sea.",
+				"The governorate reaches the eastern side of the Chott el Jérid salt lake."
+			],
+			"it": [
+				"Il governatorato prende il nome da Kébili, un’oasi cittadina della Tunisia meridionale.",
+				"Douz si trova vicino al bordo settentrionale del mare di sabbia di Grand Erg Oriental.",
+				"Il governatorato raggiunge il lato orientale del lago di sale Chott el Jérid."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von Kébili, einer Oasenstadt im Süden Tunesiens.",
+				"Douz liegt nahe dem nördlichen Rand des Grand Erg Oriental Sandmeeres.",
+				"Das Gouvernement erreicht die östliche Seite des Chott el Jérid Salzsees."
+			],
+			"es": [
+				"La provincia toma su nombre de Kébili, una ciudad de oasis en el sur de Túnez.",
+				"Douz se encuentra cerca del borde norte del Gran Erg Oriental del mar de arena.",
+				"La provincia llega al lado oriental del lago de sal Chott el Jérid."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom de Kébili, une ville oasis du sud de la Tunisie.",
+				"Douz se trouve près de la limite nord de la mer de sable du Grand Erg Oriental.",
+				"Le gouvernorat atteint le côté est du lac salé de Chott el Jérid."
+			],
+			"pt": [
+				"A província leva seu nome de Kébili, uma cidade do oásis no sul da Tunísia.",
+				"Douz fica perto da borda norte do Grande Erg Oriental mar de areia.",
+				"O governadorado chega à margem leste do lago salgado Chott el Jérid."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Kibili, miasta oazy w południowej Tunezji.",
+				"Douz leży w pobliżu północnego brzegu morza z piasku w regionie Wielkiego Erg Oriental.",
+				"Gubernatorstwo sięga wschodniego brzegu słonego jeziora Szatt al-Dżarid."
+			],
+			"uk": [
+				"Губернаторство названо на честь Кебілі, міста-оази на півдні Тунісу.",
+				"Дуз лежить біля північної межі Великого Східного Ергу, обширної піщаної пустелі.",
+				"Губернаторство сягає східного берега солоного озера Шотт-ель-Джерід."
+			]
+		}
+	},
+	"medenine": {
+		"region": {
+			"en": [
+				"The governorate takes its name from Médenine, where a traditional ksar preserves rows of granary chambers.",
+				"The governorate includes the island of Djerba.",
+				"A causeway links Djerba with the mainland near El Kantara."
+			],
+			"it": [
+				"Il governatorato prende il nome da Médenine, dove un zar tradizionale conserva file di camere granarie.",
+				"Il governatorato comprende l’isola di Djerba.",
+				"Un canale collega Djerba con la terraferma vicino a El Kantara."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von Médenine, wo ein traditioneller Ksar Reihen von Kornkammern bewahrt.",
+				"Das Gouvernement umfasst die Insel Djerba.",
+				"Ein Damm verbindet Djerba mit dem Festland in der Nähe von El Kantara."
+			],
+			"es": [
+				"La provincia toma su nombre de Médenine, donde un ksar tradicional conserva filas de cámaras de granero.",
+				"La provincia incluye la isla de Djerba.",
+				"Una vía férrea vincula Djerba con el continente cerca de El Kantara."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom de Médenine, où un ksar traditionnel conserve des rangées de chambres de grenier.",
+				"Le gouvernorat comprend l'île de Djerba.",
+				"Une chaussée relie Djerba au continent près d'El Kantara."
+			],
+			"pt": [
+				"O governadorado leva o nome de Médenine, onde um ksar tradicional conserva fileiras de depósitos de grãos.",
+				"A província inclui a ilha de Djerba.",
+				"Uma estrada liga Djerba com o continente perto de El Cantara."
+			],
+			"pl": [
+				"Nazwa gubernatorstwa pochodzi od Madaninu, gdzie w tradycyjnym ksarze zachowały się rzędy komór na zboże.",
+				"Do gubernatorstwa należy wyspa Dżerba.",
+				"Plotka łączy Djerbę z lądem niedaleko El Kantara."
+			],
+			"uk": [
+				"Губернаторство названо на честь Меденіна, де в традиційному ксарі збереглися ряди зерносховищ.",
+				"До губернаторства належить острів Джерба.",
+				"Насипна дорога сполучає Джербу з материком біля Ель-Кантари."
+			]
+		}
+	},
+	"tataouine": {
+		"region": {
+			"en": [
+				"The governorate is named for Tataouine, the town that inspired the name of the planet Tatooine in Star Wars.",
+				"The area is known for fortified granaries called ksour.",
+				"Ksar Ouled Soltane is one of the best-known examples."
+			],
+			"it": [
+				"Il governatorato è chiamato per Tataouine, la città che ha ispirato il nome del pianeta Tatooine in Star Wars.",
+				"La zona è conosciuta per i granai fortificati chiamati ksour.",
+				"Ksar Ouled Soltane è uno degli esempi più noti."
+			],
+			"de": [
+				"Das Gouvernement ist nach Tataouine benannt, der Stadt, die den Namen des Planeten Tatooine in Star Wars inspirierte.",
+				"Das Gebiet ist bekannt für angereicherte Getreidespeicher namens Ksour.",
+				"Ksar Ouled Soltane ist eines der bekanntesten Beispiele."
+			],
+			"es": [
+				"La provincia es nombrada por Tataouine, la ciudad que inspiró el nombre del planeta Tatooine en Star Wars.",
+				"El área es conocida por los graneros fortificados llamados ksour.",
+				"Ksar Ouled Soltane es uno de los ejemplos más conocidos."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de Tatouine, la ville qui a inspiré le nom de la planète Tatoue dans Star Wars.",
+				"La région est connue pour ses greniers fortifiés appelés ksour.",
+				"Ksar Ouled Soltane est l'un des exemples les plus connus."
+			],
+			"pt": [
+				"O governadorado leva o nome de Tataouine, cidade que inspirou o nome do planeta Tatooine de Star Wars.",
+				"A área é conhecida por celeiros fortificados chamados ksour.",
+				"Ksar Ouled Soltane é um dos exemplos mais conhecidos."
+			],
+			"pl": [
+				"Gubernatorstwo nosi nazwę Tatawinu, miasta, które zainspirowało nazwę planety Tatooine w Gwiezdnych wojnach.",
+				"Obszar znany jest z umocnionych spichlerzy zwanych KSOUR.",
+				"Ksar Orated Soltane jest jednym z najlepszych znanych przykładów."
+			],
+			"uk": [
+				"Губернаторство названо на честь Татауїна, який надихнув на назву планети Татуїн у «Зоряних війнах».",
+				"Цей край відомий укріпленими зерносховищами, які називають ксурами.",
+				"Ксар Улед-Солтан — один із найвідоміших прикладів."
 			]
 		}
 	}

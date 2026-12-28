@@ -14,8 +14,8 @@ manual** opens the illustrated player guide.
 A geography-learning game: pick a map, take a guided tour, then quiz
 yourself by placing each name where it belongs. The better you
 know a map, the fewer names it offers you at a time — so a map you have
-learned keeps being worth playing. 237 maps across 81 countries (and the six continents), in
-English, German and Italian. Portfolio project — see
+learned keeps being worth playing. 243 maps across 87 countries (and the six continents), in
+eight interface languages, including Ukrainian. Portfolio project — see
 [ARCHITECTURE.md](ARCHITECTURE.md) for the full pitch.
 
 Created by Diego Amicabile.

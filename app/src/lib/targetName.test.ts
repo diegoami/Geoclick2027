@@ -74,31 +74,46 @@ describe('the names the builders write', () => {
 
 describe('the names the maps carry', () => {
 	const mapIds = listMapIds();
+	const ukrainianSubdivisions = new Set([
+		'albania-counties',
+		'mongolia-provinces',
+		'bosnia-and-herzegovina-regions',
+		'libya-regions',
+		'syria-governorates',
+		'tunisia-governorates'
+	]);
 
-	it.each(mapIds)('%s: names only where a map spans several countries', (id) => {
-		const named = readMap(id).targets.filter((t) => t.names);
-		if (!NAMED_MAPS.has(id)) {
+	it.each(mapIds)('%s: carries labels only from its supported name sources', (id) => {
+		const { targets } = readMap(id);
+		const named = targets.filter((t) => t.names);
+		const hasUkrainianSubdivisions = ukrainianSubdivisions.has(id);
+		if (!NAMED_MAPS.has(id) && !hasUkrainianSubdivisions) {
 			expect(named.map((t) => t.id)).toEqual([]);
 			return;
 		}
-		// Oceania's capitals are called the same in all three languages.
-		expect(named.length).toBeGreaterThanOrEqual(0);
+		if (id === 'oceania-capitals') expect(named).toHaveLength(0);
+		else if (hasUkrainianSubdivisions) expect(named).toHaveLength(targets.length);
+		else expect(named.length).toBeGreaterThan(0);
+		const nameLanguages = hasUkrainianSubdivisions ? ['uk'] : ['en', 'it', 'de'];
 		for (const target of named) {
 			for (const [language, value] of Object.entries(target.names!)) {
-				expect(['en', 'it', 'de'], target.id).toContain(language);
+				expect(nameLanguages, target.id).toContain(language);
 				expect(value.trim(), target.id).not.toBe('');
 				expect(value, target.id).not.toBe(target.name);
 			}
 		}
 	});
 
-	it.each([...NAMED_MAPS])('%s: no two places read the same in any language', (id) => {
-		const { targets } = readMap(id);
-		for (const language of ['en', 'it', 'de'] as const) {
-			const shown = targets.map((t) => targetName(t, language));
-			expect(new Set(shown).size, language).toBe(shown.length);
+	it.each([...NAMED_MAPS, ...ukrainianSubdivisions])(
+		'%s: no two places read the same in any language',
+		(id) => {
+			const { targets } = readMap(id);
+			for (const language of ['en', 'it', 'de', 'uk'] as const) {
+				const shown = targets.map((t) => targetName(t, language));
+				expect(new Set(shown).size, language).toBe(shown.length);
+			}
 		}
-	});
+	);
 
 	it('every country has its Italian and German names', () => {
 		const countries = CONTINENTS.flatMap((c) => readMap(`${c}-countries`).targets);

@@ -1,0 +1,130 @@
+{
+	"id": "libya-regions",
+	"name": "Libya — Regions",
+	"country": "Libya",
+	"attribution": "OCHA Common Operational Dataset (2026-12-18), CC BY 3.0 IGO, https://data.humdata.org/dataset/cod-ab-lby; Natural Earth (public domain), https://www.naturalearthdata.com",
+	"boundarySource": "data/boundaries/libya-regional.geojson",
+	"boundaryFacts": true,
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "west",
+			"name": "West",
+			"type": "region",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Захід"
+			},
+			"centroid": [
+				14.0907,
+				30.82685
+			],
+			"bbox": [
+				9.39,
+				28.4847,
+				18.7914,
+				33.169
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						10.6941,
+						30.489
+					],
+					[
+						14.5406,
+						31.6306
+					],
+					[
+						18.0719,
+						29.7938
+					]
+				],
+				"aspect": 2.12
+			}
+		},
+		{
+			"id": "east",
+			"name": "East",
+			"type": "region",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Схід"
+			},
+			"centroid": [
+				21.82355,
+				26.2193
+			],
+			"bbox": [
+				18.4993,
+				19.5,
+				25.1478,
+				32.9386
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						22.1754,
+						31.6567
+					],
+					[
+						21.4483,
+						26.5689
+					],
+					[
+						22.6198,
+						21.3267
+					]
+				],
+				"aspect": 1.99
+			}
+		},
+		{
+			"id": "south",
+			"name": "South",
+			"type": "region",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Південь"
+			},
+			"centroid": [
+				14.29115,
+				25.9566
+			],
+			"bbox": [
+				9.3965,
+				21.9424,
+				19.1858,
+				29.9708
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						10.7156,
+						26.4813
+					],
+					[
+						14.5945,
+						26.4971
+					],
+					[
+						18.4734,
+						25.6742
+					]
+				],
+				"aspect": 1.13
+			}
+		}
+	],
+	"tourOrder": [
+		"west",
+		"east",
+		"south"
+	]
+}

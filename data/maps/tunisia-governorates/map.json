@@ -1,0 +1,949 @@
+{
+	"id": "tunisia-governorates",
+	"name": "Tunisia — Governorates",
+	"country": "Tunisia",
+	"attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright; Wambacher via geoBoundaries (2017); Natural Earth (public domain), https://www.naturalearthdata.com",
+	"boundarySource": "data/boundaries/tunisia-regional.geojson",
+	"boundaryFacts": true,
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "bizerte",
+			"name": "Bizerte",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Бізерта"
+			},
+			"centroid": [
+				9.647,
+				37.0352
+			],
+			"bbox": [
+				9.0746,
+				36.7234,
+				10.2194,
+				37.347
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						9.2718,
+						37.0294
+					],
+					[
+						9.6604,
+						37.0741
+					],
+					[
+						10.0467,
+						37.1285
+					]
+				],
+				"aspect": 1.55
+			}
+		},
+		{
+			"id": "ariana",
+			"name": "Ariana",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Аріана"
+			},
+			"centroid": [
+				10.1364,
+				36.97005
+			],
+			"bbox": [
+				9.9892,
+				36.8275,
+				10.2836,
+				37.1126
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						10.0272,
+						36.9467
+					],
+					[
+						10.131,
+						36.9889
+					],
+					[
+						10.2347,
+						36.9515
+					]
+				],
+				"aspect": 1.06
+			}
+		},
+		{
+			"id": "tunis",
+			"name": "Tunis",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Туніс"
+			},
+			"centroid": [
+				10.19055,
+				36.820049999999995
+			],
+			"bbox": [
+				10.0296,
+				36.6969,
+				10.3515,
+				36.9432
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						10.0778,
+						36.7421
+					],
+					[
+						10.2035,
+						36.8057
+					],
+					[
+						10.3113,
+						36.8878
+					]
+				],
+				"aspect": 2.98
+			}
+		},
+		{
+			"id": "manouba",
+			"name": "Manouba",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Мануба"
+			},
+			"centroid": [
+				9.841000000000001,
+				36.757099999999994
+			],
+			"bbox": [
+				9.567,
+				36.553,
+				10.115,
+				36.9612
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						9.6373,
+						36.8252
+					],
+					[
+						9.8325,
+						36.7862
+					],
+					[
+						10.0276,
+						36.7365
+					]
+				],
+				"aspect": 1.5
+			}
+		},
+		{
+			"id": "beja",
+			"name": "Béja",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Беджа"
+			},
+			"centroid": [
+				9.374300000000002,
+				36.75535
+			],
+			"bbox": [
+				8.8846,
+				36.3537,
+				9.864,
+				37.157
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						8.9566,
+						36.9761
+					],
+					[
+						9.1629,
+						36.5992
+					],
+					[
+						9.6696,
+						36.4896
+					]
+				],
+				"aspect": 2.37
+			}
+		},
+		{
+			"id": "nabeul",
+			"name": "Nabeul",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Набуль"
+			},
+			"centroid": [
+				10.74025,
+				36.715050000000005
+			],
+			"bbox": [
+				10.3438,
+				36.3528,
+				11.1367,
+				37.0773
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						10.445,
+						36.4488
+					],
+					[
+						10.7248,
+						36.6983
+					],
+					[
+						11.0066,
+						36.9457
+					]
+				],
+				"aspect": 2.28
+			}
+		},
+		{
+			"id": "jendouba",
+			"name": "Jendouba",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Джендуба"
+			},
+			"centroid": [
+				8.616050000000001,
+				36.67935
+			],
+			"bbox": [
+				8.1553,
+				36.3501,
+				9.0768,
+				37.0086
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						8.412,
+						36.5317
+					],
+					[
+						8.702,
+						36.7243
+					],
+					[
+						8.992,
+						36.6934
+					]
+				],
+				"aspect": 1.18
+			}
+		},
+		{
+			"id": "ben-arous",
+			"name": "Ben Arous",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Бен-Арус"
+			},
+			"centroid": [
+				10.2303,
+				36.6386
+			],
+			"bbox": [
+				10.043,
+				36.4648,
+				10.4176,
+				36.8124
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						10.1033,
+						36.6424
+					],
+					[
+						10.2302,
+						36.644
+					],
+					[
+						10.3571,
+						36.6318
+					]
+				],
+				"aspect": 0.82
+			}
+		},
+		{
+			"id": "zaghouan",
+			"name": "Zaghouan",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Загуан"
+			},
+			"centroid": [
+				9.9896,
+				36.33025
+			],
+			"bbox": [
+				9.5977,
+				36.0017,
+				10.3815,
+				36.6588
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						9.7927,
+						36.3105
+					],
+					[
+						10.0501,
+						36.3327
+					],
+					[
+						10.3075,
+						36.3467
+					]
+				],
+				"aspect": 0.93
+			}
+		},
+		{
+			"id": "el-kef",
+			"name": "El Kef",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Ель-Кеф"
+			},
+			"centroid": [
+				8.709900000000001,
+				36.03465
+			],
+			"bbox": [
+				8.2535,
+				35.6159,
+				9.1663,
+				36.4534
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						8.3434,
+						35.9758
+					],
+					[
+						8.6673,
+						36.1416
+					],
+					[
+						8.9912,
+						36.056
+					]
+				],
+				"aspect": 0.79
+			}
+		},
+		{
+			"id": "siliana",
+			"name": "Siliana",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Сільяна"
+			},
+			"centroid": [
+				9.34885,
+				35.971149999999994
+			],
+			"bbox": [
+				8.928,
+				35.4785,
+				9.7697,
+				36.4638
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						9.21,
+						35.6377
+					],
+					[
+						9.3294,
+						36.0017
+					],
+					[
+						9.4383,
+						36.3658
+					]
+				],
+				"aspect": 2.03
+			}
+		},
+		{
+			"id": "sousse",
+			"name": "Sousse",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Сус"
+			},
+			"centroid": [
+				10.419550000000001,
+				35.90025
+			],
+			"bbox": [
+				10.1588,
+				35.4087,
+				10.6803,
+				36.3918
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						10.3904,
+						36.2869
+					],
+					[
+						10.3563,
+						35.9218
+					],
+					[
+						10.4496,
+						35.5636
+					]
+				],
+				"aspect": 3.37
+			}
+		},
+		{
+			"id": "monastir",
+			"name": "Monastir",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Монастір"
+			},
+			"centroid": [
+				10.77275,
+				35.60405
+			],
+			"bbox": [
+				10.4986,
+				35.423,
+				11.0469,
+				35.7851
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						10.5694,
+						35.573
+					],
+					[
+						10.7721,
+						35.6453
+					],
+					[
+						10.9748,
+						35.5801
+					]
+				],
+				"aspect": 1.6
+			}
+		},
+		{
+			"id": "kairouan",
+			"name": "Kairouan",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Кайруан"
+			},
+			"centroid": [
+				9.792,
+				35.57905
+			],
+			"bbox": [
+				9.2767,
+				35.0202,
+				10.3073,
+				36.1379
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						9.5599,
+						35.621
+					],
+					[
+						9.8408,
+						35.6371
+					],
+					[
+						10.1217,
+						35.5881
+					]
+				],
+				"aspect": 0.51
+			}
+		},
+		{
+			"id": "mahdia",
+			"name": "Mahdia",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Махдія"
+			},
+			"centroid": [
+				10.6593,
+				35.33695
+			],
+			"bbox": [
+				10.1606,
+				35.0889,
+				11.158,
+				35.585
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						10.2587,
+						35.3192
+					],
+					[
+						10.6291,
+						35.3251
+					],
+					[
+						10.9992,
+						35.3201
+					]
+				],
+				"aspect": 1.8
+			}
+		},
+		{
+			"id": "kasserine",
+			"name": "Kasserine",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Кассерін"
+			},
+			"centroid": [
+				8.796199999999999,
+				35.21065
+			],
+			"bbox": [
+				8.253,
+				34.6304,
+				9.3394,
+				35.7909
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						8.4217,
+						35.0622
+					],
+					[
+						8.7613,
+						35.3182
+					],
+					[
+						9.1009,
+						35.3079
+					]
+				],
+				"aspect": 0.57
+			}
+		},
+		{
+			"id": "sidi-bouzid",
+			"name": "Sidi Bouzid",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Сіді-Бузід"
+			},
+			"centroid": [
+				9.4921,
+				34.8801
+			],
+			"bbox": [
+				8.9209,
+				34.2647,
+				10.0633,
+				35.4955
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						9.3367,
+						34.9632
+					],
+					[
+						9.618,
+						34.7333
+					],
+					[
+						9.8992,
+						34.7248
+					]
+				],
+				"aspect": 0.49
+			}
+		},
+		{
+			"id": "sfax",
+			"name": "Sfax",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Сфакс"
+			},
+			"centroid": [
+				10.5048,
+				34.72645
+			],
+			"bbox": [
+				9.7111,
+				34.1791,
+				11.2985,
+				35.2738
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						9.9261,
+						34.2841
+					],
+					[
+						10.2161,
+						34.7933
+					],
+					[
+						10.7868,
+						35.0883
+					]
+				],
+				"aspect": 2.43
+			}
+		},
+		{
+			"id": "gafsa",
+			"name": "Gafsa",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Гафса"
+			},
+			"centroid": [
+				8.79515,
+				34.431650000000005
+			],
+			"bbox": [
+				8.0417,
+				34.0531,
+				9.5486,
+				34.8102
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						8.2378,
+						34.372
+					],
+					[
+						8.7914,
+						34.4381
+					],
+					[
+						9.3485,
+						34.4071
+					]
+				],
+				"aspect": 1.59
+			}
+		},
+		{
+			"id": "tozeur",
+			"name": "Tozeur",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Тозер"
+			},
+			"centroid": [
+				8.08485,
+				33.97855
+			],
+			"bbox": [
+				7.522,
+				33.4247,
+				8.6477,
+				34.5324
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						7.6277,
+						33.8254
+					],
+					[
+						7.9812,
+						34.0262
+					],
+					[
+						8.3348,
+						33.9455
+					]
+				],
+				"aspect": 0.85
+			}
+		},
+		{
+			"id": "gabes",
+			"name": "Gabès",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Габес"
+			},
+			"centroid": [
+				9.8361,
+				33.7757
+			],
+			"bbox": [
+				9.2474,
+				33.2699,
+				10.4248,
+				34.2815
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						9.3657,
+						33.964
+					],
+					[
+						9.8005,
+						33.7499
+					],
+					[
+						10.2353,
+						33.6172
+					]
+				],
+				"aspect": 0.99
+			}
+		},
+		{
+			"id": "kebili",
+			"name": "Kébili",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Кебілі"
+			},
+			"centroid": [
+				8.8683,
+				33.344
+			],
+			"bbox": [
+				7.7326,
+				32.5026,
+				10.004,
+				34.1854
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						8.1662,
+						33.2563
+					],
+					[
+						8.9731,
+						33.4918
+					],
+					[
+						9.7801,
+						33.08
+					]
+				],
+				"aspect": 1.23
+			}
+		},
+		{
+			"id": "medenine",
+			"name": "Médenine",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Меденін"
+			},
+			"centroid": [
+				10.65475,
+				33.075149999999994
+			],
+			"bbox": [
+				9.7096,
+				32.2499,
+				11.5999,
+				33.9004
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						10.3472,
+						33.4689
+					],
+					[
+						11.1874,
+						33.3296
+					],
+					[
+						11.574,
+						32.7075
+					]
+				],
+				"aspect": 2.88
+			}
+		},
+		{
+			"id": "tataouine",
+			"name": "Tataouine",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Татауїн"
+			},
+			"centroid": [
+				9.8461,
+				31.722450000000002
+			],
+			"bbox": [
+				8.3568,
+				30.2302,
+				11.3354,
+				33.2147
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						9.5419,
+						30.6793
+					],
+					[
+						9.3608,
+						31.9858
+					],
+					[
+						10.4567,
+						32.9264
+					]
+				],
+				"aspect": 2.53
+			}
+		}
+	],
+	"tourOrder": [
+		"bizerte",
+		"ariana",
+		"tunis",
+		"manouba",
+		"beja",
+		"nabeul",
+		"jendouba",
+		"ben-arous",
+		"zaghouan",
+		"el-kef",
+		"siliana",
+		"sousse",
+		"monastir",
+		"kairouan",
+		"mahdia",
+		"kasserine",
+		"sidi-bouzid",
+		"sfax",
+		"gafsa",
+		"tozeur",
+		"gabes",
+		"kebili",
+		"medenine",
+		"tataouine"
+	]
+}
