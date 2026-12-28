@@ -1,0 +1,130 @@
+{
+	"id": "bosnia-and-herzegovina-regions",
+	"name": "Bosnia and Herzegovina — Regions",
+	"country": "Bosnia and Herzegovina",
+	"attribution": "Wikimedia Commons via geoBoundaries (2013), public domain, https://www.geoboundaries.org/; Natural Earth (public domain), https://www.naturalearthdata.com",
+	"boundarySource": "data/boundaries/bosnia-and-herzegovina-regional.geojson",
+	"boundaryFacts": true,
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "brcko-district",
+			"name": "Brčko District",
+			"type": "region",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Округ Брчко"
+			},
+			"centroid": [
+				18.771700000000003,
+				44.841449999999995
+			],
+			"bbox": [
+				18.5375,
+				44.7163,
+				19.0059,
+				44.9666
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						18.5819,
+						44.7934
+					],
+					[
+						18.7423,
+						44.8583
+					],
+					[
+						18.9028,
+						44.814
+					]
+				],
+				"aspect": 1.63
+			}
+		},
+		{
+			"id": "federation-of-bosnia-and-herzegovina",
+			"name": "Federation of Bosnia and Herzegovina",
+			"type": "region",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Федерація Боснії і Герцеговини"
+			},
+			"centroid": [
+				17.3796,
+				43.9195
+			],
+			"bbox": [
+				15.7243,
+				42.6067,
+				19.0349,
+				45.2323
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						16.0556,
+						44.4388
+					],
+					[
+						17.2744,
+						43.2224
+					],
+					[
+						18.4931,
+						44.1184
+					]
+				],
+				"aspect": 2.35
+			}
+		},
+		{
+			"id": "republika-srpska",
+			"name": "Republika Srpska",
+			"type": "region",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Республіка Сербська"
+			},
+			"centroid": [
+				17.90245,
+				43.89535
+			],
+			"bbox": [
+				16.1949,
+				42.5572,
+				19.61,
+				45.2335
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						18.1772,
+						42.8422
+					],
+					[
+						18.1989,
+						43.2684
+					],
+					[
+						18.6653,
+						43.52
+					]
+				],
+				"aspect": 1.67
+			}
+		}
+	],
+	"tourOrder": [
+		"brcko-district",
+		"federation-of-bosnia-and-herzegovina",
+		"republika-srpska"
+	]
+}

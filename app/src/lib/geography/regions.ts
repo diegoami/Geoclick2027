@@ -96,6 +96,7 @@ const aliases = {
 	"People's Republic of China": 'CN',
 	'Republic of Korea': 'KR',
 	"Democratic People's Republic of Korea": 'KP',
+	'Bosnia and Herzegovina': 'BA',
 	'Bosnia and Herz.': 'BA',
 	'Central African Rep.': 'CF',
 	'Dem. Rep. Congo': 'CD',

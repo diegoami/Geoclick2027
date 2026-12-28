@@ -2,7 +2,8 @@
 	"_note": [
 		"Name-facts for Syria (FT-72, docs/PLAN_V0.12.md). See italy.json for the rules.",
 		"Begun with the towns on the continent maps, each as a \"city\" entry so that a region",
-		"of the same id, written later, never shows a town's sentences."
+		"of the same id, written later, never shows a town's sentences.",
+		"First-level division entries are separate from authored city facts."
 	],
 	"damascus": {
 		"city": {
@@ -20,6 +21,73 @@
 				"Die Umayyaden-Moschee, im frühen 8. Jahrhundert erbaut, ist eine der ältesten Großmoscheen der Welt.",
 				"Die Gerade Straße der Apostelgeschichte durchquert noch immer ihre Altstadt.",
 				"Der Überlieferung nach entkam der heilige Paulus aus ihr, indem er in einem Korb von ihren Mauern herabgelassen wurde."
+			],
+			"es": [
+				"La mezquita de los Omeyas, construida a principios del siglo VIII, es una de las grandes mezquitas más antiguas del mundo.",
+				"La calle recta de los Hechos de los Apóstoles aún cruza su antigua ciudad.",
+				"Por tradición San Pablo escapó de ella por ser derribado de sus paredes en una canasta."
+			],
+			"fr": [
+				"La mosquée Omeyyade, construite au début du 8ème siècle, est l'une des plus anciennes grandes mosquées du monde.",
+				"La rue droite des Actes des Apôtres traverse encore sa vieille ville.",
+				"Par tradition, Saint Paul s'en est échappé en étant descendu de ses murs dans un panier."
+			],
+			"pt": [
+				"A Mesquita dos Omíadas, construída no início do século VIII, é uma das grandes mesquitas mais antigas do mundo.",
+				"A Rua Straight dos Atos dos Apóstolos ainda atravessa sua cidade velha.",
+				"Pela tradição, São Paulo escapou dele ao ser derrubado das suas paredes num cesto."
+			],
+			"pl": [
+				"Meczet Umayyad, zbudowany na początku 8 wieku, jest jednym z najstarszych wielkich meczetów na świecie.",
+				"Prosta ulica Dziejów Apostolskich wciąż przekracza stare miasto.",
+				"Tradycyjnie święty Paweł uciekł z niego, będąc opuszczony ze ścian w koszu."
+			],
+			"uk": [
+				"Мечеть Омейяда, побудована на початку 8 століття, є однією з найстаріших великих мечетей у світі.",
+				"Пряма вулиця Дії Апостолів досі перетинає своє старе місто.",
+				"За традицією святий Павло втік від нього, будучи зведений зі стін у кошику."
+			]
+		},
+		"region": {
+			"en": [
+				"Damascus is called Dimashq in Arabic.",
+				"The Barada River fed the oasis around the city.",
+				"The Umayyad Mosque was built in the early eighth century."
+			],
+			"it": [
+				"Damasco si chiama Dimashq in arabo.",
+				"Il fiume Barada alimentava l’oasi intorno alla città.",
+				"La moschea omayyada fu costruita all’inizio dell’ottavo secolo."
+			],
+			"de": [
+				"Damaskus wird auf Arabisch Dimashq genannt.",
+				"Der Barada River fütterte die Oase rund um die Stadt.",
+				"Die Umayyaden-Moschee wurde im frühen achten Jahrhundert erbaut."
+			],
+			"es": [
+				"Damasco se llama Dimashq en árabe.",
+				"El río Barada alimentaba el oasis alrededor de la ciudad.",
+				"La mezquita de Omeya fue construida a principios del siglo VIII."
+			],
+			"fr": [
+				"Damas s'appelle Dimashq en arabe.",
+				"La rivière Barada alimente l'oasis autour de la ville.",
+				"La mosquée omeyyade a été construite au début du VIIIe siècle."
+			],
+			"pt": [
+				"Damasco é chamado Dimashq em árabe.",
+				"O Rio Barada alimentou o oásis em torno da cidade.",
+				"A Mesquita Umayyad foi construída no início do século VIII."
+			],
+			"pl": [
+				"Damaszek nazywa się Dimashq po arabsku.",
+				"Rzeka Barada karmiła oazę wokół miasta.",
+				"Meczet Umayyad został zbudowany na początku ósmego wieku."
+			],
+			"uk": [
+				"Арабська назва Дамаска — Дімашк.",
+				"Річка Барада живила оазу навколо міста.",
+				"Мечеть Омеядів збудували на початку VIII століття."
 			]
 		}
 	},
@@ -39,6 +107,73 @@
 				"Ihr arabischer Name Halab erscheint in alten hethitischen Aufzeichnungen als Halpa.",
 				"Ihre Zitadelle bewahrt bedeutende Befestigungen aus dem dreizehnten Jahrhundert.",
 				"Ihre alten Handelsviertel enthalten Karawansereien, Medresen und Hammams aus aufeinanderfolgenden Dynastien."
+			],
+			"es": [
+				"Su nombre árabe Halab aparece como Halpa en antiguos registros hititas.",
+				"Su ciudadela conserva grandes fortificaciones del siglo XIII.",
+				"Sus antiguas salas de comercio contienen caravanserais, madrasas y hammams de dinastías sucesivas."
+			],
+			"fr": [
+				"Son nom arabe Halab apparaît comme Halpa dans les anciens disques hittites.",
+				"Sa citadelle conserve les fortifications majeures du XIIIe siècle.",
+				"Ses anciens quartiers de commerce contiennent des caravanes, des madrasas et des hammams de dynasties successives."
+			],
+			"pt": [
+				"Seu nome árabe Halab aparece como Halpa em antigos registros hititas.",
+				"Sua cidadela preserva grandes fortificações do século XIII.",
+				"Seus antigos alojamentos comerciais contêm caravanas, madrasas e presuntos de dinastias sucessivas."
+			],
+			"pl": [
+				"Jego arabska nazwa Halab pojawia się jako Halpa w starożytnych rekordach Hittite.",
+				"Jego cytadel zachowuje duże fortyfikacje z XIII wieku.",
+				"Jego stare kwatery handlowe zawierają karawanserais, madrasy i młotki z kolejnych dynastii."
+			],
+			"uk": [
+				"Арабська назва Халаб з’являється як Халпа в стародавніх хеттських записах.",
+				"Його цитадель зберігає великі укріплення з тринадцятого століття.",
+				"Його старі торгові квартали містять каравансераї, медреси і хамами з послідовних династій."
+			]
+		},
+		"region": {
+			"en": [
+				"Aleppo is known as Halab in Arabic.",
+				"Its citadel rises on a hill above the old city.",
+				"Aleppo grew at a crossroads connecting the Mediterranean with inland trade routes."
+			],
+			"it": [
+				"Aleppo è conosciuto come Halab in arabo.",
+				"La sua cittadella sorge su una collina sopra la città vecchia.",
+				"Aleppo è cresciuto in un bivio che collega il Mediterraneo con le rotte commerciali interne."
+			],
+			"de": [
+				"Aleppo ist auf Arabisch als Halab bekannt.",
+				"Seine Zitadelle erhebt sich auf einem Hügel über der Altstadt.",
+				"Aleppo wuchs an einer Kreuzung, die das Mittelmeer mit Binnenhandelsrouten verband."
+			],
+			"es": [
+				"Aleppo es conocido como Halab en árabe.",
+				"Su ciudadela se eleva sobre una colina sobre la ciudad vieja.",
+				"Aleppo creció en una encrucijada que conecta el Mediterráneo con rutas comerciales interiores."
+			],
+			"fr": [
+				"Alep est connu sous le nom de Halab en arabe.",
+				"Sa citadelle s'élève sur une colline au-dessus de la vieille ville.",
+				"Alep a grandi à un carrefour reliant la Méditerranée aux routes commerciales intérieures."
+			],
+			"pt": [
+				"Aleppo é conhecido como Halab em árabe.",
+				"Sua cidadela sobe em uma colina acima da cidade velha.",
+				"Aleppo cresceu em uma encruzilhada que liga o Mediterrâneo às rotas comerciais interiores."
+			],
+			"pl": [
+				"Aleppo jest znany jako Halab po arabsku.",
+				"Jego cytadel wznosi się na wzgórzu nad starym miastem.",
+				"Aleppo rosło na skrzyżowaniu dróg łączących Morze Śródziemne z szlakami handlu śródlądowego."
+			],
+			"uk": [
+				"Арабська назва Алеппо — Халаб.",
+				"Над старим містом на пагорбі височіє цитадель.",
+				"Алеппо виросло на перетині торговельних шляхів між Середземномор’ям і внутрішніми районами."
 			]
 		}
 	},
@@ -53,6 +188,11 @@
 			"city": [
 				"https://en.wikipedia.org/wiki/Homs"
 			]
+		},
+		"regions": {
+			"source": "https://www.geoboundaries.org/",
+			"heritage": "https://whc.unesco.org/en/statesparties/sy",
+			"geography": "https://www.britannica.com/place/Syria"
 		}
 	},
 	"homs": {
@@ -71,6 +211,557 @@
 				"In römischer Zeit war die Stadt als Emesa bekannt.",
 				"Nach der muslimischen Eroberung wurde ein Teil der Johanneskirche zur Großen Moschee der Stadt.",
 				"Ihre Khalid-ibn-al-Walid-Moschee wurde im frühen zwanzigsten Jahrhundert im osmanischen Stil erbaut."
+			],
+			"es": [
+				"La ciudad era conocida como Emesa en época romana.",
+				"Parte de la Iglesia de San Juan se convirtió en la Gran Mezquita de la ciudad después de la conquista musulmana.",
+				"Su mezquita Khalid ibn al-Walid fue construida en estilo otomano a principios del siglo XX."
+			],
+			"fr": [
+				"La ville était connue sous le nom d'Emesa à l'époque romaine.",
+				"Une partie de l'église St John's est devenue la Grande Mosquée de la ville après la conquête musulmane.",
+				"Sa mosquée Khalid ibn al-Walid a été construite dans le style ottoman au début du XXe siècle."
+			],
+			"pt": [
+				"A cidade era conhecida como Emesa nos tempos romanos.",
+				"Parte da Igreja de São João tornou-se a Grande Mesquita da cidade após a conquista muçulmana.",
+				"Sua mesquita Khalid ibn al-Walid foi construída em estilo otomano no início do século XX."
+			],
+			"pl": [
+				"Miasto było znane jako Emesa w czasach rzymskich.",
+				"Część kościoła św. Jana stała się wielkim meczetem miasta po podboju muzułmańskim.",
+				"Jego Khalid ibn al- Walid Meczet został zbudowany w stylu ottomańskim na początku XX wieku."
+			],
+			"uk": [
+				"Місто було відоме як Емеса в римські часи.",
+				"Частина церкви Святого Іоанна стала Великою мечетьм міста після мусульманського завоювання.",
+				"Мечеть Халід ібн аль-Валід була побудована в османському стилі на початку двадцятого століття."
+			]
+		},
+		"region": {
+			"en": [
+				"Homs was known as Emesa in Roman times.",
+				"The Orontes flows just west of the city.",
+				"Farther east in the governorate, the ruins of Palmyra rise beside a desert oasis."
+			],
+			"it": [
+				"Homs era conosciuto come Emesa in epoca romana.",
+				"Gli Oronte scorre a ovest della città.",
+				"Più ad est nel governatorato, le rovine di Palmyra si elevano accanto a un’oasi desertica."
+			],
+			"de": [
+				"Homs war in der Römerzeit als Emesa bekannt.",
+				"Die Orontes fließt westlich der Stadt.",
+				"Weiter östlich im Gouvernement erheben sich die Ruinen von Palmyra neben einer Wüstenoase."
+			],
+			"es": [
+				"Homs era conocido como Emesa en los tiempos romanos.",
+				"Los Orontes fluyen justo al oeste de la ciudad.",
+				"Más al este de la provincia, las ruinas de Palmira se levantan junto a un oasis desértico."
+			],
+			"fr": [
+				"Homs était connu sous le nom d'Emesa à l'époque romaine.",
+				"Les Orontes coulent à l'ouest de la ville.",
+				"Plus à l'est dans le gouvernorat, les ruines de Palmyre se dressent à côté d'une oasis du désert."
+			],
+			"pt": [
+				"Homs era conhecido como Emesa nos tempos romanos.",
+				"O rio Orontes passa logo a oeste da cidade.",
+				"Mais a leste, no mesmo governadorado, as ruínas de Palmira ficam ao lado de um oásis no deserto."
+			],
+			"pl": [
+				"Homs był znany jako Emesa w czasach rzymskich.",
+				"Orontes płyną na zachód od miasta.",
+				"Dalej na wschód, w tej samej muhafazie, leżą ruiny Palmyry obok pustynnej oazy."
+			],
+			"uk": [
+				"У римську добу Хомс називали Емесою.",
+				"Оронт тече неподалік від західної околиці міста.",
+				"Далі на схід у губернаторстві, біля пустельної оази, лежать руїни Пальміри."
+			]
+		}
+	},
+	"al-hasakah": {
+		"region": {
+			"en": [
+				"The governorate takes its name from Al-Hasakah, where the Khabur and Jaghjagh rivers meet.",
+				"Qamishli lies farther north, close to the Turkish border.",
+				"The Khabur continues south to join the Euphrates in Deir ez-Zor Governorate."
+			],
+			"it": [
+				"Il governatorato prende il nome da Al-Hasakah, dove i fiumi Khabur e Jaghjagh si incontrano.",
+				"Qamishli si trova più a nord, vicino al confine turco.",
+				"Il Khabur continua a sud per unirsi all’Eufrates in Deir ez-Zor Governatorato."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von Al-Hasaka, wo sich die Flüsse Khabur und Jaghjagh treffen.",
+				"Qamischli liegt weiter nördlich, nahe der türkischen Grenze.",
+				"Der Khabur setzt sich südlich fort, um sich dem Euphrat im Gouvernement Deir ez-Zor anzuschließen."
+			],
+			"es": [
+				"La provincia toma su nombre de Al-Hasakah, donde se encuentran los ríos Khabur y Jaghjagh.",
+				"Qamishli se encuentra más al norte, cerca de la frontera turca.",
+				"El Khabur continúa al sur para unirse a la provincia de Eufrates en Deir ez-Zor."
+			],
+			"fr": [
+				"Le gouvernorat prend son nom d'Al-Hassaka, où se rencontrent les rivières Khabur et Jaghjagh.",
+				"Qamishli se trouve plus au nord, près de la frontière turque.",
+				"Le Khabur continue de rejoindre l'Euphrate dans le gouvernorat de Deir ez-Zor."
+			],
+			"pt": [
+				"O governadorado leva o nome de Al-Hasakah, cidade onde os rios Khabur e Jaghjagh se encontram.",
+				"Qamishli fica mais ao norte, perto da fronteira turca.",
+				"O rio Khabur segue para o sul até desaguar no Eufrates, no governadorado de Deir ez-Zor."
+			],
+			"pl": [
+				"Muhafaza nosi nazwę miasta Al-Hasaka, w którym łączą się rzeki Chabur i Dżagdżag.",
+				"Qamishli leży dalej na północ, blisko granicy z Turcją.",
+				"Chabur płynie dalej na południe i wpada do Eufratu w muhafazie Dajr az-Zaur."
+			],
+			"uk": [
+				"Губернаторство названо на честь Ель-Хасаки, міста біля злиття річок Хабур і Джагджаг.",
+				"Ель-Камишли лежить далі на північ, неподалік від кордону з Туреччиною.",
+				"Хабур тече на південь і впадає в Євфрат у губернаторстві Дейр-ез-Зор."
+			]
+		}
+	},
+	"raqqa": {
+		"region": {
+			"en": [
+				"The governorate is named for Raqqa, on the Euphrates.",
+				"The Abbasid caliph Harun al-Rashid made the city his residence for part of his reign.",
+				"Upstream from Raqqa, the Tabqa Dam holds back Lake Assad."
+			],
+			"it": [
+				"Il governatorato è chiamato per Raqqa, sull’Eufrate.",
+				"Il califfo abbaside Harun al-Rashid fece della città la sua residenza per parte del suo regno.",
+				"A monte di Raqqa, la diga Tabqa detiene il lago Assad."
+			],
+			"de": [
+				"Das Gouvernement ist nach Raqqa am Euphrat benannt.",
+				"Der abbasidische Kalif Harun al-Rashid machte die Stadt zu seiner Residenz für einen Teil seiner Herrschaft.",
+				"Stromaufwärts von Raqqa hält der Tabqa-Damm den Assad-See zurück."
+			],
+			"es": [
+				"La provincia es nombrada por Raqqa, en el Eufrates.",
+				"El califa abbasid Harun al-Rashid hizo de la ciudad su residencia por parte de su reinado.",
+				"En el río arriba de Raqqa, la presa Tabqa sostiene el lago Assad."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de Raqqa, sur l'Euphrate.",
+				"Le calife abbasside Harun al-Rashid fit de la ville sa résidence pour une partie de son règne.",
+				"En amont de Raqqa, le barrage Tabqa retient le lac Assad."
+			],
+			"pt": [
+				"O nome da província é em homenagem a Raqqa, no Eufrates.",
+				"O califa abássida Harun al-Rashid fez da cidade sua residência para parte de seu reinado.",
+				"A montante de Raqqa, a Barragem Tabqa detém o Lago Assad."
+			],
+			"pl": [
+				"Nazwa muhafazy pochodzi od położonej nad Eufratem Ar-Rakki.",
+				"Abbasid kaliph Harun al- Rashid uczynił miasto jego rezydencją dla części jego rządów.",
+				"Z Raqqa Tabqa Tama zatrzymuje jezioro Assad."
+			],
+			"uk": [
+				"Губернаторство названо на честь Ер-Ракки, міста на Євфраті.",
+				"Аббасидський халіф Гарун ар-Рашид жив у цьому місті частину свого правління.",
+				"Вище за течією від Ер-Ракки гребля Табка утримує води озера Асад."
+			]
+		}
+	},
+	"idlib": {
+		"region": {
+			"en": [
+				"Idlib Governorate takes its name from its main city.",
+				"Tell Mardikh, south of the city, is the site of ancient Ebla.",
+				"Several of the early limestone villages known as the Ancient Villages of Northern Syria lie in the governorate."
+			],
+			"it": [
+				"Il Governatorato di Idlib prende il nome dalla sua città principale.",
+				"Dire a Mardikh, a sud della città, è il sito dell’antica Ebla.",
+				"Molti dei primi villaggi calcarei conosciuti come gli Antichi Villaggi della Siria settentrionale si trovano nel governatorato."
+			],
+			"de": [
+				"Idlib Governorate hat seinen Namen von seiner Hauptstadt.",
+				"Tell Mardikh, südlich der Stadt, ist die Website der alten Ebla.",
+				"Mehrere der frühen Kalksteindörfer, die als die alten Dörfer Nordsyriens bekannt sind, liegen im Gouvernement."
+			],
+			"es": [
+				"La Gobernadora Idlib toma su nombre de su ciudad principal.",
+				"Dile a Mardikh, al sur de la ciudad, que es el sitio de la antigua Ebla.",
+				"Varios de los pueblos de piedra caliza temprana conocidos como los pueblos antiguos del norte de Siria se encuentran en la provincia."
+			],
+			"fr": [
+				"Le gouvernorat d'Idlib tire son nom de sa ville principale.",
+				"Dites à Mardikh, au sud de la ville, est le site de l'ancienne Ebla.",
+				"Plusieurs des premiers villages calcaires connus sous le nom de anciens villages du nord de la Syrie sont situés dans le gouvernorat."
+			],
+			"pt": [
+				"O governadorado de Idlib leva o nome de sua principal cidade.",
+				"Diga Mardikh, ao sul da cidade, é o local da antiga Ebla.",
+				"O governadorado abriga vários povoados antigos de pedra calcária conhecidos como Aldeias Antigas do Norte da Síria."
+			],
+			"pl": [
+				"Muhafaza Idlib nosi nazwę swojego głównego miasta.",
+				"Powiedz Mardikh, na południe od miasta, że jest miejscem starożytnej Ebla.",
+				"Kilka wczesnych wiosek wapiennych znanych jako Starożytne Wioski Północnej Syrii leży w gubernatoracie."
+			],
+			"uk": [
+				"Губернаторство Ідліб названо на честь його головного міста.",
+				"На південь від міста, на пагорбі Телль-Мардіх, містяться руїни стародавньої Ебли.",
+				"На території губернаторства збереглося кілька давніх вапнякових сіл, відомих як стародавні села Північної Сирії."
+			]
+		}
+	},
+	"latakia": {
+		"region": {
+			"en": [
+				"During the Hellenistic period Latakia was known as Laodicea.",
+				"The ruins of ancient Ugarit lie at Ras Shamra, north of Latakia.",
+				"The governorate extends inland from the Mediterranean into the coastal mountains."
+			],
+			"it": [
+				"Durante il periodo ellenistico Latakia era conosciuta come Laodicea.",
+				"Le rovine dell’antica Ugarit si trovano a Ras Shamra, a nord di Latakia.",
+				"Il governatorato si estende dall’interno del Mediterraneo verso le montagne costiere."
+			],
+			"de": [
+				"Während der hellenistischen Zeit war Latakia als Laodicea bekannt.",
+				"Die Ruinen des alten Ugarit liegen bei Ras Shamra, nördlich von Latakia.",
+				"Das Gouvernement erstreckt sich landeinwärts vom Mittelmeer in die Küstenberge."
+			],
+			"es": [
+				"Durante el período helenístico Latakia fue conocida como Laodicea.",
+				"Las ruinas de la antigua Ugarit se encuentran en Ras Shamra, al norte de Latakia.",
+				"La provincia se extiende desde el Mediterráneo hasta las montañas costeras."
+			],
+			"fr": [
+				"Pendant la période hellénistique Latakia était connue sous le nom de Laodicée.",
+				"Les ruines de l'ancienne Ugarit se trouvent à Ras Shamra, au nord de Latakia.",
+				"Le gouvernorat s'étend à l'intérieur de la Méditerranée jusqu'aux montagnes côtières."
+			],
+			"pt": [
+				"Durante o período helenístico Latakia era conhecida como Laodicéia.",
+				"As ruínas do antigo Ugarit jazem em Ras Shamra, ao norte de Latakia.",
+				"A província estende-se do Mediterrâneo para as montanhas costeiras."
+			],
+			"pl": [
+				"W okresie hellenistycznym Latakia była znana jako Laodicea.",
+				"Ruiny starożytnych Ugarit leżą w Ras Shamra, na północ od Latakii.",
+				"Muhafaza rozciąga się od wybrzeża Morza Śródziemnego po góry w głębi lądu."
+			],
+			"uk": [
+				"В елліністичну добу Латакію називали Лаодікеєю.",
+				"Руїни стародавнього Угарита лежать у Рас-Шамрі на північ від Латакії.",
+				"Від Середземного моря губернаторство простягається вглиб суходолу до прибережних гір."
+			]
+		}
+	},
+	"hama": {
+		"region": {
+			"en": [
+				"The governorate is named for Hama, a city on the Orontes River.",
+				"Large wooden wheels called norias once raised water from the river into aqueducts.",
+				"The ruins of ancient Apamea lie northwest of the city."
+			],
+			"it": [
+				"Il governatorato è chiamato per Hama, una città sul fiume Orontes.",
+				"Grandi ruote in legno chiamate norias una volta sollevata acqua dal fiume in acquedotti.",
+				"Le rovine dell’antica Apamea si trovano a nord-ovest della città."
+			],
+			"de": [
+				"Das Gouvernement ist nach Hama, einer Stadt am Orontes River, benannt.",
+				"Große Holzräder, die Norias genannt wurden, erhöhten einst Wasser aus dem Fluss in Aquädukte.",
+				"Die Ruinen des alten Apamea liegen nordwestlich der Stadt."
+			],
+			"es": [
+				"La provincia es nombrada por Hama, una ciudad en el río Orontes.",
+				"Grandes ruedas de madera llamadas norias una vez levantaban agua del río en acueductos.",
+				"Las ruinas de la antigua Apamea se encuentran al noroeste de la ciudad."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de Hama, une ville située sur la rivière Orontes.",
+				"De grandes roues en bois appelées norias ont autrefois élevé l'eau de la rivière en aqueducs.",
+				"Les ruines de l'ancienne Apamea se trouvent au nord-ouest de la ville."
+			],
+			"pt": [
+				"O governadorado leva o nome de Hama, cidade no rio Orontes.",
+				"Grandes rodas de madeira chamadas norias uma vez levantou água do rio em aquedutos.",
+				"As ruínas da antiga Apamea estão a noroeste da cidade."
+			],
+			"pl": [
+				"Nazwa muhafazy pochodzi od Hamy, miasta nad Orontesem.",
+				"Duże drewniane koła zwane norias raz podniesiona woda z rzeki do akweduktów.",
+				"Ruiny starożytnych Apamei leżą na północny zachód od miasta."
+			],
+			"uk": [
+				"Губернаторство названо на честь Хами, міста на річці Оронт.",
+				"Великі дерев’яні водопідіймальні колеса, відомі як норії, колись подавали воду з річки до акведуків.",
+				"Руїни стародавньої Апамеї лежать на північний захід від міста."
+			]
+		}
+	},
+	"deir-ez-zor": {
+		"region": {
+			"en": [
+				"The Arabic word dayr, part of the name Deir ez-Zor, means monastery.",
+				"The Euphrates runs through the governorate and its main city.",
+				"Downstream, the ruins of Dura-Europos stand above the river valley."
+			],
+			"it": [
+				"La parola araba dayr, parte del nome Deir ez-Zor, significa monastero.",
+				"L’Eufrate attraversa il governatorato e la sua città principale.",
+				"A valle, le rovine di Dura-Europos si trovano sopra la valle del fiume."
+			],
+			"de": [
+				"Das arabische Wort Dayr, ein Teil des Namens Deir ez-Zor, bedeutet Kloster.",
+				"Der Euphrat verläuft durch das Gouvernement und seine Hauptstadt.",
+				"Stromabwärts stehen die Ruinen von Dura-Europos über dem Flusstal."
+			],
+			"es": [
+				"La palabra árabe Dayr, parte del nombre Deir ez-Zor, significa monasterio.",
+				"El Eufrates atraviesa la provincia y su ciudad principal.",
+				"En el río abajo, las ruinas de Dura-Europos se encuentran sobre el valle del río."
+			],
+			"fr": [
+				"Le mot arabe dater, qui fait partie du nom Deir ez-Zor, signifie monastère.",
+				"L'Euphrate traverse le gouvernorat et sa ville principale.",
+				"En aval, les ruines de Dura-Europos se dressent au-dessus de la vallée de la rivière."
+			],
+			"pt": [
+				"A palavra árabe dayr, parte do nome Deir ez-Zor, significa mosteiro.",
+				"O Eufrates atravessa o governadorado e sua principal cidade.",
+				"A jusante, as ruínas de Dura-Europos ficam acima do vale do rio."
+			],
+			"pl": [
+				"Arabski słowo dayr, część nazwy Deir ez- Zor, oznacza klasztor.",
+				"Eufrat przepływa przez muhafazę i jej główne miasto.",
+				"W dół rzeki, ruiny Dura- Europos stoją nad doliną rzeki."
+			],
+			"uk": [
+				"Арабське слово «дайр» у назві Дейр-ез-Зор означає «монастир».",
+				"Євфрат протікає через губернаторство та його головне місто.",
+				"Нижче за течією над річковою долиною здіймаються руїни Дура-Европоса."
+			]
+		}
+	},
+	"tartus": {
+		"region": {
+			"en": [
+				"The port of Tartus was known as Antaradus in antiquity.",
+				"Arwad is an inhabited island just off the coast.",
+				"The hilltop fortress of Marqab overlooks the Mediterranean near Baniyas."
+			],
+			"it": [
+				"Il porto di Tartus era conosciuto come Antaradus in antichità.",
+				"Arwad è un’isola abitata appena fuori dalla costa.",
+				"La fortezza collinare di Marqab si affaccia sul Mediterraneo vicino a Baniyas."
+			],
+			"de": [
+				"Der Hafen von Tartus war in der Antike als Antaradus bekannt.",
+				"Arwad ist eine bewohnte Insel direkt vor der Küste.",
+				"Die Hügelfestung von Marqab überblickt das Mittelmeer in der Nähe von Baniyas."
+			],
+			"es": [
+				"El puerto de Tartus fue conocido como Antaradus en antigüedad.",
+				"Arwad es una isla habitada justo al lado de la costa.",
+				"La fortaleza de la cima de la colina de Marqab da al Mediterráneo cerca de Baniyas."
+			],
+			"fr": [
+				"Le port de Tartus était connu comme Antaradus dans l'antiquité.",
+				"Arwad est une île habitée au large de la côte.",
+				"La forteresse de Marqab surplombe la Méditerranée près de Baniyas."
+			],
+			"pt": [
+				"O porto de Tartus era conhecido como Antaradus na antiguidade.",
+				"Arwad é uma ilha habitada ao largo da costa.",
+				"A fortaleza do topo da colina de Marqab tem vista para o Mediterrâneo perto de Baniyas."
+			],
+			"pl": [
+				"Port Tartus był znany jako Antaradus w starożytności.",
+				"Arwad to zamieszkała wyspa, tuż przy wybrzeżu.",
+				"Góra twierdzy Markab nad Morzem Śródziemnym w pobliżu Baniyas."
+			],
+			"uk": [
+				"У давнину порт Тартус називали Антарадом.",
+				"Неподалік від узбережжя лежить населений острів Арвад.",
+				"Фортеця Маркаб на пагорбі біля Баніяса височіє над Середземним морем."
+			]
+		}
+	},
+	"rif-dimashq": {
+		"region": {
+			"en": [
+				"Rif Dimashq means the countryside of Damascus.",
+				"The Ghouta, the historic orchard belt around the capital, lies partly in the governorate.",
+				"Maaloula is a mountain village in the Qalamoun area with a long Aramaic-speaking tradition."
+			],
+			"it": [
+				"Rif Dimashq significa la campagna di Damasco.",
+				"La Ghouta, la storica cintura frutteto intorno alla capitale, si trova in parte nel governatorato.",
+				"Maaloula è un villaggio di montagna nella zona di Qalamoun con una lunga tradizione aramaica."
+			],
+			"de": [
+				"Rif Dimashq bedeutet die Landschaft von Damaskus.",
+				"Der Ghouta, der historische Obstgartengürtel um die Hauptstadt, liegt teilweise im Gouvernement.",
+				"Maaloula ist ein Bergdorf im Qalamoun-Gebiet mit einer langen aramäischsprachigen Tradition."
+			],
+			"es": [
+				"Rif Dimashq significa el campo de Damasco.",
+				"La Ghouta, el cinturón histórico de huerta alrededor de la capital, está en parte en la provincia.",
+				"Maaloula es un pueblo montañoso en la zona de Qalamoun con una larga tradición aramea."
+			],
+			"fr": [
+				"Rif Dimashq signifie la campagne de Damas.",
+				"La Ghouta, la ceinture historique du verger autour de la capitale, se trouve en partie dans le gouvernorat.",
+				"Maaloula est un village de montagne de la région de Qalamoun avec une longue tradition araméenne."
+			],
+			"pt": [
+				"Rif Dimashq significa o interior de Damasco.",
+				"O Ghouta, o cinturão histórico do pomar em torno da capital, está parcialmente na província.",
+				"Maaloula é uma vila montanhosa na área de Qalamoun com uma longa tradição de língua aramaica."
+			],
+			"pl": [
+				"Rif Dimashq oznacza wieś Damaszek.",
+				"Część Ghuty, historycznego pasa sadów wokół stolicy, leży na terenie tej muhafazy.",
+				"Maaloula to górska wioska w regionie Qalamoun z długą Aramejską tradycją."
+			],
+			"uk": [
+				"Риф-Дімашк означає «сільська околиця Дамаска».",
+				"Гута, історичний пояс садів навколо столиці, частково лежить у цьому губернаторстві.",
+				"Маалюля — гірське село в районі Каламун, де здавна говорять арамейською."
+			]
+		}
+	},
+	"quneitra": {
+		"region": {
+			"en": [
+				"The governorate takes its name from the city of Quneitra.",
+				"It is associated with the Golan Heights, a plateau east of the Sea of Galilee.",
+				"The plateau rises above the lowlands toward Mount Hermon in the north."
+			],
+			"it": [
+				"Il governatorato prende il nome dalla città di Quneitra.",
+				"È associato alle Alture di Golan, un altopiano ad est del Mare di Galilea.",
+				"L’altopiano si innalza sopra le pianure verso il monte Hermon a nord."
+			],
+			"de": [
+				"Das Gouvernement hat seinen Namen von der Stadt Quneitra.",
+				"Es ist mit den Golanhöhen verbunden, einem Plateau östlich des Sees von Galiläa.",
+				"Das Plateau erhebt sich über dem Tiefland in Richtung Mount Hermon im Norden."
+			],
+			"es": [
+				"La provincia toma su nombre de la ciudad de Quneitra.",
+				"Está asociado con el Golán, una meseta al este del mar de Galilea.",
+				"La meseta se eleva por encima de las tierras bajas hacia el Monte Hermón en el norte."
+			],
+			"fr": [
+				"Le gouvernorat tire son nom de la ville de Quneitra.",
+				"Il est associé aux hauteurs du Golan, un plateau à l'est de la mer de Galilée.",
+				"Le plateau s'élève au-dessus des basses terres vers le mont Hermon au nord."
+			],
+			"pt": [
+				"A província leva seu nome da cidade de Quneitra.",
+				"Está associado com o Golan Heights, um planalto a leste do Mar da Galiléia.",
+				"O platô sobe acima das planícies em direção ao monte Hermom, no norte."
+			],
+			"pl": [
+				"Muhafaza nosi nazwę miasta Al-Kunajtira.",
+				"Jest związany z Golan Heights, płaskowyż na wschód od Morza Galilejskiego.",
+				"Plateau wznosi się nad nizinami w kierunku góry Hermon na północy."
+			],
+			"uk": [
+				"Губернаторство названо на честь міста Ель-Кунейтра.",
+				"Воно пов’язане з Голанськими висотами, плато на схід від Галілейського моря.",
+				"Плато здіймається над низовиною в бік гори Гермон на півночі."
+			]
+		}
+	},
+	"daraa": {
+		"region": {
+			"en": [
+				"The governorate and its main city share the name Daraa, also written Dar’a.",
+				"Much of the governorate lies on the Hauran plain in southern Syria.",
+				"The Roman theatre in ancient Bosra forms part of a UNESCO World Heritage site."
+			],
+			"it": [
+				"Il governatorato e la sua città principale condividono il nome Daraa, scritto anche Dar’a.",
+				"Gran parte del governatorato si trova sulla pianura di Hauran nella Siria meridionale.",
+				"Il teatro romano nell’antica Bosra fa parte di un sito Patrimonio Mondiale dell’UNESCO."
+			],
+			"de": [
+				"Das Gouvernement und seine Hauptstadt teilen sich den Namen Daraa, auch Dar'a geschrieben.",
+				"Ein Großteil des Gouvernements liegt in der Hauran-Ebene im Süden Syriens.",
+				"Das römische Theater im alten Bosra ist Teil eines UNESCO-Weltkulturerbes."
+			],
+			"es": [
+				"La provincia y su ciudad principal comparten el nombre Daraa, también escrito Dar’a.",
+				"Gran parte de la provincia se encuentra en la llanura de Hauran en el sur de Siria.",
+				"El teatro romano en la antigua Bosra forma parte de un sitio de la UNESCO Patrimonio de la Humanidad."
+			],
+			"fr": [
+				"Le gouvernorat et sa ville principale partagent le nom de Daraa, également écrit Dara.",
+				"Une grande partie du gouvernorat se trouve dans la plaine de Hauran, dans le sud de la Syrie.",
+				"Le théâtre romain de l'ancienne Bosra fait partie d'un site classé au patrimoine mondial de l'UNESCO."
+			],
+			"pt": [
+				"A província e sua cidade principal compartilham o nome Daraa, também escrito Dar’a.",
+				"Grande parte da província está na planície de Hauran, no sul da Síria.",
+				"O teatro romano na antiga Bosra faz parte de um Patrimônio Mundial da UNESCO."
+			],
+			"pl": [
+				"Muhafaza i jej główne miasto noszą tę samą nazwę, Daraa, zapisywaną także Dar’a.",
+				"Większość muhafazy leży na równinie Hauran w południowej Syrii.",
+				"Teatr rzymski w starożytnej Bosrze stanowi część światowego dziedzictwa UNESCO."
+			],
+			"uk": [
+				"Губернаторство й головне місто мають спільну назву Дар’а, яку також пишуть Daraa.",
+				"Значна частина губернаторства лежить на рівнині Хауран на півдні Сирії.",
+				"Римський театр у стародавній Босрі входить до пам’ятки Світової спадщини ЮНЕСКО."
+			]
+		}
+	},
+	"as-suwayda": {
+		"region": {
+			"en": [
+				"The governorate is named for the city of As-Suwayda.",
+				"The Jabal al-Arab is a volcanic upland in the governorate.",
+				"The town of Shahba was called Philippopolis for the Roman emperor Philip the Arab."
+			],
+			"it": [
+				"Il governatorato è chiamato per la città di As-Suwayda.",
+				"Il Jabal al-Arab è un’altura vulcanica nel governatorato.",
+				"La città di Shahba fu chiamata Philippopolis per l’imperatore romano Filippo l’Arabe."
+			],
+			"de": [
+				"Das Gouvernement ist nach der Stadt As-Suwayda benannt.",
+				"Der Jabal al-Arab ist ein vulkanisches Hochland im Gouvernement.",
+				"Die Stadt Shahba wurde Philippopolis für den römischen Kaiser Philipp dem Araber genannt."
+			],
+			"es": [
+				"La provincia es nombrada para la ciudad de As-Suwayda.",
+				"El Jabal al-Arab es una tierra volcánica en la provincia.",
+				"La ciudad de Shahba fue llamada Filippopolis para el emperador romano Felipe el árabe."
+			],
+			"fr": [
+				"Le gouvernorat est nommé en l'honneur de la ville d'As-Suwayda.",
+				"Le Jabal al-Arab est une montagne volcanique du gouvernorat.",
+				"La ville de Shahba a été appelée Philippopolis pour l'empereur romain Philippe l'arabe."
+			],
+			"pt": [
+				"A província é nomeada em homenagem à cidade de As-Suwayda.",
+				"Jabal al-Arab é um vulcânico no interior da província.",
+				"A cidade de Shahba foi chamada de Filipópolis para o imperador romano Filipe, o árabe."
+			],
+			"pl": [
+				"Muhafaza nosi nazwę miasta As-Suwajda.",
+				"Jabal Al- Arab jest wulkaniczną górą w guwernancie.",
+				"Miasto Shahba nazywało się Filipopolis dla cesarza rzymskiego Filipa Araba."
+			],
+			"uk": [
+				"Губернаторство названо на честь міста Ес-Сувейда.",
+				"Джабаль-ель-Араб — вулканічна височина в цьому губернаторстві.",
+				"Місто Шахба називали Філіппополем на честь римського імператора Філіппа Араба."
 			]
 		}
 	}

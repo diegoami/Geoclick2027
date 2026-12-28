@@ -122,7 +122,7 @@ Geoclick is a game for learning geography: where a country's regions, states
 or provinces are, where its main towns and cities are, and where the countries
 and capitals of a continent are.
 
-- **239 maps across 83 countries and the six continents.** Most countries have
+- **243 maps across 87 countries and the six continents.** Most countries have
   two maps: its regions (called states, provinces, prefectures or districts,
   depending on the country) and its larger towns. Some also have finer, more
   detailed maps. See [The maps](#20-the-maps).
@@ -1000,22 +1000,22 @@ language; use its contents links to jump to a topic.
 
 ## 20. The maps
 
-239 maps across 83 countries and the six continents.
+243 maps across 87 countries and the six continents.
 
 - **Continents.** Each continent has **Countries**, **Capitals**, **Cities**, and
   **Rivers**. **Cities** covers the entire continent. The optional regional city
   maps appear under the detailed maps, including Europe's north, south, east,
   west and centre.
-- **Countries.** 83 country groups have maps of their own:
-  Albania, Algeria, Angola, Argentina, Australia, Austria, Bangladesh, Belgium, Bolivia,
+- **Countries.** 87 country groups have maps of their own:
+  Albania, Algeria, Angola, Argentina, Australia, Austria, Bangladesh, Belgium, Bolivia, Bosnia and Herzegovina,
   Brazil, Bulgaria, Canada, Chile, China, Colombia, Congo-Kinshasa, Costa Rica,
   Croatia, Cuba, Czechia, Denmark, Ecuador, Egypt, Estonia, Ethiopia, Finland, France, Germany, Ghana,
   Great Britain, Greece, Hungary, Iceland, India, Indonesia, Iran, Iraq, Ireland,
-  Israel, Italy, Japan, Kazakhstan, Kenya, Latvia, Lithuania, Malaysia, Mexico,
+  Israel, Italy, Japan, Kazakhstan, Kenya, Latvia, Libya, Lithuania, Malaysia, Mexico,
   Mongolia, Morocco, Nepal, Netherlands, New Zealand, Nigeria, Norway, Pakistan, Peru,
   Philippines, Poland, Portugal, Romania, Russia, Saudi Arabia, Serbia, Singapore,
-  Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland,
-  Taiwan, Tanzania, Thailand, Turkey, Uganda, Ukraine, United Arab Emirates, USA,
+  Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Syria,
+  Taiwan, Tanzania, Thailand, Tunisia, Turkey, Uganda, Ukraine, United Arab Emirates, USA,
   Uzbekistan, Venezuela, Vietnam.
   Most have **regions** (states, provinces, prefectures…) and **towns**.
   Singapore has regions and a detailed map of its 55 planning areas.

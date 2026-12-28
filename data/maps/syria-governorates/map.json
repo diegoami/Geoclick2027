@@ -1,0 +1,559 @@
+{
+	"id": "syria-governorates",
+	"name": "Syria — Governorates",
+	"country": "Syria",
+	"attribution": "UN Cartographic Section and OCHA via geoBoundaries (2017), CC BY 3.0 IGO, https://www.geoboundaries.org/; Natural Earth (public domain), https://www.naturalearthdata.com",
+	"boundarySource": "data/boundaries/syria-regional.geojson",
+	"boundaryFacts": true,
+	"tiles": "tiles.pmtiles",
+	"targets": [
+		{
+			"id": "al-hasakah",
+			"name": "Al-Hasakah",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Ель-Хасака"
+			},
+			"centroid": [
+				40.94435,
+				36.38805
+			],
+			"bbox": [
+				39.504,
+				35.4939,
+				42.3847,
+				37.2822
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						39.9712,
+						36.3805
+					],
+					[
+						41.0341,
+						36.1895
+					],
+					[
+						42.0971,
+						36.8193
+					]
+				],
+				"aspect": 2.25
+			}
+		},
+		{
+			"id": "aleppo",
+			"name": "Aleppo",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Алеппо"
+			},
+			"centroid": [
+				37.618399999999994,
+				36.146550000000005
+			],
+			"bbox": [
+				36.553,
+				35.3851,
+				38.6838,
+				36.908
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						36.7751,
+						36.4237
+					],
+					[
+						37.6186,
+						35.6741
+					],
+					[
+						38.462,
+						36.5604
+					]
+				],
+				"aspect": 1.46
+			}
+		},
+		{
+			"id": "raqqa",
+			"name": "Raqqa",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Ер-Ракка"
+			},
+			"centroid": [
+				38.9843,
+				36.0239
+			],
+			"bbox": [
+				38.074,
+				35.278,
+				39.8946,
+				36.7698
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						38.3087,
+						35.8681
+					],
+					[
+						38.9561,
+						36.0052
+					],
+					[
+						39.6036,
+						36.1249
+					]
+				],
+				"aspect": 0.91
+			}
+		},
+		{
+			"id": "idlib",
+			"name": "Idlib",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Ідліб"
+			},
+			"centroid": [
+				36.676950000000005,
+				35.84935
+			],
+			"bbox": [
+				36.1548,
+				35.3782,
+				37.1991,
+				36.3205
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						36.3543,
+						35.884
+					],
+					[
+						36.7113,
+						35.8115
+					],
+					[
+						37.0682,
+						35.6004
+					]
+				],
+				"aspect": 0.89
+			}
+		},
+		{
+			"id": "latakia",
+			"name": "Latakia",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Латакія"
+			},
+			"centroid": [
+				36.00105,
+				35.582750000000004
+			],
+			"bbox": [
+				35.7434,
+				35.2262,
+				36.2587,
+				35.9393
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						35.979,
+						35.8401
+					],
+					[
+						36.007,
+						35.5598
+					],
+					[
+						36.104,
+						35.2894
+					]
+				],
+				"aspect": 2.16
+			}
+		},
+		{
+			"id": "hama",
+			"name": "Hama",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Хама"
+			},
+			"centroid": [
+				37.3334,
+				35.3049
+			],
+			"bbox": [
+				36.2168,
+				34.858,
+				38.45,
+				35.7518
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						36.3759,
+						35.2676
+					],
+					[
+						37.2918,
+						35.1346
+					],
+					[
+						38.212,
+						35.2328
+					]
+				],
+				"aspect": 2.99
+			}
+		},
+		{
+			"id": "deir-ez-zor",
+			"name": "Deir ez-Zor",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Дейр-ез-Зор"
+			},
+			"centroid": [
+				40.26675,
+				35.2031
+			],
+			"bbox": [
+				39.2449,
+				34.068,
+				41.2886,
+				36.3382
+			],
+			"colorIndex": 2,
+			"spine": {
+				"curve": [
+					[
+						39.6391,
+						35.4284
+					],
+					[
+						40.365,
+						34.9221
+					],
+					[
+						41.0909,
+						34.9856
+					]
+				],
+				"aspect": 0.84
+			}
+		},
+		{
+			"id": "tartus",
+			"name": "Tartus",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Тартус"
+			},
+			"centroid": [
+				36.08205,
+				34.95455
+			],
+			"bbox": [
+				35.8804,
+				34.638,
+				36.2837,
+				35.2711
+			],
+			"colorIndex": 0,
+			"spine": {
+				"curve": [
+					[
+						36.058,
+						34.7025
+					],
+					[
+						36.0841,
+						34.9405
+					],
+					[
+						36.094,
+						35.1786
+					]
+				],
+				"aspect": 1.68
+			}
+		},
+		{
+			"id": "homs",
+			"name": "Homs",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Хомс"
+			},
+			"centroid": [
+				38.19115,
+				34.465199999999996
+			],
+			"bbox": [
+				36.1173,
+				33.5315,
+				40.265,
+				35.3989
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						36.7717,
+						34.4734
+					],
+					[
+						38.2896,
+						34.6732
+					],
+					[
+						39.7466,
+						34.3072
+					]
+				],
+				"aspect": 2.19
+			}
+		},
+		{
+			"id": "damascus",
+			"name": "Damascus",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Дамаск"
+			},
+			"centroid": [
+				36.28145,
+				33.5125
+			],
+			"bbox": [
+				36.207,
+				33.4614,
+				36.3559,
+				33.5636
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						36.2184,
+						33.5052
+					],
+					[
+						36.2731,
+						33.5067
+					],
+					[
+						36.3279,
+						33.5239
+					]
+				],
+				"aspect": 1.03
+			}
+		},
+		{
+			"id": "rif-dimashq",
+			"name": "Rif Dimashq",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Дамаська провінція"
+			},
+			"centroid": [
+				37.4704,
+				33.45275
+			],
+			"bbox": [
+				35.8155,
+				32.664,
+				39.1253,
+				34.2415
+			],
+			"colorIndex": 3,
+			"spine": {
+				"curve": [
+					[
+						36.5636,
+						33.6966
+					],
+					[
+						37.5442,
+						33.1829
+					],
+					[
+						38.6118,
+						33.4922
+					]
+				],
+				"aspect": 1.83
+			}
+		},
+		{
+			"id": "quneitra",
+			"name": "Quneitra",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Ель-Кунейтра"
+			},
+			"centroid": [
+				35.8056,
+				33.036
+			],
+			"bbox": [
+				35.6139,
+				32.714,
+				35.9973,
+				33.358
+			],
+			"colorIndex": 1,
+			"spine": {
+				"curve": [
+					[
+						35.7287,
+						32.8105
+					],
+					[
+						35.8455,
+						33.0326
+					],
+					[
+						35.8101,
+						33.273
+					]
+				],
+				"aspect": 1.83
+			}
+		},
+		{
+			"id": "daraa",
+			"name": "Daraa",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Дар’а"
+			},
+			"centroid": [
+				36.1596,
+				32.8292
+			],
+			"bbox": [
+				35.7469,
+				32.3617,
+				36.5723,
+				33.2967
+			],
+			"colorIndex": 4,
+			"spine": {
+				"curve": [
+					[
+						36.28,
+						33.1292
+					],
+					[
+						35.9373,
+						32.7989
+					],
+					[
+						36.3747,
+						32.4831
+					]
+				],
+				"aspect": 1.79
+			}
+		},
+		{
+			"id": "as-suwayda",
+			"name": "As-Suwayda",
+			"type": "governorate",
+			"tier": 1,
+			"aliases": [],
+			"names": {
+				"uk": "Ес-Сувейда"
+			},
+			"centroid": [
+				36.91115,
+				32.75465
+			],
+			"bbox": [
+				36.358,
+				32.3164,
+				37.4643,
+				33.1929
+			],
+			"colorIndex": 5,
+			"spine": {
+				"curve": [
+					[
+						36.4676,
+						32.7889
+					],
+					[
+						36.8599,
+						32.6768
+					],
+					[
+						37.2521,
+						32.7668
+					]
+				],
+				"aspect": 1.03
+			}
+		}
+	],
+	"tourOrder": [
+		"al-hasakah",
+		"aleppo",
+		"raqqa",
+		"idlib",
+		"latakia",
+		"hama",
+		"deir-ez-zor",
+		"tartus",
+		"homs",
+		"damascus",
+		"rif-dimashq",
+		"quneitra",
+		"daraa",
+		"as-suwayda"
+	]
+}

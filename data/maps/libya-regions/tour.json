@@ -1,0 +1,17 @@
+{
+	"mapId": "libya-regions",
+	"steps": [
+		{
+			"targetId": "west",
+			"dwellMs": 3000
+		},
+		{
+			"targetId": "east",
+			"dwellMs": 3000
+		},
+		{
+			"targetId": "south",
+			"dwellMs": 3000
+		}
+	]
+}

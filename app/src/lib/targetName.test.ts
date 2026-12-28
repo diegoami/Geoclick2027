@@ -74,7 +74,14 @@ describe('the names the builders write', () => {
 
 describe('the names the maps carry', () => {
 	const mapIds = listMapIds();
-	const ukrainianSubdivisions = new Set(['albania-counties', 'mongolia-provinces']);
+	const ukrainianSubdivisions = new Set([
+		'albania-counties',
+		'mongolia-provinces',
+		'bosnia-and-herzegovina-regions',
+		'libya-regions',
+		'syria-governorates',
+		'tunisia-governorates'
+	]);
 
 	it.each(mapIds)('%s: carries labels only from its supported name sources', (id) => {
 		const { targets } = readMap(id);

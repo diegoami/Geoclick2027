@@ -2067,3 +2067,38 @@ npx tsx data/scripts/build-facts.ts --map=albania-counties
 npx tsx data/scripts/build-facts.ts --map=mongolia-provinces
 npm run build-map-index
 ```
+
+## Libya, Tunisia, Bosnia and Herzegovina, and Syria
+
+Libya uses OCHA’s three first-level regions. Bosnia and Herzegovina uses its
+two entities and Brčko District. Syria uses 14 governorates from UN
+Cartographic Section and OCHA data. Tunisia uses 24 governorates from
+geoBoundaries, including Ariana. The source URLs, dates, licenses, and
+checksums are recorded in the committed boundary snapshots.
+
+After downloading the Natural Earth context data, regenerate the packages:
+
+```sh
+python3 data/scripts/refresh-regional-boundaries.py
+npm run build-map -- --country=Libya --type=region --name='Libya — Regions' --out=data/maps/libya-regions --source=data/boundaries/libya-regional.geojson --name-uk-field=name_uk --boundary-facts=true --attribution='OCHA Common Operational Dataset (2026-12-18), CC BY 3.0 IGO, https://data.humdata.org/dataset/cod-ab-lby'
+npm run build-map -- --country=Tunisia --type=governorate --name='Tunisia — Governorates' --out=data/maps/tunisia-governorates --source=data/boundaries/tunisia-regional.geojson --name-uk-field=name_uk --boundary-facts=true --attribution='© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright; Wambacher via geoBoundaries (2017)'
+npm run build-map -- --country='Bosnia and Herzegovina' --type=region --name='Bosnia and Herzegovina — Regions' --out=data/maps/bosnia-and-herzegovina-regions --source=data/boundaries/bosnia-and-herzegovina-regional.geojson --name-uk-field=name_uk --boundary-facts=true --attribution='Wikimedia Commons via geoBoundaries (2013), public domain, https://www.geoboundaries.org/'
+npm run build-map -- --country=Syria --type=governorate --name='Syria — Governorates' --out=data/maps/syria-governorates --source=data/boundaries/syria-regional.geojson --name-uk-field=name_uk --boundary-facts=true --attribution='UN Cartographic Section and OCHA via geoBoundaries (2017), CC BY 3.0 IGO, https://www.geoboundaries.org/'
+for map in libya-regions tunisia-governorates bosnia-and-herzegovina-regions syria-governorates; do
+  npx tsx data/scripts/build-facts.ts --map="$map"
+done
+npm run build-map-index
+```
+
+The Spanish, French, Brazilian Portuguese, Polish, and Ukrainian fact drafts
+use the existing English text as their source. Keep corrections in `data/facts/`
+and refresh the map packages with `npm run refresh-facts-hooks`. The coverage
+audit checks completeness. Place-name usage and phrasing still need language
+review.
+
+Check the five new fact languages alongside the original publishing check.
+
+```sh
+node --import tsx data/scripts/audit-authored-facts.ts --languages=es,fr,pt,pl,uk --strict
+node --import tsx data/scripts/audit-authored-facts.ts --strict
+```

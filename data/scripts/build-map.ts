@@ -568,8 +568,8 @@ async function main() {
 	const nameField = args['name-field'] ?? 'name';
 	// Opt in to a Ukrainian label from the same boundary row as its canonical name.
 	const nameUkField = args['name-uk-field'];
-	if (nameUkField && (source || countryLevel || dissolveField)) {
-		throw new Error('--name-uk-field requires undissolved Natural Earth admin-1 boundaries.');
+	if (nameUkField && (countryLevel || dissolveField)) {
+		throw new Error('--name-uk-field requires undissolved subnational boundaries.');
 	}
 	// An independent extra ogr2ogr filter (no country constraint), merged in
 	// alongside the main country filter before dissolve - for features a
@@ -690,9 +690,12 @@ async function main() {
 				const raw = String(feature.properties[sourceNameField] ?? '');
 				if (!raw.trim())
 					throw new Error('External boundary has no nonempty ' + sourceNameField + ' field');
-				// Only the name travels on; the register's own ids and codes
-				// would only bloat the tiles.
+				// Keep the names and drop source IDs and codes from the tiles.
+				const localizedName = nameUkField ? feature.properties[nameUkField] : undefined;
 				feature.properties = { name: cleanName ? cleanName(raw) : raw };
+				if (nameUkField && nameUkField !== 'name' && typeof localizedName === 'string') {
+					feature.properties[nameUkField] = localizedName;
+				}
 				return feature;
 			})
 			.filter((feature) => !exclude.includes(feature.properties.name));
@@ -782,10 +785,13 @@ async function main() {
 		if (fixed) feature.properties.name = fixed;
 		if (nameUkField) {
 			const nameUk = feature.properties[nameUkField];
-			if (typeof nameUk === 'string' && nameUk.trim()) {
-				otherNamesOf.set(feature.properties.name, { uk: nameUk.trim() });
+			if (typeof nameUk === 'string') {
+				const localized = nameUk.trim();
+				if (localized && localized !== feature.properties.name) {
+					otherNamesOf.set(feature.properties.name, { uk: localized });
+				}
 			}
-			delete feature.properties[nameUkField];
+			if (nameUkField !== 'name') delete feature.properties[nameUkField];
 		}
 	}
 	// A slice keeps the regions whose middle is inside the box (FT-29). Done

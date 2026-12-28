@@ -3,7 +3,8 @@
 		"Name-facts for Bosnia and Herzegovina (FT-72, docs/PLAN_V0.12.md). See italy.json for the rules.",
 		"Begun with the towns on the continent maps, each as a \"city\" entry so that a region",
 		"of the same id, written later, never shows a town's sentences.",
-		"v1.0 whole-catalogue completion (#244): sourced EN/IT/DE sets, with references under _sources by ID and kind."
+		"v1.0 whole-catalogue completion (#244): sourced EN/IT/DE sets, with references under _sources by ID and kind.",
+		"First-level division entries are separate from authored city facts."
 	],
 	"banja-luka": {
 		"city": {
@@ -21,6 +22,31 @@
 				"Der Name wird meist als „die Wiese des Ban“ gelesen, wobei ein Ban ein Statthalter ist.",
 				"Die größte Stadt der Republika Srpska.",
 				"Ihre Ferhadija-Moschee von 1579 wurde 1993 gesprengt und 2016 wieder aufgebaut."
+			],
+			"es": [
+				"El nombre se lee generalmente como \"la pradera de la prohibición\", una prohibición siendo gobernador.",
+				"La ciudad más grande de la República Srpska.",
+				"Su mezquita de Ferhadija, de 1579, fue volada en 1993 y reconstruida en 2016."
+			],
+			"fr": [
+				"Le nom est habituellement lu comme \"la prairie de bans\", une interdiction étant un gouverneur.",
+				"La plus grande ville de la Republika Srpska.",
+				"Sa mosquée de Ferhadija, de 1579, a été détruite en 1993 et reconstruite en 2016."
+			],
+			"pt": [
+				"O nome costuma ser interpretado como «prado do bano», título dado a um governador.",
+				"A maior cidade da Republika Srpska.",
+				"Sua mesquita Ferhadija, de 1579, foi explodida em 1993 e reconstruída em 2016."
+			],
+			"pl": [
+				"Nazwa jest zazwyczaj czytana jako \"łąka zakazu\", zakaz bycia gubernatorem.",
+				"Największe miasto Republiki Srpskiej.",
+				"Jego meczet Ferhadija, z 1579 roku, został wysadzony w 1993 roku i odbudowany w 2016 roku."
+			],
+			"uk": [
+				"Назва зазвичай читається як «бан-луг», заборона бути губернатором.",
+				"Найбільше місто Республіки Сербської.",
+				"Мечеть Ферхадіджа, 1579 року, була підірвана в 1993 році і відбудована в 2016 році."
 			]
 		}
 	},
@@ -40,6 +66,31 @@
 				"Mostar ist nach den mostari benannt, den Wächtern seiner Brücke.",
 				"Der Sprung von Mostars Alter Brücke in die Neretva ist eine örtliche Tradition, die der Reisende Evliya Çelebi 1664 beschrieb.",
 				"Mostars Alte Brücke wurde 1993 zerstört, anschließend wiederaufgebaut und 2004 erneut eröffnet."
+			],
+			"es": [
+				"Mostar toma su nombre de Mostari, los guardianes que guardaban su puente.",
+				"Buceo desde el Puente Viejo de Mostar hasta el Neretva es una tradición local documentada por el viajero Evliya Çelebi en 1664.",
+				"El Puente Viejo de Mostar, destruido en 1993, fue reconstruido y reabierto en 2004."
+			],
+			"fr": [
+				"Mostar prend son nom de Mostar, les gardiens qui ont gardé son pont.",
+				"Plongée du vieux pont Mostar dans la Neretva est une tradition locale documentée par le voyageur Evliya Çelebi en 1664.",
+				"Le vieux pont Mostar, détruit en 1993, a été reconstruit et rouvert en 2004."
+			],
+			"pt": [
+				"Mostar toma o seu nome de Mostari, os guardiões que guardaram a sua ponte.",
+				"Mergulhar da Ponte Velha de Mostar para o Neretva é uma tradição local documentada pelo viajante Evliya Çelebi em 1664.",
+				"A Ponte Velha de Mostar, destruída em 1993, foi reconstruída e reaberta em 2004."
+			],
+			"pl": [
+				"Mostar bierze jego nazwę od Mostari, strażników, którzy strzegli jego mostu.",
+				"Nurkowanie ze Starego Mostu Mostara do Neretvy to lokalna tradycja udokumentowana przez podróżnika Evliya Çelebi w 1664 roku.",
+				"Stary most Mostar, zniszczony w 1993 roku, został zrekonstruowany i otwarty w 2004 roku."
+			],
+			"uk": [
+				"Мостар бере свою назву від лисарі, зберігачів, які охороняли його міст.",
+				"Занурення зі Старого мосту Мостарша в Неретву — місцева традиція, задокументована мандрівником Евлією Челебі в 1664 році.",
+				"Старий міст Мостарш, зруйнований в 1993 році, був реконструйований і знову відкритий в 2004 році."
 			]
 		}
 	},
@@ -59,6 +110,31 @@
 				"Der Name Prijedor erscheint in einem lateinischen Militärbericht von 1696 über eine befestigte Siedlung.",
 				"1992 wurden Tausende bosniakische und kroatische Zivilisten aus dem Raum Prijedor in nahe gelegenen Lagern festgehalten, darunter Omarska und Trnopolje.",
 				"Das Kozara-Museum in Prijedor wurde 1953 gegründet."
+			],
+			"es": [
+				"El nombre Prijedor aparece en un informe militar latino de 1696 en el que se describe un asentamiento fortificado.",
+				"En 1992 miles de civiles bosnios y croatas de la zona de Prijedor se encontraban recluidos en campamentos cercanos, incluidos Omarska y Trnopolje.",
+				"El Museo de Prijedor Kozara fue fundado en 1953."
+			],
+			"fr": [
+				"Le nom Prijedor apparaît dans un rapport militaire latin de 1696 décrivant une colonie fortifiée.",
+				"En 1992, des milliers de civils bosniaques et croates de la région de Prijedor ont été enfermés dans des camps voisins, dont Omarska et Trnopolje.",
+				"Le musée de Prijedor , Kozara, a été fondé en 1953."
+			],
+			"pt": [
+				"O nome Prijedor aparece em um relatório militar latino de 1696 descrevendo um assentamento fortificado.",
+				"Em 1992, milhares de civis bósnios e croatas da área de Prijedor foram confinados em campos próximos, incluindo Omarska e Trnopolje.",
+				"O Museu Kozara de Prijedor foi fundado em 1953."
+			],
+			"pl": [
+				"Nazwa Prijedor pojawia się w łacińskim raporcie wojskowym z 1696 roku opisującym ufortyfikowane osiedle.",
+				"W 1992 roku tysiące bośniackich i chorwackich cywilów z obszaru Prijedor przebywało w pobliskich obozach, w tym w Omarskiej i Trnopolje.",
+				"Muzeum Kozary Prijedor zostało założone w 1953 roku."
+			],
+			"uk": [
+				"Назва Приєдор з’являється в латинському військовому звіті 1696 року, що описує укріплене поселення.",
+				"У 1992 році тисячі боснійських і хорватських цивільних осіб з Приєдорів були обмежені в сусідніх таборах, включаючи Омарську і Трнопольє.",
+				"Музей Приєдорса Козара був заснований в 1953 році."
 			]
 		}
 	},
@@ -78,6 +154,31 @@
 				"Vom türkischen saray, „Palast“, und ova, „Feld“: die Ebene vor dem Palast des Statthalters.",
 				"Sie richtete 1984 die Olympischen Winterspiele aus.",
 				"Ihre Belagerung von 1992 bis 1996 war die längste einer Hauptstadt im modernen Krieg."
+			],
+			"es": [
+				"Desde el saray turco, \"palacia\", y ova, \"campo\": la llanura frente al palacio del gobernador.",
+				"Fue sede de las Olimpíadas de Invierno en 1984.",
+				"Su sitio, de 1992 a 1996, fue la ciudad más larga de una capital en la guerra moderna."
+			],
+			"fr": [
+				"De saray turc, \"palace\", et ovule, \"field\": la plaine devant le palais du gouverneur.",
+				"Il a accueilli les Jeux olympiques d'hiver en 1984.",
+				"Son siège, de 1992 à 1996, fut la plus longue d'une capitale de guerre moderne."
+			],
+			"pt": [
+				"O nome vem dos termos turcos saray, «palácio», e ova, «planície», em referência à planície diante do palácio do governador.",
+				"Foi sede dos Jogos Olímpicos de Inverno em 1984.",
+				"Seu cerco, de 1992 a 1996, foi a maior cidade capital da guerra moderna."
+			],
+			"pl": [
+				"Z tureckiego saraya, \"pałac\", \"ova\", \"pole\": równina przed pałacem gubernatora.",
+				"W 1984 roku był gospodarzem Zimowych Igrzysk Olimpijskich.",
+				"Oblężenie to, od 1992 do 1996 roku, było najdłuższym miastem stolicy współczesnej wojny."
+			],
+			"uk": [
+				"З турецького сара, «палаце», і ова, «поле»: рівнина перед палацом губернатора.",
+				"Він провів зимові Олімпійські ігри 1984 року.",
+				"З 1992 по 1996 рік була найдовшою з столиці сучасної війни."
 			]
 		}
 	},
@@ -97,6 +198,31 @@
 				"Tuzlas Name stammt vom türkischen Wort tuz für Salz und bezieht sich auf die Salzvorkommen.",
 				"Der erste künstliche Pannonische Salzsee im Zentrum von Tuzla wurde im Juli 2003 eröffnet.",
 				"Die Internationale Porträtgalerie in Tuzla geht auf das Jahr 1964 zurück und bewahrt Werke einheimischer und internationaler Künstler."
+			],
+			"es": [
+				"El nombre de Tuzla proviene de la palabra tuz turca, que significa sal, y se refiere a sus depósitos de sal.",
+				"El primer lago artificial de sal panoniana en el centro de Tuzla abrió en julio de 2003.",
+				"La Galería Internacional de Retrato de Tuzla data de 1964 y conserva obras de artistas locales e internacionales."
+			],
+			"fr": [
+				"Le nom de Tuzla est issu du mot turc tuz, qui signifie sel, et se réfère à ses dépôts de sel.",
+				"Le premier lac salin artificiel pannonien du centre de Tuzla a ouvert ses portes en juillet 2003.",
+				"Tuzla , la Galerie internationale du portrait date de 1964 et conserve des œuvres d'artistes locaux et internationaux."
+			],
+			"pt": [
+				"O nome de Tuzla vem da palavra turca tuz, que significa sal, e se refere aos seus depósitos de sal.",
+				"O primeiro lago de sal panónico artificial no centro de Tuzla abriu em julho de 2003.",
+				"A Galeria Internacional de Retratos de Tuzla data de 1964 e preserva obras de artistas locais e internacionais."
+			],
+			"pl": [
+				"Nazwa Tuzli pochodzi od tureckiego słowa tuz, czyli soli i odnosi się do jej osadów soli.",
+				"Pierwsze sztuczne jezioro solne Panonii w centrum Tuzla zostało otwarte w lipcu 2003 roku.",
+				"Międzynarodowa Galeria Portretu Tuzla pochodzi z 1964 roku i zachowuje prace artystów lokalnych i międzynarodowych."
+			],
+			"uk": [
+				"Назва Тузла походить від турецького слова tuz, що означає сіль, і відноситься до його соляних відкладень.",
+				"Перше штучне паннонське солоне озеро в центральній Тузлі відкрилося в липні 2003 року.",
+				"Міжнародна портретна галерея портрета Тузла датується 1964 роком і зберігає роботи місцевих і міжнародних художників."
 			]
 		}
 	},
@@ -116,6 +242,31 @@
 				"Der Name Zenica ist in Unterlagen der Republik Dubrovnik aus dem Jahr 1436 belegt.",
 				"Die Erklärung von Bilino Polje von 1203, die zur Religionsgeschichte des mittelalterlichen Bosniens gehört, wurde im Gebiet des heutigen Zenica abgegeben.",
 				"Zenicas Eisen- und Stahlwerk wurde 1892 unter österreichisch-ungarischer Herrschaft gegründet."
+			],
+			"es": [
+				"El nombre Zenica está documentado en los registros de la República de Dubrovnik de 1436.",
+				"La declaración Bilino Polje de 1203, asociada a la historia religiosa bosnia medieval, se hizo en la zona de Zenica de hoy.",
+				"Las obras de hierro y acero de Zenica se fundaron en 1892 durante el gobierno de Austro-Hungría."
+			],
+			"fr": [
+				"Le nom Zenica est documenté dans les archives de la République de Dubrovnik à partir de 1436.",
+				"La déclaration de Bilino Polje de 1203, associée à l'histoire religieuse bosniaque médiévale, a été faite dans la région d'aujourd'hui , Zenica.",
+				"Zenica , les travaux de fer et d'acier ont été créés en 1892 pendant la domination austro-hongroise."
+			],
+			"pt": [
+				"O nome Zenica está documentado em registros da República de Dubrovnik de 1436.",
+				"A declaração de Bilino Polje de 1203, associada à história religiosa bósnia medieval, foi feita na área da atual Zenica.",
+				"As obras de ferro e aço da Zenica foram fundadas em 1892 durante o governo austro-húngaro."
+			],
+			"pl": [
+				"Nazwa Zenica jest udokumentowana w rejestrze Republiki Dubrownika z roku 1436.",
+				"Deklaracja Bilino Polje z 1203 roku, związana ze średniowieczną bośniacką historią religijną, została sporządzona w obszarze dzisiejszej Zenicy.",
+				"W 1892 r. podczas panowania Austro-Węgierskiego założono huty żelaza i stali Zenica."
+			],
+			"uk": [
+				"Назва Зеніка задокументована в записах Республіки Дубровник з 1436 року.",
+				"Декларація Біліно Полє 1203 року, пов’язана з середньовічною боснійською релігійною історією, була зроблена в районі сьогоднішньої Зеніки.",
+				"Зеніки — залізно-сталеливарні роботи були засновані в 1892 році під час австро-угорського правління."
 			]
 		}
 	},
@@ -138,6 +289,143 @@
 			"https://whc.unesco.org/en/list/946",
 			"https://pass.mostar.ba/old-bridge-diving-experience/",
 			"https://www.euforbih.org/images/pdfs/Forum/2011/forum71.pdf"
-		]
+		],
+		"regions": {
+			"source": "https://www.geoboundaries.org/",
+			"brcko": "https://www.ohr.int/ohr_archive/arbitral-tribunal-for-dispute-over-inter-entity-boundary-in-brcko-area-final-award/",
+			"mostar": "https://whc.unesco.org/en/list/946/"
+		}
+	},
+	"brcko-district": {
+		"region": {
+			"en": [
+				"Brčko District takes its name from the city of Brčko on the Sava River.",
+				"The district has its own local government under the sovereignty of Bosnia and Herzegovina.",
+				"The district was established in 2000 after arbitration provided for by the Dayton peace agreement."
+			],
+			"it": [
+				"Il distretto di Brčko prende il nome dalla città di Brčko sul fiume Sava.",
+				"Il distretto ha un proprio governo locale sotto la sovranità della Bosnia ed Erzegovina.",
+				"Il distretto è stato stabilito nel 2000 dopo arbitrato previsto dal accordo di pace Dayton."
+			],
+			"de": [
+				"Der Bezirk Brčko hat seinen Namen von der Stadt Brčko an der Sava.",
+				"Der Bezirk hat eine eigene lokale Regierung unter der Souveränität von Bosnien und Herzegowina.",
+				"Der Bezirk wurde im Jahr 2000 nach einem Schiedsverfahren nach dem Dayton-Friedensabkommen gegründet."
+			],
+			"es": [
+				"El distrito de Brčko toma su nombre de la ciudad de Brčko en el río Sava.",
+				"El distrito tiene su propio gobierno local bajo la soberanía de Bosnia y Herzegovina.",
+				"El distrito se estableció en 2000 después del arbitraje previsto en el acuerdo de paz de Dayton."
+			],
+			"fr": [
+				"Le district de Brčko tire son nom de la ville de Brčko sur la rivière Sava.",
+				"Le district a son propre gouvernement local sous la souveraineté de la Bosnie-Herzégovine.",
+				"Le district a été créé en 2000 après arbitrage prévu par l'accord de paix de Dayton."
+			],
+			"pt": [
+				"Brčko é um município da Alemanha localizado no distrito de Sava.",
+				"O distrito tem seu próprio governo local sob a soberania da Bósnia e Herzegovina.",
+				"O distrito foi criado em 2000 após a arbitragem prevista pelo acordo de paz de Dayton."
+			],
+			"pl": [
+				"Brčko District pochodzi z miasta Brčko nad rzeką Sava.",
+				"Okręg posiada własny samorząd lokalny pod zwierzchnictwem Bośni i Hercegowiny.",
+				"Okręg został ustanowiony w 2000 r. po arbitrażu przewidzianym w umowie pokojowej z Dayton."
+			],
+			"uk": [
+				"Округ Брчко названо на честь міста Брчко на річці Саві.",
+				"Округ має власне місцеве самоврядування під суверенітетом Боснії і Герцеговини.",
+				"Округ утворили 2000 року після арбітражу, передбаченого Дейтонською мирною угодою."
+			]
+		}
+	},
+	"republika-srpska": {
+		"region": {
+			"en": [
+				"Republika Srpska is the name of one of the two entities of Bosnia and Herzegovina.",
+				"The entity government is based in Banja Luka.",
+				"The Drina follows much of the eastern border with Serbia."
+			],
+			"it": [
+				"Republika Srpska è il nome di una delle due entità della Bosnia ed Erzegovina.",
+				"Il governo dell’entità si basa su Banja Luka.",
+				"La Drina segue gran parte del confine orientale con la Serbia."
+			],
+			"de": [
+				"Republika Srpska ist der Name einer der beiden Einheiten von Bosnien und Herzegowina.",
+				"Die Entität Regierung hat ihren Sitz in Banja Luka.",
+				"Die Drina folgt einem Großteil der östlichen Grenze zu Serbien."
+			],
+			"es": [
+				"La República Srpska es el nombre de una de las dos entidades de Bosnia y Herzegovina.",
+				"El gobierno de la entidad se basa en Banja Luka.",
+				"La Drina sigue gran parte de la frontera oriental con Serbia."
+			],
+			"fr": [
+				"La Republika Srpska est l'une des deux entités de Bosnie-Herzégovine.",
+				"Le gouvernement de l'entité est basé à Banja Luka.",
+				"La Drina suit une grande partie de la frontière orientale avec la Serbie."
+			],
+			"pt": [
+				"Republika Srpska é o nome de uma das duas entidades da Bósnia e Herzegovina.",
+				"O governo da entidade está baseado em Banja Luka.",
+				"A Drina segue grande parte da fronteira oriental com a Sérvia."
+			],
+			"pl": [
+				"Republika Srpska to nazwa jednego z dwóch podmiotów Bośni i Hercegowiny.",
+				"Rząd jednostki ma siedzibę w Banja Luce.",
+				"Drina śledzi większość wschodnich granic z Serbią."
+			],
+			"uk": [
+				"Республіка Сербська — одна з двох адміністративно-політичних одиниць Боснії і Герцеговини.",
+				"Уряд цієї частини країни працює в Баня-Луці.",
+				"Річка Дрина тече вздовж значної частини східного кордону із Сербією."
+			]
+		}
+	},
+	"federation-of-bosnia-and-herzegovina": {
+		"region": {
+			"en": [
+				"The Federation of Bosnia and Herzegovina is named for the country of which it is an entity.",
+				"It is divided into ten cantons.",
+				"In Mostar the Old Bridge spans the Neretva River and forms part of a UNESCO World Heritage site."
+			],
+			"it": [
+				"La Federazione della Bosnia-Erzegovina è chiamata per il paese di cui è un’entità.",
+				"È diviso in dieci cantoni.",
+				"A Mostar il Ponte Vecchio attraversa il fiume Neretva e fa parte di un sito Patrimonio Mondiale dell’UNESCO."
+			],
+			"de": [
+				"Die Föderation von Bosnien und Herzegowina ist nach dem Land benannt, dessen Entität sie ist.",
+				"Sie ist in zehn Kantone unterteilt.",
+				"In Mostar überspannt die Alte Brücke den Fluss Neretva und ist Teil eines UNESCO-Weltkulturerbes."
+			],
+			"es": [
+				"La Federación de Bosnia y Herzegovina tiene el nombre del país del que es una entidad.",
+				"Está dividido en diez cantones.",
+				"En Mostar el Puente Viejo abarca el río Neretva y forma parte de un sitio de la UNESCO Patrimonio de la Humanidad."
+			],
+			"fr": [
+				"La Fédération de Bosnie-Herzégovine est nommée pour le pays dont elle est une entité.",
+				"Il est divisé en dix cantons.",
+				"À Mostar, le Vieux Pont s'étend sur la Neretva et fait partie d'un site classé au patrimoine mondial de l'UNESCO."
+			],
+			"pt": [
+				"A Federação da Bósnia e Herzegovina é nomeada em nome do país de que é uma entidade.",
+				"Está dividido em dez cantões.",
+				"Em Mostar, a Ponte Velha atravessa o rio Neretva e faz parte de um Patrimônio Mundial da UNESCO."
+			],
+			"pl": [
+				"Federacja Bośni i Hercegowiny jest nazwana dla kraju, którego jest podmiotem.",
+				"Jest podzielony na dziesięć kantonów.",
+				"W Mostarze Stary Most rozciąga się na rzece Neretva i stanowi część światowego dziedzictwa UNESCO."
+			],
+			"uk": [
+				"Федерація Боснії і Герцеговини має назву країни, до складу якої входить.",
+				"Вона поділяється на десять кантонів.",
+				"Старий міст у Мостарі перетинає Неретву й входить до пам’ятки Світової спадщини ЮНЕСКО."
+			]
+		}
 	}
 }

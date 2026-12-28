@@ -59,6 +59,20 @@ describe('coverage CLI scope guards', () => {
 		expect(result.status).not.toBe(0);
 		expect(result.stdout + result.stderr).toContain('Use --strict or --strict=true');
 	});
+
+	it('audits explicitly selected supported languages', () => {
+		const dir = mkdtempSync(path.join(tmpdir(), 'gc-audit-languages-'));
+		dirs.push(dir);
+		const file = path.join(dir, 'audit.json');
+		execFileSync(
+			process.execPath,
+			['--import', 'tsx', script, '--maps=germany-states', '--languages=es,uk', '--json=' + file],
+			{ stdio: 'pipe' }
+		);
+		const result = JSON.parse(readFileSync(file, 'utf8'));
+		expect(result.languages).toEqual(['es', 'uk']);
+		expect(result.total).toBe(16);
+	});
 	it.each(['--country=', '--maps='])('rejects the empty selector %s', (selector) => {
 		const result = spawnSync(process.execPath, ['--import', 'tsx', script, selector, '--strict'], {
 			encoding: 'utf8'

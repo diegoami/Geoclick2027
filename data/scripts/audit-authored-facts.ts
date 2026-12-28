@@ -1,11 +1,19 @@
 // Read-only authored-fact coverage; IDs come from the index, never a map-directory scan.
 // --maps=id,id narrows release scope; --strict fails below --minimum=3.
+// --languages=es,fr,pt,pl,uk measures translated content without changing the release gate.
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { isLanguage } from '../../app/src/lib/i18n/languages.js';
 import { REPO_ROOT, parseArgs } from './mapBuildUtils.js';
 import { authoredResolver, storedHooksFor, factsFileFor, WORLD } from './factsHooks.js';
 const args = parseArgs(process.argv.slice(2));
 const minimum = Number(args.minimum ?? 3);
+const languages = args.languages === undefined ? ['en', 'it', 'de'] : args.languages.split(',');
+if (!languages.every(isLanguage) || new Set(languages).size !== languages.length) {
+	throw new Error(
+		'Language selector requires a comma-separated list of distinct supported languages'
+	);
+}
 if (Object.hasOwn(args, 'strict') && args.strict !== 'true')
 	throw new Error('Use --strict or --strict=true');
 const strict = process.argv.includes('--strict') || args.strict === 'true';
@@ -56,7 +64,7 @@ for (const id of selected) {
 		const stored = storedHooksFor(resolve(target), kind);
 		const hooks = Array.isArray(stored) ? { en: stored } : (stored ?? {});
 		const counts = Object.fromEntries(
-			['en', 'it', 'de'].map((language) => [
+			languages.map((language) => [
 				language,
 				(hooks as Record<string, string[] | undefined>)[language]?.length ?? 0
 			])
@@ -69,6 +77,7 @@ if (rows.length === 0 && (wantedFile || strict))
 	throw new Error('No playable targets match the selected country/maps');
 const incomplete = rows.filter((row) => Math.min(...Object.values(row.counts)) < minimum);
 const report = {
+	languages,
 	maps: auditedMaps.size,
 	minimum,
 	strict,
@@ -84,6 +93,6 @@ const report = {
 if (args.json)
 	writeFileSync(path.resolve(REPO_ROOT, args.json), JSON.stringify(report, null, 2) + '\n');
 console.log(
-	`${report.maps} maps; ${report.complete}/${report.total} unique targets with ${minimum}+ sentences in EN/IT/DE; ${report.withoutAuthoredFacts} without authored facts, ${report.shortSets} short sets`
+	`${report.maps} maps; ${report.complete}/${report.total} unique targets with ${minimum}+ sentences in ${languages.join('/').toUpperCase()}; ${report.withoutAuthoredFacts} without authored facts, ${report.shortSets} short sets`
 );
 if (strict && incomplete.length) process.exitCode = 1;
