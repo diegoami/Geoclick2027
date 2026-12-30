@@ -4,6 +4,8 @@
 
 No install or account is required. Guest progress is saved in this browser.
 
+[Watch the Geoclick playlist on LynxSupercluster](https://www.youtube.com/playlist?list=PLNl_MybP55PE).
+
 **Try it: [Can you place Tuscany?](https://diegoami.github.io/Geoclick2027/#/map/italy-regions/quiz)**
 Click or tap a name and then its region, or drag the name there. New here?
 Press **?** and then **Start** for the three-minute tutorial; **About → User
