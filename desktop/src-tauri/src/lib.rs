@@ -76,6 +76,7 @@ fn open_about_link(app: tauri::AppHandle, destination: &str) -> Result<(), Strin
     "play" => "https://diegoami.github.io/Geoclick2027/",
     "source" => "https://github.com/diegoami/Geoclick2027",
     "releases" => "https://github.com/diegoami/Geoclick2027/releases",
+    "youtube" => "https://www.youtube.com/playlist?list=PLNl_MybP55PE",
     _ => return Err("Unknown About link".into()),
   };
   app

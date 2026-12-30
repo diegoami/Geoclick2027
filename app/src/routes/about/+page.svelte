@@ -12,6 +12,7 @@
 		RELEASES_REPO_URL,
 		RELEASES_URL,
 		SOURCE_URL,
+		YOUTUBE_PLAYLIST_URL,
 		isNativeShell
 	} from '$lib/platform';
 
@@ -20,7 +21,10 @@
 	let showDownload = $state(false);
 	let linkError = $state(false);
 
-	function openAboutLink(event: MouseEvent, destination: 'play' | 'source' | 'releases') {
+	function openAboutLink(
+		event: MouseEvent,
+		destination: 'play' | 'source' | 'releases' | 'youtube'
+	) {
 		if (!isTauri()) return;
 		event.preventDefault();
 		linkError = false;
@@ -68,6 +72,13 @@
 			target="_blank"
 			rel="external noopener"
 			onclick={(event) => openAboutLink(event, 'releases')}>{t('about.releasesLink')}</a
+		>
+		·
+		<a
+			href={YOUTUBE_PLAYLIST_URL}
+			target="_blank"
+			rel="external noopener"
+			onclick={(event) => openAboutLink(event, 'youtube')}>YouTube</a
 		>
 	</p>
 	{#if linkError}
